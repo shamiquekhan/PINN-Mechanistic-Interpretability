@@ -199,3 +199,23 @@ def test_seventeen_value_split_has_four_test_instances():
     assert_disjoint_splits(splits)
     assert splits["test"].numel() == 4
     assert splits["val"].numel() == 4
+
+
+def test_allen_cahn_reference_initial_condition():
+    from causal_alignment.parametric_pdes import ParametricAllenCahn1D
+    pde = ParametricAllenCahn1D(0.03, 0.08, n_cheb=64, n_timesteps=20)
+    coords = torch.tensor([[0.0, 0.0]])
+    eps = torch.tensor([[0.05]])
+    u = pde.counterfactual_field(coords, eps)
+    expected = torch.sin(math.pi * coords[:, 1:2])
+    assert torch.allclose(u, expected, atol=1e-5)
+
+
+def test_allen_cahn_residual_is_finite():
+    from causal_alignment.parametric_pdes import ParametricAllenCahn1D
+    pde = ParametricAllenCahn1D(0.03, 0.08, n_cheb=64, n_timesteps=20)
+    model = _pinn(input_dim=3)
+    z = pde.sample_interior(16, DEVICE, DTYPE, seed=0)
+    r = pde.residual(model, z)
+    assert r.shape == (16, 1)
+    assert torch.isfinite(r).all()

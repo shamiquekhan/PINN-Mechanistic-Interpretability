@@ -66,7 +66,7 @@ DTYPE = torch.float32
 
 @dataclass
 class R11Config:
-    pde: str = "poisson"          # poisson | burgers
+    pde: str = "poisson"          # poisson | burgers | allen_cahn
     arch: str = "tanh"            # tanh | fourier
     seed: int = 7
     layer_index: int = 1
@@ -112,6 +112,8 @@ def _build_pde(cfg: R11Config):
         return make_parametric_pde("poisson")
     if cfg.pde == "burgers":
         return make_parametric_pde("burgers")
+    if cfg.pde == "allen_cahn":
+        return make_parametric_pde("allen_cahn")
     raise ValueError(f"unknown pde {cfg.pde}")
 
 

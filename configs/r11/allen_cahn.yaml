@@ -1,0 +1,19 @@
+campaign: r11_causal_alignment_allen_cahn
+status: post_confirmatory_exploratory
+pde:
+  name: allen_cahn
+  equation: "u_t = eps^2 u_xx + u - u^3"
+  domain: [-1.0, 1.0]
+  time: [0.0, 1.0]
+  initial_condition: "sin(pi x)"
+  boundary: "u(t, -1) = u(t, 1) = 0"
+  parameter: epsilon
+  range: [0.03, 0.08]
+  reference: chebyshev_dirichlet_imex
+architecture: fourier
+seeds: [7, 42, 123]
+pinn_steps: 4000
+das_steps: 3000
+das_inits: 3
+k: 1
+layer_index: 1

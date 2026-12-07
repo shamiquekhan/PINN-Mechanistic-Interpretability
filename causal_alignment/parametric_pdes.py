@@ -439,9 +439,230 @@ class ParametricBurgers1D(ParametricPDE):
         return self.make_input(coords, param_t)
 
 
+# ---------------------------------------------------------------------------
+# Parametric Allen-Cahn: epsilon family
+# ---------------------------------------------------------------------------
+
+class AllenCahnReferenceFamily:
+    """Cached Chebyshev-collocation Allen-Cahn solutions over epsilon.
+
+    ``u_t = eps^2 u_xx + u - u^3`` on ``[-1, 1]`` with zero Dirichlet data
+    and ``u(0, x) = sin(pi x)``.  Diffusion is implicit (Crank-Nicolson) and
+    the reaction is explicit, matching the Dirichlet operator enforced by
+    the PINN.  The older repository Allen-Cahn solver used periodic data;
+    R11 needs the reference and the network to solve the same boundary-value
+    problem.
+    """
+
+    def __init__(
+        self,
+        epsilon_values: Sequence[float],
+        left: float = -1.0,
+        right: float = 1.0,
+        t0: float = 0.0,
+        tT: float = 1.0,
+        n_cheb: int = 96,
+        n_timesteps: int = 200,
+        dt: float = 1e-3,
+    ):
+        self.epsilon_values = torch.tensor(list(epsilon_values), dtype=torch.float32)
+        self.left, self.right = left, right
+        self.t0, self.tT = t0, tT
+        self.n_cheb = n_cheb
+        self.n_timesteps = n_timesteps
+        self.dt = dt
+        self.t = torch.linspace(t0, tT, n_timesteps + 1)
+        solutions, x = [], None
+        for eps in self.epsilon_values:
+            x, u = self._solve(float(eps))
+            solutions.append(u)
+        self.x = torch.tensor(x, dtype=torch.float32)
+        self.U = torch.tensor(np.stack(solutions, axis=0), dtype=torch.float32)
+
+    @staticmethod
+    def _cheb(n: int):
+        if n == 0:
+            return np.array([[0.0]]), np.array([1.0])
+        x = np.cos(np.pi * np.arange(n + 1) / n)
+        c = np.ones(n + 1)
+        c[0] = 2.0
+        c[-1] = 2.0
+        c = c * ((-1.0) ** np.arange(n + 1))
+        X = np.tile(x, (n + 1, 1)).T
+        dX = X - X.T
+        D = np.outer(c, 1.0 / c) / (dX + np.eye(n + 1))
+        D = D - np.diag(D.sum(axis=1))
+        return D, x
+
+    def _solve(self, eps: float):
+        from scipy.linalg import lu_factor, lu_solve
+
+        n = self.n_cheb
+        D, x = self._cheb(n)
+        order = np.argsort(x)
+        x = x[order]
+        D = D[order][:, order]
+        D2 = D @ D
+        u = np.sin(np.pi * x)
+        u[0] = u[-1] = 0.0
+        lam = eps ** 2
+        A = np.eye(n + 1) - 0.5 * self.dt * lam * D2
+        B = np.eye(n + 1) + 0.5 * self.dt * lam * D2
+        A[0, :] = 0.0
+        A[0, 0] = 1.0
+        A[-1, :] = 0.0
+        A[-1, -1] = 1.0
+        B[0, :] = 0.0
+        B[-1, :] = 0.0
+        lu = lu_factor(A)
+
+        nsteps = int(round((self.tT - self.t0) / self.dt))
+        save_every = max(1, nsteps // self.n_timesteps)
+        U = [u.copy()]
+        for step in range(1, nsteps + 1):
+            reaction = u - u ** 3
+            rhs = B @ u + self.dt * reaction
+            rhs[0] = 0.0
+            rhs[-1] = 0.0
+            u = lu_solve(lu, rhs)
+            if step % save_every == 0 and len(U) < self.n_timesteps + 1:
+                U.append(u.copy())
+        while len(U) < self.n_timesteps + 1:
+            U.append(u.copy())
+        return x, np.stack(U[: self.n_timesteps + 1], axis=0)
+
+    def _field_at(self, t: Array, x: Array, idx: Array, u: Array) -> Array:
+        P, T, N = u.shape
+        ti = (t - self.t0) / (self.tT - self.t0) * (T - 1)
+        ti = ti.clamp(0.0, T - 1.001)
+        i0 = ti.floor().long()
+        fi = ti - i0.to(ti.dtype)
+        xg = self.x.to(x.device, x.dtype)
+        xq = x.clamp(float(xg[0]), float(xg[-1]))
+        j = torch.searchsorted(xg, xq, right=True).clamp(1, N - 1)
+        j0 = j - 1
+        x0, x1 = xg[j0], xg[j]
+        fj = (xq - x0) / (x1 - x0).clamp(min=1e-12)
+        flat = u.reshape(-1)
+        base = idx * (T * N) + i0 * N + j0
+        u00 = flat[base]
+        u01 = flat[base + 1]
+        u10 = flat[base + N]
+        u11 = flat[base + N + 1]
+        return (u00 * (1 - fi) * (1 - fj) + u01 * (1 - fi) * fj +
+                u10 * fi * (1 - fj) + u11 * fi * fj)
+
+    def field(self, t: Array, x: Array, eps: Array) -> Array:
+        t = t.reshape(-1)
+        x = x.reshape(-1)
+        eps = eps.reshape(-1)
+        vals = self.epsilon_values.to(eps.device, eps.dtype)
+        u = self.U.to(eps.device, eps.dtype)
+        if vals.numel() == 1:
+            idx = torch.zeros_like(eps, dtype=torch.long)
+            return self._field_at(t, x, idx, u).reshape(-1, 1)
+        hi = torch.searchsorted(vals, eps)
+        hi = hi.clamp(1, vals.numel() - 1)
+        lo = hi - 1
+        w = (eps - vals[lo]) / (vals[hi] - vals[lo]).clamp(min=1e-12)
+        u0 = self._field_at(t, x, lo, u)
+        u1 = self._field_at(t, x, hi, u)
+        return ((1 - w) * u0 + w * u1).reshape(-1, 1)
+
+
+class ParametricAllenCahn1D(ParametricPDE):
+    name = "parametric_allen_cahn_1d"
+    input_dim = 3
+    coord_dim = 2
+    param_name = "epsilon"
+
+    def __init__(
+        self,
+        epsilon_min: float = 0.03,
+        epsilon_max: float = 0.08,
+        left: float = -1.0,
+        right: float = 1.0,
+        t0: float = 0.0,
+        tT: float = 1.0,
+        n_cheb: int = 96,
+        n_timesteps: int = 200,
+    ):
+        super().__init__(epsilon_min, epsilon_max)
+        self.left, self.right, self.t0, self.tT = left, right, t0, tT
+        n_grid = 17
+        eps = np.linspace(epsilon_min, epsilon_max, n_grid)
+        self.reference = AllenCahnReferenceFamily(
+            eps, left=left, right=right, t0=t0, tT=tT,
+            n_cheb=n_cheb, n_timesteps=n_timesteps,
+        )
+
+    def _sample_coords(self, n, device, dtype, gen, spatial_bias=None):
+        t = torch.rand(n, 1, device=device, dtype=dtype, generator=gen) * \
+            (self.tT - self.t0) + self.t0
+        x = torch.rand(n, 1, device=device, dtype=dtype, generator=gen) * \
+            (self.right - self.left) + self.left
+        return torch.cat([t, x], dim=1)
+
+    def residual_from_output(self, u, z, param_s=None):
+        g = self._grad(u, z)
+        u_t = g[:, 0:1]
+        u_x = g[:, 1:2]
+        u_xx = self._grad(u_x, z)[:, 1:2]
+        eps = self.physical_param(z[:, 2:3]) if param_s is None else param_s.reshape(-1, 1)
+        return u_t - eps ** 2 * u_xx - u + u ** 3
+
+    def residual(self, model: nn.Module, z: Array) -> Array:
+        z = z.requires_grad_(True)
+        return self.residual_from_output(model(z), z)
+
+    def exact(self, z: Array) -> Array:
+        t = z[:, 0]
+        x = z[:, 1]
+        eps = self.physical_param(z[:, 2:3]).reshape(-1)
+        return self.reference.field(t, x, eps).to(z.device, z.dtype)
+
+    def counterfactual_field(self, coords: Array, param_s: Array) -> Array:
+        return self.reference.field(
+            coords[:, 0], coords[:, 1], param_s.reshape(-1)
+        ).to(coords.device, coords.dtype)
+
+    def boundary_residual(self, model: nn.Module) -> Array:
+        device = next(model.parameters()).device
+        dtype = next(model.parameters()).dtype
+        gen = torch.Generator(device=device).manual_seed(31)
+        nb = 64
+        s = torch.rand(nb, 1, device=device, dtype=dtype, generator=gen) * 2 - 1
+        t = torch.rand(nb, 1, device=device, dtype=dtype, generator=gen) * \
+            (self.tT - self.t0) + self.t0
+        z_left = torch.cat([t, torch.full_like(t, self.left), s], dim=1)
+        z_right = torch.cat([t, torch.full_like(t, self.right), s], dim=1)
+        x = torch.rand(nb, 1, device=device, dtype=dtype, generator=gen) * \
+            (self.right - self.left) + self.left
+        z_ic = torch.cat([torch.full_like(x, self.t0), x, s], dim=1)
+        target = torch.sin(math.pi * x)
+        return torch.cat([
+            (model(z_left) ** 2).reshape(-1),
+            (model(z_right) ** 2).reshape(-1),
+            ((model(z_ic) - target) ** 2).reshape(-1),
+        ])
+
+    def validation_samples(self, n, device, dtype, param=None, seed=1234):
+        gen = torch.Generator(device=device).manual_seed(seed)
+        n_side = max(2, int(math.ceil(math.sqrt(n))))
+        t = torch.linspace(self.t0, self.tT, n_side, device=device, dtype=dtype)
+        x = torch.linspace(self.left, self.right, n_side, device=device, dtype=dtype)
+        gt, gx = torch.meshgrid(t, x, indexing="ij")
+        coords = torch.stack([gt.flatten(), gx.flatten()], dim=1)
+        p = self.param_center if param is None else float(param)
+        param_t = torch.full((coords.shape[0], 1), p, device=device, dtype=dtype)
+        return self.make_input(coords, param_t)
+
+
 def make_parametric_pde(name: str, **kwargs) -> ParametricPDE:
     if name in ("poisson", "parametric_poisson_1d"):
         return ParametricPoisson1D(**kwargs)
     if name in ("burgers", "parametric_burgers_1d"):
         return ParametricBurgers1D(**kwargs)
+    if name in ("allen_cahn", "parametric_allen_cahn_1d"):
+        return ParametricAllenCahn1D(**kwargs)
     raise ValueError(f"unknown parametric PDE: {name}")
