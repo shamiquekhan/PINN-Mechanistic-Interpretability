@@ -130,7 +130,14 @@ render_feature_dictionary_markdown(dictionary, Path("runs/feature_dictionary/phy
 
 ## 5. Causal Interventions & Counterfactual Evaluation
 
-Run inference-time causal interventions (`ablate`, `amplify`, `unrelated_control`, `random_direction`, and supervised `probe_direction` controls):
+Run inference-time causal interventions (`ablate`, `amplify`, deterministic
+activity-matched `unrelated_control`, explicit `matched_deletion`, norm-matched
+random latent-direction injection, and supervised `probe_direction` injection).
+These are distinct control families: component deletion/scaling is not treated
+as interchangeable with direction injection. Measurements
+can use `baseline_mode="reconstruction_only"` to separate representation
+reconstruction from the incremental intervention effect, and can receive a
+shared `evaluation_points` tensor for paired SAE/PCA comparisons:
 
 ```python
 from interventions.causal import run_inference_interventions
@@ -152,10 +159,111 @@ scores = run_inference_interventions(
     dtype=torch.float32,
     candidate_features=[0, 1, 2, 3],
     target_loss="pde",
-    layer_index=1
+    layer_index=1,
+    baseline_mode="reconstruction_only",
+    sample_seed=0,
 )
 print("Causal scores:", scores)
 ```
+
+### Prospective alignment-to-specificity protocol
+
+The next confirmatory phase is registered in
+[`docs/preregistration_alignment_specificity_2026-10-25.md`](docs/preregistration_alignment_specificity_2026-10-25.md).
+Use the deterministic split and checkpoint-level analysis helpers before
+starting new model runs:
+
+```python
+from analysis.activation_protocol import (
+    ActivationStandardizer,
+    load_activation_protocol_manifest,
+    make_activation_split,
+    write_activation_protocol_manifest,
+)
+from analysis.prospective_protocol import checkpoint_level_summary
+
+split = make_activation_split(
+    n_rows=20000,
+    split_key="burgers:pin_seed_7:space_time_grid",
+)
+stats = ActivationStandardizer.fit(activations[split.train_idx])
+write_activation_protocol_manifest(
+    "runs/alignment_specificity_preregistered/manifest.json",
+    split,
+    standardizer=stats,
+    activation_bank=activations,
+    metadata={"pde_family": "burgers", "pinn_seed": 7},
+)
+_, split, stats = load_activation_protocol_manifest(
+    "runs/alignment_specificity_preregistered/manifest.json"
+)
+checkpoint_summary = checkpoint_level_summary(checkpoint_rows)
+```
+
+After the pilot has produced exactly three independent checkpoint rows per
+PDE family, build the preregistered power artifact without inspecting
+confirmatory outcomes:
+
+```bash
+python scripts/build_prospective_power_plan.py \
+  --pilot-json runs/alignment_specificity_preregistered/pilot_rows.json \
+  --output runs/alignment_specificity_preregistered/power_plan.json
+```
+
+The pilot JSON must contain rows with `checkpoint_id`, `pde_family`, and
+checkpoint-level `rho`. The script selects the smallest registered `N` per
+PDE family reaching 80% simulated power, or the maximum registered `N=12`
+with the achieved power reported when the target is not reached.
+
+The raw pilot aggregation boundary accepts one JSON checkpoint row per
+independent PINN seed. Each row must contain all 16 fixed candidate slots and
+named `matched`, `random`, and `probe` control effects for every confirmatory
+batch:
+
+```json
+{
+  "checkpoint_id": "burgers_seed_7",
+  "pde_family": "burgers",
+  "intervention_arm": "direct_hidden_state",
+  "candidates": [
+    {
+      "candidate_idx": 0,
+      "alignment": 0.42,
+      "batches": [
+        {
+          "batch_id": "confirm_0",
+          "target_effect": 0.12,
+          "control_effects": {
+            "matched": 0.04,
+            "random": 0.02,
+            "probe": 0.03
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Aggregate these raw rows before building the power plan:
+
+```bash
+python scripts/aggregate_prospective_pilot.py \
+  --raw-json runs/alignment_specificity_preregistered/raw_pilot_rows.json \
+  --output runs/alignment_specificity_preregistered/pilot_rows.json \
+  --expected-candidates 16
+```
+
+The aggregator does not select candidates or checkpoints. It computes
+`D_bar`, the secondary signed diagnostic, and checkpoint-level Spearman `rho`
+while preserving the named control arms and raw batch-level contrasts.
+
+The direct penultimate-layer operator is
+`interventions.prospective.DirectHiddenStateInterventionHook`; the existing
+`SAEInterventionHook` accepts `activation_standardizer=` for the separate
+decoder-mediated arm.  These paths keep train-split standardization, raw
+hidden-state coordinates, provenance, and checkpoint-level replication
+explicit.  Do not use the new helpers to re-score frozen publication artifacts.
 
 ---
 
@@ -236,4 +344,11 @@ python -m compileall -q analysis controller experiments interventions monitoring
 python -m pytest -q
 ```
 
-The current baseline is 98 passing tests. On CUDA, set `CUBLAS_WORKSPACE_CONFIG=:4096:8` before deterministic runs when exact cuBLAS reproducibility is required.
+The current baseline is 208 passing tests. The prospective statistical/control
+audit can be regenerated separately with:
+
+```bash
+python scripts/calibrate_causal_statistic.py
+```
+
+On CUDA, set `CUBLAS_WORKSPACE_CONFIG=:4096:8` before deterministic runs when exact cuBLAS reproducibility is required.
