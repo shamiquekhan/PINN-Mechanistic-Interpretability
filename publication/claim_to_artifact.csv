@@ -5,5 +5,6 @@ Results 2,Reconstruction advantage is not causal,RESULTS.md claim 2;runs/causal_
 Results 2,Unsupervised interchange fails,runs/causal_abstraction_results.json
 Results 3,DAS positive control,runs/r11_causal_alignment/synthetic_gate.json
 Results 3,DAS vs reconstruction bases on PINNs,runs/r11_causal_alignment/pinn/*/report.json
+Results 3,Reconstruction and probe decodability vs causal interchange,runs/r11_causal_alignment/reconstruction_diagnostics.json
 Results 3,Cross-seed/cell replication,runs/r11_causal_alignment/aggregate.json
 Discussion,Limitations and scope,docs/r11_preregistration.md;docs/r11_causal_model.md

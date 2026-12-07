@@ -1,0 +1,86 @@
+{
+  "burgers_fourier_seed123": {
+    "pca_reconstruction_rel": 0.4893316924571991,
+    "sae_reconstruction_rel": 0.04215732216835022,
+    "probe_r2": 0.9979891741536199,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "burgers_fourier_seed42": {
+    "pca_reconstruction_rel": 0.48307156562805176,
+    "sae_reconstruction_rel": 0.04133549705147743,
+    "probe_r2": 0.9971824838279525,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "burgers_fourier_seed7": {
+    "pca_reconstruction_rel": 0.4475906491279602,
+    "sae_reconstruction_rel": 0.03988362476229668,
+    "probe_r2": 0.9962664364158212,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "burgers_tanh_seed123": {
+    "pca_reconstruction_rel": 0.39309120178222656,
+    "sae_reconstruction_rel": 0.03308765962719917,
+    "probe_r2": 0.9992970504734804,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "burgers_tanh_seed42": {
+    "pca_reconstruction_rel": 0.48230284452438354,
+    "sae_reconstruction_rel": 0.036249902099370956,
+    "probe_r2": 0.9989179298711071,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "burgers_tanh_seed7": {
+    "pca_reconstruction_rel": 0.4220265746116638,
+    "sae_reconstruction_rel": 0.029209468513727188,
+    "probe_r2": 0.9990085434693766,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_fourier_seed123": {
+    "pca_reconstruction_rel": 0.508202075958252,
+    "sae_reconstruction_rel": 0.03292480483651161,
+    "probe_r2": 0.9997244793497098,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_fourier_seed42": {
+    "pca_reconstruction_rel": 0.5302834510803223,
+    "sae_reconstruction_rel": 0.023808613419532776,
+    "probe_r2": 0.9997751941300071,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_fourier_seed7": {
+    "pca_reconstruction_rel": 0.48186472058296204,
+    "sae_reconstruction_rel": 0.018247075378894806,
+    "probe_r2": 0.9998438829792663,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_tanh_seed123": {
+    "pca_reconstruction_rel": 0.3201307952404022,
+    "sae_reconstruction_rel": 0.017480678856372833,
+    "probe_r2": 0.998987367248931,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_tanh_seed42": {
+    "pca_reconstruction_rel": 0.31060028076171875,
+    "sae_reconstruction_rel": 0.019361695274710655,
+    "probe_r2": 0.998364280617029,
+    "k": 1,
+    "n_activation_samples": 2048
+  },
+  "poisson_tanh_seed7": {
+    "pca_reconstruction_rel": 0.32679444551467896,
+    "sae_reconstruction_rel": 0.019351087510585785,
+    "probe_r2": 0.9986582724764439,
+    "k": 1,
+    "n_activation_samples": 2048
+  }
+}

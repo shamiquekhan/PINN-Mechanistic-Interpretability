@@ -11,7 +11,9 @@ FNO causal asymmetry closed,Stage 14/16,runs/operator_causal/operator_causal_rep
 SAE/PCA equivalence,R7/R7+/R7+c,runs/equivalence_test/equivalence_report.json,runs/r7plus_equivalence/r7plus_report.json,inconclusive at registered margin; R7+c non-equivalence in rerun
 Hierarchical pseudoreplication analysis,R8,runs/hierarchical_analysis/hierarchical_report.json,verified
 Geometry predictors are a gate not a continuous predictor,R10,runs/geometry_predictors/geometry_predictors_report.json,verified
-DAS recovers a planted causal subspace,R11 synthetic gate,runs/r11_causal_alignment/synthetic_gate.json,run; gate PASS
-DAS vs SAE/PCA/random on Poisson,R11,runs/r11_causal_alignment/pinn/poisson_*/report.json,confirmatory matrix running
-DAS vs SAE/PCA/random on Burgers,R11,runs/r11_causal_alignment/pinn/burgers_*/report.json,confirmatory matrix running
-Cross-architecture replication,R11,runs/r11_causal_alignment/aggregate.json,confirmatory matrix running
+DAS recovers a planted causal subspace,R11 synthetic gate,runs/r11_causal_alignment/synthetic_gate.json,complete; gate PASS
+DAS vs SAE/PCA/random on Poisson,R11,runs/r11_causal_alignment/pinn/poisson_*/report.json,complete; 6/6 Poisson runs R11a
+DAS vs SAE/PCA/random on Burgers,R11,runs/r11_causal_alignment/pinn/burgers_*/report.json,complete; 1/6 R11a and 5/6 R11b
+Cross-architecture replication,R11,runs/r11_causal_alignment/aggregate.json,complete; strict overall R11b, 7 R11a and 5 R11b per run
+Matched no-swap control,R11 fair control,runs/r11_causal_alignment/pinn/*/report.json,complete; three matched initialisations per run
+Reconstruction diagnostics,R11 post-hoc,runs/r11_causal_alignment/reconstruction_diagnostics.json,complete; SAE reconstructs near-perfectly while causal error stays high

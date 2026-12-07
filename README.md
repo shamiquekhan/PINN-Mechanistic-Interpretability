@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 195/195 Passed](https://img.shields.io/badge/Tests-195%2F195%20Passed-brightgreen.svg)](tests/)
+[![Tests: 210/210 Passed](https://img.shields.io/badge/Tests-210%2F210%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -351,4 +351,21 @@ do not?
 
 R11 does not silently replace any stage-5/8/R7 artifact. Its results are
 reported as a separate campaign with their own parameter-instance splits,
-matched random controls, and no-swap negative control.
+matched random controls, and a matched no-swap negative control.
+
+**Confirmatory pattern (12 runs: 2 PDEs x 2 architectures x 3 seeds).** The
+intervention-trained subspace is strongly recoverable in the clean Poisson
+family: across all six Poisson runs DAS beats the matched random basis, PCA,
+SAE and the linear probe, with low cross-initialisation subspace distance and
+a failing no-swap control. In the viscous Burgers family the pattern is
+cell-dependent: DAS usually beats the reconstruction bases, but the advantage
+over the matched random basis and the no-swap specificity gate is not
+consistently established, and one tanh seed shows high alignment instability.
+The strict overall conjunction therefore records R11b; the scientific unit is
+the cell, and the full table is in `runs/r11_causal_alignment/RESULTS.md`.
+The reconstruction diagnostic is the sharpest single result: SAE
+reconstruction error is about 0.02 to 0.04 and the linear probe reaches
+$R^2$ about 0.996 to 0.9998, yet their counterfactual field errors remain
+2x to 8x DAS in the Poisson cells.
+These are pilot-scale results (three PINN seeds per cell); they are not a
+full-power replication.

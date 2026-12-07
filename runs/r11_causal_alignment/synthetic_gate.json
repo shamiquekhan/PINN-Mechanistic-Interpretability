@@ -9,10 +9,10 @@
     "downstream_steps": 3000,
     "downstream_batch": 256,
     "downstream_lr": 0.001,
-    "das_steps": 2500,
+    "das_steps": 3000,
     "das_batch": 256,
     "das_lr": 0.01,
-    "das_inits": 2,
+    "das_inits": 3,
     "cl_weight": 0.05,
     "seed": 0,
     "layer_index": 0
@@ -20,6 +20,7 @@
   "gate": {
     "downstream_mse": 0.00039300377829931676,
     "das_beats_random_2x": true,
+    "das_beats_reconstruction_2x": true,
     "das_cosine_ge_0_9": true,
     "shuffled_control_fails": false,
     "no_swap_control_fails": true,
@@ -28,23 +29,29 @@
   },
   "results": {
     "das_0": {
-      "field_error": 0.1213894784450531,
-      "cosine": 0.9999999403953552
-    },
-    "das_1": {
-      "field_error": 0.12212024629116058,
+      "field_error": 0.12177619338035583,
       "cosine": 0.9999997615814209
     },
+    "das_1": {
+      "field_error": 0.12259846925735474,
+      "cosine": 0.9999997615814209
+    },
+    "das_2": {
+      "field_error": 0.12111466377973557,
+      "cosine": 0.9999998807907104
+    },
     "das": {
-      "field_error": 0.12175486236810684,
-      "cosine": 0.9999998509883881,
+      "field_error": 0.12177619338035583,
+      "cosine": 0.9999997615814209,
       "all_field_errors": [
-        0.1213894784450531,
-        0.12212024629116058
+        0.12177619338035583,
+        0.12259846925735474,
+        0.12111466377973557
       ],
       "all_cosines": [
-        0.9999999403953552,
-        0.9999997615814209
+        0.9999997615814209,
+        0.9999997615814209,
+        0.9999998807907104
       ]
     },
     "pca": {
@@ -74,10 +81,10 @@
       "field_error": 4.15803337097168
     },
     "das_shuffled": {
-      "field_error": 0.12400829792022705
+      "field_error": 0.12277232855558395
     },
     "das_no_swap": {
-      "field_error": 4.195872783660889
+      "field_error": 4.370656490325928
     },
     "natural": {
       "field_error": 4.556918621063232
@@ -85,25 +92,25 @@
   },
   "comparison": {
     "das_vs_random": {
-      "method": 0.12175486236810684,
+      "method": 0.12177619338035583,
       "control": 4.514670372009277,
-      "absolute_reduction": 4.3929155096411705,
-      "relative_reduction": 0.9730312841610865,
-      "ratio": 37.080000618971546
+      "absolute_reduction": 4.3928941786289215,
+      "relative_reduction": 0.9730265593394515,
+      "ratio": 37.07350547467911
     },
     "das_vs_pca": {
-      "method": 0.12175486236810684,
+      "method": 0.12177619338035583,
       "control": 4.556731700897217,
-      "absolute_reduction": 4.43497683852911,
-      "relative_reduction": 0.9732802213601677,
-      "ratio": 37.42545974946958
+      "absolute_reduction": 4.434955507516861,
+      "relative_reduction": 0.973275540151431,
+      "ratio": 37.418904092586466
     },
     "das_vs_sae": {
-      "method": 0.12175486236810684,
+      "method": 0.12177619338035583,
       "control": 4.540440559387207,
-      "absolute_reduction": 4.4186856970191,
-      "relative_reduction": 0.9731843505544069,
-      "ratio": 37.29165694937588
+      "absolute_reduction": 4.418664366006851,
+      "relative_reduction": 0.9731796525494512,
+      "ratio": 37.285124730154
     }
   }
 }

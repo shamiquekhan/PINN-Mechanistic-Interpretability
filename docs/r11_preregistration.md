@@ -4,6 +4,8 @@
 recorded separately and are not used for the confirmatory verdict.
 **Date:** 2026-12-07
 **Base commit:** `8717efe` (frozen v4.3.2 campaign)
+**R11 registration code:** `d865d43` (first complete pipeline)
+**Confirmatory code:** `978a650`
 **Experiment code:** `causal_alignment/`, `experiments/r11_das_synthetic.py`,
 `experiments/r11_das_pinn.py`
 **Name note:** the roadmap that motivated this study called it "R8". That

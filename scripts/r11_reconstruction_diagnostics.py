@@ -84,9 +84,16 @@ def main() -> None:
         sae_rel = float(torch.linalg.vector_norm(h - ah) /
                         torch.linalg.vector_norm(h - h.mean(dim=0)).clamp(min=1e-8))
 
-        w = fit_probe_direction(h, params)
-        pred = ((h - h.mean(dim=0)) @ w.reshape(-1, 1)).reshape(-1)
+        # The intervention uses a unit-normalised probe direction; the
+        # diagnostic R^2 needs the unnormalised ridge solution and intercept.
+        x = h - h.mean(dim=0)
         y = params.reshape(-1)
+        yc = y - y.mean()
+        gram = x.transpose(0, 1) @ x + 1.0 * torch.eye(
+            x.shape[1], device=x.device, dtype=x.dtype
+        )
+        w_raw = torch.linalg.solve(gram, x.transpose(0, 1) @ yc)
+        pred = y.mean() + (x @ w_raw.reshape(-1, 1)).reshape(-1)
         ss_res = float(((y - pred) ** 2).sum())
         ss_tot = float(((y - y.mean()) ** 2).sum())
         probe_r2 = 1.0 - ss_res / max(ss_tot, 1e-12)
