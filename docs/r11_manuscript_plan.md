@@ -1,5 +1,10 @@
 # R11 manuscript plan — focused IEEE TNNLS submission
 
+**Current draft:** `paper/r11_focused/main.pdf` (4 pages, IEEEtran, compiles).
+It reports the confirmatory matrix, reconstruction diagnostic, Allen-Cahn
+null extension, ablations, rowspace audit and clean-room reproduction. It is
+a focused draft, not the final 10-page submission.
+
 This plan narrows the repository's 19-stage campaign to the one scientific
 question that the R11 experiment can answer. It is a writing and submission
 plan, not a results claim. Every number in the eventual manuscript must come

@@ -173,6 +173,35 @@ misclassify a legitimate distributed direction as an illusion.
 
 Artifact: `runs/r11_causal_alignment/rowspace_audit.json`.
 
+## 4e. Clean-room reproduction
+
+A detached git worktree was created from the committed source, its R11
+artifacts were removed, and the synthetic gate plus the Poisson tanh seed 7
+cell were rerun from scratch (`scripts/r11_cleanroom_repro.sh`). All five
+method errors matched the confirmatory report exactly (relative difference
+0.0) and the verdict remained R11a; the synthetic gate passed. Artifact:
+`runs/r11_causal_alignment/cleanroom/check.json`.
+
+This is a code-level clean room on the same pinned interpreter, not a
+different operating system or CUDA stack. It verifies that the reported
+Poisson result is reproducible from the committed source without relying on
+pre-existing `runs/` state.
+
+## 4f. Post-confirmatory replication (seeds 11 and 22)
+
+Two new PINN seeds per cell were run through the identical protocol. The
+confirmatory verdicts replicate exactly:
+
+| Cell | Confirmatory DAS / random | Replication DAS / random | Replication verdicts |
+| --- | --- | --- | --- |
+| poisson_tanh | 0.065 / 0.333 | 0.075 / 0.312 | R11a = 2 |
+| poisson_fourier | 0.104 / 0.304 | 0.091 / 0.301 | R11a = 2 |
+| burgers_tanh | 0.131 / 0.154 | 0.129 / 0.149 | R11b = 2 |
+| burgers_fourier | 0.066 / 0.083 | 0.080 / 0.097 | R11b = 2 |
+
+The Poisson positive and Burgers negative-specificity pattern is therefore
+not a seed accident. Artifact: `runs/r11_causal_alignment/replication_report.json`.
+
 ## 5. Overall verdict
 
 The preregistered strict conjunction (DAS-vs-random survives Holm, subspace
@@ -204,8 +233,9 @@ is not causal evidence) more strongly than a universal constructive claim
   no-swap is the operative control.
 - No rowspace/nullspace audit against a linear readout; the downstream map
   is nonlinear, but the critique is not ruled out.
-- No independent reproduction yet; the frozen v4.3 campaign remains the
-  historical baseline.
+- A code-level clean-room worktree reproduces the Poisson tanh seed 7 result
+  exactly; a different OS/CUDA-stack reproduction is not done. The frozen
+  v4.3 campaign remains the historical baseline.
 
 ## 7. Reproduction
 

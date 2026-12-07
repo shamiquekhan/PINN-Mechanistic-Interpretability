@@ -17,3 +17,8 @@ DAS vs SAE/PCA/random on Burgers,R11,runs/r11_causal_alignment/pinn/burgers_*/re
 Cross-architecture replication,R11,runs/r11_causal_alignment/aggregate.json,complete; strict overall R11b, 7 R11a and 5 R11b per run
 Matched no-swap control,R11 fair control,runs/r11_causal_alignment/pinn/*/report.json,complete; three matched initialisations per run
 Reconstruction diagnostics,R11 post-hoc,runs/r11_causal_alignment/reconstruction_diagnostics.json,complete; SAE reconstructs near-perfectly while causal error stays high
+Allen-Cahn post-confirmatory null,R11 extension,runs/r11_causal_alignment/allen_cahn_report.json,complete; 3/3 R11b
+Rowspace/nullspace audit,R11 audit,runs/r11_causal_alignment/rowspace_audit.json,complete; representative two cells
+Exploratory k/layer ablations,R11 ablation,runs/r11_causal_alignment/pinn/*_k*/report.json;runs/r11_causal_alignment/pinn/*_layer*/report.json,complete; k=1-2 and layers 0-2 stable; k=4-8 fail stability
+Clean-room reproduction,R11 cleanroom,runs/r11_causal_alignment/cleanroom/check.json,complete; exact match on Poisson tanh seed7
+Post-confirmatory replication,R11 replication,runs/r11_causal_alignment/replication_report.json,complete; Poisson 4/4 R11a and Burgers 4/4 R11b across new seeds

@@ -46,3 +46,9 @@ the alignments; pass `--no-reuse` to retrain from scratch.
 7. Optional exploratory ablations (not confirmatory):
 
    PYTHON=python bash scripts/run_r11_ablation.sh
+
+8. Clean-room reproduction (detached worktree, no pre-existing runs):
+
+   PYTHON=python bash scripts/r11_cleanroom_repro.sh /tmp/opencode/r11-repro
+
+   Artifact: `runs/r11_causal_alignment/cleanroom/check.json`.

@@ -1,0 +1,40 @@
+{
+  "reference": "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_tanh_seed7/report.json",
+  "candidate": "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/cleanroom/poisson_tanh_seed7.json",
+  "reference_verdict": "R11a",
+  "cleanroom_verdict": "R11a",
+  "verdict_match": true,
+  "methods": {
+    "das": {
+      "reference": 0.05670842528343201,
+      "cleanroom": 0.05670842528343201,
+      "relative_difference": 0.0,
+      "within_25pct": true
+    },
+    "pca": {
+      "reference": 0.320366233587265,
+      "cleanroom": 0.320366233587265,
+      "relative_difference": 0.0,
+      "within_25pct": true
+    },
+    "sae": {
+      "reference": 0.281208872795105,
+      "cleanroom": 0.281208872795105,
+      "relative_difference": 0.0,
+      "within_25pct": true
+    },
+    "probe": {
+      "reference": 0.2088017463684082,
+      "cleanroom": 0.2088017463684082,
+      "relative_difference": 0.0,
+      "within_25pct": true
+    },
+    "random": {
+      "reference": 0.3268875777721405,
+      "cleanroom": 0.3268875777721405,
+      "relative_difference": 0.0,
+      "within_25pct": true
+    }
+  },
+  "pass": true
+}

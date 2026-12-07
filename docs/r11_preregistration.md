@@ -216,6 +216,10 @@ reason and the affected runs.
 |---|---|---|---|
 | 2026-12-07 | Engineering pilots used fewer PINN/DAS steps and one seed | pipeline bring-up only; not confirmatory | `poisson_tanh_seed7` pilot, `burgers_tanh_seed7` pilot (overwritten by confirmatory runs where applicable) |
 | 2026-12-07 | Switched Burgers reference from periodic spectral to Chebyshev Dirichlet | reference and PINN must solve the same boundary-value problem | all Burgers runs after the switch |
+| 2026-12-07 | Added Allen-Cahn as a post-confirmatory third family | test whether the Poisson result generalises; the tanh arm did not fit the family in pilot, so Fourier only | `allen_cahn_fourier_seed*` |
+| 2026-12-07 | Ran exploratory k and layer sweeps on Poisson tanh seed 7 | bound the causal subspace and check layer dependence; one seed, not confirmatory | `*_k2`, `*_k4`, `*_k8`, `*_layer0`, `*_layer2` |
+| 2026-12-07 | Ran representative rowspace audits on two tagged cells | address the linear-readout illusion critique; nonlinear local diagnostic | `*_audit` |
+| 2026-12-07 | Added a two-seed post-confirmatory replication | robustness check; confirmatory 12-run verdict is unchanged | `*_repl` |
 
 A rowspace/nullspace audit against a linear readout is registered as future
 work. The R11 downstream map is a nonlinear MLP, so the linear-readout

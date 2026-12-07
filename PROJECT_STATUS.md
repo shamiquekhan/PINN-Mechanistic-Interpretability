@@ -4,7 +4,7 @@
 **Experimental campaign:** frozen (no new experiments)
 **R7+ intermediate replication:** complete, R7+b inconclusive
 **Full-power R7+ target (163 checkpoints):** registered extension, not part of the core frozen claim set
-**Verification:** 210 passed, 1 skipped · grounding PASS · 33/33 frozen checksums
+**Verification:** 212 passed, 1 skipped · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
 ---
@@ -50,7 +50,7 @@ Each item: what ran → where the output lives.
 | R7+ equivalence replication (v4.3) | `python -m experiments.r7plus_equivalence` | `runs/r7plus_equivalence/r7plus_report.json` | **R7+b (inconclusive at higher power) — complete at intermediate n.** 20 new seeds through the identical batteries; combined 31 ckpts: mean −0.0049 (sign moved past zero — not stable), cluster SD 0.0419 (−19%), 90% CI [−0.0174, +0.0062] still overlapping δ=0.01; TOST p 0.251; achieved power 0.38/0.80. **Registered full-power extension (163 checkpoints) remains optional future work — does not block the paper.** |
 | R1 side-by-side reconciliation table (v4.2) | `python scripts/r1_reconciliation_table.py` | `runs/r1_physSAE/reconciliation_table.json` | The basis × criteria matrix from the committed R1 artifact: L1 alignment generic (all bases 0.77–0.99 incl. random), L4 concentration SAE-specific (2.1–3.5× vs PCA AND random), L3 survivors scatter without basis-specificity (SAE 1–5, PCA/ICA 1–2/run, random 0 floor), L0 recon SAE-best — the R1b dissociation in one table |
 | Monitors + controller + monitor-source ablation | `--stages 6,7` | `runs/monitor_report.json`, `runs/controller_demo/` | AUROC 0.875/0.877 (gradient arm real); rescue 0.421→0.0002 (config-faithful); SAE arm bit-identical to random |
-| Unit tests | `python -m pytest tests/ -q` | — | **210 passed, 1 skipped** (2026-12-07; includes 15 R11 causal-alignment tests) |
+| Unit tests | `python -m pytest tests/ -q` | — | **212 passed, 1 skipped** (2026-12-07; includes 17 R11 causal-alignment tests) |
 | Smoke test | `bash scripts/run_smoke_test.sh` | transient `runs/ci_smoke/` (cleaned) | PASSED (tests + 60-step train + geometry) |
 | Figures | `bash scripts/generate_figures.sh` | `figures/generated/*.png` | 9/9 generated |
 | Tables | `bash scripts/generate_tables.sh` | `paper/tables/*.tex` | 7/7 generated from artifacts |
@@ -144,6 +144,7 @@ physical parameter, and whether DAS recovers it when PCA/SAE do not.
 - Aggregate: `runs/r11_causal_alignment/aggregate.json`
 - Synthetic gate: `runs/r11_causal_alignment/synthetic_gate.json`
 - Grounding: `python scripts/check_r11_grounded.py` (12/12 reports)
+- Completion checklist: `docs/r11_completion.md`
 
 Result pattern: all six Poisson runs (two architectures x three seeds) record
 R11a — DAS beats the matched random basis, PCA, SAE and the linear probe,
@@ -153,8 +154,15 @@ control close to DAS and one tanh seed showing unstable alignments. The
 strict overall conjunction is R11b; the cell pattern is the scientific unit.
 The reconstruction diagnostic is the sharpest dissociation: SAE reconstruction
 error is about 0.02 to 0.04 and the probe $R^2$ about 0.996 to 0.9998, while
-their counterfactual field errors remain 2x to 8x DAS in Poisson. These are
-pilot-scale results, not a full-power replication.
+their counterfactual field errors remain 2x to 8x DAS in Poisson. A
+post-confirmatory Allen-Cahn extension is a null family (all three seeds
+R11b). A representative rowspace audit finds the subspace in the stacked
+per-example Jacobian rowspace and the effect survives rowspace projection.
+Exploratory $k$ and layer sweeps are stable at $k=1,2$ and layers 0/1/2, and
+fail the stability bar at $k=4,8$. A clean-room worktree reproduces the
+Poisson tanh seed 7 result exactly, and two new seeds per cell replicate the
+cell pattern (Poisson 4/4 R11a, Burgers 4/4 R11b). These are pilot-scale
+results, not a full-power replication.
 
 ## Known discrepancies (documented, not hidden)
 
@@ -173,7 +181,7 @@ pilot-scale results, not a full-power replication.
 ```bash
 git clone https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability
 cd PINN-Mechanistic-Interpretability
-python -m pytest tests/ -q                              # 211 collected, 210 passed, 1 skipped
+python -m pytest tests/ -q                              # 213 collected, 212 passed, 1 skipped
 python scripts/check_results_grounded.py                # doc/artifact grounding
 sha256sum -c data/checksums.sha256                      # artifact integrity
 python -m experiments.run_pipeline --stages 5           # re-run any stage

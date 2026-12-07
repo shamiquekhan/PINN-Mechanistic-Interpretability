@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 210/210 Passed](https://img.shields.io/badge/Tests-210%2F210%20Passed-brightgreen.svg)](tests/)
+[![Tests: 212/212 Passed](https://img.shields.io/badge/Tests-212%2F212%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -348,6 +348,7 @@ do not?
 - Artifacts: `runs/r11_causal_alignment/`
 - Manuscript plan: `docs/r11_manuscript_plan.md`
 - Evidence ledger: `publication/`
+- Completion checklist: `docs/r11_completion.md`
 
 R11 does not silently replace any stage-5/8/R7 artifact. Its results are
 reported as a separate campaign with their own parameter-instance splits,
@@ -367,5 +368,15 @@ The reconstruction diagnostic is the sharpest single result: SAE
 reconstruction error is about 0.02 to 0.04 and the linear probe reaches
 $R^2$ about 0.996 to 0.9998, yet their counterfactual field errors remain
 2x to 8x DAS in the Poisson cells.
-These are pilot-scale results (three PINN seeds per cell); they are not a
-full-power replication.
+
+A post-confirmatory Allen-Cahn extension (three Fourier seeds, validation
+error 4.6-8.2%) is a null family (DAS 0.052 vs random 0.054; all three R11b),
+so the Poisson positive result is not universal. A representative
+rowspace/nullspace audit finds the learned subspace mostly inside the stacked
+per-example Jacobian rowspace and the effect survives rowspace projection;
+the linear-nullspace illusion does not explain the result. Exploratory
+$k$ and layer sweeps are stable at $k=1,2$ and layers 0/1/2, and fail the
+stability bar at $k=4,8$. A post-confirmatory replication with two new seeds
+per cell reproduces the cell pattern (Poisson 4/4 R11a, Burgers 4/4 R11b),
+and a clean-room worktree reproduces the Poisson tanh seed 7 result exactly.
+These are pilot-scale results, not a full-power replication.
