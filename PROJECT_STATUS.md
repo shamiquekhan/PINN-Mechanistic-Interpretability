@@ -1,6 +1,6 @@
 # Project Status
 
-**Current release:** v4.3.2 frozen campaign (commit `be51b5a`) + R11 extension (commit `aa2c15b`)
+**Current release:** v4.3.2 frozen campaign (commit `be51b5a`) + R11 extension (commit `1b1bd2c`)
 **Experimental campaign:** frozen (no new experiments)
 **R7+ intermediate replication:** complete, R7+b inconclusive
 **Full-power R7+ target (163 checkpoints):** registered extension, not part of the core frozen claim set

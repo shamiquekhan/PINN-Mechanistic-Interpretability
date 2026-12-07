@@ -3,7 +3,7 @@
 # manifest of the registered conditions.
 campaign: r11_causal_alignment
 registered: 2026-12-07
-base_commit: 978a650
+base_commit: 1b1bd2c
 pdes:
   poisson:
     high_level_variable: forcing_amplitude
