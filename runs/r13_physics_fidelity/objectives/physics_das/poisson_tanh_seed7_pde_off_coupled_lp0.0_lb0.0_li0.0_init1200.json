@@ -1,0 +1,47 @@
+{
+  "stage": "r13_physics_das",
+  "pde": "parametric_poisson_1d",
+  "arch": "tanh",
+  "seed": 7,
+  "mode": "pde_off",
+  "source_path": "coupled",
+  "lambda_pde": 0.0,
+  "lambda_bc": 0.0,
+  "lambda_ic": 0.0,
+  "init_seed": 1200,
+  "scales": {
+    "pde": 0.3953148424625397,
+    "bc": 0.3953148424625397,
+    "ic": null
+  },
+  "effective_raw_lambda_pde": 0.0,
+  "frozen_pinn_unchanged": true,
+  "metrics": {
+    "field_error_vs_reference": 0.05878259241580963,
+    "agreement_with_direct": 0.058509767055511475,
+    "derivative_relative_errors": {
+      "u": 0.06872466206550598,
+      "u_x": 0.06804335862398148,
+      "u_xx": 0.12345648556947708
+    },
+    "pde_per_example_relative_mean": 3.831913471221924,
+    "pde_global_relative_l2": 1.3230574131011963,
+    "pde_raw_mean_sq": 1.1695364713668823,
+    "bc_loss": 0.008631719276309013,
+    "ic_loss": null
+  },
+  "standard_reference": {
+    "field_error_vs_reference": 0.05670842528343201,
+    "agreement_with_direct": 0.05076776072382927,
+    "derivative_relative_errors": {
+      "u": 0.059631019830703735,
+      "u_x": 0.06931890547275543,
+      "u_xx": 0.1104440838098526
+    },
+    "pde_per_example_relative_mean": 3.863553762435913,
+    "pde_global_relative_l2": 1.1540452241897583,
+    "pde_raw_mean_sq": 0.8911618590354919,
+    "bc_loss": 0.0086316904053092,
+    "ic_loss": null
+  }
+}

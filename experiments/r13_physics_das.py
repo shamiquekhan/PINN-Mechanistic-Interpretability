@@ -276,8 +276,8 @@ def main():
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--tag", default="audit")
     parser.add_argument("--mode", default="physics",
-                        choices=["standard_raw", "pde_off", "pde_bc", "pde_ic",
-                                 "physics", "bc_only", "ic_only"])
+                        choices=["standard_raw", "pde_off", "pde_norm", "pde_bc",
+                                 "pde_ic", "physics", "bc_only", "ic_only"])
     parser.add_argument("--source-path", default="coupled",
                         choices=["coupled", "detached"])
     parser.add_argument("--lambda-pde", type=float, default=0.0)

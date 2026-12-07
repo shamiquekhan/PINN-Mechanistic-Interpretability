@@ -178,6 +178,10 @@ residual 4.564 vs 0.042 direct; Burgers 0.736 vs 0.244; Allen-Cahn 0.054 vs
 0.045. Differential fidelity degrades with derivative order (u_xx 6-24%).
 See `docs/r13_results.md`.
 
+R13.5.3.2 physics-aware DAS pilot complete: Poisson PDE/field trade-off,
+Burgers promising at lambda_P=0.01 (single init), Allen-Cahn neutral,
+BC/IC inactive. See `docs/r13_physics_results.md`.
+
 R13.5.3.1 physics-aware DAS implementation complete: PDE/BC/IC components,
 exact Standard reproduction, graph-preserving source capture, and tests;
 no training launched. See `docs/r13_physics_das.md`.

@@ -35,3 +35,4 @@ R13.5.0 Poisson residual reconciliation,R13.5.0,runs/r13_physics_fidelity/reconc
 R13.5.1 derivative-aware DAS,R13.5.1,runs/r13_physics_fidelity/objectives/derivative_das/summary.json,complete pilot; 3 inits per cell; derivative fidelity improves, field/physics trade-off
 R13.5.2 distribution-aware DAS,R13.5.2,runs/r13_physics_fidelity/objectives/distribution_das/summary.json,complete pilot; distribution improves but differential fidelity collapses in Burgers/Allen-Cahn
 R13.5.3.1 physics-aware DAS implementation,R13.5.3.1,docs/r13_physics_das.md,complete; implementation and tests only; no training
+R13.5.3.2 physics-aware DAS pilot,R13.5.3.2,runs/r13_physics_fidelity/objectives/physics_das/summary.json,complete pilot; Poisson trade-off, Burgers promising single-init, Allen neutral, BC/IC inactive

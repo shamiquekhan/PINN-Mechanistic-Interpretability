@@ -400,6 +400,10 @@ the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
 
+R13.5.3.2 physics-aware DAS pilot: Poisson shows a PDE/field trade-off;
+Burgers is promising at lambda_P=0.01 but single-initialization; Allen-Cahn is
+neutral; BC/IC penalties are inactive at the tested scale.
+
 R13.5.3.1 physics-aware DAS implementation: separate PDE/BC/IC components,
 exact Standard reproduction, fixed normalization, explicit graph-preserving
 source capture, and tests. No pilot or weight sweep was launched.

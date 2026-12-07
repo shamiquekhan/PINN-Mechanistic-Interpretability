@@ -1,0 +1,702 @@
+{
+  "parametric_allen_cahn_1d|fourier|pde_norm|coupled|0.01|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.03174104169011116,
+      "agreement_with_direct": 0.009784696623682976,
+      "derivative_relative_errors": {
+        "u": 0.010655047371983528,
+        "u_x": 0.02886062301695347,
+        "u_t": 0.10395172983407974,
+        "u_xx": 0.07051189243793488
+      },
+      "pde_per_example_relative_mean": 0.052189912647008896,
+      "pde_global_relative_l2": 0.048874784260988235,
+      "pde_raw_mean_sq": 0.0013778482098132372,
+      "bc_loss": 0.00031442579347640276,
+      "ic_loss": 0.001613886677660048
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.03202403709292412,
+      "agreement_with_direct": 0.011768339201807976,
+      "pde_per_example_relative_mean": 0.05263078212738037,
+      "pde_global_relative_l2": 0.049834687262773514,
+      "pde_raw_mean_sq": 0.0014307157834991813,
+      "bc_loss": 0.00038897895137779415,
+      "ic_loss": 0.0016919270856305957,
+      "u_xx": 0.04946247860789299
+    },
+    "effective_raw_lambda_pde": 0.018144474750336887,
+    "all": [
+      {
+        "field_error_vs_reference": 0.03202403709292412,
+        "agreement_with_direct": 0.011768339201807976,
+        "derivative_relative_errors": {
+          "u": 0.012815135531127453,
+          "u_x": 0.02747044898569584,
+          "u_t": 0.11167412996292114,
+          "u_xx": 0.04946247860789299
+        },
+        "pde_per_example_relative_mean": 0.05263078212738037,
+        "pde_global_relative_l2": 0.049834687262773514,
+        "pde_raw_mean_sq": 0.0014307157834991813,
+        "bc_loss": 0.00038897895137779415,
+        "ic_loss": 0.0016919270856305957
+      }
+    ]
+  },
+  "parametric_allen_cahn_1d|fourier|physics|coupled|0.01|1.0|1.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.03174104169011116,
+      "agreement_with_direct": 0.009784696623682976,
+      "derivative_relative_errors": {
+        "u": 0.010655047371983528,
+        "u_x": 0.02886062301695347,
+        "u_t": 0.10395172983407974,
+        "u_xx": 0.07051189243793488
+      },
+      "pde_per_example_relative_mean": 0.052189912647008896,
+      "pde_global_relative_l2": 0.048874784260988235,
+      "pde_raw_mean_sq": 0.0013778482098132372,
+      "bc_loss": 0.0003840487916022539,
+      "ic_loss": 0.001587799284607172
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.03202395141124725,
+      "agreement_with_direct": 0.01176800113171339,
+      "pde_per_example_relative_mean": 0.05262966454029083,
+      "pde_global_relative_l2": 0.04983438178896904,
+      "pde_raw_mean_sq": 0.0014306980883702636,
+      "bc_loss": 0.00031644690898247063,
+      "ic_loss": 0.0015948242507874966,
+      "u_xx": 0.04946189746260643
+    },
+    "effective_raw_lambda_pde": 0.018144474750336887,
+    "all": [
+      {
+        "field_error_vs_reference": 0.03202395141124725,
+        "agreement_with_direct": 0.01176800113171339,
+        "derivative_relative_errors": {
+          "u": 0.012814768590033054,
+          "u_x": 0.027469873428344727,
+          "u_t": 0.11167268455028534,
+          "u_xx": 0.04946189746260643
+        },
+        "pde_per_example_relative_mean": 0.05262966454029083,
+        "pde_global_relative_l2": 0.04983438178896904,
+        "pde_raw_mean_sq": 0.0014306980883702636,
+        "bc_loss": 0.00031644690898247063,
+        "ic_loss": 0.0015948242507874966
+      }
+    ]
+  },
+  "parametric_allen_cahn_1d|fourier|standard_raw|coupled|0.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.03174104169011116,
+      "agreement_with_direct": 0.009784696623682976,
+      "derivative_relative_errors": {
+        "u": 0.010655047371983528,
+        "u_x": 0.02886062301695347,
+        "u_t": 0.10395172983407974,
+        "u_xx": 0.07051189243793488
+      },
+      "pde_per_example_relative_mean": 0.052189912647008896,
+      "pde_global_relative_l2": 0.048874784260988235,
+      "pde_raw_mean_sq": 0.0013778482098132372,
+      "bc_loss": 0.0004553736071102321,
+      "ic_loss": 0.001538443029858172
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.03214048966765404,
+      "agreement_with_direct": 0.011910876259207726,
+      "pde_per_example_relative_mean": 0.05328225716948509,
+      "pde_global_relative_l2": 0.050350647419691086,
+      "pde_raw_mean_sq": 0.0014604786410927773,
+      "bc_loss": 0.00029901356901973486,
+      "ic_loss": 0.0014720493927598,
+      "u_xx": 0.04947853460907936
+    },
+    "effective_raw_lambda_pde": 0.0,
+    "all": [
+      {
+        "field_error_vs_reference": 0.03214048966765404,
+        "agreement_with_direct": 0.011910876259207726,
+        "derivative_relative_errors": {
+          "u": 0.012970351614058018,
+          "u_x": 0.02743060514330864,
+          "u_t": 0.11311858892440796,
+          "u_xx": 0.04947853460907936
+        },
+        "pde_per_example_relative_mean": 0.05328225716948509,
+        "pde_global_relative_l2": 0.050350647419691086,
+        "pde_raw_mean_sq": 0.0014604786410927773,
+        "bc_loss": 0.00029901356901973486,
+        "ic_loss": 0.0014720493927598
+      }
+    ]
+  },
+  "parametric_burgers_1d|fourier|pde_norm|coupled|0.01|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.04806496948003769,
+      "agreement_with_direct": 0.04679008573293686,
+      "derivative_relative_errors": {
+        "u": 0.05441343039274216,
+        "u_x": 0.12294600158929825,
+        "u_t": 0.1770005077123642,
+        "u_xx": 0.2313978374004364
+      },
+      "pde_per_example_relative_mean": 0.8893689513206482,
+      "pde_global_relative_l2": 0.3099800944328308,
+      "pde_raw_mean_sq": 0.02820773422718048,
+      "bc_loss": 0.001555242808535695,
+      "ic_loss": 0.0036344381514936686
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.049935102462768555,
+      "agreement_with_direct": 0.04040033370256424,
+      "pde_per_example_relative_mean": 0.5196653604507446,
+      "pde_global_relative_l2": 0.23559348285198212,
+      "pde_raw_mean_sq": 0.016158372163772583,
+      "bc_loss": 0.0012170200934633613,
+      "ic_loss": 0.003843706101179123,
+      "u_xx": 0.16363446414470673
+    },
+    "effective_raw_lambda_pde": 0.0368188340055312,
+    "all": [
+      {
+        "field_error_vs_reference": 0.049935102462768555,
+        "agreement_with_direct": 0.04040033370256424,
+        "derivative_relative_errors": {
+          "u": 0.04698261618614197,
+          "u_x": 0.09509693086147308,
+          "u_t": 0.13887470960617065,
+          "u_xx": 0.16363446414470673
+        },
+        "pde_per_example_relative_mean": 0.5196653604507446,
+        "pde_global_relative_l2": 0.23559348285198212,
+        "pde_raw_mean_sq": 0.016158372163772583,
+        "bc_loss": 0.0012170200934633613,
+        "ic_loss": 0.003843706101179123
+      }
+    ]
+  },
+  "parametric_burgers_1d|fourier|physics|coupled|0.01|1.0|1.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.04806496948003769,
+      "agreement_with_direct": 0.04679008573293686,
+      "derivative_relative_errors": {
+        "u": 0.05441343039274216,
+        "u_x": 0.12294600158929825,
+        "u_t": 0.1770005077123642,
+        "u_xx": 0.2313978374004364
+      },
+      "pde_per_example_relative_mean": 0.8893689513206482,
+      "pde_global_relative_l2": 0.3099800944328308,
+      "pde_raw_mean_sq": 0.02820773422718048,
+      "bc_loss": 0.001502303988672793,
+      "ic_loss": 0.003487053792923689
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.04993501305580139,
+      "agreement_with_direct": 0.04040046036243439,
+      "pde_per_example_relative_mean": 0.5196638107299805,
+      "pde_global_relative_l2": 0.2355925440788269,
+      "pde_raw_mean_sq": 0.01615825481712818,
+      "bc_loss": 0.0012267094571143389,
+      "ic_loss": 0.0036569638177752495,
+      "u_xx": 0.16363424062728882
+    },
+    "effective_raw_lambda_pde": 0.0368188340055312,
+    "all": [
+      {
+        "field_error_vs_reference": 0.04993501305580139,
+        "agreement_with_direct": 0.04040046036243439,
+        "derivative_relative_errors": {
+          "u": 0.046982768923044205,
+          "u_x": 0.09509686380624771,
+          "u_t": 0.13887467980384827,
+          "u_xx": 0.16363424062728882
+        },
+        "pde_per_example_relative_mean": 0.5196638107299805,
+        "pde_global_relative_l2": 0.2355925440788269,
+        "pde_raw_mean_sq": 0.01615825481712818,
+        "bc_loss": 0.0012267094571143389,
+        "ic_loss": 0.0036569638177752495
+      }
+    ]
+  },
+  "parametric_burgers_1d|fourier|standard_raw|coupled|0.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.04806496948003769,
+      "agreement_with_direct": 0.04679008573293686,
+      "derivative_relative_errors": {
+        "u": 0.05441343039274216,
+        "u_x": 0.12294600158929825,
+        "u_t": 0.1770005077123642,
+        "u_xx": 0.2313978374004364
+      },
+      "pde_per_example_relative_mean": 0.8893689513206482,
+      "pde_global_relative_l2": 0.3099800944328308,
+      "pde_raw_mean_sq": 0.02820773422718048,
+      "bc_loss": 0.0012029890203848481,
+      "ic_loss": 0.00368904578499496
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.048767756670713425,
+      "agreement_with_direct": 0.04463797062635422,
+      "pde_per_example_relative_mean": 0.6094372868537903,
+      "pde_global_relative_l2": 0.2869739830493927,
+      "pde_raw_mean_sq": 0.024154221639037132,
+      "bc_loss": 0.0013097203336656094,
+      "ic_loss": 0.003411583136767149,
+      "u_xx": 0.18518251180648804
+    },
+    "effective_raw_lambda_pde": 0.0,
+    "all": [
+      {
+        "field_error_vs_reference": 0.048767756670713425,
+        "agreement_with_direct": 0.04463797062635422,
+        "derivative_relative_errors": {
+          "u": 0.051910676062107086,
+          "u_x": 0.10367874056100845,
+          "u_t": 0.1395546793937683,
+          "u_xx": 0.18518251180648804
+        },
+        "pde_per_example_relative_mean": 0.6094372868537903,
+        "pde_global_relative_l2": 0.2869739830493927,
+        "pde_raw_mean_sq": 0.024154221639037132,
+        "bc_loss": 0.0013097203336656094,
+        "ic_loss": 0.003411583136767149
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|bc_only|coupled|0.0|1.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.05878251791000366,
+      "agreement_with_direct": 0.058509498834609985,
+      "pde_per_example_relative_mean": 3.8320672512054443,
+      "pde_global_relative_l2": 1.3230563402175903,
+      "pde_raw_mean_sq": 1.1695351600646973,
+      "bc_loss": 0.008631688542664051,
+      "ic_loss": null,
+      "u_xx": 0.12345654517412186
+    },
+    "effective_raw_lambda_pde": 0.0,
+    "all": [
+      {
+        "field_error_vs_reference": 0.05878251791000366,
+        "agreement_with_direct": 0.058509498834609985,
+        "derivative_relative_errors": {
+          "u": 0.06872434914112091,
+          "u_x": 0.06804320216178894,
+          "u_xx": 0.12345654517412186
+        },
+        "pde_per_example_relative_mean": 3.8320672512054443,
+        "pde_global_relative_l2": 1.3230563402175903,
+        "pde_raw_mean_sq": 1.1695351600646973,
+        "bc_loss": 0.008631688542664051,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_bc|coupled|0.01|1.0|0.0": {
+    "n_inits": 3,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.06976228207349777,
+      "agreement_with_direct": 0.05459141731262207,
+      "pde_per_example_relative_mean": 2.281358242034912,
+      "pde_global_relative_l2": 1.0710612535476685,
+      "pde_raw_mean_sq": 0.7688053846359253,
+      "bc_loss": 0.008631356060504913,
+      "ic_loss": null,
+      "u_xx": 0.09965546429157257
+    },
+    "effective_raw_lambda_pde": 0.025296292792111916,
+    "all": [
+      {
+        "field_error_vs_reference": 0.07003827393054962,
+        "agreement_with_direct": 0.05510469898581505,
+        "derivative_relative_errors": {
+          "u": 0.0647251233458519,
+          "u_x": 0.06553661078214645,
+          "u_xx": 0.10073819756507874
+        },
+        "pde_per_example_relative_mean": 2.318916082382202,
+        "pde_global_relative_l2": 1.0836595296859741,
+        "pde_raw_mean_sq": 0.7868990898132324,
+        "bc_loss": 0.00863157119601965,
+        "ic_loss": null
+      },
+      {
+        "field_error_vs_reference": 0.06970605254173279,
+        "agreement_with_direct": 0.05421152710914612,
+        "derivative_relative_errors": {
+          "u": 0.06367602199316025,
+          "u_x": 0.06483405828475952,
+          "u_xx": 0.09915972501039505
+        },
+        "pde_per_example_relative_mean": 2.266509771347046,
+        "pde_global_relative_l2": 1.064348816871643,
+        "pde_raw_mean_sq": 0.7593367099761963,
+        "bc_loss": 0.008631025440990925,
+        "ic_loss": null
+      },
+      {
+        "field_error_vs_reference": 0.06976228207349777,
+        "agreement_with_direct": 0.05459141731262207,
+        "derivative_relative_errors": {
+          "u": 0.06412223726511002,
+          "u_x": 0.0649629458785057,
+          "u_xx": 0.09965546429157257
+        },
+        "pde_per_example_relative_mean": 2.281358242034912,
+        "pde_global_relative_l2": 1.0710612535476685,
+        "pde_raw_mean_sq": 0.7688053846359253,
+        "bc_loss": 0.008631356060504913,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_norm|coupled|0.0003953|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.058918923139572144,
+      "agreement_with_direct": 0.057576678693294525,
+      "pde_per_example_relative_mean": 4.126800060272217,
+      "pde_global_relative_l2": 1.2975802421569824,
+      "pde_raw_mean_sq": 1.125047206878662,
+      "bc_loss": 0.008631578646600246,
+      "ic_loss": null,
+      "u_xx": 0.12104620784521103
+    },
+    "effective_raw_lambda_pde": 0.000999962454072184,
+    "all": [
+      {
+        "field_error_vs_reference": 0.058918923139572144,
+        "agreement_with_direct": 0.057576678693294525,
+        "derivative_relative_errors": {
+          "u": 0.06762867420911789,
+          "u_x": 0.0669633075594902,
+          "u_xx": 0.12104620784521103
+        },
+        "pde_per_example_relative_mean": 4.126800060272217,
+        "pde_global_relative_l2": 1.2975802421569824,
+        "pde_raw_mean_sq": 1.125047206878662,
+        "bc_loss": 0.008631578646600246,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_norm|coupled|0.01|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.07003870606422424,
+      "agreement_with_direct": 0.05510452389717102,
+      "pde_per_example_relative_mean": 2.3189570903778076,
+      "pde_global_relative_l2": 1.083659291267395,
+      "pde_raw_mean_sq": 0.7869016528129578,
+      "bc_loss": 0.008631739765405655,
+      "ic_loss": null,
+      "u_xx": 0.10073834657669067
+    },
+    "effective_raw_lambda_pde": 0.025296292792111916,
+    "all": [
+      {
+        "field_error_vs_reference": 0.07003870606422424,
+        "agreement_with_direct": 0.05510452389717102,
+        "derivative_relative_errors": {
+          "u": 0.06472491472959518,
+          "u_x": 0.06553634256124496,
+          "u_xx": 0.10073834657669067
+        },
+        "pde_per_example_relative_mean": 2.3189570903778076,
+        "pde_global_relative_l2": 1.083659291267395,
+        "pde_raw_mean_sq": 0.7869016528129578,
+        "bc_loss": 0.008631739765405655,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_norm|coupled|0.1|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.1411193162202835,
+      "agreement_with_direct": 0.09614034742116928,
+      "pde_per_example_relative_mean": 1.8477476835250854,
+      "pde_global_relative_l2": 0.7890727519989014,
+      "pde_raw_mean_sq": 0.42800983786582947,
+      "bc_loss": 0.008631445467472076,
+      "ic_loss": null,
+      "u_xx": 0.07225093990564346
+    },
+    "effective_raw_lambda_pde": 0.2529629279211192,
+    "all": [
+      {
+        "field_error_vs_reference": 0.1411193162202835,
+        "agreement_with_direct": 0.09614034742116928,
+        "derivative_relative_errors": {
+          "u": 0.1129249557852745,
+          "u_x": 0.08284613490104675,
+          "u_xx": 0.07225093990564346
+        },
+        "pde_per_example_relative_mean": 1.8477476835250854,
+        "pde_global_relative_l2": 0.7890727519989014,
+        "pde_raw_mean_sq": 0.42800983786582947,
+        "bc_loss": 0.008631445467472076,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_norm|coupled|1.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.1683872938156128,
+      "agreement_with_direct": 0.12375565618276596,
+      "pde_per_example_relative_mean": 1.3735742568969727,
+      "pde_global_relative_l2": 0.7513760924339294,
+      "pde_raw_mean_sq": 0.3920968472957611,
+      "bc_loss": 0.008631736040115356,
+      "ic_loss": null,
+      "u_xx": 0.0664847195148468
+    },
+    "effective_raw_lambda_pde": 2.5296292792111914,
+    "all": [
+      {
+        "field_error_vs_reference": 0.1683872938156128,
+        "agreement_with_direct": 0.12375565618276596,
+        "derivative_relative_errors": {
+          "u": 0.14536145329475403,
+          "u_x": 0.09517433494329453,
+          "u_xx": 0.0664847195148468
+        },
+        "pde_per_example_relative_mean": 1.3735742568969727,
+        "pde_global_relative_l2": 0.7513760924339294,
+        "pde_raw_mean_sq": 0.3920968472957611,
+        "bc_loss": 0.008631736040115356,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_norm|coupled|10.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.17401061952114105,
+      "agreement_with_direct": 0.13800594210624695,
+      "pde_per_example_relative_mean": 2.013540744781494,
+      "pde_global_relative_l2": 0.7585182189941406,
+      "pde_raw_mean_sq": 0.39937764406204224,
+      "bc_loss": 0.008631475269794464,
+      "ic_loss": null,
+      "u_xx": 0.06760609149932861
+    },
+    "effective_raw_lambda_pde": 25.296292792111917,
+    "all": [
+      {
+        "field_error_vs_reference": 0.17401061952114105,
+        "agreement_with_direct": 0.13800594210624695,
+        "derivative_relative_errors": {
+          "u": 0.16209961473941803,
+          "u_x": 0.09713894128799438,
+          "u_xx": 0.06760609149932861
+        },
+        "pde_per_example_relative_mean": 2.013540744781494,
+        "pde_global_relative_l2": 0.7585182189941406,
+        "pde_raw_mean_sq": 0.39937764406204224,
+        "bc_loss": 0.008631475269794464,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|pde_off|coupled|0.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.05878259241580963,
+      "agreement_with_direct": 0.058509767055511475,
+      "pde_per_example_relative_mean": 3.831913471221924,
+      "pde_global_relative_l2": 1.3230574131011963,
+      "pde_raw_mean_sq": 1.1695364713668823,
+      "bc_loss": 0.008631719276309013,
+      "ic_loss": null,
+      "u_xx": 0.12345648556947708
+    },
+    "effective_raw_lambda_pde": 0.0,
+    "all": [
+      {
+        "field_error_vs_reference": 0.05878259241580963,
+        "agreement_with_direct": 0.058509767055511475,
+        "derivative_relative_errors": {
+          "u": 0.06872466206550598,
+          "u_x": 0.06804335862398148,
+          "u_xx": 0.12345648556947708
+        },
+        "pde_per_example_relative_mean": 3.831913471221924,
+        "pde_global_relative_l2": 1.3230574131011963,
+        "pde_raw_mean_sq": 1.1695364713668823,
+        "bc_loss": 0.008631719276309013,
+        "ic_loss": null
+      }
+    ]
+  },
+  "parametric_poisson_1d|tanh|standard_raw|coupled|0.0|0.0|0.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06931890547275543,
+        "u_xx": 0.1104440838098526
+      },
+      "pde_per_example_relative_mean": 3.863553762435913,
+      "pde_global_relative_l2": 1.1540452241897583,
+      "pde_raw_mean_sq": 0.8911618590354919,
+      "bc_loss": 0.0086316904053092,
+      "ic_loss": null
+    },
+    "metrics_median": {
+      "field_error_vs_reference": 0.05891930311918259,
+      "agreement_with_direct": 0.057576559484004974,
+      "pde_per_example_relative_mean": 4.126702785491943,
+      "pde_global_relative_l2": 1.2975784540176392,
+      "pde_raw_mean_sq": 1.1250460147857666,
+      "bc_loss": 0.008631683886051178,
+      "ic_loss": null,
+      "u_xx": 0.12104616314172745
+    },
+    "effective_raw_lambda_pde": 0.0,
+    "all": [
+      {
+        "field_error_vs_reference": 0.05891930311918259,
+        "agreement_with_direct": 0.057576559484004974,
+        "derivative_relative_errors": {
+          "u": 0.06762853264808655,
+          "u_x": 0.06696320325136185,
+          "u_xx": 0.12104616314172745
+        },
+        "pde_per_example_relative_mean": 4.126702785491943,
+        "pde_global_relative_l2": 1.2975784540176392,
+        "pde_raw_mean_sq": 1.1250460147857666,
+        "bc_loss": 0.008631683886051178,
+        "ic_loss": null
+      }
+    ]
+  }
+}

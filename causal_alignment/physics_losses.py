@@ -92,26 +92,18 @@ def compute_scales(model, pde, param_src: torch.Tensor, n: int = 128,
     z0 = pde.sample_interior(n, device, dtype, seed=seed)
     p = param_src.reshape(-1, 1)[:n]
     z = pde.make_input(z0[:, :pde.coord_dim], p)
-    # PDE scale needs a graph for derivatives.
-    z = z.detach().clone().requires_grad_(True)
-    with torch.enable_grad():
-        u = model(z)
-        pde_scale = float(pde_raw_loss(pde, u, z, p))
-    z_bc, y_bc = boundary_data(pde, param_src, n=min(n, 64))
     with torch.no_grad():
-        bc_scale = float(condition_loss(model(z_bc), y_bc))
+        u = model(z)
+    # Use the direct-source field mean square as the shared scale.  This is
+    # the same denominator as the R11 normalized_residual_loss; normalizing
+    # by the residual itself would make the scale near zero and amplify every
+    # normalized PDE coefficient.
+    field_scale = max(float((u ** 2).mean()), 1e-12)
     ic = initial_data(pde, param_src, n=min(n, 64))
-    if ic is None:
-        ic_scale = None
-    else:
-        z_ic, y_ic = ic
-        with torch.no_grad():
-            ic_scale = float(condition_loss(model(z_ic), y_ic))
-    eps = 1e-12
     return PhysicsScales(
-        pde=max(pde_scale, eps),
-        bc=max(bc_scale, eps),
-        ic=None if ic_scale is None else max(ic_scale, eps),
+        pde=field_scale,
+        bc=field_scale,
+        ic=None if ic is None else field_scale,
     )
 
 
