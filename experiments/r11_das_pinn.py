@@ -180,6 +180,11 @@ def _train_das(
         h_src_train.device, h_src_train.dtype
     )
     aligner.set_mean(center)
+    if no_swap:
+        # The interchange is the identity; there is no counterfactual
+        # gradient.  Return the initial alignment so the control can be
+        # evaluated with matched initialisations (see scripts/r11_fair_control.py).
+        return aligner
     opt = torch.optim.Adam(aligner.parameters(), lr=cfg.das_lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg.das_steps)
     n = train.z_base.shape[0]
@@ -396,14 +401,24 @@ def run_r11(cfg: R11Config) -> Dict:
     methods["das_shuffled"] = _evaluate_aligner(
         model, pde, shuffled, test_set, cfg, hard=True
     )
-    no_swap = _train_das(
-        model, pde, train_set, val_set, cfg, init_seed=cfg.seed + 808,
-        h_src_train=h_src_train, h_cl=h_cl, center=h_train.mean(dim=0),
-        no_swap=True,
-    )
-    methods["das_no_swap"] = _evaluate_aligner(
-        model, pde, no_swap, test_set, cfg, hard=True
-    )
+    # Match the no-swap control to DAS's three initialisations; a single
+    # random initialisation can accidentally align with the parameter.
+    no_swap_results = []
+    for i in range(3):
+        ns = _train_das(
+            model, pde, train_set, val_set, cfg,
+            init_seed=cfg.seed + 808 + 17 * i,
+            h_src_train=h_src_train, h_cl=h_cl, center=h_train.mean(dim=0),
+            no_swap=True,
+        )
+        no_swap_results.append(_evaluate_aligner(
+            model, pde, ns, test_set, cfg, hard=True
+        ))
+    no_swap_sorted = sorted(no_swap_results, key=lambda r: r["field_error_mean"])
+    methods["das_no_swap"] = no_swap_sorted[len(no_swap_sorted) // 2]
+    methods["das_no_swap"]["all_init_field_errors"] = [
+        r["field_error_mean"] for r in no_swap_results
+    ]
 
     # ---- Physics-consistency endpoints for the main methods ---------
     das_hook = DASIntervention(das_aligners[int(das_order[len(das_order) // 2])],
