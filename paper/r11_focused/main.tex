@@ -1,0 +1,294 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\DAS}{\textsc{das}}
+\newcommand{\SAE}{\textsc{sae}}
+
+\title{Beyond Reconstruction: Testing Causal Physical Subspaces in
+Physics-Informed Neural Networks with Distributed Alignment Search}
+
+\author{Shamique Khan%
+\thanks{Manuscript prepared 2026-12-07. Code, preregistration, and all
+artifacts: \url{https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability}.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sparse autoencoders and PCA are increasingly used to interpret the hidden
+states of physics-informed neural networks (PINNs), but reconstruction
+quality is not causal evidence. We test whether a parameter-conditioned PINN
+contains a causally interchangeable subspace for a physical parameter, and
+whether an intervention-trained alignment recovers it when
+reconstruction-trained bases do not. We adapt Distributed Alignment Search
+(DAS) to continuous PDE fields, add a counterfactual PDE-residual endpoint and
+a matched no-swap control, and evaluate on Poisson forcing amplitude and
+Burgers viscosity across tanh and Fourier architectures. In the Poisson
+family, DAS beats matched random, PCA, SAE and a linear probe on every seed,
+with stable subspaces. In the Burgers family the reconstruction comparison is
+favourable but the advantage over matched random and the no-swap specificity
+gate is not consistently established. The sharpest result is a dissociation:
+SAE reconstruction error is about 0.02--0.04 and the linear probe reaches
+$R^2\approx0.996$--$0.9998$, yet their counterfactual field errors remain
+2--8$\times$ DAS in the Poisson cells. Reconstruction and linear decodability
+are therefore insufficient evidence for a causal physical representation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Physics-informed neural networks, mechanistic interpretability, causal
+abstraction, distributed alignment search, sparse autoencoders.
+\end{IEEEkeywords}
+
+\section{Introduction}
+PINNs solve forward and inverse problems by minimizing a PDE residual and
+boundary/initial-condition loss through automatic differentiation
+\cite{raissi2019}. Their internal representations are rarely audited. A
+growing literature applies sparse autoencoders (SAEs) to identify
+physically aligned features \cite{physsae2026}, but alignment,
+reconstruction, or spatial concentration does not establish that a feature
+is causally used by the network.
+
+Our starting point is a negative-result campaign: matched-deletion and
+direction-reversal batteries found that unsupervised SAE and PCA bases fail
+direction-specific causal criteria in both low-rank and Fourier PINNs. That
+null has an estimator confound. A distributed causal variable need not lie in
+a sparse or variance-maximizing basis; failure of those bases does not prove
+that no causal subspace exists. We therefore ask the constructive question:
+\emph{do PINNs contain causally interchangeable physical subspaces, and can an
+intervention-trained alignment recover them when reconstruction-trained bases
+cannot?}
+
+We adapt DAS \cite{geiger2022} to continuous fields, with three additions:
+(i) a parameter-conditioned PINN so the counterfactual is identifiable from
+the input; (ii) a counterfactual PDE-residual endpoint evaluated with the
+source operator; and (iii) matched random, reconstruction, probe, shuffled,
+and no-swap controls. The experiment is registered before the confirmatory
+matrix, and both positive and null cells are reported.
+
+\section{Related Work}
+\subsection{PINNs and scientific machine learning}
+PINNs embed a PDE residual in the training objective and have been applied
+across forward, inverse, and operator-learning problems \cite{raissi2019}.
+Their failure modes include boundary starvation and spectral bias, which
+motivated monitoring and adaptive-weighting work. R11 is not a new PDE solver;
+it is a causal-representation audit of a frozen family model.
+
+\subsection{Sparse autoencoders and physical features}
+SAEs decompose activations into an overcomplete sparse dictionary
+\cite{anthropic2023}. PhysSAE \cite{physsae2026} reports physically aligned
+PINN features and interventions. Our earlier matched-control audit found
+that its alignment and concentration evidence is largely generic across
+bases, and that penultimate-layer scaling measures readout sensitivity rather
+than an internal mechanism. R11 does not dispute the descriptive findings; it
+tests the stronger causal claim with an intervention-trained subspace.
+
+\subsection{Causal abstraction and DAS}
+Causal abstraction \cite{geiger2022} tests whether interventions on a
+high-level causal model correspond to interventions on a network's
+representation. DAS learns an orthogonal alignment under an interchange
+objective. We keep the method and change the scientific substrate: a
+parameter-conditioned PDE family, continuous field targets, and a
+physics-consistency endpoint. We also account for the interpretability-illusion
+critique \cite{makelov2023,wu2024}: interventions are evaluated on disjoint
+parameter instances, and a linearised rowspace/nullspace audit is reported as
+a diagnostic.
+
+\section{Problem Formulation}
+\subsection{Parameter-conditioned family}
+A checkpoint trained on one fixed PDE instance cannot support a
+counterfactual on a parameter it never saw. We therefore train
+$u_\theta:(t,x,p)\mapsto\hat u(t,x;p)$ on a family with several parameter
+values, and freeze it before alignment.
+
+\subsection{Poisson family}
+For $x\in[-1,1]$,
+\begin{equation}
+-u_{xx}=a\pi^2\sin(\pi x),\qquad u(\pm1)=0,
+\end{equation}
+with exact solution $u(x;a)=a\sin(\pi x)$. The high-level variable is the
+forcing amplitude $a\in[0.5,1.5]$. The counterfactual operator is
+\begin{equation}
+\mathcal F_{\mathrm{cf}}[u]=u_{xx}+a_s\pi^2\sin(\pi x).
+\end{equation}
+
+\subsection{Burgers family}
+For $(t,x)\in[0,1]\times[-1,1]$,
+\begin{equation}
+u_t+uu_x=\nu u_{xx},\quad u(0,x)=-\sin(\pi x),\quad u(t,\pm1)=0,
+\end{equation}
+with viscosity $\nu\in[0.01,0.05]$. The reference is a Chebyshev collocation
+solve with the same Dirichlet data as the PINN (IMEX Crank--Nicolson:
+implicit diffusion, explicit advection). The counterfactual operator uses the
+source viscosity,
+\begin{equation}
+\mathcal F_{\mathrm{cf}}[u]=u_t+uu_x-\nu_s u_{xx}.
+\end{equation}
+
+\subsection{Counterfactual and interchange}
+For a base query with parameter $p_b$ and a source parameter $p_s$, the
+counterfactual target is the independent reference field under $p_s$. The DAS
+interchange at hidden state $h$ with orthogonal $Q$ and selector $D_k$ is
+\begin{equation}
+h_{\mathrm{cf}}=Q^\top\big[(I-D_k)Qh(p_b)+D_kQh(p_s)\big].
+\end{equation}
+Success requires both field agreement and a small $\mathcal F_{\mathrm{cf}}$
+residual on held-out parameter instances.
+
+\section{Method}
+\subsection{Architectures and training}
+Both arms use width 64, three hidden layers, Xavier initialization, and Adam.
+The tanh arm is a standard MLP on $[\text{coordinates},p]$. The Fourier arm
+embeds only the coordinate columns (16 frequencies, scale 0.25) and
+concatenates the normalized parameter, avoiding a parameter/coordinate
+frequency mixture. The parameter is normalized to $[-1,1]$.
+
+\subsection{Alignments and controls}
+DAS learns $Q=\exp(A-A^\top)$ and, optionally, a Boundless soft mask. PCA uses
+top principal components; the SAE is a TopK dictionary trained on the same
+activation bank, with features ranked by training-split correlation with the
+parameter; the probe is a ridge direction; random controls are multiple
+orthogonal bases. All methods use the same full-rotation interchange
+operator, layer, source-target pairs, test examples, and activation
+centering. The no-swap control uses the initial alignment with the source
+replaced by the base, evaluated with three matched initializations.
+
+\subsection{Losses and endpoints}
+The DAS objective combines normalized field error, a dimensionless PDE
+residual under the counterfactual operator, and a Counterfactual Latent
+regularizer that keeps the intervened state near natural activations. The
+primary endpoint is held-out counterfactual field error normalized by the RMS
+of the held-out target field. Secondary endpoints are the counterfactual PDE
+residual, boundary/initial-condition error, subspace stability, and
+reconstruction error.
+
+\section{Experimental Protocol}
+\subsection{Splits}
+Seventeen parameter values span each range. Train, validation, and test
+parameter values are disjoint and interleaved. Test pairs enumerate all
+ordered pairs of the four held-out values (12 pairs), with independent
+coordinates per pair. The test set is never used for layer, $k$,
+initialization, stopping, or PDE selection.
+
+\subsection{Matrix}
+The confirmatory matrix is Poisson and Burgers $\times$ tanh and Fourier
+$\times$ seeds 7, 42, 123. The confirmatory layer is \texttt{layers.1} and
+$k=1$. Layer and $k$ sweeps are exploratory. A post-confirmatory Allen--Cahn
+extension and representative rowspace audits are reported separately.
+
+\subsection{Statistics}
+The replication unit is the parameter instance. Per-example errors are
+aggregated within counterfactual pairs, then paired across pairs. We report
+bootstrap confidence intervals and two-sided sign-flip randomization
+$p$-values, with Holm--Bonferroni correction across the four primary
+comparisons within a cell. Cell verdicts require the DAS-vs-random advantage
+to survive correction, the subspace to be stable (projection distance below
+0.25), and the no-swap control to fail.
+
+\section{Results}
+\subsection{Positive control}
+On a synthetic network with a known orthogonal rotation, DAS recovered the
+planted direction at cosine 0.9999 and reduced counterfactual error about
+37$\times$ relative to random, PCA, and SAE bases. The no-swap control failed.
+The shuffled-target control did not fail, because the parameter direction is
+strongly linearly identifiable; it is therefore secondary.
+
+\subsection{Main comparison}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/r11_main.png}
+\caption{Held-out counterfactual field error by cell and method. Lower is
+better. The Poisson cells separate DAS from every reconstruction and chance
+control; the Burgers cells are closer and require the specificity controls.}
+\label{fig:main}
+\end{figure}
+
+Table~\ref{tab:main} reports held-out field error. In both Poisson cells DAS
+beats matched random, PCA, SAE, and the probe on every seed, with subspace
+distances of 0.01--0.06 and a failing no-swap control. In Burgers the
+reconstruction comparison is favourable but the specificity and stability
+gates are inconsistent: five of six runs record R11b and one records R11a.
+The strict overall conjunction is therefore R11b, with seven R11a and five
+R11b per-run verdicts.
+
+\begin{table}[t]
+\centering
+\caption{Held-out counterfactual field error (lower is better), averaged over
+three PINN seeds. The last column gives per-seed verdict counts.}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{\input{../tables/r11_main.tex}}
+\end{table}
+
+\subsection{Physics consistency}
+Table~\ref{tab:physics} reports the counterfactual PDE residual. The field
+advantage does not always translate into a residual advantage. In Poisson,
+DAS is better than random and SAE, while the probe is slightly better on
+residual. In Burgers, DAS is not the residual leader. Field and residual
+endpoints must therefore be reported separately.
+
+\begin{table}[t]
+\centering
+\caption{Counterfactual PDE residual (lower is better), cell averages.}
+\label{tab:physics}
+\resizebox{\columnwidth}{!}{\input{../tables/r11_physics.tex}}
+\end{table}
+
+\subsection{Reconstruction versus causal interchange}
+On the same activation banks, SAE reconstruction error is 0.018--0.042 and the
+linear probe reaches in-sample $R^2\approx0.996$--$0.9998$. Yet in Poisson the
+probe direction gives field error 0.239 (tanh) and 0.229 (Fourier), and the SAE
+0.526 and 0.332, versus DAS 0.065 and 0.104. This is the central empirical
+point: high reconstruction and decodability do not imply causal
+interchangeability.
+
+\subsection{Robustness}
+Exploratory sweeps on Poisson tanh show that $k=2$ remains a stable R11a cell,
+while $k=4$ and $k=8$ fail the stability bar; layers 0 and 2 remain R11a. The
+causal signal is therefore not tied to a single layer, but larger subspaces
+are less identifiable. A representative rowspace audit and the post-hoc
+Allen--Cahn extension are reported in the supplementary artifacts.
+
+\section{Discussion}
+The pattern is cell-dependent, and that is the scientific result. A clean,
+nearly linear physical parameter is recoverable by an intervention-trained
+subspace even when reconstruction-trained bases fail. A nonlinear viscous
+family can favour DAS over reconstruction bases while still failing a strict
+specificity test: the no-swap control is close, and one seed is unstable.
+Reporting only the favourable reconstruction comparison would overstate the
+evidence.
+
+The negative thesis is strengthened rather than weakened by this pattern.
+Reconstruction quality and linear decodability are not causal evidence, and a
+null in an unsupervised basis does not establish the absence of a causal
+subspace. At the same time, a DAS win is not proof of the physicist's
+mechanism; it is evidence for the tested abstraction at the tested layer,
+dimension, and parameter range.
+
+\section{Limitations}
+The confirmatory matrix is pilot-scale: three PINN seeds per cell and twelve
+counterfactual pairs per seed. The Allen--Cahn family and the rowspace audit
+are post-confirmatory. Only one layer and $k=1$ are confirmatory. The Poisson
+family is linear in the parameter. Burgers PINN validation error is 10--22\%,
+so causal claims are conditional on the learned family. The downstream map is
+nonlinear; the linearised rowspace audit is a diagnostic, not a complete
+account. No independent human-expert validation or full-power replication is
+reported here.
+
+\section{Conclusion}
+We adapted DAS to continuous PDE fields and tested whether intervention-trained
+subspaces recover physical parameters that reconstruction-trained SAE and PCA
+bases miss. In a clean Poisson family the answer is yes, with stable and
+specific subspaces. In a viscous Burgers family the answer is not established
+at the registered specificity bar. The robust conclusion is methodological:
+reconstruction and decodability are insufficient evidence for a causal
+physical representation, and causal claims require matched interventions,
+disjoint instances, a physics-consistent counterfactual operator, and a
+failing negative control.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

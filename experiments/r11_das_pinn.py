@@ -90,6 +90,7 @@ class R11Config:
     epsilon_cl: float = 0.05
     sae_steps: int = 1200
     reuse_checkpoint: bool = True
+    tag: str = ""
 
 
 def _train_dir(cfg: R11Config) -> Path:
@@ -104,6 +105,8 @@ def _out_dir(cfg: R11Config) -> Path:
         name += f"_layer{cfg.layer_index}"
     if cfg.boundless:
         name += "_boundless"
+    if cfg.tag:
+        name += f"_{cfg.tag}"
     return RUNS / "pinn" / name
 
 
@@ -347,6 +350,9 @@ def run_r11(cfg: R11Config) -> Dict:
         eval_res["effective_dim"] = aligner.effective_dim()
         das_results.append(eval_res)
         das_aligners.append(aligner)
+        aligner_dir = out_dir / "aligners"
+        aligner_dir.mkdir(parents=True, exist_ok=True)
+        torch.save(aligner.state_dict(), aligner_dir / f"init_{i}.pt")
     das_wall = time.perf_counter() - t0
 
     # Median-init DAS is the preregistered headline number.
@@ -678,7 +684,7 @@ def aggregate_reports(paths: Sequence[Path], out_path: Path) -> Dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pde", default="poisson", choices=["poisson", "burgers"])
+    parser.add_argument("--pde", default="poisson", choices=["poisson", "burgers", "allen_cahn"])
     parser.add_argument("--arch", default="tanh", choices=["tanh", "fourier"])
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--pinn-steps", type=int, default=3500)
@@ -688,6 +694,7 @@ def main():
     parser.add_argument("--layer", type=int, default=1)
     parser.add_argument("--boundless", action="store_true")
     parser.add_argument("--no-reuse", action="store_true")
+    parser.add_argument("--tag", default="")
     parser.add_argument("--aggregate", nargs="*", default=None)
     args = parser.parse_args()
 
@@ -702,6 +709,7 @@ def main():
         pinn_steps=args.pinn_steps, das_steps=args.das_steps,
         das_inits=args.das_inits, k=args.k, layer_index=args.layer,
         boundless=args.boundless, reuse_checkpoint=not args.no_reuse,
+        tag=args.tag,
     )
     report = run_r11(cfg)
     print(json.dumps(report["methods"], indent=2))
