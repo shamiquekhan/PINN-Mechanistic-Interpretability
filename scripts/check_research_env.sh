@@ -4,13 +4,15 @@
 set -u
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 echo "== core =="
-for cmd in git python3 gh node npm uv bun repowise gstack; do
+for cmd in git python3 gh node npm uv bun repowise; do
   if command -v "$cmd" >/dev/null 2>&1; then
     printf "%-12s %s\n" "$cmd" "$("$cmd" --version 2>&1 | head -1)"
   else
     printf "%-12s MISSING\n" "$cmd"
   fi
 done
+echo
+printf "%-12s %s\n" "gstack" "$([ -x "$HOME/src/gstack/bin/gstack-doctor" ] && echo "installed ($HOME/src/gstack)" || echo MISSING)"
 echo
 echo "== agent integration =="
 if command -v repowise >/dev/null 2>&1; then
