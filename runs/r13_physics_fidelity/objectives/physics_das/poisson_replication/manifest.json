@@ -1,0 +1,58 @@
+{
+  "stage": "r13_5_3_2_matched_replication",
+  "family": "poisson",
+  "pde": "poisson",
+  "arch": "tanh",
+  "pinn_seed": 7,
+  "source_path": "coupled",
+  "pinn_checkpoint": "runs/r11_causal_alignment/pinn/poisson_tanh_seed7/checkpoint.pt",
+  "pinn_checkpoint_sha256": "5a7f0ceb1873a0aced10bab57184c6c77eac1bb69f25c6c1326038878740c2a8",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.003,
+    "scheduler": "CosineAnnealingLR",
+    "clip_grad_norm": 1.0
+  },
+  "steps": 2000,
+  "alignment_init_seeds": [
+    7,
+    108,
+    209
+  ],
+  "modes": [
+    "standard_raw",
+    "pde_off",
+    "pde_norm"
+  ],
+  "lambda_pde": 0.01,
+  "lambda_bc": 0.0,
+  "lambda_ic": 0.0,
+  "scales": {
+    "pde": 0.3953148424625397,
+    "bc": 0.3953148424625397,
+    "ic": null
+  },
+  "coordinates": {
+    "train_hash": "2a40971a381e28aa6ce48b19aab563f1921944873083b2006918e0afbda99ba5",
+    "val_hash": "b190c2fc7eac2cbb2b3d5f199528321b63c055a4fd69e8fedd35d3ced112d67b",
+    "test_hash": "38cb3773392647526f5da4468bce938e137d52f38d7213b44946b07dc4613b3f",
+    "n_train": 2048,
+    "n_val": 512,
+    "n_test": 96
+  },
+  "run_ids": [
+    "pde_norm_equivalent_init0",
+    "pde_norm_init0",
+    "pde_norm_init1",
+    "pde_norm_init2",
+    "pde_off_init0",
+    "pde_off_init1",
+    "pde_off_init2",
+    "standard_raw_init0",
+    "standard_raw_init1",
+    "standard_raw_init2"
+  ],
+  "baseline_commit": "9cb6c49",
+  "bc_ic_training_included": false,
+  "bc_ic_reason": "weak-gradient classification (see bc_ic_gradient_audit.json)"
+}

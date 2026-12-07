@@ -66,6 +66,14 @@ three-initialization Burgers replication with a validation split, and an
 explicit BC/IC gradient audit. The current result is a trade-off study, not a
 new winning method.
 
+**Follow-up (R13.5.3.2b/c/d) completed.** The matched replications in
+`docs/r13_burgers_replication.md`, `docs/r13_allen_cahn_replication.md` and
+`docs/r13_matched_comparison.md` supersede this exploratory section:
+Burgers replicates a PDE/field/PDE-derivative improvement across all three
+alignment initializations; Allen-Cahn is neutral; Poisson's pilot trade-off is
+reproduced under the matched split. BC and IC are classified
+`weak_gradient`, so those penalties are excluded from the empirical objective.
+
 ## 4. Controls and integrity
 
 - PINN weights remained frozen (`frozen_pinn_unchanged=true` in every run).

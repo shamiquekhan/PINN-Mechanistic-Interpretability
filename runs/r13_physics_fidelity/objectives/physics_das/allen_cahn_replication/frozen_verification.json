@@ -1,0 +1,81 @@
+{
+  "family": "allen_cahn",
+  "pinn_checkpoint": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed7/checkpoint.pt",
+  "pinn_checkpoint_sha256": "0638b40f5ff1cf6bd8c52051ffb4c8b2f197d2b305d5b21e203db452d5b4c5d6",
+  "aligners": {
+    "pde_norm_init0.pt": {
+      "sha256": "8dc025ba922d012cfd9abb87aa2350bd8926620f82b7aeab7f945aad72fe72ac",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init1.pt": {
+      "sha256": "82508eab863192088511b9a8160c5566535d2766858404dac5064e2ffbdcb262",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init2.pt": {
+      "sha256": "e464db7a857dd71f0c0a2363e77288e5b4b89b976c5bbc91f4dc508d156760a4",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init0.pt": {
+      "sha256": "a84de0134fcb736e22193dce7f28fa77fc34574ba971b39894998cd6f95f0865",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init1.pt": {
+      "sha256": "13e5eb282fcff9c45c3b662eaf5bfcc2a5d0629ccea2ecffffcdc38a96452e4b",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init2.pt": {
+      "sha256": "ce5f72d7d6396b83e58ce169831d404e67425f9530e7378b7fa8efb02be5fe09",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init0.pt": {
+      "sha256": "5dcfcb54623cb592d8c2d71303981167f8e6496898f559919bd9f5d7597ce7ac",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init1.pt": {
+      "sha256": "f2712ffd1c566e31818aeb78e3c47324e96d8f4c00fddf035cf76b3c10d0441b",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init2.pt": {
+      "sha256": "cec6af02dd79f2c9376d8c68d663c98fd964cc93365ed12a21096e89922e5823",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    }
+  },
+  "aligner_only_keys": true,
+  "pinn_hash_stable": true
+}

@@ -1,0 +1,81 @@
+{
+  "family": "burgers",
+  "pinn_checkpoint": "runs/r11_causal_alignment/pinn/burgers_fourier_seed7/checkpoint.pt",
+  "pinn_checkpoint_sha256": "e9f8c49a761a36503bbd7f12fe868b46fa26faad5e15f5f7cd421850615a6bac",
+  "aligners": {
+    "pde_norm_init0.pt": {
+      "sha256": "ba39f9158ccce0dd81e86255212ca00c40a6fe361b95d7c50a1f2b2bf3779295",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init1.pt": {
+      "sha256": "8e484751bd365b44367fbd36f5f09a87f343259f24b6985ad209bc39e6ca276b",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init2.pt": {
+      "sha256": "5a2c484612b87d4940715879d2bb8bdc9e21252be23f9cfd6ffb1bd2531675d6",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init0.pt": {
+      "sha256": "5ed9eaa3fada189abb948bd73fc10c723a9e1cbfd3785fd6b8907b00701c0da4",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init1.pt": {
+      "sha256": "0836672d35d98c59fbced5e37893da66de52d200ea68e6bf3ac8d5e28ac16b40",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init2.pt": {
+      "sha256": "386fa53fb65bb8be852637bdf4ab1a855d3e56ecef1bcb79af9483479f39dc23",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init0.pt": {
+      "sha256": "6511c2ca25ea7a696fa3a809b6a18fc8433640c90f02a045e10313b46d43bba8",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init1.pt": {
+      "sha256": "d760afeadc180ff06a3f9557ecfb6c936182c970f1bc615ada031bd3e47e4b11",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init2.pt": {
+      "sha256": "fb04830dd5271862fd7c83e81e1736043d890cfeb0e799a23e8b614e2a1942e9",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    }
+  },
+  "aligner_only_keys": true,
+  "pinn_hash_stable": true
+}

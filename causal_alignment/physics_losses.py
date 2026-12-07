@@ -25,9 +25,14 @@ def pde_raw_loss(pde, u: torch.Tensor, z: torch.Tensor,
     return (terms["total"] ** 2).mean()
 
 
-def boundary_data(pde, param_src: torch.Tensor, n: int = 64
+def boundary_data(pde, param_src: torch.Tensor, n: int = 64,
+                  generator: Optional[torch.Generator] = None
                   ) -> Tuple[torch.Tensor, torch.Tensor]:
-    """Source-parameter boundary points and zero-Dirichlet targets."""
+    """Source-parameter boundary points and zero-Dirichlet targets.
+
+    ``generator`` makes the boundary-time draw reproducible; when ``None`` the
+    global RNG is used (legacy behaviour).
+    """
     device, dtype = param_src.device, param_src.dtype
     p = param_src.reshape(-1, 1)
     n = min(n, p.shape[0])
@@ -40,7 +45,8 @@ def boundary_data(pde, param_src: torch.Tensor, n: int = 64
         z = pde.make_input(x, torch.cat([p, p], dim=0))
         return z, torch.zeros_like(z[:, :1])
     if pde.name in ("parametric_burgers_1d", "parametric_allen_cahn_1d"):
-        t = torch.rand(n, 1, device=device, dtype=dtype) * (pde.tT - pde.t0) + pde.t0
+        t = torch.rand(n, 1, device=device, dtype=dtype,
+                       generator=generator) * (pde.tT - pde.t0) + pde.t0
         xl = torch.full((n, 1), pde.left, device=device, dtype=dtype)
         xr = torch.full((n, 1), pde.right, device=device, dtype=dtype)
         zl = torch.cat([t, xl, p], dim=1)
@@ -49,15 +55,21 @@ def boundary_data(pde, param_src: torch.Tensor, n: int = 64
     raise ValueError(pde.name)
 
 
-def initial_data(pde, param_src: torch.Tensor, n: int = 64
+def initial_data(pde, param_src: torch.Tensor, n: int = 64,
+                 generator: Optional[torch.Generator] = None
                  ) -> Optional[Tuple[torch.Tensor, torch.Tensor]]:
-    """Source-parameter initial points and target IC, or None for Poisson."""
+    """Source-parameter initial points and target IC, or None for Poisson.
+
+    ``generator`` makes the initial-space draw reproducible; when ``None`` the
+    global RNG is used (legacy behaviour).
+    """
     if pde.name == "parametric_poisson_1d":
         return None
     device, dtype = param_src.device, param_src.dtype
     p = param_src.reshape(-1, 1)[:n]
     n = p.shape[0]
-    x = torch.rand(n, 1, device=device, dtype=dtype) * (pde.right - pde.left) + pde.left
+    x = torch.rand(n, 1, device=device, dtype=dtype,
+                   generator=generator) * (pde.right - pde.left) + pde.left
     t = torch.full((n, 1), pde.t0, device=device, dtype=dtype)
     z = torch.cat([t, x, p], dim=1)
     if pde.name == "parametric_burgers_1d":

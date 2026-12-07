@@ -1,0 +1,83 @@
+{
+  "standard_raw_init0": {
+    "bc_loss": 0.008631562814116478,
+    "bc_max_abs": 0.1695704609155655,
+    "bc_mean_abs": 0.07573476433753967,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_off_init0": {
+    "bc_loss": 0.008631410077214241,
+    "bc_max_abs": 0.1695679873228073,
+    "bc_mean_abs": 0.07573439180850983,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_norm_init0": {
+    "bc_loss": 0.00863124430179596,
+    "bc_max_abs": 0.1695699691772461,
+    "bc_mean_abs": 0.07573312520980835,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "standard_raw_init1": {
+    "bc_loss": 0.008631611242890358,
+    "bc_max_abs": 0.16957154870033264,
+    "bc_mean_abs": 0.07573481649160385,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_off_init1": {
+    "bc_loss": 0.008631670847535133,
+    "bc_max_abs": 0.16956928372383118,
+    "bc_mean_abs": 0.07573536038398743,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_norm_init1": {
+    "bc_loss": 0.008631553500890732,
+    "bc_max_abs": 0.1695708930492401,
+    "bc_mean_abs": 0.07573478668928146,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "standard_raw_init2": {
+    "bc_loss": 0.008631562814116478,
+    "bc_max_abs": 0.16957035660743713,
+    "bc_mean_abs": 0.0757346898317337,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_off_init2": {
+    "bc_loss": 0.008631563745439053,
+    "bc_max_abs": 0.16957028210163116,
+    "bc_mean_abs": 0.07573482394218445,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  },
+  "pde_norm_init2": {
+    "bc_loss": 0.008631817065179348,
+    "bc_max_abs": 0.16957122087478638,
+    "bc_mean_abs": 0.0757358968257904,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null,
+    "bc_ic_generator_seed": 20261208
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "runs": [
+    {
+      "stage": "r13_burgers_replication",
+      "init": 1,
+      "init_seed": 108,
+      "mode": "standard_raw",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.0587274432182312,
+        "agreement_with_direct": 0.04633926600217819,
+        "derivative_relative_errors": {
+          "u": 0.052829667925834656,
+          "u_x": 0.10770449787378311,
+          "u_t": 0.1490575075149536,
+          "u_xx": 0.26446789503097534
+        },
+        "pde_per_example_relative_mean": 0.5069599747657776,
+        "pde_global_relative_l2": 0.5778896808624268,
+        "pde_raw_mean_sq": 0.09516601264476776,
+        "bc_loss": 0.0012513728579506278,
+        "ic_loss": 0.004128226079046726
+      },
+      "test": {
+        "field_error_vs_reference": 0.061141904443502426,
+        "agreement_with_direct": 0.041714321821928024,
+        "derivative_relative_errors": {
+          "u": 0.04799420386552811,
+          "u_x": 0.11515035480260849,
+          "u_t": 0.1552538126707077,
+          "u_xx": 0.24886301159858704
+        },
+        "pde_per_example_relative_mean": 0.4328891634941101,
+        "pde_global_relative_l2": 0.4859529137611389,
+        "pde_raw_mean_sq": 0.06480582803487778,
+        "bc_loss": 0.001451654825359583,
+        "ic_loss": 0.0034462958574295044
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 2,
+      "init_seed": 209,
+      "mode": "pde_off",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.059180520474910736,
+        "agreement_with_direct": 0.046302568167448044,
+        "derivative_relative_errors": {
+          "u": 0.05278783291578293,
+          "u_x": 0.11005107313394547,
+          "u_t": 0.151285782456398,
+          "u_xx": 0.2735818028450012
+        },
+        "pde_per_example_relative_mean": 0.5048911571502686,
+        "pde_global_relative_l2": 0.5883671045303345,
+        "pde_raw_mean_sq": 0.09846701472997665,
+        "bc_loss": 0.0013679784024134278,
+        "ic_loss": 0.0038087363354861736
+      },
+      "test": {
+        "field_error_vs_reference": 0.06187325716018677,
+        "agreement_with_direct": 0.04145652800798416,
+        "derivative_relative_errors": {
+          "u": 0.047697603702545166,
+          "u_x": 0.11873988062143326,
+          "u_t": 0.16018769145011902,
+          "u_xx": 0.2515644133090973
+        },
+        "pde_per_example_relative_mean": 0.44650620222091675,
+        "pde_global_relative_l2": 0.5006160736083984,
+        "pde_raw_mean_sq": 0.06867830455303192,
+        "bc_loss": 0.0014492719201371074,
+        "ic_loss": 0.003331549931317568
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 1,
+      "init_seed": 108,
+      "mode": "pde_off",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.058828629553318024,
+        "agreement_with_direct": 0.046497147530317307,
+        "derivative_relative_errors": {
+          "u": 0.05300966650247574,
+          "u_x": 0.10814236104488373,
+          "u_t": 0.1493481695652008,
+          "u_xx": 0.2661045491695404
+        },
+        "pde_per_example_relative_mean": 0.5071460008621216,
+        "pde_global_relative_l2": 0.5813034176826477,
+        "pde_raw_mean_sq": 0.09630437195301056,
+        "bc_loss": 0.0012165508233010769,
+        "ic_loss": 0.0037271580658853054
+      },
+      "test": {
+        "field_error_vs_reference": 0.06126243621110916,
+        "agreement_with_direct": 0.04180240258574486,
+        "derivative_relative_errors": {
+          "u": 0.048095546662807465,
+          "u_x": 0.11584966629743576,
+          "u_t": 0.15595540404319763,
+          "u_xx": 0.2495407909154892
+        },
+        "pde_per_example_relative_mean": 0.4358230531215668,
+        "pde_global_relative_l2": 0.4893667697906494,
+        "pde_raw_mean_sq": 0.06572327017784119,
+        "bc_loss": 0.0012634536251425743,
+        "ic_loss": 0.003941576927900314
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 0,
+      "init_seed": 7,
+      "mode": "pde_off",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.058697134256362915,
+        "agreement_with_direct": 0.04646328091621399,
+        "derivative_relative_errors": {
+          "u": 0.05297105386853218,
+          "u_x": 0.10839933156967163,
+          "u_t": 0.1510431319475174,
+          "u_xx": 0.268326073884964
+        },
+        "pde_per_example_relative_mean": 0.5146681070327759,
+        "pde_global_relative_l2": 0.5833539366722107,
+        "pde_raw_mean_sq": 0.09689469635486603,
+        "bc_loss": 0.0013342215679585934,
+        "ic_loss": 0.0035037677735090256
+      },
+      "test": {
+        "field_error_vs_reference": 0.06128236651420593,
+        "agreement_with_direct": 0.04163077846169472,
+        "derivative_relative_errors": {
+          "u": 0.047898080199956894,
+          "u_x": 0.11619194597005844,
+          "u_t": 0.15734484791755676,
+          "u_xx": 0.24915681779384613
+        },
+        "pde_per_example_relative_mean": 0.43936944007873535,
+        "pde_global_relative_l2": 0.49244236946105957,
+        "pde_raw_mean_sq": 0.06647258251905441,
+        "bc_loss": 0.0011701061157509685,
+        "ic_loss": 0.0037628940772265196
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 0,
+      "init_seed": 7,
+      "mode": "standard_raw",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.05858951434493065,
+        "agreement_with_direct": 0.046298228204250336,
+        "derivative_relative_errors": {
+          "u": 0.05278288573026657,
+          "u_x": 0.10793199390172958,
+          "u_t": 0.1507703810930252,
+          "u_xx": 0.26652589440345764
+        },
+        "pde_per_example_relative_mean": 0.5140603184700012,
+        "pde_global_relative_l2": 0.5796419382095337,
+        "pde_raw_mean_sq": 0.0956525057554245,
+        "bc_loss": 0.001158757833763957,
+        "ic_loss": 0.003481439547613263
+      },
+      "test": {
+        "field_error_vs_reference": 0.06116720288991928,
+        "agreement_with_direct": 0.04155481606721878,
+        "derivative_relative_errors": {
+          "u": 0.047810688614845276,
+          "u_x": 0.11549147218465805,
+          "u_t": 0.1565999984741211,
+          "u_xx": 0.24843347072601318
+        },
+        "pde_per_example_relative_mean": 0.436186283826828,
+        "pde_global_relative_l2": 0.48878559470176697,
+        "pde_raw_mean_sq": 0.06548460572957993,
+        "bc_loss": 0.00151046272367239,
+        "ic_loss": 0.0037568691186606884
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 2,
+      "init_seed": 209,
+      "mode": "pde_norm",
+      "lambda_pde": 0.01,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.057253412902355194,
+        "agreement_with_direct": 0.042233310639858246,
+        "derivative_relative_errors": {
+          "u": 0.04814862087368965,
+          "u_x": 0.0973392128944397,
+          "u_t": 0.14422008395195007,
+          "u_xx": 0.2300887256860733
+        },
+        "pde_per_example_relative_mean": 0.46069133281707764,
+        "pde_global_relative_l2": 0.48809969425201416,
+        "pde_raw_mean_sq": 0.06746644526720047,
+        "bc_loss": 0.0009397935355082154,
+        "ic_loss": 0.00341789610683918
+      },
+      "test": {
+        "field_error_vs_reference": 0.05966395139694214,
+        "agreement_with_direct": 0.03893321380019188,
+        "derivative_relative_errors": {
+          "u": 0.04479441046714783,
+          "u_x": 0.10027959197759628,
+          "u_t": 0.13766925036907196,
+          "u_xx": 0.22950108349323273
+        },
+        "pde_per_example_relative_mean": 0.341993510723114,
+        "pde_global_relative_l2": 0.3926484286785126,
+        "pde_raw_mean_sq": 0.04210957884788513,
+        "bc_loss": 0.0015095656272023916,
+        "ic_loss": 0.004079548642039299
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 1,
+      "init_seed": 108,
+      "mode": "pde_norm",
+      "lambda_pde": 0.01,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.057062506675720215,
+        "agreement_with_direct": 0.04241463541984558,
+        "derivative_relative_errors": {
+          "u": 0.0483553521335125,
+          "u_x": 0.09646007418632507,
+          "u_t": 0.14244450628757477,
+          "u_xx": 0.2253820151090622
+        },
+        "pde_per_example_relative_mean": 0.4645112454891205,
+        "pde_global_relative_l2": 0.4852873384952545,
+        "pde_raw_mean_sq": 0.0668196976184845,
+        "bc_loss": 0.0012792618945240974,
+        "ic_loss": 0.004049486480653286
+      },
+      "test": {
+        "field_error_vs_reference": 0.05912356823682785,
+        "agreement_with_direct": 0.03897279500961304,
+        "derivative_relative_errors": {
+          "u": 0.044839952141046524,
+          "u_x": 0.09797918796539307,
+          "u_t": 0.13395538926124573,
+          "u_xx": 0.22861328721046448
+        },
+        "pde_per_example_relative_mean": 0.33291661739349365,
+        "pde_global_relative_l2": 0.3825584948062897,
+        "pde_raw_mean_sq": 0.04002724215388298,
+        "bc_loss": 0.0015048407949507236,
+        "ic_loss": 0.0032644313760101795
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 0,
+      "init_seed": 7,
+      "mode": "pde_norm",
+      "lambda_pde": 0.01,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.05689653754234314,
+        "agreement_with_direct": 0.042194053530693054,
+        "derivative_relative_errors": {
+          "u": 0.04810386896133423,
+          "u_x": 0.09669792652130127,
+          "u_t": 0.14457404613494873,
+          "u_xx": 0.22581550478935242
+        },
+        "pde_per_example_relative_mean": 0.4799467921257019,
+        "pde_global_relative_l2": 0.48164665699005127,
+        "pde_raw_mean_sq": 0.0657302588224411,
+        "bc_loss": 0.0013164151459932327,
+        "ic_loss": 0.003601798787713051
+      },
+      "test": {
+        "field_error_vs_reference": 0.05932196229696274,
+        "agreement_with_direct": 0.038808416575193405,
+        "derivative_relative_errors": {
+          "u": 0.04465082660317421,
+          "u_x": 0.09863875806331635,
+          "u_t": 0.13593165576457977,
+          "u_xx": 0.22798049449920654
+        },
+        "pde_per_example_relative_mean": 0.33507221937179565,
+        "pde_global_relative_l2": 0.38343748450279236,
+        "pde_raw_mean_sq": 0.04014744609594345,
+        "bc_loss": 0.0011015001218765974,
+        "ic_loss": 0.003781306091696024
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    },
+    {
+      "stage": "r13_burgers_replication",
+      "init": 2,
+      "init_seed": 209,
+      "mode": "standard_raw",
+      "lambda_pde": 0.0,
+      "source_path": "coupled",
+      "scales": {
+        "pde": 0.2716001272201538,
+        "bc": 0.2716001272201538,
+        "ic": 0.2716001272201538
+      },
+      "validation": {
+        "field_error_vs_reference": 0.05907364562153816,
+        "agreement_with_direct": 0.0461389496922493,
+        "derivative_relative_errors": {
+          "u": 0.052601296454668045,
+          "u_x": 0.10957878082990646,
+          "u_t": 0.1509702205657959,
+          "u_xx": 0.2719165086746216
+        },
+        "pde_per_example_relative_mean": 0.5039036273956299,
+        "pde_global_relative_l2": 0.5849964022636414,
+        "pde_raw_mean_sq": 0.097330242395401,
+        "bc_loss": 0.0011184606701135635,
+        "ic_loss": 0.003183303400874138
+      },
+      "test": {
+        "field_error_vs_reference": 0.06176038086414337,
+        "agreement_with_direct": 0.041374173015356064,
+        "derivative_relative_errors": {
+          "u": 0.047602854669094086,
+          "u_x": 0.11804049462080002,
+          "u_t": 0.15933117270469666,
+          "u_xx": 0.2504165768623352
+        },
+        "pde_per_example_relative_mean": 0.4435303211212158,
+        "pde_global_relative_l2": 0.4973165690898895,
+        "pde_raw_mean_sq": 0.06777165830135345,
+        "bc_loss": 0.0012152416165918112,
+        "ic_loss": 0.0037991402205079794
+      },
+      "coordinate_manifest": "coordinate_manifest.json"
+    }
+  ],
+  "paired_deltas": [
+    [
+      0.001845240592956543,
+      0.10111406445503235,
+      0.02045297622680664
+    ],
+    [
+      0.002018336206674576,
+      0.09997254610061646,
+      0.02024972438812256
+    ],
+    [
+      0.002096429467201233,
+      0.1015368103981018,
+      0.020915493369102478
+    ]
+  ]
+}

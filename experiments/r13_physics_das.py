@@ -166,7 +166,10 @@ def _train(model, pde, train, cfg, mode, source_path, scales: PhysicsScales,
     return aligner
 
 
-def _eval(model, pde, test, aligner, cfg, source_path):
+def _eval(model, pde, test, aligner, cfg, source_path, bc_ic_seed=None):
+    bc_gen = None
+    if bc_ic_seed is not None:
+        bc_gen = torch.Generator(device=test.param_src.device).manual_seed(bc_ic_seed)
     zb = test.z_base.detach().clone().requires_grad_(True)
     zs = pde.make_input(zb[:, :pde.coord_dim], test.param_src)
     preserve = source_path == "coupled"
@@ -190,17 +193,22 @@ def _eval(model, pde, test, aligner, cfg, source_path):
         for k in ("u", "u_x", "u_t", "u_xx") if k in dp and k in dd
     }
     # BC/IC diagnostics under the source parameter.
-    z_bc, y_bc = boundary_data(pde, test.param_src)
+    z_bc, y_bc = boundary_data(pde, test.param_src, generator=bc_gen)
     h_bc = _source_h(model, z_bc, cfg, preserve)
     hook_bc = DASIntervention(aligner, h_bc, hard=True, detach_source=not preserve)
     handle = model.acts[cfg.layer_index].register_forward_hook(hook_bc)
     try:
         with torch.no_grad():
-            bc = condition_loss(model(z_bc), y_bc)
+            pred_bc = model(z_bc)
+            bc = condition_loss(pred_bc, y_bc)
+            bc_max_abs = float((pred_bc - y_bc).abs().max())
+            bc_mean_abs = float((pred_bc - y_bc).abs().mean())
     finally:
         handle.remove()
-    ic = initial_data(pde, test.param_src)
+    ic = initial_data(pde, test.param_src, generator=bc_gen)
     ic_val = None
+    ic_max_abs = None
+    ic_mean_abs = None
     if ic is not None:
         z_ic, y_ic = ic
         h_ic = _source_h(model, z_ic, cfg, preserve)
@@ -208,7 +216,10 @@ def _eval(model, pde, test, aligner, cfg, source_path):
         handle = model.acts[cfg.layer_index].register_forward_hook(hook_ic)
         try:
             with torch.no_grad():
-                ic_val = condition_loss(model(z_ic), y_ic)
+                pred_ic = model(z_ic)
+                ic_val = condition_loss(pred_ic, y_ic)
+                ic_max_abs = float((pred_ic - y_ic).abs().max())
+                ic_mean_abs = float((pred_ic - y_ic).abs().mean())
         finally:
             handle.remove()
     return {
@@ -219,7 +230,11 @@ def _eval(model, pde, test, aligner, cfg, source_path):
         "pde_global_relative_l2": rstats["total"]["global_relative_l2"],
         "pde_raw_mean_sq": rstats["total"]["raw_mean_sq"],
         "bc_loss": float(bc),
+        "bc_max_abs": bc_max_abs,
+        "bc_mean_abs": bc_mean_abs,
         "ic_loss": None if ic_val is None else float(ic_val),
+        "ic_max_abs": ic_max_abs,
+        "ic_mean_abs": ic_mean_abs,
     }
 
 

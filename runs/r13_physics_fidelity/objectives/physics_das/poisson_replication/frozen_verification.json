@@ -1,0 +1,81 @@
+{
+  "family": "poisson",
+  "pinn_checkpoint": "runs/r11_causal_alignment/pinn/poisson_tanh_seed7/checkpoint.pt",
+  "pinn_checkpoint_sha256": "5a7f0ceb1873a0aced10bab57184c6c77eac1bb69f25c6c1326038878740c2a8",
+  "aligners": {
+    "pde_norm_init0.pt": {
+      "sha256": "f51f2a7587b432737bd4ef47a9de1801ec44db39ee2e3aff217e621eedd3cf8c",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init1.pt": {
+      "sha256": "4ca1009b61af77d8b404da18a1e3aee1856bfb1f4b8d9580d3b2bed666a85654",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_norm_init2.pt": {
+      "sha256": "77e058d4e6ff358ad6dc633867b14450695eb7912dbe365f6ef6cc06c71d802a",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init0.pt": {
+      "sha256": "3d7d12ebed07515fd303acca023220f9715d2143d8e55bae9b5e341ee42bdd1c",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init1.pt": {
+      "sha256": "f636defbf8dd917477f2b8a53c0731649a45bb2c102432ea1b98194af40c1398",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "pde_off_init2.pt": {
+      "sha256": "aee6bb220aca0a5d8e56e5fd029be9467cf8519f5f427d8dd009ace653781fa9",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init0.pt": {
+      "sha256": "a1066b1850e0257fe0478708b3d4848f91641e528da73d1701bc6c85862142ff",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init1.pt": {
+      "sha256": "ef53610367e3c4c3d8ebbb0fdea03172eafa2c0417419f8c37f719951ae3e45f",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    },
+    "standard_raw_init2.pt": {
+      "sha256": "4a70bad1522eb59a5649b8d6c1f1aef2a8909477672aaafb726335d821ac3516",
+      "keys": [
+        "mean",
+        "orth.raw"
+      ],
+      "aligner_only": true
+    }
+  },
+  "aligner_only_keys": true,
+  "pinn_hash_stable": true
+}

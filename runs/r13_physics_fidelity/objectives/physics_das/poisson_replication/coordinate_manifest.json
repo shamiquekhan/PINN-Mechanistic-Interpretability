@@ -1,0 +1,11 @@
+{
+  "train_hash": "2a40971a381e28aa6ce48b19aab563f1921944873083b2006918e0afbda99ba5",
+  "val_hash": "b190c2fc7eac2cbb2b3d5f199528321b63c055a4fd69e8fedd35d3ced112d67b",
+  "test_hash": "38cb3773392647526f5da4468bce938e137d52f38d7213b44946b07dc4613b3f",
+  "n_train": 2048,
+  "n_val": 512,
+  "n_test": 96,
+  "pde": "poisson",
+  "arch": "tanh",
+  "seed": 7
+}

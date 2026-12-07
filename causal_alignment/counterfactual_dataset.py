@@ -111,6 +111,7 @@ def sample_counterfactuals(
     seed: int = 0,
     same_coords: bool = True,
     source_params: Optional[torch.Tensor] = None,
+    coords: Optional[torch.Tensor] = None,
 ) -> CounterfactualSet:
     """Sample counterfactual pairs from a parameter split.
 
@@ -137,7 +138,10 @@ def sample_counterfactuals(
     # share them so the parameter is the only changed variable.  Repeating
     # one small coordinate draw across all pairs would let the alignment
     # memorise a handful of spatial locations.
-    coords = _sample_coords(pde, n_pairs * n_coords, device, dtype, seed + 991)
+    if coords is None:
+        coords = _sample_coords(pde, n_pairs * n_coords, device, dtype, seed + 991)
+    if coords.shape[0] != n_pairs * n_coords:
+        raise ValueError(f"coords must have {n_pairs * n_coords} rows, got {coords.shape[0]}")
 
     param_base = base.repeat_interleave(n_coords).reshape(-1, 1).to(device, dtype)
     param_src = src.repeat_interleave(n_coords).reshape(-1, 1).to(device, dtype)
@@ -159,6 +163,7 @@ def enumerate_counterfactuals(
     device: torch.device,
     dtype: torch.dtype,
     seed: int = 0,
+    coords: Optional[torch.Tensor] = None,
 ) -> CounterfactualSet:
     """All ordered parameter pairs, each with a fixed coordinate draw.
 
@@ -169,7 +174,12 @@ def enumerate_counterfactuals(
     params = torch.tensor(list(params), dtype=torch.float32)
     pairs = [(i, j) for i in range(len(params)) for j in range(len(params)) if i != j]
     gen = torch.Generator(device="cpu").manual_seed(seed)
-    coords_all = _sample_coords(pde, len(pairs) * n_coords_per_pair, device, dtype, seed + 17)
+    if coords is None:
+        coords_all = _sample_coords(pde, len(pairs) * n_coords_per_pair, device, dtype, seed + 17)
+    else:
+        coords_all = coords
+    if coords_all.shape[0] != len(pairs) * n_coords_per_pair:
+        raise ValueError(f"coords must have {len(pairs) * n_coords_per_pair} rows")
     base = torch.stack([params[i] for i, _ in pairs]).repeat_interleave(n_coords_per_pair)
     src = torch.stack([params[j] for _, j in pairs]).repeat_interleave(n_coords_per_pair)
     param_base = base.reshape(-1, 1).to(device, dtype)

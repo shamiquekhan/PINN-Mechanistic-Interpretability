@@ -178,6 +178,13 @@ residual 4.564 vs 0.042 direct; Burgers 0.736 vs 0.244; Allen-Cahn 0.054 vs
 0.045. Differential fidelity degrades with derivative order (u_xx 6-24%).
 See `docs/r13_results.md`.
 
+R13.5.3.2b/c matched replications complete: Burgers PDE reweighting
+(lambda_P=0.01) improves locked-test field, PDE residual and u_xx across all
+three alignment initializations; Allen-Cahn neutral; BC/IC gradients are
+~1e-6 of the field gradient and are omitted. See
+`docs/r13_burgers_replication.md`, `docs/r13_allen_cahn_replication.md` and
+`docs/r13_matched_comparison.md`.
+
 R13.5.3.2 physics-aware DAS pilot complete: Poisson PDE/field trade-off,
 Burgers promising at lambda_P=0.01 (single init), Allen-Cahn neutral,
 BC/IC inactive. See `docs/r13_physics_results.md`.

@@ -400,6 +400,13 @@ the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
 
+R13.5.3.2b/c matched replications: Burgers PDE reweighting (lambda_P=0.01)
+improves locked-test field, PDE residual and u_xx on all three alignment
+initializations; Allen-Cahn is neutral. BC/IC alignment gradients are ~6 orders
+of magnitude weaker than the field gradient, so those penalties are omitted.
+Poisson (pilot protocol) remains a PDE/field trade-off. The empirical effect is
+PDE reweighting, not a universal physics-aware win.
+
 R13.5.3.2 physics-aware DAS pilot: Poisson shows a PDE/field trade-off;
 Burgers is promising at lambda_P=0.01 but single-initialization; Allen-Cahn is
 neutral; BC/IC penalties are inactive at the tested scale.

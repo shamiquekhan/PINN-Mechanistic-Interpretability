@@ -1,0 +1,11 @@
+{
+  "train_hash": "33f6a053d471e67f5b6c26ae7893da05e47c39704c7b57b60e8ad7b6e84b4217",
+  "val_hash": "4def142deb550139f8dc7721a1ef93e1d6cea5b83d7592f50ba4849319f215b8",
+  "test_hash": "289ff92a99e8e88fb1eefcc8eab0e50c60ca5138b833582891b9d6a2cb03802a",
+  "n_train": 2048,
+  "n_val": 512,
+  "n_test": 96,
+  "pde": "burgers",
+  "arch": "fourier",
+  "seed": 7
+}

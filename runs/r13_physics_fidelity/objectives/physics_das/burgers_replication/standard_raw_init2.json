@@ -1,0 +1,44 @@
+{
+  "stage": "r13_burgers_replication",
+  "init": 2,
+  "init_seed": 209,
+  "mode": "standard_raw",
+  "lambda_pde": 0.0,
+  "source_path": "coupled",
+  "scales": {
+    "pde": 0.2716001272201538,
+    "bc": 0.2716001272201538,
+    "ic": 0.2716001272201538
+  },
+  "validation": {
+    "field_error_vs_reference": 0.05907364562153816,
+    "agreement_with_direct": 0.0461389496922493,
+    "derivative_relative_errors": {
+      "u": 0.052601296454668045,
+      "u_x": 0.10957878082990646,
+      "u_t": 0.1509702205657959,
+      "u_xx": 0.2719165086746216
+    },
+    "pde_per_example_relative_mean": 0.5039036273956299,
+    "pde_global_relative_l2": 0.5849964022636414,
+    "pde_raw_mean_sq": 0.097330242395401,
+    "bc_loss": 0.0011184606701135635,
+    "ic_loss": 0.003183303400874138
+  },
+  "test": {
+    "field_error_vs_reference": 0.06176038086414337,
+    "agreement_with_direct": 0.041374173015356064,
+    "derivative_relative_errors": {
+      "u": 0.047602854669094086,
+      "u_x": 0.11804049462080002,
+      "u_t": 0.15933117270469666,
+      "u_xx": 0.2504165768623352
+    },
+    "pde_per_example_relative_mean": 0.4435303211212158,
+    "pde_global_relative_l2": 0.4973165690898895,
+    "pde_raw_mean_sq": 0.06777165830135345,
+    "bc_loss": 0.0012152416165918112,
+    "ic_loss": 0.0037991402205079794
+  },
+  "coordinate_manifest": "coordinate_manifest.json"
+}

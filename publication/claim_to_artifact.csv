@@ -27,3 +27,7 @@ Method,Derivative-aware DAS pilot,runs/r13_physics_fidelity/objectives/derivativ
 Method,Distribution-aware DAS pilot,runs/r13_physics_fidelity/objectives/distribution_das/summary.json
 Method,Physics-aware DAS implementation and graph-preserving source path,docs/r13_physics_das.md
 Method,Physics-aware DAS pilot,runs/r13_physics_fidelity/objectives/physics_das/summary.json
+Method,Burgers physics-aware DAS replication,runs/r13_physics_fidelity/objectives/physics_das/burgers_replication/summary.json
+Method,Allen-Cahn physics-aware DAS replication,runs/r13_physics_fidelity/objectives/physics_das/allen_cahn_replication/summary.json
+Method,Poisson physics-aware DAS matched replication,runs/r13_physics_fidelity/objectives/physics_das/poisson_replication/summary.json
+Method,Consolidated matched comparison,runs/r13_physics_fidelity/objectives/physics_das/consolidated/consolidated.json
