@@ -20,6 +20,11 @@ mkdir -p "$LOG_DIR"
 
 run_cell () {
   local pde="$1" arch="$2" seed="$3" steps="$4"
+  local report="runs/r11_causal_alignment/pinn/${pde}_${arch}_seed${seed}/report.json"
+  if [ -f "$report" ]; then
+    echo "=== skip existing $report ===" | tee -a "$LOG_DIR/${pde}_${arch}_seed${seed}.log"
+    return 0
+  fi
   local log="$LOG_DIR/${pde}_${arch}_seed${seed}.log"
   echo "=== R11 ${pde} ${arch} seed=${seed} steps=${steps} $(date -Is) ===" | tee -a "$log"
   "$PY" -m experiments.r11_das_pinn \
