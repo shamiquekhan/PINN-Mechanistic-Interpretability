@@ -24,5 +24,6 @@
     "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda0.1.json",
     "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda1.0.json"
   ],
-  "n_files": 13
+  "n_files": 13,
+  "confirmatory_code_commit": "58946df"
 }
