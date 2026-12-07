@@ -17,13 +17,19 @@
     "runs/r13_physics_fidelity/distribution/allen_cahn_fourier_seed7.json",
     "runs/r13_physics_fidelity/distribution/burgers_fourier_seed7.json",
     "runs/r13_physics_fidelity/distribution/poisson_tanh_seed7.json",
+    "runs/r13_physics_fidelity/manifests/environment.json",
+    "runs/r13_physics_fidelity/manifests/manifest.schema.json",
     "runs/r13_physics_fidelity/manifests/r13_autograd_allen_cahn_fourier_seed7.json",
     "runs/r13_physics_fidelity/manifests/r13_autograd_burgers_fourier_seed7.json",
     "runs/r13_physics_fidelity/manifests/r13_autograd_poisson_tanh_seed7.json",
     "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda0.01.json",
     "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda0.1.json",
-    "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda1.0.json"
+    "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda1.0.json",
+    "runs/r13_physics_fidelity/reconciliation/comparison.csv",
+    "runs/r13_physics_fidelity/reconciliation/reconstruction.json"
   ],
-  "n_files": 13,
-  "confirmatory_code_commit": "58946df"
+  "n_files": 17,
+  "confirmatory_code_commit": "58946df",
+  "reconciliation": "PASS",
+  "environment": "runs/r13_physics_fidelity/manifests/environment.json"
 }

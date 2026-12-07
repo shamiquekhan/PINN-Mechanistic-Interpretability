@@ -43,6 +43,15 @@ def main():
                     "conditional_distance_to_target_mean"):
             if key not in d:
                 fail(f"{p}: missing {key}")
+    recon = RUNS / "reconciliation" / "reconstruction.json"
+    if not recon.exists():
+        fail("reconciliation artifact missing")
+    else:
+        r = json.loads(recon.read_text())
+        if not all(v.get("match") for v in r.get("historical_comparisons", {}).values()):
+            fail("reconciliation historical comparisons do not all match")
+    if not (RUNS / "manifests" / "environment.json").exists():
+        fail("environment capture missing")
     if not (RUNS / "RESULTS.md").exists():
         fail("RESULTS.md missing; run scripts/summarize_r13.py")
     if failures:

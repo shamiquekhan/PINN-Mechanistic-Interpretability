@@ -399,3 +399,9 @@ Burgers 0.736 vs 0.244, and Allen-Cahn 0.054 vs 0.045. Field agreement is
 the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
+
+R13.5.0 residual reconciliation: the three Poisson values (2.477, 3.864,
+4.564) are reproduced exactly under one canonical evaluator. The difference
+is aligner initialization (init 0 vs init 2) plus detached vs coupled source,
+not a metric error. Future comparisons use the median initialization and state
+the source path. See `docs/r13_residual_reconciliation.md`.

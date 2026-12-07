@@ -31,3 +31,4 @@ R13 autograd/derivative gate,R13.1,runs/r13_physics_fidelity/autograd/*.json,com
 R13 calibrated distribution,R13.2,runs/r13_physics_fidelity/distribution/*.json,complete; natural-natural baseline added
 R13 differential fidelity,R13.3,runs/r13_physics_fidelity/autograd/*.json,complete; field 1-7 percent, u_xx 6-24 percent
 R13 distribution-regularized DAS pilot,R13.4,runs/r13_physics_fidelity/objectives/cl_pilot/*.json,exploratory; trade-off not monotonic
+R13.5.0 Poisson residual reconciliation,R13.5.0,runs/r13_physics_fidelity/reconciliation/reconstruction.json,complete; 2.477 init0 detached, 3.864 init2 detached, 4.564 init2 coupled

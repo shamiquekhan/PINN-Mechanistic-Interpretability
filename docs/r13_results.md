@@ -35,6 +35,24 @@ source branch to the same differentiable coordinates changes the residual
 residual is a genuine property of the intervened field, not a derivative-
 graph implementation error.
 
+## 2a. R13.5.0 baseline reconciliation: PASS
+
+The three Poisson residual values were all reproduced exactly under one
+canonical evaluator:
+
+| Source | Value | Aligner | Source path | Reconstructed |
+| --- | --- | --- | --- | --- |
+| R12 headline | 3.864 | init 2 | detached | 3.864 |
+| R13.1 coupled | 4.564 | init 2 | coupled | 4.564 |
+| R13.4 standard | 2.477 | init 0 | detached | 2.477 |
+
+The apparent discrepancy is fully explained by aligner initialization (init 0
+vs init 2) and source-graph coupling (detached vs coupled), not by a metric or
+operator mismatch. Residual values are strongly initialization-dependent:
+init 0/1/2 detached residuals are 2.477 / 5.895 / 3.864. Future objective
+comparisons must report the median across initializations and state the source
+path. Details: `docs/r13_residual_reconciliation.md`.
+
 ## 3. R13.3 derivative-level fidelity
 
 Relative difference between the coupled DAS field and the direct input
@@ -92,7 +110,10 @@ and derivative tables are pilot-scale and descriptive.
 ## 7. R13.4 pilot — distribution-regularized DAS
 
 One exploratory sweep on Poisson tanh seed 7, one alignment initialization per
-lambda. `lambda_dist` multiplies a Mahalanobis penalty on the intervened
+lambda. The standard row uses **aligner init 0**, not the R12 headline init 2;
+the 2.477 vs 3.864 difference is reconciled in
+`docs/r13_residual_reconciliation.md` and is caused by initialization, not a
+metric change. `lambda_dist` multiplies a Mahalanobis penalty on the intervened
 activation, estimated from training activations.
 
 | lambda_dist | Field error | Agreement with direct | PDE residual | Mahalanobis | NN |

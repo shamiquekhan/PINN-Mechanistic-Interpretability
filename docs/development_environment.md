@@ -79,3 +79,26 @@ bash scripts/check_research_env.sh
 python scripts/check_r13_grounded.py
 python scripts/final_repo_audit.py
 ```
+
+## Captured scientific environment (2026-12-07)
+
+Machine-readable record:
+`runs/r13_physics_fidelity/manifests/environment.json`.
+
+| Item | Value |
+| --- | --- |
+| Python | 3.13.9 (Anaconda) |
+| PyTorch | 2.6.0+cu124 |
+| CUDA | 12.4 |
+| cuDNN | 90100 |
+| NumPy / SciPy / scikit-learn | 2.5.3 / 1.18.1 / 1.7.2 |
+| GPU | NVIDIA GeForce GTX 1650, 4 GB, driver 595.99.02 |
+| OpenCode | v2.4.5 |
+| Repowise | 0.63.0 |
+| uv / Bun | 0.13.13 / 1.4.5 |
+| gstack source | commit `197eb19` |
+| AAS source | commit `4f10067` (tag `v21.12.0`) |
+
+The scientific interpreter is `/home/shamique/anaconda3/bin/python`; the
+repository `.venv` does not contain PyTorch. The environment capture is
+regenerated with `python scripts/capture_environment.py`.

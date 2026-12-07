@@ -178,6 +178,11 @@ residual 4.564 vs 0.042 direct; Burgers 0.736 vs 0.244; Allen-Cahn 0.054 vs
 0.045. Differential fidelity degrades with derivative order (u_xx 6-24%).
 See `docs/r13_results.md`.
 
+R13.5.0 residual reconciliation PASS: 2.477 (init 0 detached), 3.864 (init 2
+detached) and 4.564 (init 2 coupled) reconstruct exactly. The discrepancy is
+initialization plus source-path provenance, not a metric error. See
+`docs/r13_residual_reconciliation.md`.
+
 ## R12 fidelity extension (2026-12-07)
 
 R11 is frozen at `fe0ce84` (tag `r11-completed-fe0ce84`). R12 tests whether

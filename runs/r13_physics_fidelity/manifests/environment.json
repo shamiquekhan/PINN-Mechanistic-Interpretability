@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-07T18:57:41.567413+00:00",
+  "git_commit": "97bd4055a14490c18bcbf4dbe5fb6cac4e8f6289",
+  "git_status": "M docs/r13_results.md",
+  "python": "3.13.9",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "torch": "2.6.0+cu124",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "cudnn_version": 90100,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.7.2",
+  "gpu": "NVIDIA GeForce GTX 1650, 595.99.02, 4096 MiB",
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "bun": "1.4.5",
+  "repowise": "repowise, version 0.63.0",
+  "opencode": "opencode v2.4.5",
+  "gstack_git": "197eb19851a7ecd5a0b52e323210c2f8920214b5",
+  "aas_git": "4f100670bac7eaaa43d11912a860df53db0e66a4"
+}
