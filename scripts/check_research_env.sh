@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Non-destructive research-environment check.
+# Reports what is installed and what the optional setup guide still needs.
+set -u
+echo "== core =="
+for cmd in git python3 gh node npm uv bun repowise; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    printf "%-12s %s\n" "$cmd" "$("$cmd" --version 2>&1 | head -1)"
+  else
+    printf "%-12s MISSING\n" "$cmd"
+  fi
+done
+echo
+echo "== agent integration =="
+if command -v repowise >/dev/null 2>&1; then
+  repowise agents 2>/dev/null || true
+else
+  echo "repowise not installed; see docs/development_environment.md"
+fi
+echo
+echo "== project skills =="
+if [ -d .agents/skills ]; then
+  find .agents/skills -maxdepth 2 -name SKILL.md -print
+else
+  echo "no .agents/skills directory"
+fi
+echo
+echo "This script does not install or modify anything."

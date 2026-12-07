@@ -27,3 +27,7 @@ R12 activation-distribution audit,R12.2,runs/r12_fidelity/metrics/distribution_*
 R12 intervention-strength path,R12.3,runs/r12_fidelity/metrics/path_*.json,complete; smooth activation path, rising residual
 R12 solver convergence,R12.4,runs/r12_fidelity/metrics/solver_validation.json,complete; medium-vs-fine 0.2% Burgers and 0.07% Allen-Cahn
 R12 parameter sensitivity,R12.6,runs/r12_fidelity/metrics/parameter_sensitivity.json,complete; descriptive
+R13 autograd/derivative gate,R13.1,runs/r13_physics_fidelity/autograd/*.json,complete; PASS for 3 families
+R13 calibrated distribution,R13.2,runs/r13_physics_fidelity/distribution/*.json,complete; natural-natural baseline added
+R13 differential fidelity,R13.3,runs/r13_physics_fidelity/autograd/*.json,complete; field 1-7 percent, u_xx 6-24 percent
+R13 distribution-regularized DAS pilot,R13.4,runs/r13_physics_fidelity/objectives/cl_pilot/*.json,exploratory; trade-off not monotonic

@@ -1,0 +1,21 @@
+{
+  "stage": "r12_dist_regularized",
+  "pde": "parametric_poisson_1d",
+  "arch": "tanh",
+  "seed": 7,
+  "lambda_dist": 0.01,
+  "standard": {
+    "field_error": 0.056377824395895004,
+    "agreement_with_direct": 0.05094461888074875,
+    "residual_mean": 2.4772791862487793,
+    "mahalanobis": 6.555915355682373,
+    "nearest_neighbour": 2.9128963947296143
+  },
+  "dist_regularized": {
+    "field_error": 0.059324961155653,
+    "agreement_with_direct": 0.05320032685995102,
+    "residual_mean": 7.317072868347168,
+    "mahalanobis": 5.951008319854736,
+    "nearest_neighbour": 2.8100852966308594
+  }
+}

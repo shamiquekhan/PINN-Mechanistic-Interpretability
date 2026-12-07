@@ -389,3 +389,13 @@ is 3.864 vs 0.042 for the direct swap in Poisson and 0.889 vs 0.244 in
 Burgers, and the intervention moves off the natural activation manifold. The
 defensible claim is a field-level parameter counterfactual, not a fully
 faithful physical mechanism. See `docs/r12_results.md`.
+
+R13 autograd/fidelity audit: the derivative path passes full-donor, no-swap,
+synthetic-analytic and finite-difference checks in all three families. The
+R12 PDE-residual gap is therefore genuine, not an autograd artifact: with a
+coupled source branch the Poisson residual is 4.564 vs 0.042 direct,
+Burgers 0.736 vs 0.244, and Allen-Cahn 0.054 vs 0.045. Field agreement is
+1-7%, but derivative agreement degrades with order (u_xx 6-24%); Burgers is
+the worst. Calibrated distribution excess is largest in Poisson. A
+distribution-regularized DAS pilot shows a field/residual/distribution
+trade-off but is not yet a selected method. See `docs/r13_results.md`.

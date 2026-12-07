@@ -18,3 +18,7 @@ Fidelity,Activation distribution shift,runs/r12_fidelity/metrics/distribution_*.
 Fidelity,Intervention-strength path,runs/r12_fidelity/metrics/path_*.json
 Fidelity,Reference-solver convergence,runs/r12_fidelity/metrics/solver_validation.json
 Fidelity,Parameter sensitivity and curvature,runs/r12_fidelity/metrics/parameter_sensitivity.json
+Fidelity,Autograd and derivative gate,runs/r13_physics_fidelity/autograd/*.json
+Fidelity,Calibrated distribution shift,runs/r13_physics_fidelity/distribution/*.json
+Fidelity,Differential fidelity by derivative order,runs/r13_physics_fidelity/autograd/*.json
+Method,Distribution-regularized DAS pilot,runs/r13_physics_fidelity/objectives/cl_pilot/*.json

@@ -1,0 +1,28 @@
+{
+  "campaign": "r13_physics_fidelity",
+  "date": "2026-12-07",
+  "r12_frozen_commit": "83e54e5",
+  "families": [
+    "poisson",
+    "burgers",
+    "allen_cahn"
+  ],
+  "seed": 7,
+  "gate": "PASS",
+  "files": [
+    "runs/r13_physics_fidelity/RESULTS.md",
+    "runs/r13_physics_fidelity/autograd/allen_cahn_fourier_seed7.json",
+    "runs/r13_physics_fidelity/autograd/burgers_fourier_seed7.json",
+    "runs/r13_physics_fidelity/autograd/poisson_tanh_seed7.json",
+    "runs/r13_physics_fidelity/distribution/allen_cahn_fourier_seed7.json",
+    "runs/r13_physics_fidelity/distribution/burgers_fourier_seed7.json",
+    "runs/r13_physics_fidelity/distribution/poisson_tanh_seed7.json",
+    "runs/r13_physics_fidelity/manifests/r13_autograd_allen_cahn_fourier_seed7.json",
+    "runs/r13_physics_fidelity/manifests/r13_autograd_burgers_fourier_seed7.json",
+    "runs/r13_physics_fidelity/manifests/r13_autograd_poisson_tanh_seed7.json",
+    "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda0.01.json",
+    "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda0.1.json",
+    "runs/r13_physics_fidelity/objectives/cl_pilot/poisson_tanh_seed7_lambda1.0.json"
+  ],
+  "n_files": 13
+}

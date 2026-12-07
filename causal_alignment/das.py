@@ -116,6 +116,7 @@ class DASAligner(nn.Module):
         temperature: float = 1.0,
         hard: bool = False,
         strength: float = 1.0,
+        detach_source: bool = True,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Interchange aligned coordinates from ``h_src`` into ``h_base``.
 
@@ -124,7 +125,9 @@ class DASAligner(nn.Module):
         """
         q = self.orth.matrix()
         z_base = (h_base - self.mean) @ q
-        z_src = (h_src - self.mean).detach() @ q
+        z_src = (h_src - self.mean) @ q
+        if detach_source:
+            z_src = z_src.detach()
         m = self.hard_mask() if hard else self.soft_mask(temperature)
         m = m * float(strength)
         z = (1.0 - m) * z_base + m * z_src
@@ -138,8 +141,9 @@ class DASAligner(nn.Module):
         temperature: float = 1.0,
         hard: bool = False,
         strength: float = 1.0,
+        detach_source: bool = True,
     ) -> torch.Tensor:
-        return self.mix(h_base, h_src, temperature=temperature, hard=hard, strength=strength)[0]
+        return self.mix(h_base, h_src, temperature=temperature, hard=hard, strength=strength, detach_source=detach_source)[0]
 
     def orthogonality_error(self) -> float:
         return float(self.orth.orthogonality_error())
@@ -160,19 +164,21 @@ class DASIntervention:
         temperature: float = 1.0,
         hard: bool = False,
         strength: float = 1.0,
+        detach_source: bool = True,
     ):
         self.aligner = aligner
         self.source_activation = source_activation
         self.temperature = temperature
         self.hard = hard
         self.strength = strength
+        self.detach_source = detach_source
         self.last_hidden: Optional[torch.Tensor] = None
 
     def __call__(self, _module, _inputs, output: torch.Tensor) -> torch.Tensor:
         h, _z, _m = self.aligner.mix(
             output, self.source_activation,
             temperature=self.temperature, hard=self.hard,
-            strength=self.strength,
+            strength=self.strength, detach_source=self.detach_source,
         )
         self.last_hidden = h
         return h

@@ -233,3 +233,15 @@ def test_intervention_strength_endpoints():
     z1 = out1 @ q
     zs = hs @ q
     assert torch.allclose(z1[:, :3], zs[:, :3], atol=1e-5)
+
+
+def test_detach_source_changes_gradient_but_not_values():
+    aligner = DASAligner(width=8, k=2, init_seed=5)
+    hb = torch.randn(4, 8, requires_grad=True)
+    hs = hb * 0.5
+    out_det, _, _ = aligner.mix(hb, hs, hard=True, detach_source=True)
+    out_coup, _, _ = aligner.mix(hb, hs, hard=True, detach_source=False)
+    assert torch.allclose(out_det, out_coup, atol=1e-6)
+    g_det = torch.autograd.grad(out_det.sum(), hb, retain_graph=True)[0]
+    g_coup = torch.autograd.grad(out_coup.sum(), hb)[0]
+    assert not torch.allclose(g_det, g_coup, atol=1e-7)

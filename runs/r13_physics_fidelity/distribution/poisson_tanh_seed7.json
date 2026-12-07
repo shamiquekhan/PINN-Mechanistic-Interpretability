@@ -1,0 +1,19 @@
+{
+  "stage": "r13_distribution_calibration",
+  "pde": "parametric_poisson_1d",
+  "arch": "tanh",
+  "seed": 7,
+  "natural_natural": {
+    "mahalanobis_mean": 2.1221862297221934,
+    "nearest_neighbour_mean": 0.10792417824268341
+  },
+  "das_natural": {
+    "mahalanobis_mean": 6.513008892113348,
+    "nearest_neighbour_mean": 2.8890883922576904
+  },
+  "excess_mahalanobis": 4.390822662391154,
+  "excess_nearest_neighbour": 2.781164214015007,
+  "conditional_distance_to_source_mean": 0.2155042141675949,
+  "conditional_distance_to_target_mean": 0.2609632909297943,
+  "relative_norm_change_mean": 1.004310131072998
+}

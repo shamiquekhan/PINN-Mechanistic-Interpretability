@@ -171,6 +171,13 @@ vs 0.042; Burgers 0.889 vs 0.244) and the activation moves off the natural
 manifold. The claim is narrowed to a field-level parameter counterfactual.
 See `docs/r12_results.md`.
 
+**R13 autograd/fidelity audit:** gate PASS in all three families (full-donor
+and no-swap values/derivatives, synthetic analytic derivatives, finite
+differences). The R12 residual gap is genuine: coupled-source Poisson
+residual 4.564 vs 0.042 direct; Burgers 0.736 vs 0.244; Allen-Cahn 0.054 vs
+0.045. Differential fidelity degrades with derivative order (u_xx 6-24%).
+See `docs/r13_results.md`.
+
 ## R12 fidelity extension (2026-12-07)
 
 R11 is frozen at `fe0ce84` (tag `r11-completed-fe0ce84`). R12 tests whether

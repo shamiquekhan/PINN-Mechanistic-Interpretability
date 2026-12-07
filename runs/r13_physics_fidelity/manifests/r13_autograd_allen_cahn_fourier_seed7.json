@@ -1,0 +1,13 @@
+{
+  "experiment_id": "r13_autograd_allen_cahn_fourier_seed7",
+  "protocol": "r13",
+  "status": "pilot",
+  "git_commit": "83e54e517d7f1c8e3ca1b4b93e9602c1a37feb7c",
+  "timestamp_utc": "2026-12-07T18:14:34.688840+00:00",
+  "command": "python -m experiments.r13_autograd_audit --pde allen_cahn --arch fourier --seed 7",
+  "artifacts": [],
+  "checkpoint": {
+    "path": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed7/checkpoint.pt",
+    "sha256": "0638b40f5ff1cf6bd8c52051ffb4c8b2f197d2b305d5b21e203db452d5b4c5d6"
+  }
+}

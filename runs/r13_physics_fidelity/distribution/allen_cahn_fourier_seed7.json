@@ -1,0 +1,19 @@
+{
+  "stage": "r13_distribution_calibration",
+  "pde": "parametric_allen_cahn_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "natural_natural": {
+    "mahalanobis_mean": 3.3891185945383526,
+    "nearest_neighbour_mean": 0.7496981620788574
+  },
+  "das_natural": {
+    "mahalanobis_mean": 3.9271035808719597,
+    "nearest_neighbour_mean": 1.2380428314208984
+  },
+  "excess_mahalanobis": 0.537984986333607,
+  "excess_nearest_neighbour": 0.488344669342041,
+  "conditional_distance_to_source_mean": 0.0976041778922081,
+  "conditional_distance_to_target_mean": 0.0883152112364769,
+  "relative_norm_change_mean": 0.9987815022468567
+}

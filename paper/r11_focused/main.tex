@@ -318,6 +318,35 @@ The correct conclusion is therefore narrower than the field result alone
 suggests: DAS recovers a field-level parameter counterfactual, not a fully
 faithful physical mechanism.
 
+\subsection{Autograd and derivative audit}
+The R12 residual gap is only interpretable if the intervention's derivative
+path is correct. We audited full-donor replacement, no-swap, a synthetic
+analytic function, and finite differences. Full-donor and no-swap reproduce
+the direct/target fields and their first/second derivatives exactly; the
+synthetic derivatives and finite-difference checks pass. The residual gap is
+therefore genuine, not an autograd artifact.
+
+Coupling the source branch to the same differentiable coordinates changes
+the residual but does not remove it: Poisson 4.564 versus 0.042 for the direct
+input, Burgers 0.736 versus 0.244, Allen-Cahn 0.054 versus 0.045. The
+detached-source evaluation reproduces the R12 numbers exactly, confirming
+that R12 measured the intervention rather than a graph error.
+
+\begin{table}[t]
+\centering
+\caption{Coupled-source DAS versus direct-input counterfactual: relative
+errors by derivative order, and the per-example normalized PDE residual.
+Field agreement is 1--7\%, but derivative agreement degrades with order.}
+\label{tab:derivative}
+\resizebox{\columnwidth}{!}{\input{../tables/r13_derivative.tex}}
+\end{table}
+
+Differential fidelity is therefore a separate axis from field agreement.
+Burgers is the worst case ($u_{xx}$ 24\%); Allen-Cahn is the best
+($u_{xx}$ 6\%) but has no causal specificity advantage. A calibrated
+distribution audit against a natural-to-natural baseline shows the largest
+excess shift in Poisson, with smaller shifts in Burgers and Allen-Cahn.
+
 \section{Discussion}
 The pattern is cell-dependent, and that is the scientific result. A clean,
 nearly linear physical parameter is recoverable by an intervention-trained

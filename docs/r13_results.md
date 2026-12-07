@@ -1,0 +1,115 @@
+# R13 results — autograd integrity and calibrated fidelity
+
+**Status:** R13.0/R13.1 complete; R13.2/R13.3 first block complete.
+**R12 frozen at:** `83e54e5` (tag `r12-fidelity-completed-83e54e5`).
+**Artifacts:** `runs/r13_physics_fidelity/`; machine summary
+`runs/r13_physics_fidelity/RESULTS.md`.
+**Grounding:** `python scripts/check_r13_grounded.py` (PASS).
+
+## 1. R13.1 autograd gate: PASS
+
+| Run | Full-donor derivative max | No-swap derivative max | Synthetic max | FD | Gate |
+| --- | --- | --- | --- | --- | --- |
+| Poisson tanh | 0.000 | 0.000 | 0.000 | pass | PASS |
+| Burgers Fourier | 0.000 | 0.000 | 0.000 | pass | PASS |
+| Allen-Cahn Fourier | 0.000 | 0.000 | 0.000 | pass | PASS |
+
+Full-donor replacement reproduces the direct source-parameter field and its
+first/second derivatives exactly; no-swap reproduces the target exactly;
+synthetic analytic derivatives match; finite differences agree with autograd
+at the well-conditioned step. The derivative path is therefore trustworthy.
+
+## 2. The R12 residual gap is not an autograd artifact
+
+Per-example normalized PDE residual (mean):
+
+| Run | Direct | DAS coupled source | DAS detached source | R12 reported |
+| --- | --- | --- | --- | --- |
+| Poisson tanh | 0.042 | 4.564 | 3.864 | 3.864 |
+| Burgers Fourier | 0.244 | 0.736 | 0.889 | 0.889 |
+| Allen-Cahn Fourier | 0.045 | 0.054 | 0.052 | 0.052 |
+
+The detached-source column reproduces the R12 numbers exactly. Coupling the
+source branch to the same differentiable coordinates changes the residual
+(Poisson worse, Burgers better) but does **not** remove the gap. The large
+residual is a genuine property of the intervened field, not a derivative-
+graph implementation error.
+
+## 3. R13.3 derivative-level fidelity
+
+Relative difference between the coupled DAS field and the direct input
+counterfactual:
+
+| Run | Field | u_x | u_t | u_xx |
+| --- | --- | --- | --- | --- |
+| Poisson tanh | 0.070 | 0.092 | -- | 0.122 |
+| Burgers Fourier | 0.073 | 0.166 | 0.220 | 0.241 |
+| Allen-Cahn Fourier | 0.013 | 0.033 | 0.127 | 0.060 |
+
+Field agreement is 1–7%, but derivative agreement degrades with order. Burgers
+is the worst (u_xx 24%); Allen-Cahn is the best (u_xx 6%) but is a causal
+null. This is the differential-fidelity gap: a field-level match does not
+imply a derivative-level match.
+
+## 4. R13.2 calibrated distribution
+
+| Run | Natural-natural Mahalanobis | DAS Mahalanobis | Excess | Natural-natural NN | DAS NN | Cond. source | Cond. target |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Poisson tanh | 2.12 | 6.51 | 4.39 | 0.108 | 2.889 | 0.216 | 0.261 |
+| Burgers Fourier | 3.41 | 4.21 | 0.80 | 0.778 | 1.452 | 0.156 | 0.113 |
+| Allen-Cahn Fourier | 3.39 | 3.93 | 0.54 | 0.750 | 1.238 | 0.098 | 0.088 |
+
+The natural-to-natural baseline is essential: the raw Mahalanobis numbers
+were not interpretable without it. Poisson shows a large excess shift; Burgers
+and Allen-Cahn show moderate shifts. Conditional distances reveal a further
+issue: Poisson DAS is closer to the natural source state (0.216 vs 0.261),
+but Burgers and Allen-Cahn DAS remain closer to the target state
+(0.113 vs 0.156; 0.088 vs 0.098). The intervention does not fully move the
+activation toward the source representation in those families.
+
+## 5. Decision
+
+**R13.1 gate PASS.** The R12 residual gap is genuine; it is not explained by
+detaching the source branch or by an autograd error. R12's conclusion stands
+and is now stronger:
+
+- DAS is field-level close to the direct parameter counterfactual.
+- It is not derivative-level or distributionally faithful in Poisson and
+  Burgers.
+- Allen-Cahn is closer on derivatives and distribution but has no causal
+  specificity advantage.
+
+No new alignment objective is justified as a fix for a measurement artifact;
+a new objective would be a genuine method change. R13.4/R13.5 should therefore
+be evaluated as a method contribution, not as a correction of a bug.
+
+## 6. Scope
+
+One seed per family; Poisson tanh, Burgers Fourier, Allen-Cahn Fourier. The
+gate is deterministic and does not depend on seed averaging. The distribution
+and derivative tables are pilot-scale and descriptive.
+
+## 7. R13.4 pilot — distribution-regularized DAS
+
+One exploratory sweep on Poisson tanh seed 7, one alignment initialization per
+lambda. `lambda_dist` multiplies a Mahalanobis penalty on the intervened
+activation, estimated from training activations.
+
+| lambda_dist | Field error | Agreement with direct | PDE residual | Mahalanobis | NN |
+| --- | --- | --- | --- | --- | --- |
+| 0 (standard, R11 audit init) | 0.056 | 0.051 | 2.477 | 6.556 | 2.913 |
+| 0.01 | 0.059 | 0.053 | 7.317 | 5.951 | 2.810 |
+| 0.1 | 0.079 | 0.064 | 1.728 | 3.555 | 2.210 |
+| 1.0 | 0.123 | 0.114 | 3.554 | 3.026 | 1.852 |
+
+The sweep is not monotonic. Lambda 0.1 reduces distribution distance and the
+PDE residual at a field-accuracy cost; lambda 0.01 worsens the residual in
+this single run, and lambda 1.0 over-regularizes. This is a pilot, not a
+selected method. A proper comparison needs multiple alignments, seeds and a
+preregistered selection rule. Artifact:
+`runs/r13_physics_fidelity/objectives/cl_pilot/`.
+
+The qualitative trade-off is the useful result: distribution regularization
+can move the activation back toward the natural manifold, but it does not
+automatically improve differential/physical fidelity, and it can degrade the
+field counterfactual.
