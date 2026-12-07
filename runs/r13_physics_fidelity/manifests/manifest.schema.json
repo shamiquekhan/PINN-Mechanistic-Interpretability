@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/pinn/r13-experiment-manifest.schema.json",
+  "title": "R13 experiment manifest",
+  "type": "object",
+  "required": ["experiment_id", "protocol", "status", "git_commit", "timestamp_utc", "command"],
+  "properties": {
+    "experiment_id": {"type": "string"},
+    "protocol": {"type": "string"},
+    "status": {"enum": ["pilot", "exploratory", "confirmatory"]},
+    "git_commit": {"type": "string"},
+    "timestamp_utc": {"type": "string"},
+    "command": {"type": "string"},
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": ["string", "null"]}
+      }
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": ["string", "null"]}
+      }
+    },
+    "artifacts": {"type": "array"}
+  }
+}

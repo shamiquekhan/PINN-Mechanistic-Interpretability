@@ -4,7 +4,7 @@ This document records the optional Repowise + gstack + Agentic Awesome Skills
 (AAS) setup for this repository. It does not replace `AGENTS.md`; the research
 protocol remains authoritative.
 
-## Current status (2026-12-07)
+## Current status (2026-12-08)
 
 | Component | Status |
 | --- | --- |
@@ -12,10 +12,14 @@ protocol remains authoritative.
 | python3 | installed (3.14.4); research interpreter is `/home/shamique/anaconda3/bin/python` |
 | gh | installed (2.46.0); this version has no `gh skill` command |
 | node | installed (v24.16.0) |
-| uv | not installed |
-| bun | not installed |
-| repowise | not installed |
-| `.agents/skills` | not yet populated |
+| uv | installed (0.13.13) |
+| bun | installed (1.4.5) |
+| repowise | installed (0.63.0) |
+| gstack | installed for OpenCode (1.109.0.0, experimental tier) |
+| AAS | 7 curated skills copied from `v21.12.0` |
+| Repowise index | 735 files, 1,404 symbols, 166 code-generated pages |
+| `.agents/skills` | populated; see `ATTRIBUTION.md` |
+| OpenCode skill links | `~/.config/opencode/skills/aas-*` symlink the seven AAS skills |
 
 `scripts/check_research_env.sh` reports the same information without changing
 anything.
@@ -43,16 +47,20 @@ cd ~/src/gstack && ./setup --host codex
 ./setup --host codex --add-include build-check
 ```
 
-AAS installation on this machine requires either a newer `gh` with
-`gh skill`, or a manual clone of
-`sickn33/agentic-awesome-skills` at a pinned release. The recommended
-project-scope skills are listed in `.agents/skills/README.md`.
+AAS was installed by cloning `sickn33/agentic-awesome-skills` at tag
+`v21.12.0` and copying the seven reviewed skill folders into `.agents/skills/`.
+The installed `gh` 2.46.0 does not provide `gh skill`. Attribution and licenses
+are in `.agents/skills/ATTRIBUTION.md`, `LICENSE` and `LICENSE-CONTENT`.
 
 ## MCP / agent note
 
-Repowise's documented integrations target Codex and Claude Code. This session
-is not one of those hosts. Use Repowise through its CLI (`repowise overview`,
-`repowise context`, etc.) unless a compatible MCP transport is configured.
+Repowise is wired for OpenCode through `opencode.jsonc` (standard MCP
+profile, 10 tools). The config uses `repowise mcp` in the workspace root,
+so it is portable; if the host starts MCP outside the repo root, replace
+with the absolute repo path. The MCP server was started before the index was
+built, so the current host session reports no index; restart the host or
+reconnect the MCP server to pick it up. The CLI already works:
+`repowise ask`, `repowise context`, `repowise doctor`.
 
 ## Worktrees
 

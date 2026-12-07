@@ -46,3 +46,6 @@ ENV/
 
 # Generated figure output (regenerate with scripts/generate_figures.sh)
 figures/generated/
+
+# Repowise local index
+.repowise/
