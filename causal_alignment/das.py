@@ -199,8 +199,15 @@ def capture_activation(
     x: torch.Tensor,
     layer_index: int,
     detach: bool = True,
+    preserve_graph: Optional[bool] = None,
 ) -> torch.Tensor:
-    """Capture the post-activation hidden state at ``layer_index``."""
+    """Capture the post-activation hidden state at ``layer_index``.
+
+    ``preserve_graph=True`` is an explicit opt-in for derivative/PDE work;
+    the default remains detached so frozen experiments are unchanged.
+    """
+    if preserve_graph is not None:
+        detach = not preserve_graph
     captured: Dict[str, torch.Tensor] = {}
 
     def _hook(_module, _inputs, output):

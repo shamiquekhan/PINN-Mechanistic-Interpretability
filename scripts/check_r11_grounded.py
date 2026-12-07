@@ -38,6 +38,12 @@ def fail(msg: str) -> None:
 failures = 0
 
 
+def _rel(path) -> str:
+    text = str(path).replace("\\", "/")
+    idx = text.find("runs/")
+    return text[idx:] if idx >= 0 else text
+
+
 def main() -> int:
     reports = confirmatory_reports(RUNS)
     if not reports:
@@ -84,8 +90,9 @@ def main() -> int:
         agg = json.loads(agg_path.read_text())
         if agg.get("n_reports") != len(reports):
             fail(f"aggregate n_reports={agg.get('n_reports')} but {len(reports)} reports")
+        listed = {_rel(x) for x in agg.get("reports", [])}
         for path in reports:
-            if str(path.resolve()) not in agg.get("reports", []):
+            if _rel(path) not in listed:
                 fail(f"aggregate does not list {path}")
         for method in PRIMARY:
             if method not in agg.get("methods", {}):
