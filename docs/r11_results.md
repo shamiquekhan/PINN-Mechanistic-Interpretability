@@ -112,6 +112,23 @@ and 0.332. This dissociation is the paper's central empirical point:
 high reconstruction quality and high linear decodability are not causal
 evidence.
 
+## 4b. Exploratory ablations (Poisson tanh seed 7)
+
+These are exploratory, one-seed sweeps, not confirmatory.
+
+| Setting | DAS field error | Random | Verdict | Stability |
+| --- | --- | --- | --- | --- |
+| k=1 (confirmatory) | 0.065 | 0.333 | R11a | 0.01 to 0.06 |
+| k=2 | 0.047 | 0.312 | R11a | 0.139 |
+| k=4 | 0.047 | 0.312 | R11b | 0.380 |
+| k=8 | 0.048 | 0.299 | R11b | 0.282 |
+| layer 0 | 0.047 | 0.324 | R11a | stable |
+| layer 2 | 0.044 | 0.321 | R11a | stable |
+
+The causal signal is not tied to a single layer, but larger subspaces are
+less identifiable across initialisations. `k=1` and `k=2` remain stable;
+`k=4` and `k=8` fail the preregistered stability bar.
+
 ## 5. Overall verdict
 
 The preregistered strict conjunction (DAS-vs-random survives Holm, subspace
