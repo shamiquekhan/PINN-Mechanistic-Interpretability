@@ -1,0 +1,263 @@
+{
+  "parametric_allen_cahn_1d_fourier_lambda1.0": {
+    "n_inits": 3,
+    "standard": {
+      "field_error_vs_reference": 0.03174104169011116,
+      "agreement_with_direct": 0.009784696623682976,
+      "derivative_relative_errors": {
+        "u": 0.010655047371983528,
+        "u_x": 0.024906298145651817,
+        "u_t": 0.11070625483989716,
+        "u_xx": 0.046496935188770294
+      },
+      "pde_residual_per_example_mean": 0.05404786020517349,
+      "pde_residual_global_l2": 0.048681799322366714
+    },
+    "derivative_median": {
+      "field_error_vs_reference": 0.032092563807964325,
+      "agreement_with_direct": 0.007023856043815613,
+      "pde_residual_per_example_mean": 0.1361018717288971,
+      "derivative_relative_errors": {
+        "u": 0.007648630067706108,
+        "u_x": 0.018260903656482697,
+        "u_t": 0.0502183698117733,
+        "u_xx": 0.0385921411216259
+      }
+    },
+    "derivative_all": [
+      {
+        "field_error_vs_reference": 0.032092563807964325,
+        "agreement_with_direct": 0.007023856043815613,
+        "derivative_relative_errors": {
+          "u": 0.007648630067706108,
+          "u_x": 0.018260903656482697,
+          "u_t": 0.0502183698117733,
+          "u_xx": 0.03853066265583038
+        },
+        "pde_residual_per_example_mean": 0.1361018717288971,
+        "pde_residual_global_l2": 0.035675276070833206
+      },
+      {
+        "field_error_vs_reference": 0.032159559428691864,
+        "agreement_with_direct": 0.0072075314819812775,
+        "derivative_relative_errors": {
+          "u": 0.007848643697798252,
+          "u_x": 0.018316391855478287,
+          "u_t": 0.05086095631122589,
+          "u_xx": 0.038723837584257126
+        },
+        "pde_residual_per_example_mean": 0.1262042373418808,
+        "pde_residual_global_l2": 0.035959504544734955
+      },
+      {
+        "field_error_vs_reference": 0.0319790244102478,
+        "agreement_with_direct": 0.006715886294841766,
+        "derivative_relative_errors": {
+          "u": 0.00731326499953866,
+          "u_x": 0.01817971281707287,
+          "u_t": 0.04999884217977524,
+          "u_xx": 0.0385921411216259
+        },
+        "pde_residual_per_example_mean": 0.19431951642036438,
+        "pde_residual_global_l2": 0.0354108028113842
+      }
+    ]
+  },
+  "parametric_burgers_1d_fourier_lambda1.0": {
+    "n_inits": 3,
+    "standard": {
+      "field_error_vs_reference": 0.04806496948003769,
+      "agreement_with_direct": 0.04679008573293686,
+      "derivative_relative_errors": {
+        "u": 0.05441343039274216,
+        "u_x": 0.10821636766195297,
+        "u_t": 0.1537005454301834,
+        "u_xx": 0.19525521993637085
+      },
+      "pde_residual_per_example_mean": 0.7364121675491333,
+      "pde_residual_global_l2": 0.2845935821533203
+    },
+    "derivative_median": {
+      "field_error_vs_reference": 0.059386443346738815,
+      "agreement_with_direct": 0.029416551813483238,
+      "pde_residual_per_example_mean": 1.1570584774017334,
+      "derivative_relative_errors": {
+        "u": 0.03420928865671158,
+        "u_x": 0.07516014575958252,
+        "u_t": 0.08032052218914032,
+        "u_xx": 0.1419028788805008
+      }
+    },
+    "derivative_all": [
+      {
+        "field_error_vs_reference": 0.059505924582481384,
+        "agreement_with_direct": 0.029416551813483238,
+        "derivative_relative_errors": {
+          "u": 0.03420928865671158,
+          "u_x": 0.07516014575958252,
+          "u_t": 0.08051545172929764,
+          "u_xx": 0.1419028788805008
+        },
+        "pde_residual_per_example_mean": 1.1259231567382812,
+        "pde_residual_global_l2": 0.20086094737052917
+      },
+      {
+        "field_error_vs_reference": 0.059386443346738815,
+        "agreement_with_direct": 0.02933957241475582,
+        "derivative_relative_errors": {
+          "u": 0.03411976248025894,
+          "u_x": 0.07506214082241058,
+          "u_t": 0.08032052218914032,
+          "u_xx": 0.14319613575935364
+        },
+        "pde_residual_per_example_mean": 1.160959005355835,
+        "pde_residual_global_l2": 0.20102109014987946
+      },
+      {
+        "field_error_vs_reference": 0.05920484662055969,
+        "agreement_with_direct": 0.029417594894766808,
+        "derivative_relative_errors": {
+          "u": 0.03421050310134888,
+          "u_x": 0.07525297999382019,
+          "u_t": 0.0800657644867897,
+          "u_xx": 0.14055316150188446
+        },
+        "pde_residual_per_example_mean": 1.1570584774017334,
+        "pde_residual_global_l2": 0.2010573446750641
+      }
+    ]
+  },
+  "parametric_poisson_1d_tanh_lambda0.1": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06528816372156143,
+        "u_xx": 0.11142215877771378
+      },
+      "pde_residual_per_example_mean": 4.564442157745361,
+      "pde_residual_global_l2": 1.1898473501205444
+    },
+    "derivative_median": {
+      "field_error_vs_reference": 0.06033968925476074,
+      "agreement_with_direct": 0.055942192673683167,
+      "pde_residual_per_example_mean": 11.104674339294434,
+      "derivative_relative_errors": {
+        "u": 0.06570883095264435,
+        "u_x": 0.06422336399555206,
+        "u_xx": 0.11317186057567596
+      }
+    },
+    "derivative_all": [
+      {
+        "field_error_vs_reference": 0.06033968925476074,
+        "agreement_with_direct": 0.055942192673683167,
+        "derivative_relative_errors": {
+          "u": 0.06570883095264435,
+          "u_x": 0.06422336399555206,
+          "u_xx": 0.11317186057567596
+        },
+        "pde_residual_per_example_mean": 11.104674339294434,
+        "pde_residual_global_l2": 1.217564582824707
+      }
+    ]
+  },
+  "parametric_poisson_1d_tanh_lambda1.0": {
+    "n_inits": 3,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06528816372156143,
+        "u_xx": 0.11142215877771378
+      },
+      "pde_residual_per_example_mean": 4.564442157745361,
+      "pde_residual_global_l2": 1.1898473501205444
+    },
+    "derivative_median": {
+      "field_error_vs_reference": 0.06787265837192535,
+      "agreement_with_direct": 0.055135708302259445,
+      "pde_residual_per_example_mean": 2.3214712142944336,
+      "derivative_relative_errors": {
+        "u": 0.06476154178380966,
+        "u_x": 0.06405653804540634,
+        "u_xx": 0.10249211639165878
+      }
+    },
+    "derivative_all": [
+      {
+        "field_error_vs_reference": 0.06787265837192535,
+        "agreement_with_direct": 0.055267006158828735,
+        "derivative_relative_errors": {
+          "u": 0.06491576135158539,
+          "u_x": 0.06429159641265869,
+          "u_xx": 0.10249211639165878
+        },
+        "pde_residual_per_example_mean": 2.3131730556488037,
+        "pde_residual_global_l2": 1.1038576364517212
+      },
+      {
+        "field_error_vs_reference": 0.0679289773106575,
+        "agreement_with_direct": 0.05485498905181885,
+        "derivative_relative_errors": {
+          "u": 0.0644318088889122,
+          "u_x": 0.06395484507083893,
+          "u_xx": 0.10241040587425232
+        },
+        "pde_residual_per_example_mean": 2.3214712142944336,
+        "pde_residual_global_l2": 1.1013600826263428
+      },
+      {
+        "field_error_vs_reference": 0.06777966022491455,
+        "agreement_with_direct": 0.055135708302259445,
+        "derivative_relative_errors": {
+          "u": 0.06476154178380966,
+          "u_x": 0.06405653804540634,
+          "u_xx": 0.10272236913442612
+        },
+        "pde_residual_per_example_mean": 2.3360748291015625,
+        "pde_residual_global_l2": 1.104998230934143
+      }
+    ]
+  },
+  "parametric_poisson_1d_tanh_lambda10.0": {
+    "n_inits": 1,
+    "standard": {
+      "field_error_vs_reference": 0.05670842528343201,
+      "agreement_with_direct": 0.05076776072382927,
+      "derivative_relative_errors": {
+        "u": 0.059631019830703735,
+        "u_x": 0.06528816372156143,
+        "u_xx": 0.11142215877771378
+      },
+      "pde_residual_per_example_mean": 4.564442157745361,
+      "pde_residual_global_l2": 1.1898473501205444
+    },
+    "derivative_median": {
+      "field_error_vs_reference": 0.07527382671833038,
+      "agreement_with_direct": 0.056879639625549316,
+      "pde_residual_per_example_mean": 2.0036330223083496,
+      "derivative_relative_errors": {
+        "u": 0.06680994480848312,
+        "u_x": 0.0655168667435646,
+        "u_xx": 0.09686926007270813
+      }
+    },
+    "derivative_all": [
+      {
+        "field_error_vs_reference": 0.07527382671833038,
+        "agreement_with_direct": 0.056879639625549316,
+        "derivative_relative_errors": {
+          "u": 0.06680994480848312,
+          "u_x": 0.0655168667435646,
+          "u_xx": 0.09686926007270813
+        },
+        "pde_residual_per_example_mean": 2.0036330223083496,
+        "pde_residual_global_l2": 1.040732502937317
+      }
+    ]
+  }
+}

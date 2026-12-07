@@ -1,0 +1,12 @@
+{
+  "pde": "parametric_poisson_1d",
+  "arch": "tanh",
+  "seed": 7,
+  "field_error_vs_reference": 0.32974502444267273,
+  "derivative_relative_errors": {
+    "u": 0.4192197024822235,
+    "u_x": 0.3314252495765686,
+    "u_xx": 0.33325281739234924
+  },
+  "pde_residual_per_example_mean": 3.982630491256714
+}

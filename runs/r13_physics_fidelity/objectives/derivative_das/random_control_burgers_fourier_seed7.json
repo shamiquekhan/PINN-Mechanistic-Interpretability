@@ -1,0 +1,13 @@
+{
+  "pde": "parametric_burgers_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "field_error_vs_reference": 0.06591655313968658,
+  "derivative_relative_errors": {
+    "u": 0.06997019052505493,
+    "u_x": 0.1470758020877838,
+    "u_t": 0.2856665253639221,
+    "u_xx": 0.2652234435081482
+  },
+  "pde_residual_per_example_mean": 0.7391278147697449
+}

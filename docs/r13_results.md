@@ -134,3 +134,27 @@ The qualitative trade-off is the useful result: distribution regularization
 can move the activation back toward the natural manifold, but it does not
 automatically improve differential/physical fidelity, and it can degrade the
 field counterfactual.
+
+## 8. R13.5.1 derivative-aware DAS pilot
+
+Implemented a separate derivative-aware objective that matches the direct
+source-parameter PINN's field and derivatives. Standard DAS is unchanged.
+
+Median over three alignment initializations, lambda = 1.0:
+
+| Cell | Method | Field | u_x | u_t | u_xx | PDE residual |
+| --- | --- | --- | --- | --- | --- | --- |
+| Poisson | Standard | 0.0567 | 0.0653 | -- | 0.1114 | 4.564 |
+| Poisson | Derivative | 0.0679 | 0.0641 | -- | 0.1025 | 2.322 |
+| Burgers | Standard | 0.0481 | 0.1082 | 0.1537 | 0.1953 | 0.736 |
+| Burgers | Derivative | 0.0594 | 0.0752 | 0.0803 | 0.1419 | 1.157 |
+| Allen-Cahn | Standard | 0.0317 | 0.0249 | 0.1107 | 0.0465 | 0.054 |
+| Allen-Cahn | Derivative | 0.0321 | 0.0183 | 0.0502 | 0.0386 | 0.136 |
+
+Derivative fidelity improves in all three cells, with good initialization
+stability. Field error is modestly worse in Poisson/Burgers. The per-example
+PDE residual improves in Poisson but worsens in Burgers and Allen-Cahn.
+Against a matched random control, derivative-DAS has better field/derivative
+agreement in all three, but the Burgers PDE residual is worse than random
+(1.157 vs 0.739). This is a genuine multi-objective trade-off, not a
+universal method win. Details: `docs/r13_derivative_das.md`.

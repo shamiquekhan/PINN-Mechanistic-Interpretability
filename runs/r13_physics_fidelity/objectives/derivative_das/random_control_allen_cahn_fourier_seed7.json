@@ -1,0 +1,13 @@
+{
+  "pde": "parametric_allen_cahn_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "field_error_vs_reference": 0.03244359418749809,
+  "derivative_relative_errors": {
+    "u": 0.012236952781677246,
+    "u_x": 0.09461192786693573,
+    "u_t": 0.7244598269462585,
+    "u_xx": 0.1063385158777237
+  },
+  "pde_residual_per_example_mean": 0.3301348388195038
+}

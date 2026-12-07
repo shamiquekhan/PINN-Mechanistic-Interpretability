@@ -23,3 +23,4 @@ Fidelity,Calibrated distribution shift,runs/r13_physics_fidelity/distribution/*.
 Fidelity,Differential fidelity by derivative order,runs/r13_physics_fidelity/autograd/*.json
 Method,Distribution-regularized DAS pilot,runs/r13_physics_fidelity/objectives/cl_pilot/*.json
 Fidelity,Poisson residual discrepancy explained by initialization and source path,runs/r13_physics_fidelity/reconciliation/reconstruction.json
+Method,Derivative-aware DAS pilot,runs/r13_physics_fidelity/objectives/derivative_das/summary.json

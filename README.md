@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 218/218 Passed](https://img.shields.io/badge/Tests-218%2F218%20Passed-brightgreen.svg)](tests/)
+[![Tests: 220/220 Passed](https://img.shields.io/badge/Tests-220%2F220%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -399,6 +399,11 @@ Burgers 0.736 vs 0.244, and Allen-Cahn 0.054 vs 0.045. Field agreement is
 the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
+
+R13.5.1 derivative-aware DAS pilot: derivative fidelity improves in all three
+families across three alignment initializations, but field error rises
+modestly in Poisson/Burgers and the per-example PDE residual worsens in
+Burgers/Allen-Cahn. It is a trade-off, not a universal win.
 
 R13.5.0 residual reconciliation: the three Poisson values (2.477, 3.864,
 4.564) are reproduced exactly under one canonical evaluator. The difference

@@ -1,0 +1,38 @@
+{
+  "stage": "r13_derivative_das",
+  "pde": "parametric_burgers_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "lambda_deriv": 1.0,
+  "init_seed": 1300,
+  "scales": {
+    "u_t": 0.26300592230392456,
+    "u_x": 6.208968172536621,
+    "u_xx": 991.8905639748438,
+    "u": 0.2354700218303299
+  },
+  "standard": {
+    "field_error_vs_reference": 0.04806496948003769,
+    "agreement_with_direct": 0.04679008573293686,
+    "derivative_relative_errors": {
+      "u": 0.05441343039274216,
+      "u_x": 0.10821636766195297,
+      "u_t": 0.1537005454301834,
+      "u_xx": 0.19525521993637085
+    },
+    "pde_residual_per_example_mean": 0.7364121675491333,
+    "pde_residual_global_l2": 0.2845935821533203
+  },
+  "derivative_das": {
+    "field_error_vs_reference": 0.059386443346738815,
+    "agreement_with_direct": 0.02933957241475582,
+    "derivative_relative_errors": {
+      "u": 0.03411976248025894,
+      "u_x": 0.07506214082241058,
+      "u_t": 0.08032052218914032,
+      "u_xx": 0.14319613575935364
+    },
+    "pde_residual_per_example_mean": 1.160959005355835,
+    "pde_residual_global_l2": 0.20102109014987946
+  }
+}
