@@ -83,7 +83,7 @@ def main() -> int:
         if agg.get("n_reports") != len(reports):
             fail(f"aggregate n_reports={agg.get('n_reports')} but {len(reports)} reports")
         for path in reports:
-            if str(path) not in agg.get("reports", []):
+            if str(path.resolve()) not in agg.get("reports", []):
                 fail(f"aggregate does not list {path}")
         for method in PRIMARY:
             if method not in agg.get("methods", {}):

@@ -10,15 +10,18 @@ Usage:
 from __future__ import annotations
 
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
 from causal_alignment.metrics import bootstrap_mean_ci, paired_sign_flip_pvalue
 from experiments.r11_das_pinn import holm_adjust
 
-ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 OUT = ROOT / "paper" / "tables"
 OUT.mkdir(parents=True, exist_ok=True)

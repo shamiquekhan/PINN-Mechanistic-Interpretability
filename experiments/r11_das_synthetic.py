@@ -281,6 +281,10 @@ def run_synthetic_gate(cfg: Optional[SyntheticConfig] = None) -> Dict:
     gate = {
         "downstream_mse": down_loss,
         "das_beats_random_2x": bool(das_err < 0.5 * rand_err),
+        "das_beats_reconstruction_2x": bool(
+            das_err < 0.5 * results["pca"]["field_error"]
+            and das_err < 0.5 * results["sae"]["field_error"]
+        ),
         "das_cosine_ge_0_9": bool(results["das"]["cosine"] >= 0.9),
         "shuffled_control_fails": bool(
             results["das_shuffled"]["field_error"] > 1.5 * das_err
@@ -293,7 +297,9 @@ def run_synthetic_gate(cfg: Optional[SyntheticConfig] = None) -> Dict:
         ),
     }
     gate["pipeline_pass"] = bool(
-        gate["das_beats_random_2x"] and gate["das_cosine_ge_0_9"]
+        gate["das_beats_random_2x"]
+        and gate["das_beats_reconstruction_2x"]
+        and gate["das_cosine_ge_0_9"]
         and gate["no_swap_control_fails"]
     )
 

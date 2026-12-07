@@ -29,3 +29,20 @@ same stack. CPU works; a CUDA device is used when available.
 The checkpoint for each run is `runs/r11_causal_alignment/pinn/<cell>/checkpoint.pt`.
 A rerun with the checkpoint present reuses the frozen PINN and retrains only
 the alignments; pass `--no-reuse` to retrain from scratch.
+
+5. Generate the machine-readable cell table, LaTeX tables and summary:
+
+   python scripts/generate_r11_tables.py
+   python scripts/summarize_r11.py
+
+   Artifacts: `runs/r11_causal_alignment/cell_table.json`,
+   `paper/tables/r11_main.tex`, `paper/tables/r11_physics.tex`,
+   `runs/r11_causal_alignment/RESULTS.md`.
+
+6. Integrity check:
+
+   python scripts/check_r11_grounded.py
+
+7. Optional exploratory ablations (not confirmatory):
+
+   PYTHON=python bash scripts/run_r11_ablation.sh

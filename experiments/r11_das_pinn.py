@@ -379,6 +379,13 @@ def run_r11(cfg: R11Config) -> Dict:
             for r in random_results
         ],
     }
+    rand_spec = bases[rand_mid["name"]]
+    rand_hook = FixedBasisIntervention(
+        rand_spec["basis"], rand_spec["mean"], cfg.k, h_src_test
+    )
+    methods["random"]["residual_norm"] = float(
+        _residual_for_hook(model, pde, test_set, rand_hook, cfg).mean()
+    )
 
     # ---- Shuffled-target DAS negative control -----------------------
     shuffled = _train_das(
@@ -636,7 +643,7 @@ def aggregate_reports(paths: Sequence[Path], out_path: Path) -> Dict:
     out = {
         "stage": "r11_das_pinn_aggregate",
         "n_reports": len(reports),
-        "reports": [str(p) for p in paths],
+        "reports": [str(Path(p).resolve()) for p in paths],
         "methods": summary,
         "pooled_comparisons": pooled,
         "stability_ok": stability_ok,
