@@ -88,6 +88,21 @@ def main() -> None:
         lines.append("")
         lines.append("Per-run verdicts: " + json.dumps(agg.get("per_run_verdicts", {})))
         lines.append("")
+    diag_path = RUNS / "reconstruction_diagnostics.json"
+    if diag_path.exists():
+        diag = json.loads(diag_path.read_text())
+        lines.append("## Reconstruction versus causal interchange")
+        lines.append("")
+        lines.append("| Run | SAE reconstruction | PCA(k=1) reconstruction | Probe R^2 |")
+        lines.append("| --- | --- | --- | --- |")
+        for key, d in sorted(diag.items()):
+            lines.append("| " + " | ".join([
+                key,
+                fmt(d.get("sae_reconstruction_rel"), 4),
+                fmt(d.get("pca_reconstruction_rel"), 4),
+                fmt(d.get("probe_r2"), 4),
+            ]) + " |")
+        lines.append("")
     lines.append("## Scope")
     lines.append("")
     lines.append("These results apply to the tested PDE families, parameter ranges, "

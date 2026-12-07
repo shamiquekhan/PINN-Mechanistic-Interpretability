@@ -33,6 +33,23 @@ Overall verdict: **R11b** (no causal-subspace advantage detected).
 
 Per-run verdicts: {"R11a": 7, "R11b": 5}
 
+## Reconstruction versus causal interchange
+
+| Run | SAE reconstruction | PCA(k=1) reconstruction | Probe R^2 |
+| --- | --- | --- | --- |
+| burgers_fourier_seed123 | 0.0422 | 0.4893 | 0.9980 |
+| burgers_fourier_seed42 | 0.0413 | 0.4831 | 0.9972 |
+| burgers_fourier_seed7 | 0.0399 | 0.4476 | 0.9963 |
+| burgers_tanh_seed123 | 0.0331 | 0.3931 | 0.9993 |
+| burgers_tanh_seed42 | 0.0362 | 0.4823 | 0.9989 |
+| burgers_tanh_seed7 | 0.0292 | 0.4220 | 0.9990 |
+| poisson_fourier_seed123 | 0.0329 | 0.5082 | 0.9997 |
+| poisson_fourier_seed42 | 0.0238 | 0.5303 | 0.9998 |
+| poisson_fourier_seed7 | 0.0182 | 0.4819 | 0.9998 |
+| poisson_tanh_seed123 | 0.0175 | 0.3201 | 0.9990 |
+| poisson_tanh_seed42 | 0.0194 | 0.3106 | 0.9984 |
+| poisson_tanh_seed7 | 0.0194 | 0.3268 | 0.9987 |
+
 ## Scope
 
 These results apply to the tested PDE families, parameter ranges, architectures, layer and subspace dimension. A null cell is evidence about the tested abstraction, not proof that no physical representation exists.
