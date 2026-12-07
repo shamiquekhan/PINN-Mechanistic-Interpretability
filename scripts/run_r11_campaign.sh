@@ -44,7 +44,7 @@ for seed in 7 42 123; do
 done
 
 echo "=== aggregating $(date -Is) ==="
-mapfile -t REPORTS < <(find runs/r11_causal_alignment/pinn -name report.json | sort)
+mapfile -t REPORTS < <(find runs/r11_causal_alignment/pinn -name report.json | grep -vE "_(k[0-9]+|layer[0-9]+|repl|audit)/report.json$" | sort)
 "$PY" -m experiments.r11_das_pinn --aggregate "${REPORTS[@]}" \
     > "$LOG_DIR/aggregate.log" 2>&1
 echo "=== campaign complete $(date -Is) ==="

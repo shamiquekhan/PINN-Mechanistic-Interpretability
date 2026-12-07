@@ -9,6 +9,7 @@ PY="${PYTHON:-python}"
 rm -rf "$DEST"
 git -C "$ROOT" worktree add --detach "$DEST" HEAD >/dev/null
 cd "$DEST"
+rm -rf runs/r11_causal_alignment
 mkdir -p runs/r11_causal_alignment
 "$PY" -m experiments.r11_das_synthetic --steps 3000 --inits 2 --seed 0 \
     > runs/r11_causal_alignment/synthetic_cleanroom.log 2>&1

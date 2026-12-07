@@ -1,0 +1,122 @@
+[
+  {
+    "run": "burgers_fourier_seed7_audit",
+    "pde": "burgers",
+    "arch": "fourier",
+    "seed": 7,
+    "layer_index": 1,
+    "k": 1,
+    "downstream_mean_jacobian_rank": 1,
+    "downstream_mean_jacobian_norm": 0.747859537601471,
+    "downstream_stacked_jacobian_rank": 32,
+    "initializations": [
+      {
+        "init": 0,
+        "fraction_in_downstream_rowspace": 3.770233888644725e-06,
+        "fraction_in_downstream_nullspace": 0.9999975562095642,
+        "fraction_in_data_submanifold": 0.11355586349964142,
+        "fraction_in_stacked_rowspace": 0.7579041719436646,
+        "fraction_in_stacked_nullspace": 0.2420971542596817,
+        "field_error_original": 0.048064976930618286,
+        "field_error_rowspace_projected": 0.06868766248226166,
+        "field_error_nullspace_projected": 0.04794640839099884,
+        "field_error_stacked_rowspace_projected": 0.050616949796676636
+      },
+      {
+        "init": 1,
+        "fraction_in_downstream_rowspace": 6.167238461785018e-05,
+        "fraction_in_downstream_nullspace": 0.9999383687973022,
+        "fraction_in_data_submanifold": 0.14038461446762085,
+        "fraction_in_stacked_rowspace": 0.7742011547088623,
+        "fraction_in_stacked_nullspace": 0.2257988452911377,
+        "field_error_original": 0.0480642132461071,
+        "field_error_rowspace_projected": 0.06868775933980942,
+        "field_error_nullspace_projected": 0.048423122614622116,
+        "field_error_stacked_rowspace_projected": 0.049075692892074585
+      },
+      {
+        "init": 2,
+        "fraction_in_downstream_rowspace": 0.0001133737969212234,
+        "fraction_in_downstream_nullspace": 0.9998865723609924,
+        "fraction_in_data_submanifold": 0.13236087560653687,
+        "fraction_in_stacked_rowspace": 0.7369002103805542,
+        "fraction_in_stacked_nullspace": 0.26309970021247864,
+        "field_error_original": 0.04938986152410507,
+        "field_error_rowspace_projected": 0.06868758797645569,
+        "field_error_nullspace_projected": 0.048144396394491196,
+        "field_error_stacked_rowspace_projected": 0.05112826079130173
+      }
+    ],
+    "median": {
+      "fraction_in_downstream_rowspace": 6.167238461785018e-05,
+      "fraction_in_downstream_nullspace": 0.9999383687973022,
+      "fraction_in_data_submanifold": 0.13236087560653687,
+      "field_error_original": 0.048064976930618286,
+      "field_error_rowspace_projected": 0.06868766248226166,
+      "field_error_nullspace_projected": 0.048144396394491196,
+      "field_error_stacked_rowspace_projected": 0.050616949796676636,
+      "fraction_in_stacked_rowspace": 0.7579041719436646,
+      "fraction_in_stacked_nullspace": 0.2420971542596817
+    }
+  },
+  {
+    "run": "poisson_tanh_seed7_audit",
+    "pde": "poisson",
+    "arch": "tanh",
+    "seed": 7,
+    "layer_index": 1,
+    "k": 1,
+    "downstream_mean_jacobian_rank": 1,
+    "downstream_mean_jacobian_norm": 2.744823932647705,
+    "downstream_stacked_jacobian_rank": 27,
+    "initializations": [
+      {
+        "init": 0,
+        "fraction_in_downstream_rowspace": 1.1179254215676337e-06,
+        "fraction_in_downstream_nullspace": 0.9999988079071045,
+        "fraction_in_data_submanifold": 0.00027780007803812623,
+        "fraction_in_stacked_rowspace": 0.8687411546707153,
+        "fraction_in_stacked_nullspace": 0.1312587410211563,
+        "field_error_original": 0.056377775967121124,
+        "field_error_rowspace_projected": 0.2988318204879761,
+        "field_error_nullspace_projected": 0.05569453537464142,
+        "field_error_stacked_rowspace_projected": 0.07002569735050201
+      },
+      {
+        "init": 1,
+        "fraction_in_downstream_rowspace": 2.878914528992027e-06,
+        "fraction_in_downstream_nullspace": 0.9999971389770508,
+        "fraction_in_data_submanifold": 0.0004866371164098382,
+        "fraction_in_stacked_rowspace": 0.869292676448822,
+        "fraction_in_stacked_nullspace": 0.13070741295814514,
+        "field_error_original": 0.05714386701583862,
+        "field_error_rowspace_projected": 0.29883086681365967,
+        "field_error_nullspace_projected": 0.05750688910484314,
+        "field_error_stacked_rowspace_projected": 0.06791818141937256
+      },
+      {
+        "init": 2,
+        "fraction_in_downstream_rowspace": 2.115717506967485e-06,
+        "fraction_in_downstream_nullspace": 0.9999982714653015,
+        "fraction_in_data_submanifold": 0.00061973393894732,
+        "fraction_in_stacked_rowspace": 0.8694595098495483,
+        "fraction_in_stacked_nullspace": 0.13054080307483673,
+        "field_error_original": 0.05670812726020813,
+        "field_error_rowspace_projected": 0.2988305985927582,
+        "field_error_nullspace_projected": 0.05704715847969055,
+        "field_error_stacked_rowspace_projected": 0.06832976639270782
+      }
+    ],
+    "median": {
+      "fraction_in_downstream_rowspace": 2.115717506967485e-06,
+      "fraction_in_downstream_nullspace": 0.9999982714653015,
+      "fraction_in_data_submanifold": 0.0004866371164098382,
+      "field_error_original": 0.05670812726020813,
+      "field_error_rowspace_projected": 0.29883086681365967,
+      "field_error_nullspace_projected": 0.05704715847969055,
+      "field_error_stacked_rowspace_projected": 0.06832976639270782,
+      "fraction_in_stacked_rowspace": 0.869292676448822,
+      "fraction_in_stacked_nullspace": 0.13070741295814514
+    }
+  }
+]

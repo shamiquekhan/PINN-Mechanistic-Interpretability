@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from causal_alignment.metrics import bootstrap_mean_ci, paired_sign_flip_pvalue
 from experiments.r11_das_pinn import holm_adjust
+from scripts.r11_paths import confirmatory_reports
 
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 OUT = ROOT / "paper" / "tables"
@@ -130,7 +131,7 @@ def write_physics_tex(stats: dict) -> None:
 
 
 def main() -> None:
-    reports = [json.loads(p.read_text()) for p in sorted((RUNS / "pinn").glob("*/report.json"))]
+    reports = [json.loads(p.read_text()) for p in confirmatory_reports(RUNS)]
     if not reports:
         raise SystemExit("no R11 reports found")
     stats = pooled_cell_stats(reports)

@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | Poisson | \(-u_{xx}=a\pi^2\sin(\pi x)\), \(u(\pm1)=0\) | forcing amplitude \(a\) | 0.5 to 1.5 | analytic \(u=a\sin(\pi x)\) |
 | Burgers | \(u_t+uu_x=\nu u_{xx}\), \(u(0,x)=-\sin(\pi x)\), \(u(t,\pm1)=0\) | viscosity \(\nu\) | 0.01 to 0.05 | Chebyshev collocation, IMEX Crank–Nicolson, 128 points, dt 1e-3, 201 snapshots |
+| Allen-Cahn (post-confirmatory) | \(u_t=\epsilon^2u_{xx}+u-u^3\), \(u(0,x)=\sin(\pi x)\), \(u(t,\pm1)=0\) | \(\epsilon\) | 0.03 to 0.08 | Chebyshev collocation, IMEX Crank–Nicolson, 96 points, dt 1e-3, 201 snapshots |
 
 Both families are trained with the parameter normalised to \([-1,1]\) and
 appended as the last model input. The reference uses physical parameter
@@ -63,6 +64,6 @@ dimension, initialisation or early stopping.
   subspace may suffice for viscosity even if the full mechanism is not
   linearly organised.
 - Only one layer and \(k=1\) are confirmatory; layer and \(k\) sweeps are
-  exploratory.
+  exploratory. Allen-Cahn is post-confirmatory.
 - The result is specific to the tested architectures, parameter ranges and
   intervention family.

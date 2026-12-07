@@ -129,6 +129,50 @@ The causal signal is not tied to a single layer, but larger subspaces are
 less identifiable across initialisations. `k=1` and `k=2` remain stable;
 `k=4` and `k=8` fail the preregistered stability bar.
 
+## 4c. Post-confirmatory Allen-Cahn extension
+
+A third family was added after the confirmatory matrix to test whether the
+Poisson result generalises to a nonlinear reaction-diffusion equation:
+$u_t=\epsilon^2u_{xx}+u-u^3$ on $[-1,1]^2$ with $u(0,x)=\sin(\pi x)$ and
+zero Dirichlet data, parameter $\epsilon\in[0.03,0.08]$. The reference is a
+Chebyshev Dirichlet IMEX solve. The Fourier PINN reaches validation error
+4.6--8.2% across three seeds.
+
+| Method (3 seeds) | Counterfactual field error |
+| --- | --- |
+| DAS | 0.052 |
+| PCA | 0.055 |
+| SAE | 0.070 |
+| Probe | 0.061 |
+| Random | 0.054 |
+| No-swap DAS | 0.055 |
+
+All three seeds record R11b: DAS is not meaningfully better than the matched
+random basis or PCA, and the no-swap control is close. This is a useful null:
+the Poisson positive result is not universal, and the reconstruction-trained
+bases are not uniquely bad. The Allen-Cahn arm is post-confirmatory and does
+not change the strict 12-run verdict.
+
+## 4d. Rowspace / nullspace audit (representative)
+
+Two tagged runs were audited: Poisson tanh seed 7 and Burgers Fourier seed 7.
+The audit uses the mean output Jacobian (the linear-readout analogue) and the
+stacked per-example Jacobian (the union of local sensitive directions).
+
+| Run | Mean-Jacobian rowspace | Stacked rowspace | Error original | Error stacked-rowspace | Error nullspace |
+| --- | --- | --- | --- | --- | --- |
+| poisson_tanh_seed7 | 0.000002 | 0.869 | 0.057 | 0.068 | 0.057 |
+| burgers_fourier_seed7 | 0.000062 | 0.758 | 0.048 | 0.051 | 0.048 |
+
+The learned subspace is almost orthogonal to the *mean* output gradient, but
+it lies mostly in the union of per-example local sensitive directions. The
+counterfactual effect survives stacked-rowspace projection and is not
+explained by the linear-readout nullspace. This is a diagnostic, not a proof:
+the downstream map is nonlinear, and a mean-gradient audit alone would
+misclassify a legitimate distributed direction as an illusion.
+
+Artifact: `runs/r11_causal_alignment/rowspace_audit.json`.
+
 ## 5. Overall verdict
 
 The preregistered strict conjunction (DAS-vs-random survives Holm, subspace
@@ -149,7 +193,7 @@ is not causal evidence) more strongly than a universal constructive claim
 
 - Pilot-scale: three PINN seeds per cell, twelve counterfactual pairs per
   seed. This is not a full-power replication.
-- Two PDE families, not three; Allen-Cahn was not run.
+- The confirmatory matrix has two PDE families; Allen-Cahn was added post-confirmatorily as a null extension.
 - One confirmatory layer (`layers.1`) and `k = 1`; layer and `k` sweeps are
   exploratory scripts, not part of the confirmatory claim.
 - The Poisson family is linear in the parameter; it is a clean baseline, not

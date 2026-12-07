@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from scripts.r11_paths import confirmatory_reports
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 REQUIRED = ["stage", "config", "methods", "comparisons", "pair_errors", "verdict"]
 PRIMARY = ["das", "pca", "sae", "probe", "random"]
@@ -37,7 +39,7 @@ failures = 0
 
 
 def main() -> int:
-    reports = sorted((RUNS / "pinn").glob("*/report.json"))
+    reports = confirmatory_reports(RUNS)
     if not reports:
         fail("no R11 PINN reports found")
         return 1

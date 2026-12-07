@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from scripts.r11_paths import confirmatory_reports, replication_reports
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 
 
@@ -37,9 +39,8 @@ def summarize(reports):
 
 
 def main():
-    confirm = [json.loads(p.read_text()) for p in sorted((RUNS / "pinn").glob("*/report.json"))
-               if not p.parent.name.endswith("_repl")]
-    repl = [json.loads(p.read_text()) for p in sorted((RUNS / "pinn").glob("*_repl/report.json"))]
+    confirm = [json.loads(p.read_text()) for p in confirmatory_reports(RUNS)]
+    repl = [json.loads(p.read_text()) for p in replication_reports(RUNS)]
     out = {
         "stage": "r11_replication_report",
         "confirmatory": summarize(confirm),

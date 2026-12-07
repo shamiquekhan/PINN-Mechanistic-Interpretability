@@ -39,12 +39,13 @@ from causal_alignment.train_pinn import (  # noqa: E402
 from experiments.r11_das_pinn import (  # noqa: E402
     DEVICE, DTYPE, R11Config, _train_dir,
 )
+from scripts.r11_paths import confirmatory_reports  # noqa: E402
 
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 
 
 def main() -> None:
-    reports = sorted((RUNS / "pinn").glob("*/report.json"))
+    reports = confirmatory_reports(RUNS)
     out = {}
     for path in reports:
         report = json.loads(path.read_text())

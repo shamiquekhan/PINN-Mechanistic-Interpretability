@@ -8,9 +8,12 @@ R11 grounding check passing.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from scripts.r11_paths import confirmatory_reports
 RUNS = ROOT / "runs" / "r11_causal_alignment"
 
 
@@ -26,7 +29,7 @@ def fmt(x, digits=3):
 
 
 def main() -> None:
-    reports = [json.loads(p.read_text()) for p in sorted((RUNS / "pinn").glob("*/report.json"))]
+    reports = [json.loads(p.read_text()) for p in confirmatory_reports(RUNS)]
     agg_path = RUNS / "aggregate.json"
     agg = json.loads(agg_path.read_text()) if agg_path.exists() else {}
     cell_path = RUNS / "cell_table.json"

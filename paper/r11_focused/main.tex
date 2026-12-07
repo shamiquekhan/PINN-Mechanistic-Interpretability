@@ -248,8 +248,15 @@ interchangeability.
 Exploratory sweeps on Poisson tanh show that $k=2$ remains a stable R11a cell,
 while $k=4$ and $k=8$ fail the stability bar; layers 0 and 2 remain R11a. The
 causal signal is therefore not tied to a single layer, but larger subspaces
-are less identifiable. A representative rowspace audit and the post-hoc
-Allen--Cahn extension are reported in the supplementary artifacts.
+are less identifiable. A post-confirmatory Allen--Cahn extension (three
+Fourier seeds, validation error 4.6--8.2\%) is a null family: DAS gives 0.052
+field error versus 0.054 for the matched random basis and 0.055 for PCA, and
+all three seeds record R11b. The Poisson positive result is therefore not
+universal. A representative rowspace audit finds the learned subspace almost
+orthogonal to the mean output gradient but mostly inside the stacked
+per-example Jacobian rowspace (0.87 Poisson, 0.76 Burgers), and the effect
+survives rowspace projection; the linear-nullspace illusion does not explain
+the result.
 
 \section{Discussion}
 The pattern is cell-dependent, and that is the scientific result. A clean,

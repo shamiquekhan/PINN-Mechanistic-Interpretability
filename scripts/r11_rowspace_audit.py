@@ -69,14 +69,38 @@ def audit_run(path: Path) -> dict:
     h_src_test = capture_activation(model, test_set.z_src, cfg.layer_index)
     d = h_train.shape[1]
 
-    # Linearised downstream rowspace: the next linear layer after the hook.
-    next_layer = model.layers[cfg.layer_index + 1]
-    w = next_layer.weight.detach()
-    u, s, vh = torch.linalg.svd(w, full_matrices=False)
-    rank = int((s > max(1e-8, 1e-6 * float(s.max()))).sum())
-    row = vh[:rank].transpose(0, 1)
+    # Linearised downstream rowspace: mean Jacobian of the output with
+    # respect to the hooked activation.  This is the local analogue of the
+    # linear readout rowspace; its rank is one for a scalar output.
+    def downstream(hv: torch.Tensor) -> torch.Tensor:
+        h = hv
+        for i in range(cfg.layer_index + 1, len(model.layers)):
+            h = model.layers[i](h)
+            if i < len(model.acts):
+                h = model.acts[i](h)
+        return h
+
+    def scalar_output(hv: torch.Tensor) -> torch.Tensor:
+        return downstream(hv.unsqueeze(0)).reshape(-1)[0]
+
+    z_jac = train_set.z_base[:32]
+    with torch.enable_grad():
+        _, inter = model(z_jac, return_intermediates=True)
+        h_jac = inter[cfg.layer_index]
+        jac = torch.func.vmap(torch.func.jacrev(scalar_output))(h_jac)
+    jmean = jac.mean(dim=0).reshape(-1)
+    jnorm = float(torch.linalg.vector_norm(jmean))
+    row = (jmean / jmean.norm().clamp(min=1e-8)).reshape(-1, 1)
     p_row = _projector(row)
-    p_null = torch.eye(d, device=w.device, dtype=w.dtype) - p_row
+    p_null = torch.eye(d, device=row.device, dtype=row.dtype) - p_row
+
+    # Stacked per-example Jacobian rowspace: the union of first-order
+    # sensitive directions at the sampled training points.
+    _u, _s, vh = torch.linalg.svd(jac, full_matrices=False)
+    rank_stack = int((_s > max(1e-8, 1e-6 * float(_s.max()))).sum())
+    row_stack = vh[:rank_stack].transpose(0, 1)
+    p_row_stack = _projector(row_stack)
+    p_null_stack = torch.eye(d, device=row_stack.device, dtype=row_stack.dtype) - p_row_stack
 
     # Data-induced submanifold: top-k PCA directions of the training bank.
     mean = h_train.mean(dim=0)
@@ -90,8 +114,9 @@ def audit_run(path: Path) -> dict:
         "seed": cfg.seed,
         "layer_index": cfg.layer_index,
         "k": cfg.k,
-        "downstream_linear_rank": rank,
-        "downstream_linear_width": int(w.shape[0]),
+        "downstream_mean_jacobian_rank": 1,
+        "downstream_mean_jacobian_norm": jnorm,
+        "downstream_stacked_jacobian_rank": rank_stack,
         "initializations": [],
     }
     aligner_dir = _out_dir(cfg) / "aligners"
@@ -127,9 +152,12 @@ def audit_run(path: Path) -> dict:
             "fraction_in_downstream_rowspace": f_row,
             "fraction_in_downstream_nullspace": f_null,
             "fraction_in_data_submanifold": f_data,
+            "fraction_in_stacked_rowspace": _overlap_fraction(p, p_row_stack, cfg.k),
+            "fraction_in_stacked_nullspace": _overlap_fraction(p, p_null_stack, cfg.k),
             "field_error_original": eval_basis(b),
             "field_error_rowspace_projected": eval_basis(p_row @ b),
             "field_error_nullspace_projected": eval_basis(p_null @ b),
+            "field_error_stacked_rowspace_projected": eval_basis(p_row_stack @ b),
         })
     if out["initializations"]:
         out["median"] = {
@@ -141,6 +169,9 @@ def audit_run(path: Path) -> dict:
                 "field_error_original",
                 "field_error_rowspace_projected",
                 "field_error_nullspace_projected",
+                "field_error_stacked_rowspace_projected",
+                "fraction_in_stacked_rowspace",
+                "fraction_in_stacked_nullspace",
             )
         }
     return out
