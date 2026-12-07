@@ -328,3 +328,27 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 ## License
 
 This project is licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)** — see the [LICENSE](LICENSE) file for details. Citation metadata: [CITATION.cff](CITATION.cff).
+
+---
+
+## R11 extension — causal physical subspaces (registered 2026-12-07)
+
+The frozen v4.3 claim set above tests *unsupervised* causal bases (PCA, SAE).
+R11 is a separately registered extension that asks the constructive question
+left open by those nulls: does a parameter-conditioned PINN contain a
+causally interchangeable subspace for a physical parameter, and can an
+intervention-trained alignment recover it when reconstruction-trained bases
+do not?
+
+- Protocol: `docs/r11_preregistration.md`
+- Causal model: `docs/r11_causal_model.md`
+- Data card: `docs/r11_data_card.md`
+- Code: `causal_alignment/`, `experiments/r11_das_pinn.py`,
+  `experiments/r11_das_synthetic.py`
+- Artifacts: `runs/r11_causal_alignment/`
+- Manuscript plan: `docs/r11_manuscript_plan.md`
+- Evidence ledger: `publication/`
+
+R11 does not silently replace any stage-5/8/R7 artifact. Its results are
+reported as a separate campaign with their own parameter-instance splits,
+matched random controls, and no-swap negative control.
