@@ -1,5 +1,14 @@
 # R11 results — causal physical subspaces in parameter-conditioned PINNs
 
+> **Post-R12 fidelity note (2026-12-07).** R12 compares DAS with the natural
+> source-parameter forward pass and audits activation distribution. The
+> field-level result is close to direct input, but the DAS field has a much
+> larger PDE residual (Poisson 3.864 vs 0.042; Burgers 0.889 vs 0.244) and the
+> activation moves off the natural manifold. The defensible R11 claim is a
+> field-level parameter counterfactual, not a fully faithful physical
+> mechanism. See `docs/r12_results.md`.
+
+
 **Status:** confirmatory matrix complete (12 runs: 2 PDEs x 2 architectures x
 3 PINN seeds).
 **Registration:** `docs/r11_preregistration.md` (registered 2026-12-07,

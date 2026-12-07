@@ -52,3 +52,15 @@ the alignments; pass `--no-reuse` to retrain from scratch.
    PYTHON=python bash scripts/r11_cleanroom_repro.sh /tmp/opencode/r11-repro
 
    Artifact: `runs/r11_causal_alignment/cleanroom/check.json`.
+
+9. R12 fidelity block (direct input, distribution, path, solver, sensitivity):
+
+   PYTHON=python bash scripts/run_r12_fidelity.sh
+   python experiments/r12_solver_validation.py
+   python experiments/r12_parameter_sensitivity.py
+   python scripts/summarize_r12.py
+   python scripts/generate_r12_tables.py
+   python scripts/check_r12_grounded.py
+
+   Artifacts: `runs/r12_fidelity/` and `paper/tables/r12_*.tex`.
+   R11 remains frozen at `fe0ce84` (tag `r11-completed-fe0ce84`).

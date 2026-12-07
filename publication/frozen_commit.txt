@@ -4,3 +4,4 @@ R11 confirmatory code commit: 978a650
 Frozen date: 2026-09-12
 R11 registration date: 2026-12-07
 R11 final audit commit: 1b1bd2c
+R12 base: fe0ce84 (R11 frozen tag r11-completed-fe0ce84)

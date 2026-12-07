@@ -1,0 +1,31 @@
+{
+  "campaign": "r12_fidelity",
+  "date": "2026-12-07",
+  "r11_frozen_commit": "fe0ce84",
+  "families": [
+    "poisson",
+    "burgers",
+    "allen_cahn"
+  ],
+  "architectures": {
+    "poisson": "tanh",
+    "burgers": "fourier",
+    "allen_cahn": "fourier"
+  },
+  "seed": 7,
+  "files": [
+    "runs/r12_fidelity/RESULTS.md",
+    "runs/r12_fidelity/metrics/distribution_allen_cahn_fourier_seed7.json",
+    "runs/r12_fidelity/metrics/distribution_burgers_fourier_seed7.json",
+    "runs/r12_fidelity/metrics/distribution_poisson_tanh_seed7.json",
+    "runs/r12_fidelity/metrics/parameter_sensitivity.json",
+    "runs/r12_fidelity/metrics/path_allen_cahn_fourier_seed7.json",
+    "runs/r12_fidelity/metrics/path_burgers_fourier_seed7.json",
+    "runs/r12_fidelity/metrics/path_poisson_tanh_seed7.json",
+    "runs/r12_fidelity/metrics/solver_validation.json",
+    "runs/r12_fidelity/reports/allen_cahn_fourier_seed7.json",
+    "runs/r12_fidelity/reports/burgers_fourier_seed7.json",
+    "runs/r12_fidelity/reports/poisson_tanh_seed7.json"
+  ],
+  "n_files": 12
+}

@@ -8,8 +8,8 @@
 \newcommand{\DAS}{\textsc{das}}
 \newcommand{\SAE}{\textsc{sae}}
 
-\title{Beyond Reconstruction: Testing Causal Physical Subspaces in
-Physics-Informed Neural Networks with Distributed Alignment Search}
+\title{Learning Causal Parameter Subspaces in Physics-Informed Neural
+Networks Through Distributed Alignment Search}
 
 \author{Shamique Khan%
 \thanks{Manuscript prepared 2026-12-07. Code, preregistration, and all
@@ -28,14 +28,19 @@ reconstruction-trained bases do not. We adapt Distributed Alignment Search
 (DAS) to continuous PDE fields, add a counterfactual PDE-residual endpoint and
 a matched no-swap control, and evaluate on Poisson forcing amplitude and
 Burgers viscosity across tanh and Fourier architectures. In the Poisson
-family, DAS beats matched random, PCA, SAE and a linear probe on every seed,
-with stable subspaces. In the Burgers family the reconstruction comparison is
+family, DAS beats matched random, PCA, SAE and a linear probe on the field
+endpoint on every seed, with stable subspaces. In the Burgers family the reconstruction comparison is
 favourable but the advantage over matched random and the no-swap specificity
 gate is not consistently established. The sharpest result is a dissociation:
 SAE reconstruction error is about 0.02--0.04 and the linear probe reaches
 $R^2\approx0.996$--$0.9998$, yet their counterfactual field errors remain
 2--8$\times$ DAS in the Poisson cells. Reconstruction and linear decodability
-are therefore insufficient evidence for a causal physical representation.
+are therefore insufficient evidence for a causal physical representation. A
+direct input-side baseline and an activation-distribution audit show that DAS
+reproduces the parameter counterfactual at field level but not at the
+derivative level: the intervened field has a much larger PDE residual, and
+the activation moves off the natural manifold. The intervention is not yet
+physically or distributionally faithful.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -261,6 +266,58 @@ counterfactual errors exactly and preserves the R11a verdict. Two new seeds
 per cell replicate the cell pattern: Poisson 4/4 R11a and Burgers 4/4 R11b
 across the replication seeds.
 
+\section{Intervention Fidelity}
+Field agreement is not the same as physical or distributional fidelity. We
+compare DAS with the natural forward pass that receives the source parameter
+at the target coordinates. On identical coordinates, the direct input swap is
+the model's own parameter counterfactual.
+
+\begin{table}[t]
+\centering
+\caption{Direct-input counterfactual baseline. $E_{\mathrm{direct}}$ and
+$E_{\mathrm{DAS}}$ are field errors against the reference; $E_{\mathrm{agreement}}$
+is the difference between the DAS field and the direct input field. Residuals
+use the source-parameter operator.}
+\label{tab:fidelity}
+\resizebox{\columnwidth}{!}{\input{../tables/r12_fidelity.tex}}
+\end{table}
+
+The field-level result is close: in Poisson the DAS--direct difference is
+0.004 ($p=0.616$), in Burgers DAS is 0.015 better than direct ($p=0.132$),
+and in Allen-Cahn the difference is 0.0001 ($p=0.924$). The derivative-level
+result is not close in the first two families. The DAS field's PDE residual
+is 3.864 versus 0.042 for the direct input swap in Poisson (about
+92$\times$ worse), and 0.889 versus 0.244 in Burgers (about 3.6$\times$
+worse). Allen-Cahn is 0.052 versus 0.045 (about 1.15$\times$ worse) but has
+no random/PCA advantage. A field can match the reference at sampled points
+while failing the governing equation.
+
+\begin{table}[t]
+\centering
+\caption{Activation-distribution audit. Mahalanobis and nearest-neighbour
+distances use training-split activations only. Lower is more natural.}
+\label{tab:distribution}
+\resizebox{\columnwidth}{!}{\input{../tables/r12_distribution.tex}}
+\end{table}
+
+The distribution diagnostic confirms a shift. In Poisson the DAS Mahalanobis
+distance is 6.56 versus 2.84 for natural activations, and the
+nearest-neighbour distance is 2.91 versus 1.80; Burgers shows a smaller but
+visible shift (4.21 vs 3.67; 1.37 vs 1.01), and Allen-Cahn is mild (3.93 vs
+3.68; 1.13 vs 0.95). The natural-vs-intervened classifier is uninformative
+(AUC 0.445, 0.407, 0.414), so the distance diagnostics, not the classifier
+alone, carry the interpretation. The relative norm change is small (0.038 and
+0.024), so a norm check alone would have missed the shift.
+
+A strength sweep from $\alpha=0$ to $\alpha=1$ gives a smooth activation
+path but a rising residual: in Poisson the residual grows from 0.080 to 3.864,
+in Burgers it rises after an initial dip, and in Allen-Cahn it rises mildly
+from 0.029 to 0.052. The intervention is field-faithful along the path but not
+physics-faithful at the Poisson/Burgers endpoints.
+The correct conclusion is therefore narrower than the field result alone
+suggests: DAS recovers a field-level parameter counterfactual, not a fully
+faithful physical mechanism.
+
 \section{Discussion}
 The pattern is cell-dependent, and that is the scientific result. A clean,
 nearly linear physical parameter is recoverable by an intervention-trained
@@ -274,8 +331,10 @@ The negative thesis is strengthened rather than weakened by this pattern.
 Reconstruction quality and linear decodability are not causal evidence, and a
 null in an unsupervised basis does not establish the absence of a causal
 subspace. At the same time, a DAS win is not proof of the physicist's
-mechanism; it is evidence for the tested abstraction at the tested layer,
-dimension, and parameter range.
+mechanism. The fidelity audit goes further: DAS reproduces the direct input
+counterfactual in field space but not in derivative space, and it moves off
+the natural activation manifold. The defensible claim is a field-level
+parameter counterfactual, not a physical mechanism.
 
 \section{Limitations}
 The confirmatory matrix is pilot-scale: three PINN seeds per cell and twelve
@@ -290,13 +349,15 @@ reported here.
 \section{Conclusion}
 We adapted DAS to continuous PDE fields and tested whether intervention-trained
 subspaces recover physical parameters that reconstruction-trained SAE and PCA
-bases miss. In a clean Poisson family the answer is yes, with stable and
-specific subspaces. In a viscous Burgers family the answer is not established
-at the registered specificity bar. The robust conclusion is methodological:
-reconstruction and decodability are insufficient evidence for a causal
-physical representation, and causal claims require matched interventions,
-disjoint instances, a physics-consistent counterfactual operator, and a
-failing negative control.
+bases miss. In a clean Poisson family the field-level answer is yes, with
+stable and specific subspaces; in a viscous Burgers family the specificity
+bar is not met. The fidelity audit narrows the claim: DAS reproduces the
+direct parameter counterfactual at field level but not at the derivative
+level, and the intervened activation moves off the natural manifold. The
+robust conclusion is methodological: reconstruction and decodability are
+insufficient evidence for a causal physical representation, and field
+agreement alone is insufficient evidence for a physically faithful causal
+mechanism.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

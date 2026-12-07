@@ -115,6 +115,7 @@ class DASAligner(nn.Module):
         h_src: torch.Tensor,
         temperature: float = 1.0,
         hard: bool = False,
+        strength: float = 1.0,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Interchange aligned coordinates from ``h_src`` into ``h_base``.
 
@@ -125,6 +126,7 @@ class DASAligner(nn.Module):
         z_base = (h_base - self.mean) @ q
         z_src = (h_src - self.mean).detach() @ q
         m = self.hard_mask() if hard else self.soft_mask(temperature)
+        m = m * float(strength)
         z = (1.0 - m) * z_base + m * z_src
         h = z @ q.transpose(-1, -2) + self.mean
         return h, z, m
@@ -135,8 +137,9 @@ class DASAligner(nn.Module):
         h_src: torch.Tensor,
         temperature: float = 1.0,
         hard: bool = False,
+        strength: float = 1.0,
     ) -> torch.Tensor:
-        return self.mix(h_base, h_src, temperature=temperature, hard=hard)[0]
+        return self.mix(h_base, h_src, temperature=temperature, hard=hard, strength=strength)[0]
 
     def orthogonality_error(self) -> float:
         return float(self.orth.orthogonality_error())
@@ -156,17 +159,20 @@ class DASIntervention:
         source_activation: torch.Tensor,
         temperature: float = 1.0,
         hard: bool = False,
+        strength: float = 1.0,
     ):
         self.aligner = aligner
         self.source_activation = source_activation
         self.temperature = temperature
         self.hard = hard
+        self.strength = strength
         self.last_hidden: Optional[torch.Tensor] = None
 
     def __call__(self, _module, _inputs, output: torch.Tensor) -> torch.Tensor:
         h, _z, _m = self.aligner.mix(
             output, self.source_activation,
             temperature=self.temperature, hard=self.hard,
+            strength=self.strength,
         )
         self.last_hidden = h
         return h

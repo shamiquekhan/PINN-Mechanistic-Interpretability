@@ -13,3 +13,8 @@ Results 3,Rowspace/nullspace audit,runs/r11_causal_alignment/rowspace_audit.json
 Results 4,Exploratory k and layer ablations,runs/r11_causal_alignment/pinn/*_k*/report.json;runs/r11_causal_alignment/pinn/*_layer*/report.json
 Results 4,Clean-room reproduction,runs/r11_causal_alignment/cleanroom/check.json
 Results 4,Post-confirmatory replication,runs/r11_causal_alignment/replication_report.json
+Fidelity,Direct input-side counterfactual agreement,runs/r12_fidelity/reports/*.json
+Fidelity,Activation distribution shift,runs/r12_fidelity/metrics/distribution_*.json
+Fidelity,Intervention-strength path,runs/r12_fidelity/metrics/path_*.json
+Fidelity,Reference-solver convergence,runs/r12_fidelity/metrics/solver_validation.json
+Fidelity,Parameter sensitivity and curvature,runs/r12_fidelity/metrics/parameter_sensitivity.json

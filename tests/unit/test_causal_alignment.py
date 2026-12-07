@@ -219,3 +219,17 @@ def test_allen_cahn_residual_is_finite():
     r = pde.residual(model, z)
     assert r.shape == (16, 1)
     assert torch.isfinite(r).all()
+
+
+def test_intervention_strength_endpoints():
+    aligner = DASAligner(width=16, k=3, init_seed=4)
+    hb = torch.randn(8, 16)
+    hs = torch.randn(8, 16)
+    out0, _z0, _m0 = aligner.mix(hb, hs, hard=True, strength=0.0)
+    out1, _z1, _m1 = aligner.mix(hb, hs, hard=True, strength=1.0)
+    assert torch.allclose(out0, hb, atol=1e-5)
+    # At strength 1 the selected coordinates equal the source's.
+    q = aligner.orth.matrix()
+    z1 = out1 @ q
+    zs = hs @ q
+    assert torch.allclose(z1[:, :3], zs[:, :3], atol=1e-5)

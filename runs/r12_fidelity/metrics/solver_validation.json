@@ -1,0 +1,15 @@
+{
+  "stage": "r12_solver_validation",
+  "families": {
+    "burgers": {
+      "param": 0.03,
+      "coarse_vs_medium": 0.08132784068584442,
+      "medium_vs_fine": 0.002078796038404107
+    },
+    "allen_cahn": {
+      "param": 0.05,
+      "coarse_vs_medium": 0.02205357886850834,
+      "medium_vs_fine": 0.0007291378569789231
+    }
+  }
+}

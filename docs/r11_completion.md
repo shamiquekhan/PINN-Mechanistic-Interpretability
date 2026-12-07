@@ -40,3 +40,11 @@ This is the execution record for the follow-up work after the confirmatory
   protocol.
 - **Manuscript expansion to 10 pages.** The current focused draft is 4 pages;
   the page budget and section plan are in `docs/r11_manuscript_plan.md`.
+
+## R12 follow-up (2026-12-07)
+
+R12 adds the direct input-side counterfactual baseline, activation-
+distribution audit, intervention-strength path, solver convergence and
+parameter sensitivity analysis. It narrows the R11 claim: DAS is field-level
+faithful but not derivative-level or distributionally faithful in Poisson and
+Burgers. See `docs/r12_results.md` and `docs/r12_completion.md`.

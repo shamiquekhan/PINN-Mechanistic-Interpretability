@@ -1,0 +1,81 @@
+{
+  "stage": "r12_intervention_path",
+  "pde": "parametric_burgers_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "main_das_init": 0,
+  "alphas": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "path": [
+    {
+      "alpha": 0.0,
+      "field_error_mean": 0.060499824583530426,
+      "field_error_ci": [
+        0.04584001749753952,
+        0.07515963166952133
+      ],
+      "residual_mean": 0.7798959612846375,
+      "activation_norm_change_from_target": 8.750436677473772e-07,
+      "activation_norm_change_from_source": 0.19315199553966522,
+      "agreement_with_target": 2.9376056431829056e-07,
+      "agreement_with_direct": 0.05489324778318405
+    },
+    {
+      "alpha": 0.25,
+      "field_error_mean": 0.05684516578912735,
+      "field_error_ci": [
+        0.04376756399869919,
+        0.06992276757955551
+      ],
+      "residual_mean": 0.40451645851135254,
+      "activation_norm_change_from_target": 0.028359245508909225,
+      "activation_norm_change_from_source": 0.17799720168113708,
+      "agreement_with_target": 0.00843958742916584,
+      "agreement_with_direct": 0.050638895481824875
+    },
+    {
+      "alpha": 0.5,
+      "field_error_mean": 0.05245134234428406,
+      "field_error_ci": [
+        0.040566980838775635,
+        0.06433570384979248
+      ],
+      "residual_mean": 0.6179518103599548,
+      "activation_norm_change_from_target": 0.056718550622463226,
+      "activation_norm_change_from_source": 0.1662774533033371,
+      "agreement_with_target": 0.017001129686832428,
+      "agreement_with_direct": 0.04737679287791252
+    },
+    {
+      "alpha": 0.75,
+      "field_error_mean": 0.04916233941912651,
+      "field_error_ci": [
+        0.03808334469795227,
+        0.06024133414030075
+      ],
+      "residual_mean": 1.140542984008789,
+      "activation_norm_change_from_target": 0.08507784456014633,
+      "activation_norm_change_from_source": 0.15879946947097778,
+      "agreement_with_target": 0.02590954303741455,
+      "agreement_with_direct": 0.04595015570521355
+    },
+    {
+      "alpha": 1.0,
+      "field_error_mean": 0.04806496948003769,
+      "field_error_ci": [
+        0.037324074655771255,
+        0.05880586430430412
+      ],
+      "residual_mean": 0.8893689513206482,
+      "activation_norm_change_from_target": 0.11343713849782944,
+      "activation_norm_change_from_source": 0.15622040629386902,
+      "agreement_with_target": 0.035049133002758026,
+      "agreement_with_direct": 0.04679008573293686
+    }
+  ]
+}

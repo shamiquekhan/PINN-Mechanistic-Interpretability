@@ -22,3 +22,8 @@ Rowspace/nullspace audit,R11 audit,runs/r11_causal_alignment/rowspace_audit.json
 Exploratory k/layer ablations,R11 ablation,runs/r11_causal_alignment/pinn/*_k*/report.json;runs/r11_causal_alignment/pinn/*_layer*/report.json,complete; k=1-2 and layers 0-2 stable; k=4-8 fail stability
 Clean-room reproduction,R11 cleanroom,runs/r11_causal_alignment/cleanroom/check.json,complete; exact match on Poisson tanh seed7
 Post-confirmatory replication,R11 replication,runs/r11_causal_alignment/replication_report.json,complete; Poisson 4/4 R11a and Burgers 4/4 R11b across new seeds
+R12 direct-input counterfactual baseline,R12.1,runs/r12_fidelity/reports/*.json,complete; field-level DAS close to direct but residual much worse
+R12 activation-distribution audit,R12.2,runs/r12_fidelity/metrics/distribution_*.json,complete; off-manifold shift in Poisson and Burgers
+R12 intervention-strength path,R12.3,runs/r12_fidelity/metrics/path_*.json,complete; smooth activation path, rising residual
+R12 solver convergence,R12.4,runs/r12_fidelity/metrics/solver_validation.json,complete; medium-vs-fine 0.2% Burgers and 0.07% Allen-Cahn
+R12 parameter sensitivity,R12.6,runs/r12_fidelity/metrics/parameter_sensitivity.json,complete; descriptive

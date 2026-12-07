@@ -1,0 +1,23 @@
+{
+  "stage": "r12_parameter_sensitivity",
+  "families": {
+    "poisson": {
+      "param_center": 1.0,
+      "delta": 0.025,
+      "relative_sensitivity": 0.4999994933605194,
+      "relative_curvature": 8.475354661641177e-06
+    },
+    "burgers": {
+      "param_center": 0.030000000000000002,
+      "delta": 0.001,
+      "relative_sensitivity": 0.10710498690605164,
+      "relative_curvature": 0.17049050331115723
+    },
+    "allen_cahn": {
+      "param_center": 0.055,
+      "delta": 0.0012500000000000002,
+      "relative_sensitivity": 0.014234209433197975,
+      "relative_curvature": 0.013842510059475899
+    }
+  }
+}

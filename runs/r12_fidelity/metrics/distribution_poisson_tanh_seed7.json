@@ -1,0 +1,55 @@
+{
+  "stage": "r12_distribution_audit",
+  "pde": "parametric_poisson_1d",
+  "arch": "tanh",
+  "seed": 7,
+  "r11_report": "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_tanh_seed7_audit/report.json",
+  "main_das_init": 2,
+  "n_examples": 96,
+  "methods": {
+    "natural": {
+      "norm_mean": 3.5501632690429688,
+      "relative_norm_change_from_target": 0.0,
+      "mahalanobis_mean": 2.8408187145234067,
+      "mahalanobis_median": 2.854616304417107,
+      "nearest_neighbour_mean": 1.797419548034668,
+      "nearest_neighbour_median": 1.297021746635437
+    },
+    "source": {
+      "norm_mean": 3.5534236431121826,
+      "relative_norm_change_from_target": 0.07556140422821045,
+      "mahalanobis_mean": 2.8237909983003093,
+      "mahalanobis_median": 2.582838400445873,
+      "nearest_neighbour_mean": 1.7843469381332397,
+      "nearest_neighbour_median": 1.2889639139175415
+    },
+    "das": {
+      "norm_mean": 3.5570051670074463,
+      "relative_norm_change_from_target": 0.038204092532396317,
+      "mahalanobis_mean": 6.555294592753438,
+      "mahalanobis_median": 6.551915088116886,
+      "nearest_neighbour_mean": 2.9129855632781982,
+      "nearest_neighbour_median": 3.022604465484619
+    },
+    "random": {
+      "norm_mean": 3.55035400390625,
+      "relative_norm_change_from_target": 0.0012702542589977384,
+      "mahalanobis_mean": 2.903857505067425,
+      "mahalanobis_median": 2.892381238907129,
+      "nearest_neighbour_mean": 1.820494294166565,
+      "nearest_neighbour_median": 1.3041064739227295
+    }
+  },
+  "classifier_natural_vs_das": {
+    "roc_auc": 0.4453125,
+    "balanced_accuracy": 0.48958333333333337,
+    "n_natural": 96,
+    "n_intervened": 96
+  },
+  "classifier_natural_vs_random": {
+    "roc_auc": 0.5176866319444444,
+    "balanced_accuracy": 0.53125,
+    "n_natural": 96,
+    "n_intervened": 96
+  }
+}

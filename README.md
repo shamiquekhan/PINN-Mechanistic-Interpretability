@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 212/212 Passed](https://img.shields.io/badge/Tests-212%2F212%20Passed-brightgreen.svg)](tests/)
+[![Tests: 213/213 Passed](https://img.shields.io/badge/Tests-213%2F213%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -349,6 +349,7 @@ do not?
 - Manuscript plan: `docs/r11_manuscript_plan.md`
 - Evidence ledger: `publication/`
 - Completion checklist: `docs/r11_completion.md`
+- R12 fidelity: `docs/r12_results.md`, `docs/r12_completion.md`
 
 R11 does not silently replace any stage-5/8/R7 artifact. Its results are
 reported as a separate campaign with their own parameter-instance splits,
@@ -380,3 +381,11 @@ stability bar at $k=4,8$. A post-confirmatory replication with two new seeds
 per cell reproduces the cell pattern (Poisson 4/4 R11a, Burgers 4/4 R11b),
 and a clean-room worktree reproduces the Poisson tanh seed 7 result exactly.
 These are pilot-scale results, not a full-power replication.
+
+R12 fidelity follow-up: a direct source-parameter forward pass and an
+activation-distribution audit show that DAS matches the field-level
+counterfactual but not the derivative-level physics. The DAS field residual
+is 3.864 vs 0.042 for the direct swap in Poisson and 0.889 vs 0.244 in
+Burgers, and the intervention moves off the natural activation manifold. The
+defensible claim is a field-level parameter counterfactual, not a fully
+faithful physical mechanism. See `docs/r12_results.md`.
