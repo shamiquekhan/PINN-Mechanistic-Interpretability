@@ -34,3 +34,4 @@ R13 distribution-regularized DAS pilot,R13.4,runs/r13_physics_fidelity/objective
 R13.5.0 Poisson residual reconciliation,R13.5.0,runs/r13_physics_fidelity/reconciliation/reconstruction.json,complete; 2.477 init0 detached, 3.864 init2 detached, 4.564 init2 coupled
 R13.5.1 derivative-aware DAS,R13.5.1,runs/r13_physics_fidelity/objectives/derivative_das/summary.json,complete pilot; 3 inits per cell; derivative fidelity improves, field/physics trade-off
 R13.5.2 distribution-aware DAS,R13.5.2,runs/r13_physics_fidelity/objectives/distribution_das/summary.json,complete pilot; distribution improves but differential fidelity collapses in Burgers/Allen-Cahn
+R13.5.3.1 physics-aware DAS implementation,R13.5.3.1,docs/r13_physics_das.md,complete; implementation and tests only; no training

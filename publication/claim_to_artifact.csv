@@ -25,3 +25,4 @@ Method,Distribution-regularized DAS pilot,runs/r13_physics_fidelity/objectives/c
 Fidelity,Poisson residual discrepancy explained by initialization and source path,runs/r13_physics_fidelity/reconciliation/reconstruction.json
 Method,Derivative-aware DAS pilot,runs/r13_physics_fidelity/objectives/derivative_das/summary.json
 Method,Distribution-aware DAS pilot,runs/r13_physics_fidelity/objectives/distribution_das/summary.json
+Method,Physics-aware DAS implementation and graph-preserving source path,docs/r13_physics_das.md
