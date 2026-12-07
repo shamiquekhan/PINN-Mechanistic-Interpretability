@@ -1,0 +1,35 @@
+{
+  "stage": "r13_distribution_das",
+  "pde": "parametric_burgers_1d",
+  "arch": "fourier",
+  "seed": 7,
+  "mode": "mmd",
+  "lambda_dist": 0.5,
+  "init_seed": 1300,
+  "metrics": {
+    "field_error_vs_reference": 0.06873692572116852,
+    "agreement_with_direct": 0.0510367751121521,
+    "derivative_relative_errors": {
+      "u": 0.059352025389671326,
+      "u_x": 0.3757389783859253,
+      "u_t": 0.38119128346443176,
+      "u_xx": 0.7438985109329224
+    },
+    "pde_residual_per_example_mean": 0.8290249705314636,
+    "mahalanobis_mean": 3.6698508262634277,
+    "conditional_distance_to_source": 0.18788295984268188
+  },
+  "standard_reference": {
+    "field_error_vs_reference": 0.04806496948003769,
+    "agreement_with_direct": 0.04679008573293686,
+    "derivative_relative_errors": {
+      "u": 0.05441343039274216,
+      "u_x": 0.12294600158929825,
+      "u_t": 0.1770005077123642,
+      "u_xx": 0.2313978374004364
+    },
+    "pde_residual_per_example_mean": 0.8893689513206482,
+    "mahalanobis_mean": 4.205740928649902,
+    "conditional_distance_to_source": 0.15622040629386902
+  }
+}

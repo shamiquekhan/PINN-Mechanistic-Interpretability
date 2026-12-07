@@ -24,3 +24,4 @@ Fidelity,Differential fidelity by derivative order,runs/r13_physics_fidelity/aut
 Method,Distribution-regularized DAS pilot,runs/r13_physics_fidelity/objectives/cl_pilot/*.json
 Fidelity,Poisson residual discrepancy explained by initialization and source path,runs/r13_physics_fidelity/reconciliation/reconstruction.json
 Method,Derivative-aware DAS pilot,runs/r13_physics_fidelity/objectives/derivative_das/summary.json
+Method,Distribution-aware DAS pilot,runs/r13_physics_fidelity/objectives/distribution_das/summary.json

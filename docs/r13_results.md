@@ -158,3 +158,44 @@ Against a matched random control, derivative-DAS has better field/derivative
 agreement in all three, but the Burgers PDE residual is worse than random
 (1.157 vs 0.739). This is a genuine multi-objective trade-off, not a
 universal method win. Details: `docs/r13_derivative_das.md`.
+
+## 9. R13.5.2 distribution-aware DAS pilot
+
+Two separately labelled methods were tested: a CL-inspired centroid
+regularizer and a conditional RBF-MMD comparator. Standard DAS remains frozen.
+
+Poisson weight sweep (init 1200):
+
+| Method | lambda | Field | u_xx | PDE residual | Mahalanobis | Cond. source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard | 0 | 0.0567 | 0.1104 | 3.864 | 6.555 | 0.2155 |
+| CL | 0.05 | 0.0620 | 0.0998 | 12.318 | 5.931 | 0.1748 |
+| CL | 0.1 | 0.2025 | 0.3666 | 24.542 | 4.288 | 0.2903 |
+| MMD | 0.1 | 0.0638 | 0.0970 | 3.025 | 5.617 | 0.1606 |
+| MMD | 0.5 | 0.0676 | 0.0947 | 1.711 | 4.791 | 0.1302 |
+| MMD | 1.0 | 0.0726 | 0.0963 | 1.601 | 4.243 | 0.1136 |
+
+MMD 0.5 over two initializations reduces distribution distance, conditional
+source distance and the PDE residual at a modest field cost. CL 0.05 improves
+derivative/distribution metrics but badly degrades the PDE residual; larger CL
+weights destroy the field.
+
+Across families at CL 0.05 / MMD 0.5:
+
+| Cell | Method | Field | u_xx | PDE residual | Mahalanobis | Cond. source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Poisson | Standard | 0.0567 | 0.1104 | 3.864 | 6.555 | 0.2155 |
+| Poisson | CL 0.05 | 0.0620 | 0.0998 | 12.318 | 5.931 | 0.1748 |
+| Poisson | MMD 0.5 | 0.0676 | 0.0947 | 1.711 | 4.791 | 0.1302 |
+| Burgers | Standard | 0.0481 | 0.2314 | 0.889 | 4.206 | 0.1562 |
+| Burgers | CL 0.05 | 0.0685 | 0.7454 | 0.833 | 3.670 | 0.1881 |
+| Burgers | MMD 0.5 | 0.0687 | 0.7444 | 0.830 | 3.670 | 0.1879 |
+| Allen-Cahn | Standard | 0.0317 | 0.0705 | 0.052 | 3.926 | 0.0976 |
+| Allen-Cahn | CL 0.05 | 0.0319 | 0.7303 | 1.362 | 3.681 | 0.1315 |
+| Allen-Cahn | MMD 0.5 | 0.0319 | 0.7300 | 1.441 | 3.681 | 0.1315 |
+
+Distribution distance improves in all three cells, but model-faithful
+derivative fidelity collapses in Burgers and Allen-Cahn, and the conditional
+distance to the source worsens there. The gate is not passed as a universal
+method. MMD on Poisson is a promising trade-off; CL is not competitive at
+these weights. Details: `docs/r13_distribution_das.md`.
