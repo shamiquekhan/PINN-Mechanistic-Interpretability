@@ -108,7 +108,7 @@ operator. They differ only in how the leading \(k\) directions are obtained.
 | SAE | top-k decoder directions ranked by training-split correlation with the parameter | reconstruction + sparsity only |
 | Probe | ridge direction for the parameter | supervised prediction, not causal |
 | Random | random orthonormal basis (three independent seeds) | none |
-| DAS no-swap | DAS objective with source replaced by base | negative control |
+| DAS no-swap | DAS objective with source replaced by base | negative control, median of three initialisations |
 | DAS shuffled | DAS with shuffled targets | secondary negative control |
 
 The SAE feature ranking uses only training-split activations and parameters.
@@ -170,6 +170,15 @@ Secondary:
 A **cell** is one PDE family and architecture. The overall verdict is the
 pattern across cells, not the best cell.
 
+## 8a. Power and cell aggregation
+
+The confirmatory matrix is pilot-scale: three PINN seeds per PDE/architecture
+cell, twelve counterfactual test pairs per seed. Cell inference pools pairs
+across seeds and reports seed-level mean advantages separately. A full-power
+replication (more seeds and parameter instances) is a registered extension,
+not a precondition for reading the cell pattern. The overall pooled number
+is descriptive; the scientific unit is the cell.
+
 ## 9. Mandatory gates
 
 1. **Synthetic planted-subspace gate.** DAS must recover a known orthogonal
@@ -205,3 +214,7 @@ reason and the affected runs.
 |---|---|---|---|
 | 2026-12-07 | Engineering pilots used fewer PINN/DAS steps and one seed | pipeline bring-up only; not confirmatory | `poisson_tanh_seed7` pilot, `burgers_tanh_seed7` pilot (overwritten by confirmatory runs where applicable) |
 | 2026-12-07 | Switched Burgers reference from periodic spectral to Chebyshev Dirichlet | reference and PINN must solve the same boundary-value problem | all Burgers runs after the switch |
+
+A rowspace/nullspace audit against a linear readout is registered as future
+work. The R11 downstream map is a nonlinear MLP, so the linear-readout
+illusion critique does not apply directly, but it is not ruled out.
