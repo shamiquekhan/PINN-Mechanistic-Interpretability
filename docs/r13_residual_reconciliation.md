@@ -52,14 +52,16 @@ source path:
 - agreement with the direct source-parameter forward pass;
 - per-example relative residual mean (the headline convention);
 - global relative L2;
-- raw mean squared residual, RMS;
+- signed raw mean, raw mean squared residual, RMS;
 - L2 numerator and denominator.
 
-The raw mean squared residual is small in absolute terms because positive and
-negative residual contributions cancel spatially (`raw_mean_sq` is between
--0.013 and 0.037; `RMS` is about 0.93). The per-example relative mean is large
-because the denominator is small at some evaluation points. The global L2
-numerator/denominator is about 83/64. This is a real property of the Poisson
+The signed raw mean residual is small because positive and negative
+contributions cancel spatially (roughly -0.013 to 0.037 across paths), but the
+raw mean squared residual is about 0.89 and the RMS is about 0.94. The
+global L2 numerator/denominator is about 85/64. The per-example relative mean
+is large because the denominator is small at some evaluation points. This is a
+real property of the Poisson residual, not a units error, and it is why the
+per-example normalisation must be stated explicitly. This is a real property of the Poisson
 residual, not a units error, and it is why the per-example normalisation must
 be stated explicitly.
 
