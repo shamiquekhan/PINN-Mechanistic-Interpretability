@@ -1,0 +1,33 @@
+# R11 confirmatory campaign matrix (see docs/r11_preregistration.md).
+# The driver is scripts/run_r11_campaign.sh; this file is the machine-readable
+# manifest of the registered conditions.
+campaign: r11_causal_alignment
+registered: 2026-12-07
+base_commit: d865d43
+pdes:
+  poisson:
+    high_level_variable: forcing_amplitude
+    range: [0.5, 1.5]
+    reference: analytic
+  burgers:
+    high_level_variable: viscosity
+    range: [0.01, 0.05]
+    reference: chebyshev_dirichlet_imex
+architectures:
+  tanh: {hidden_layers: [64, 64, 64], fourier_embed: false}
+  fourier: {hidden_layers: [64, 64, 64], fourier_embed: true, fourier_n_freq: 16, fourier_scale: 0.25}
+seeds: [7, 42, 123]
+pinn_steps: {poisson: 4000, burgers: 5000}
+das_steps: 3000
+das_inits: 3
+k: 1
+layer_index: 1
+splits:
+  n_parameter_values: 17
+  train: 9
+  validation: 4
+  test: 4
+endpoints:
+  primary: held_out_counterfactual_field_error
+  secondary: [counterfactual_pde_residual, boundary_ic_error, subspace_stability]
+controls: [pca, sae, probe, random_orthogonal, das_no_swap, das_shuffled]

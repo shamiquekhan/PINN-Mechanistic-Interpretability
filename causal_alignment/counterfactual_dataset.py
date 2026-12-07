@@ -133,11 +133,11 @@ def sample_counterfactuals(
     else:
         src = source_params.to(dtype=torch.float32)
 
-    if same_coords:
-        coords = _sample_coords(pde, n_coords, device, dtype, seed + 991)
-        coords = coords.repeat(n_pairs, 1)
-    else:
-        coords = _sample_coords(pde, n_pairs * n_coords, device, dtype, seed + 991)
+    # Every pair gets its own coordinates; base and source within a pair
+    # share them so the parameter is the only changed variable.  Repeating
+    # one small coordinate draw across all pairs would let the alignment
+    # memorise a handful of spatial locations.
+    coords = _sample_coords(pde, n_pairs * n_coords, device, dtype, seed + 991)
 
     param_base = base.repeat_interleave(n_coords).reshape(-1, 1).to(device, dtype)
     param_src = src.repeat_interleave(n_coords).reshape(-1, 1).to(device, dtype)
@@ -169,8 +169,7 @@ def enumerate_counterfactuals(
     params = torch.tensor(list(params), dtype=torch.float32)
     pairs = [(i, j) for i in range(len(params)) for j in range(len(params)) if i != j]
     gen = torch.Generator(device="cpu").manual_seed(seed)
-    coords = _sample_coords(pde, n_coords_per_pair, device, dtype, seed + 17)
-    coords_all = coords.repeat(len(pairs), 1)
+    coords_all = _sample_coords(pde, len(pairs) * n_coords_per_pair, device, dtype, seed + 17)
     base = torch.stack([params[i] for i, _ in pairs]).repeat_interleave(n_coords_per_pair)
     src = torch.stack([params[j] for _, j in pairs]).repeat_interleave(n_coords_per_pair)
     param_base = base.reshape(-1, 1).to(device, dtype)

@@ -1,0 +1,165 @@
+{
+  "stage": "r11_das_pinn",
+  "config": {
+    "pde": "burgers",
+    "arch": "tanh",
+    "seed": 7,
+    "layer_index": 1,
+    "k": 1,
+    "pinn_steps": 2000,
+    "pinn_batch": 256,
+    "pinn_lr": 0.001,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "n_train_pairs": 256,
+    "n_train_coords": 8,
+    "n_val_pairs": 64,
+    "n_val_coords": 8,
+    "n_test_coords": 8,
+    "das_steps": 1000,
+    "das_batch": 256,
+    "das_lr": 0.003,
+    "das_inits": 1,
+    "boundless": false,
+    "lambda_pde": 0.001,
+    "epsilon_cl": 0.05,
+    "sae_steps": 1200,
+    "reuse_checkpoint": false
+  },
+  "pde": "parametric_burgers_1d",
+  "param_name": "viscosity",
+  "param_range": [
+    0.01,
+    0.05
+  ],
+  "splits": {
+    "train": [
+      0.009999999776482582,
+      0.01249999925494194,
+      0.014999999664723873,
+      0.019999999552965164,
+      0.02499999850988388,
+      0.030000001192092896,
+      0.03500000014901161,
+      0.03750000149011612,
+      0.03999999910593033
+    ],
+    "val": [
+      0.017500000074505806,
+      0.027499999850988388,
+      0.042500000447034836,
+      0.04749999940395355
+    ],
+    "test": [
+      0.022499999031424522,
+      0.0325000025331974,
+      0.04500000178813934,
+      0.05000000074505806
+    ]
+  },
+  "train_info": {
+    "reused": false,
+    "best_val_error": 0.2719719558954239,
+    "best_step": 1999,
+    "wall_time": 39.36603915500018
+  },
+  "n_train_examples": 2048,
+  "n_val_examples": 512,
+  "n_test_examples": 96,
+  "methods": {
+    "das": {
+      "field_error_mean": 0.22060000896453857,
+      "field_error_median": 0.19868618249893188,
+      "residual_norm": 0.7423815727233887
+    },
+    "pca": {
+      "field_error_mean": 0.2702710032463074,
+      "field_error_median": 0.28306835889816284,
+      "residual_norm": 0.5380500555038452
+    },
+    "sae": {
+      "field_error_mean": 0.3127938508987427,
+      "field_error_median": 0.22899484634399414,
+      "residual_norm": 0.9587720632553101
+    },
+    "probe": {
+      "field_error_mean": 0.3321376442909241,
+      "field_error_median": 0.2780984044075012,
+      "residual_norm": 1.0938332080841064
+    },
+    "random": {
+      "field_error_mean": 0.24559828639030457,
+      "field_error_median": 0.21069495379924774,
+      "residual_norm": 0.5865119099617004
+    },
+    "das_shuffled": {
+      "field_error_mean": 0.2711101174354553,
+      "field_error_median": 0.20779767632484436,
+      "residual_norm": NaN
+    }
+  },
+  "das_per_init": [
+    {
+      "init": 0,
+      "field_error_mean": 0.22060000896453857,
+      "field_error_median": 0.19868618249893188,
+      "orthogonality_error": 8.822169547784142e-06,
+      "effective_dim": 1.0
+    }
+  ],
+  "random_all": [
+    {
+      "name": "random_0",
+      "field_error_mean": 0.24559828639030457
+    },
+    {
+      "name": "random_1",
+      "field_error_mean": 0.24581126868724823
+    },
+    {
+      "name": "random_2",
+      "field_error_mean": 0.2447337806224823
+    }
+  ],
+  "comparisons": {
+    "das_vs_random": {
+      "mean_advantage": 0.02499827245871226,
+      "ci_lower": 0.011637137302507957,
+      "ci_upper": 0.03859526542946694,
+      "p_sign_flip": 0.004799040191961607,
+      "n_pairs": 12,
+      "frac_positive": 0.8333333333333334
+    },
+    "das_vs_pca": {
+      "mean_advantage": 0.0496709868311882,
+      "ci_lower": 0.02339333891868591,
+      "ci_upper": 0.08162899104257416,
+      "p_sign_flip": 0.0009998000399920016,
+      "n_pairs": 12,
+      "frac_positive": 0.8333333333333334
+    },
+    "das_vs_sae": {
+      "mean_advantage": 0.0921938568353653,
+      "ci_lower": 0.0466341449568669,
+      "ci_upper": 0.14428173188741003,
+      "p_sign_flip": 0.0005998800239952009,
+      "n_pairs": 12,
+      "frac_positive": 1.0
+    },
+    "das_vs_probe": {
+      "mean_advantage": 0.1115376278758049,
+      "ci_lower": 0.057082174966732666,
+      "ci_upper": 0.17369700452933703,
+      "p_sign_flip": 0.0005998800239952009,
+      "n_pairs": 12,
+      "frac_positive": 1.0
+    }
+  },
+  "stability": [],
+  "das_wall_time": 18.01021922200016,
+  "verdict": {
+    "code": "R11a",
+    "label": "causal subspace recovered",
+    "detail": "DAS beats matched random on held-out counterfactual pairs"
+  }
+}

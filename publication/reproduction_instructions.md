@@ -1,0 +1,31 @@
+# R11 reproduction
+
+Environment: Python >= 3.10, torch >= 2.2, numpy, scipy, scikit-learn.
+The repository's `requirements.lock` pins the frozen campaign; R11 uses the
+same stack. CPU works; a CUDA device is used when available.
+
+1. Synthetic gate (must pass before interpreting PINN results):
+
+   python -m experiments.r11_das_synthetic --steps 2500 --inits 2 --seed 0
+
+   Artifact: `runs/r11_causal_alignment/synthetic_gate.json`.
+
+2. Full confirmatory matrix:
+
+   PYTHON=python bash scripts/run_r11_campaign.sh
+
+   Artifacts: `runs/r11_causal_alignment/pinn/<pde>_<arch>_seed<seed>/report.json`
+   and `runs/r11_causal_alignment/aggregate.json`.
+
+3. Aggregate an existing subset:
+
+   python -m experiments.r11_das_pinn --aggregate \
+     runs/r11_causal_alignment/pinn/*/report.json
+
+4. Tests:
+
+   python -m pytest tests/unit/test_causal_alignment.py -q
+
+The checkpoint for each run is `runs/r11_causal_alignment/pinn/<cell>/checkpoint.pt`.
+A rerun with the checkpoint present reuses the frozen PINN and retrains only
+the alignments; pass `--no-reuse` to retrain from scratch.

@@ -48,8 +48,9 @@ from causal_alignment.losses import (
     counterfactual_latent_loss, normalized_residual_loss, relative_field_loss,
 )
 from causal_alignment.metrics import (
-    bootstrap_mean_ci, paired_comparison, relative_field_error,
-    residual_magnitude, scaled_field_error, summarize_errors,
+    bootstrap_mean_ci, paired_comparison, paired_sign_flip_pvalue,
+    relative_field_error, residual_magnitude, scaled_field_error,
+    summarize_errors,
 )
 from causal_alignment.orthogonal import subspace_distance
 from causal_alignment.parametric_pdes import make_parametric_pde
@@ -154,6 +155,7 @@ def _train_das(
     init_seed: int,
     h_src_train: torch.Tensor,
     h_cl: torch.Tensor,
+    center: torch.Tensor,
     shuffle_targets: bool = False,
     no_swap: bool = False,
 ) -> DASAligner:
@@ -164,7 +166,7 @@ def _train_das(
     aligner = DASAligner(d, k=cfg.k, boundless=cfg.boundless, init_seed=init_seed).to(
         h_src_train.device, h_src_train.dtype
     )
-    aligner.set_mean(h_src_train.mean(dim=0))
+    aligner.set_mean(center)
     opt = torch.optim.Adam(aligner.parameters(), lr=cfg.das_lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg.das_steps)
     n = train.z_base.shape[0]
@@ -315,7 +317,7 @@ def run_r11(cfg: R11Config) -> Dict:
     for i in range(cfg.das_inits):
         aligner = _train_das(
             model, pde, train_set, val_set, cfg, init_seed=cfg.seed + 101 * i,
-            h_src_train=h_src_train, h_cl=h_cl,
+            h_src_train=h_src_train, h_cl=h_cl, center=h_train.mean(dim=0),
         )
         eval_res = _evaluate_aligner(model, pde, aligner, test_set, cfg, hard=True)
         eval_res["init"] = i
@@ -348,11 +350,15 @@ def run_r11(cfg: R11Config) -> Dict:
         r = _evaluate_fixed(model, pde, spec["basis"], spec["mean"], test_set, cfg, cfg.k)
         r["name"] = name
         random_results.append(r)
-    rand_med = np.median([r["field_error_mean"] for r in random_results])
+    # Use the median random basis as the matched control, and keep every
+    # random seed in the report.  The mean and the per-example curve must
+    # come from the same basis, otherwise the paired test is mismatched.
+    rand_sorted = sorted(random_results, key=lambda r: r["field_error_mean"])
+    rand_mid = rand_sorted[len(rand_sorted) // 2]
     methods["random"] = {
-        "field_error_mean": float(rand_med),
-        "field_error_median": float(np.median([r["field_error_median"] for r in random_results])),
-        "per_example": random_results[0]["per_example"],
+        "field_error_mean": rand_mid["field_error_mean"],
+        "field_error_median": rand_mid["field_error_median"],
+        "per_example": rand_mid["per_example"],
         "all": [
             {"name": r["name"], "field_error_mean": r["field_error_mean"]}
             for r in random_results
@@ -362,14 +368,16 @@ def run_r11(cfg: R11Config) -> Dict:
     # ---- Shuffled-target DAS negative control -----------------------
     shuffled = _train_das(
         model, pde, train_set, val_set, cfg, init_seed=cfg.seed + 909,
-        h_src_train=h_src_train, h_cl=h_cl, shuffle_targets=True,
+        h_src_train=h_src_train, h_cl=h_cl, center=h_train.mean(dim=0),
+        shuffle_targets=True,
     )
     methods["das_shuffled"] = _evaluate_aligner(
         model, pde, shuffled, test_set, cfg, hard=True
     )
     no_swap = _train_das(
         model, pde, train_set, val_set, cfg, init_seed=cfg.seed + 808,
-        h_src_train=h_src_train, h_cl=h_cl, no_swap=True,
+        h_src_train=h_src_train, h_cl=h_cl, center=h_train.mean(dim=0),
+        no_swap=True,
     )
     methods["das_no_swap"] = _evaluate_aligner(
         model, pde, no_swap, test_set, cfg, hard=True
@@ -450,6 +458,7 @@ def run_r11(cfg: R11Config) -> Dict:
         ],
         "random_all": methods["random"]["all"],
         "comparisons": comparisons,
+        "pair_errors": {name: vals.tolist() for name, vals in pair_errors.items()},
         "stability": stability,
         "das_wall_time": das_wall,
         "verdict": _verdict(comparisons, methods, stability),
@@ -538,6 +547,14 @@ def _verdict(comparisons: Dict, methods: Dict, stability: List[Dict] | None = No
 
 
 def aggregate_reports(paths: Sequence[Path], out_path: Path) -> Dict:
+    """Aggregate the preregistered cells across PINN seeds.
+
+    The unit is the seed-averaged paired advantage; per-pair differences are
+    pooled across seeds for a descriptive bootstrap interval and a sign-flip
+    p-value.  The cell verdict is conservative: the pooled DAS-vs-random
+    comparison must survive Holm correction, and every seed must pass the
+    stability and no-swap-control gates.
+    """
     reports = [json.loads(p.read_text()) for p in paths]
     methods = sorted({m for r in reports for m in r["methods"]})
     summary = {}
@@ -547,13 +564,73 @@ def aggregate_reports(paths: Sequence[Path], out_path: Path) -> Dict:
         ci = bootstrap_mean_ci(vals)
         summary[m] = {"mean": ci["mean"], "ci_lower": ci["ci_lower"],
                       "ci_upper": ci["ci_upper"], "n_runs": ci["n"]}
-    verdicts = [r["verdict"]["code"] for r in reports]
+
+    controls = ["random", "pca", "sae", "probe"]
+    pooled = {}
+    raw_p = {}
+    for control in controls:
+        diffs = []
+        seed_adv = []
+        for r in reports:
+            pe = r.get("pair_errors", {})
+            if "das" not in pe or control not in pe:
+                continue
+            a = np.asarray(pe["das"], dtype=float)
+            b = np.asarray(pe[control], dtype=float)
+            diffs.extend((b - a).tolist())
+            seed_adv.append(float((b - a).mean()))
+        if not diffs:
+            continue
+        ci = bootstrap_mean_ci(diffs)
+        p = paired_sign_flip_pvalue(diffs)
+        raw_p[control] = p
+        pooled[f"das_vs_{control}"] = {
+            "mean_advantage": ci["mean"],
+            "ci_lower": ci["ci_lower"],
+            "ci_upper": ci["ci_upper"],
+            "p_sign_flip": p,
+            "n_pair_observations": int(ci["n"]),
+            "n_seeds": len(seed_adv),
+            "seed_mean_advantages": seed_adv,
+            "frac_seeds_positive": float(np.mean(np.asarray(seed_adv) > 0))
+            if seed_adv else float("nan"),
+        }
+    holm = holm_adjust(raw_p)
+    for control, p in raw_p.items():
+        pooled[f"das_vs_{control}"]["p_holm"] = holm.get(control, float("nan"))
+
+    stability_ok = all(
+        r.get("verdict", {}).get("stability_ok", True) for r in reports
+    )
+    control_ok = all(
+        r.get("verdict", {}).get("control_ok", True) for r in reports
+    )
+    random_res = pooled.get("das_vs_random", {})
+    significant = bool(
+        np.isfinite(random_res.get("p_holm", float("nan")))
+        and random_res["p_holm"] < 0.05
+        and random_res.get("mean_advantage", 0) > 0
+    )
+    if significant and stability_ok and control_ok:
+        verdict = {"code": "R11a", "label": "causal subspace recovered"}
+    elif np.isfinite(random_res.get("p_holm", float("nan"))):
+        verdict = {"code": "R11b", "label": "no causal-subspace advantage detected"}
+    else:
+        verdict = {"code": "R11c", "label": "inconclusive"}
+
     out = {
         "stage": "r11_das_pinn_aggregate",
         "n_reports": len(reports),
         "reports": [str(p) for p in paths],
         "methods": summary,
-        "verdicts": {v: verdicts.count(v) for v in sorted(set(verdicts))},
+        "pooled_comparisons": pooled,
+        "stability_ok": stability_ok,
+        "control_ok": control_ok,
+        "verdict": verdict,
+        "per_run_verdicts": {
+            v: sum(1 for r in reports if r["verdict"]["code"] == v)
+            for v in sorted({r["verdict"]["code"] for r in reports})
+        },
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2, default=float))

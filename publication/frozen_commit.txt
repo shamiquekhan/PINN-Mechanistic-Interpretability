@@ -1,0 +1,4 @@
+Frozen campaign baseline: 8717efe6ce10985be1255718f239d24a3927dbe1
+R11 code commit: d865d43
+Frozen date: 2026-09-12
+R11 registration date: 2026-12-07

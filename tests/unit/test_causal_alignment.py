@@ -174,3 +174,28 @@ def test_fixed_basis_hook_shapes_and_gradients():
         handle.remove()
     assert out.shape == (16, 1)
     assert hook.last_hidden.shape == (16, 16)
+
+
+def test_scaled_field_error_is_finite_at_field_zeros():
+    from causal_alignment.metrics import scaled_field_error
+    target = torch.zeros(4, 1)
+    pred = torch.tensor([[0.0], [1e-6], [0.1], [1.0]])
+    err = scaled_field_error(pred, target, scale=1.0)
+    assert torch.isfinite(err).all()
+    assert err[0] == 0.0
+
+
+def test_holm_adjust_is_monotone_and_conservative():
+    from experiments.r11_das_pinn import holm_adjust
+    raw = {"a": 0.001, "b": 0.04, "c": 0.03, "d": 0.2}
+    adj = holm_adjust(raw)
+    assert adj["a"] <= adj["b"] <= adj["c"] <= adj["d"]
+    assert adj["a"] >= raw["a"]
+
+
+def test_seventeen_value_split_has_four_test_instances():
+    pde = ParametricPoisson1D(0.5, 1.5)
+    splits = split_parameter_values(pde, n_values=17)
+    assert_disjoint_splits(splits)
+    assert splits["test"].numel() == 4
+    assert splits["val"].numel() == 4

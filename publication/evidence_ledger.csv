@@ -1,0 +1,17 @@
+claim,experiment,authoritative_artifact,status
+Low-rank PINN activation geometry,Stage 3/10,runs/architecture_boundary/architecture_boundary_report.json,verified in frozen campaign
+Fourier PINN reconstruction advantage (25-56x),Stage 18,runs/architecture_boundary/architecture_boundary_report.json,verified in frozen campaign
+Burgers reconstruction boundary (31-38x),R5,runs/r5_burgers_boundary/r5_report.json,verified in frozen campaign
+Reaction-diffusion boundary (28.5-32.8x),R9,runs/r9_rd_boundary/r9_report.json,verified in frozen campaign
+SAE causal specificity null,Stage 5,runs/causal_intervention_results.json,reconciled with 2026-10-25 rerun
+PCA causal battery null,Stage 8,runs/pca_causal_results.json,row-level reading; cluster CI spans zero
+Unsupervised interchange fails,Stage 9,runs/causal_abstraction_results.json,verified; unsupervised bases only
+Fourier PINN causal battery null,R2,runs/r2_fourier_causal/r2_report.json,verified
+FNO causal asymmetry closed,Stage 14/16,runs/operator_causal/operator_causal_report.json,runs/operator_highn/,verified
+SAE/PCA equivalence,R7/R7+/R7+c,runs/equivalence_test/equivalence_report.json,runs/r7plus_equivalence/r7plus_report.json,inconclusive at registered margin; R7+c non-equivalence in rerun
+Hierarchical pseudoreplication analysis,R8,runs/hierarchical_analysis/hierarchical_report.json,verified
+Geometry predictors are a gate not a continuous predictor,R10,runs/geometry_predictors/geometry_predictors_report.json,verified
+DAS recovers a planted causal subspace,R11 synthetic gate,runs/r11_causal_alignment/synthetic_gate.json,run; gate PASS
+DAS vs SAE/PCA/random on Poisson,R11,runs/r11_causal_alignment/pinn/poisson_*/report.json,confirmatory matrix running
+DAS vs SAE/PCA/random on Burgers,R11,runs/r11_causal_alignment/pinn/burgers_*/report.json,confirmatory matrix running
+Cross-architecture replication,R11,runs/r11_causal_alignment/aggregate.json,confirmatory matrix running

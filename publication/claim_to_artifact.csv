@@ -1,0 +1,9 @@
+manuscript_section,claim,artifact
+Results 1,Intra-PINN rank boundary,runs/architecture_boundary/architecture_boundary_report.json
+Results 1,Three-family external validity,runs/r5_burgers_boundary/r5_report.json;runs/r9_rd_boundary/r9_report.json
+Results 2,Reconstruction advantage is not causal,RESULTS.md claim 2;runs/causal_intervention_results.json;runs/pca_causal_results.json
+Results 2,Unsupervised interchange fails,runs/causal_abstraction_results.json
+Results 3,DAS positive control,runs/r11_causal_alignment/synthetic_gate.json
+Results 3,DAS vs reconstruction bases on PINNs,runs/r11_causal_alignment/pinn/*/report.json
+Results 3,Cross-seed/cell replication,runs/r11_causal_alignment/aggregate.json
+Discussion,Limitations and scope,docs/r11_preregistration.md;docs/r11_causal_model.md
