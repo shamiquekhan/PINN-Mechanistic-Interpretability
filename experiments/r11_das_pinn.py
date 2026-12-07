@@ -92,8 +92,19 @@ class R11Config:
     reuse_checkpoint: bool = True
 
 
-def _out_dir(cfg: R11Config) -> Path:
+def _train_dir(cfg: R11Config) -> Path:
     return RUNS / "pinn" / f"{cfg.pde}_{cfg.arch}_seed{cfg.seed}"
+
+
+def _out_dir(cfg: R11Config) -> Path:
+    name = f"{cfg.pde}_{cfg.arch}_seed{cfg.seed}"
+    if cfg.k != 1:
+        name += f"_k{cfg.k}"
+    if cfg.layer_index != 1:
+        name += f"_layer{cfg.layer_index}"
+    if cfg.boundless:
+        name += "_boundless"
+    return RUNS / "pinn" / name
 
 
 def _build_pde(cfg: R11Config):
@@ -105,7 +116,9 @@ def _build_pde(cfg: R11Config):
 
 
 def _build_or_load_pinn(cfg: R11Config, pde, out_dir: Path):
-    ckpt_path = out_dir / "checkpoint.pt"
+    # The PINN checkpoint is shared across k/layer ablations of the same
+    # PDE/architecture/seed; only the report directory is suffixed.
+    ckpt_path = _train_dir(cfg) / "checkpoint.pt"
     train_cfg = PINNTrainConfig(
         steps=cfg.pinn_steps,
         batch_size=cfg.pinn_batch,
@@ -286,9 +299,11 @@ def _residual_for_hook(
 
 def run_r11(cfg: R11Config) -> Dict:
     out_dir = _out_dir(cfg)
+    train_dir = _train_dir(cfg)
     out_dir.mkdir(parents=True, exist_ok=True)
+    train_dir.mkdir(parents=True, exist_ok=True)
     pde = _build_pde(cfg)
-    model, splits, train_info = _build_or_load_pinn(cfg, pde, out_dir)
+    model, splits, train_info = _build_or_load_pinn(cfg, pde, train_dir)
     model.eval()
     freeze_module(model)
 
