@@ -1,0 +1,62 @@
+\section{Problem Formulation}
+\label{sec:formulation}
+
+\paragraph{Parameter-conditioned PINN.}
+Let $\mu$ denote a physical parameter and let
+$f_\theta : \mathcal{Z}\to\mathbb{R}$ be a PINN with frozen weights $\theta$.
+For Poisson, $z=(x,\mu)$ with $\mu=a$ the forcing amplitude; for Burgers and
+Allen--Cahn, $z=(t,x,\mu)$ with $\mu=\nu$ (viscosity) or $\mu=\varepsilon$
+(diffusivity). The governing operators are
+\begin{align}
+\mathcal{N}_a[u] &= u_{xx} + a\pi^2\sin(\pi x), \label{eq:poisson}\\
+\mathcal{N}_\nu[u] &= u_t + u u_x - \nu u_{xx}, \label{eq:burgers}\\
+\mathcal{N}_\varepsilon[u] &= u_t - \varepsilon^2 u_{xx} - u + u^3,
+\label{eq:allencahn}
+\end{align}
+with zero Dirichlet data and the initial conditions
+$u(0,x)=-\sin(\pi x)$ (Burgers) and $u(0,x)=\sin(\pi x)$ (Allen--Cahn).
+Poisson has no initial condition.
+
+\paragraph{Source and target semantics.}
+A counterfactual pair shares coordinates and differs only in the physical
+parameter. We call $\mu_{\mathrm{base}}$ the target (the field being edited)
+and $\mu_{\mathrm{src}}$ the source (the donor computation). The direct source
+reference is
+\begin{equation}
+u_{\mathrm{src}}(z) = f_\theta\big(z(\mu_{\mathrm{src}})\big).
+\end{equation}
+The intervened counterfactual $\hat{u}_{\mathrm{cf}}$ is obtained by replacing
+a hidden activation at layer $\ell$ with a source-derived activation, as
+defined next.
+
+\paragraph{Distributed alignment and interchange.}
+Let $h=f_\theta^{\ell}(z)$ be the hidden activation at layer $\ell$ and let
+$Q\in\mathbb{R}^{d\times d}$ be an orthogonal basis learned by DAS. With
+$k=1$ and a hard top-$k$ mask, the projection is
+$P=Q_{:k}Q_{:k}^{\top}$. The interchange is
+\begin{equation}
+h_{\mathrm{cf}} = (I-P)\,h_{\mathrm{base}} + P\,h_{\mathrm{src}},
+\end{equation}
+and the counterfactual field is the remaining network evaluated with
+$h_{\mathrm{cf}}$ at layer $\ell$. The source activation is graph-attached in
+the primary experiments; detached runs are labelled separately.
+
+\paragraph{Four fidelity dimensions.}
+For a batch of $n$ examples, with $\partial\in\{u_x,u_t,u_{xx}\}$ evaluated by
+automatic differentiation, we report
+\begin{align}
+\Efield &= \frac{1}{n}\sum_{i=1}^{n}
+  \frac{\|\hat{u}_{\mathrm{cf},i}-u_{\mathrm{src},i}\|_2}
+       {\mathrm{RMS}(u_{\mathrm{src}})}, \\
+\Ederiv &= \frac{1}{n}\sum_{i=1}^{n}
+  \frac{\|\partial\hat{u}_{\mathrm{cf},i}-\partial u_{\mathrm{src},i}\|_2}
+       {\frac{1}{n}\sum_j\|\partial u_{\mathrm{src},j}\|_2}, \\
+\Epde &= \frac{\|\mathcal{N}_{\mu_{\mathrm{src}}}[\hat{u}_{\mathrm{cf}}]\|_2}
+              {\|\hat{u}_{\mathrm{cf}}\|_2}, \\
+D &= \text{excess Mahalanobis and conditional distance to the natural
+     activation distribution.}
+\end{align}
+All errors are oriented so that lower is better. Interchange agreement is the
+scaled field error against the direct source output. The PDE metric is the
+canonical global relative $L_2$ residual; the per-example relative variant is
+ill-conditioned for Poisson and is reported only as secondary.

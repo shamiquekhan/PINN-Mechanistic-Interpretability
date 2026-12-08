@@ -200,7 +200,11 @@ See `docs/r13_results.md`.
 R14.4 cross-PDE replication complete: 90/90 alignment runs (Poisson 45,
 Allen-Cahn 45); two missing Allen-Cahn PINNs trained and gated. Burgers
 positive, Poisson trade-off, Allen-Cahn neutral; family-dependent, not pooled.
-See `docs/r14_4_cross_pde_analysis.md`. R15 evidence synthesis for the new fidelity manuscript:
+See `docs/r14_4_cross_pde_analysis.md`. R15.0 evidence audit and separate IEEE TAI manuscript setup complete:
+`paper/r15_fidelity/` (306 runs, evidence matrix, generated tables, compiles);
+v4.3 paper untouched.
+
+R15 evidence synthesis for the new fidelity manuscript:
 `docs/r15_publication_synthesis.md`; frozen v4.3 paper unmodified.
 
 R14.6a derivative-aware DAS replication complete: 18 runs; D1/D3 pass, D2

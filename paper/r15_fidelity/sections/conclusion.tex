@@ -1,0 +1,26 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Distributed causal interventions can recover parameter-dependent
+computations in frozen PINNs, but field agreement is not a sufficient
+evaluation. We separated counterfactual field fidelity, differential
+fidelity, distributional fidelity and physical consistency, and evaluated
+them under matched protocols across three PDE families, six independently
+trained checkpoints per family, multiple objectives, an alternative
+architecture and two intervention layers.
+
+PDE reweighting is family-dependent. On Burgers it reduces the held-out PDE
+residual and second-derivative error while satisfying a pre-registered field
+non-inferiority margin. On Poisson it produces a reproducible physical/field
+trade-off. On Allen--Cahn it is practically neutral. A derivative-aware
+objective produces the largest differential improvement but fails field
+non-inferiority, which demonstrates directly that physical and
+counterfactual fidelity are distinct properties. These results argue for
+reporting the four fidelity dimensions separately and against treating any
+single metric as a proxy for a faithful causal intervention.
+
+The released protocols, checkpoint inventory, per-run artifacts and
+claim-to-artifact mappings make every reported number traceable. The natural
+next steps are a coupled-source distributional comparison, a pre-registered
+combined-objective pilot only if a field-preserving derivative term can be
+formulated, and replication in higher-dimensional PDE families.

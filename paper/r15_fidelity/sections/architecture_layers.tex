@@ -1,0 +1,24 @@
+\section{Architecture and Intervention-Layer Analysis}
+\label{sec:arch}
+
+\input{tables/architecture_results}
+\input{tables/layer_results}
+
+\paragraph{Architecture variant.}
+The primary Poisson model uses a tanh network; the alternative Fourier
+checkpoint cohort passes the quality gate and reproduces the qualitative
+trade-off. The median PDE change is $-6.43\%$ with field $+0.0021$ (H2 passes,
+H1 fails). This is a bounded architecture-generalization result: it shows that
+the Poisson trade-off is not an artifact of the tanh input representation, but
+it does not establish architecture independence. The Burgers/tanh cohort was
+excluded because two of three checkpoints failed the Burgers field-quality
+gate; that exclusion is itself evidence that method comparisons must control
+for underlying PINN quality.
+
+\paragraph{Intervention layer.}
+On Burgers/Fourier, layers 0, 1 and 2 all reduce the PDE residual, with median
+changes of $-15.10\%$, $-6.98\%$ and $-25.03\%$ for the three-checkpoint
+subset. Field fidelity stays within the declared margin at every layer. The
+magnitude is layer-dependent by up to an order of magnitude, so we do not
+claim that layers are equivalent; we claim that the measured benefit is not
+confined to the pre-selected layer 1. No layer is selected post hoc.

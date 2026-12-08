@@ -1,0 +1,63 @@
+\section{Introduction}
+\label{sec:intro}
+
+Physics-informed neural networks (PINNs) solve forward and inverse problems by
+embedding a governing differential equation in the training objective
+\cite{raissi2019,karniadakis2021}. A PINN trained over a family of physical
+parameters does more than fit one field: it encodes a parameter-conditioned
+computation. Mechanistic interpretability asks whether that computation is
+represented in a way that can be isolated, transferred and tested.
+
+Causal interchange interventions provide a direct test
+\cite{geiger2022}. A source and a target parameter configuration are evaluated
+on the same coordinates; an alignment selects a candidate subspace of a hidden
+activation; replacing the source subspace with the target subspace produces a
+counterfactual prediction. If the intervention recovers the source-parameter
+computation, the alignment has found a causally relevant direction. This
+approach has been developed for language models and has recently been applied
+to PINNs with sparse-autoencoder-style dictionaries \cite{physsae2026}.
+
+A counterfactual can look correct while failing to preserve the computation.
+Field agreement does not guarantee accurate derivatives, a natural activation
+distribution, or satisfaction of the governing equation. Conversely, lowering
+a PDE residual does not guarantee that the intervened network reproduces the
+direct source-parameter field. These properties are often treated as
+interchangeable proxies; this paper treats them as separate evaluation
+dimensions:
+\begin{itemize}
+\item \emph{counterfactual field fidelity}: agreement with the direct
+source-parameter PINN output;
+\item \emph{differential fidelity}: agreement of spatial and temporal
+derivatives;
+\item \emph{distributional fidelity}: relation of the intervened activation to
+the natural activation manifold;
+\item \emph{physical consistency}: residual of the governing equation under the
+counterfactual parameter.
+\end{itemize}
+
+We study whether distributed alignment search (DAS) recovers
+parameter-dependent PINN computations under a coupled, graph-attached source
+path, and how the four fidelity dimensions interact when the objective is
+altered. The experimental programme uses frozen PINN checkpoints, matched
+counterfactuals, disjoint training/validation/test coordinates and
+checkpoint-level inference. We compare Standard DAS with PDE-reweighted DAS,
+a PDE-off ablation, a derivative-aware objective, an alternative architecture
+and two intervention layers.
+
+The central finding is not a universally superior intervention. PDE
+reweighting is family-dependent: it is a fidelity-preserving improvement for
+Burgers, a reproducible physical/field trade-off for Poisson, and a
+practically neutral response for Allen--Cahn. A derivative-aware objective
+strongly improves differential and physical metrics while failing the field
+criterion. The paper therefore argues for separate reporting of physical
+consistency and counterfactual fidelity in scientific-machine-learning
+interventions.
+
+\paragraph{Research questions.}
+(i) Can distributed causal interchange recover parameter-dependent PINN
+computations? (ii) Is field agreement sufficient to establish differential or
+physical fidelity? (iii) What happens when differential and distributional
+objectives are changed? (iv) Does PDE-loss reweighting improve physical
+consistency without unacceptable counterfactual distortion? (v) Are the
+effects consistent across independent PINN checkpoints, PDE families,
+architectures and intervention layers?

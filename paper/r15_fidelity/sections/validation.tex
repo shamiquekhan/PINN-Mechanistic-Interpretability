@@ -1,0 +1,38 @@
+\section{Autograd and Intervention Validation}
+\label{sec:validation}
+
+Before comparing objectives we verified that the intervention is
+differentiable end-to-end. A source-forward hook captures the donor activation
+with the coordinate graph preserved; the interchange re-injects the mixed
+activation into the base forward pass; the predicted field is differentiated
+with respect to the coordinates. The R13.1 gates check full-donor and no-swap
+behaviour, finite-difference agreement for first and second derivatives, and
+gradient propagation to the alignment parameters. All gates pass on the three
+families.
+
+The PINN parameters remain frozen: optimizer parameter groups contain only
+alignment parameters, and the checkpoint hash is unchanged after every run.
+This separates an intervention on a frozen computation from fine-tuning the
+underlying model.
+
+\paragraph{Source-path correction.}
+An earlier implementation detached the source activation from the coordinate
+graph. That is sufficient for a forward field comparison but not for a
+derivative or PDE objective, because the residual then cannot be
+differentiated with respect to the input coordinates. The R13.5.2 experiments
+were affected by this path and are treated as exploratory. The primary R14
+comparisons use a graph-attached, coupled source path for every method, and
+the historical detached runs are never pooled with them.
+
+\paragraph{Coordinate-draw correction.}
+An initial R14.2 pass generated coordinates on the compute device. CPU and
+CUDA random generators differ for the same seed, so some runs in a checkpoint
+were not matched. The pass was discarded. Coordinates are now drawn on CPU and
+moved to the compute device; every run verifies the same manifest hashes. Only
+the corrected campaign is reported.
+
+\paragraph{Residual reconciliation.}
+The canonical evaluator separates the signed residual from the mean-squared
+residual and defines per-example and global relative metrics explicitly. The
+historical R12/R13 residual reconciliation is preserved in the artifact
+record; the paper uses the canonical definitions throughout.

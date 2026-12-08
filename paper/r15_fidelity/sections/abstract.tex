@@ -1,0 +1,22 @@
+% R15.0 working abstract (to be finalized in R15.2 after the statistical audit).
+Physics-informed neural networks (PINNs) represent parameter-dependent
+physical computations, but it is unclear whether a counterfactual
+intervention that reproduces a field also preserves the underlying
+computation. We study distributed causal interventions in frozen PINNs and
+evaluate four properties separately: counterfactual field fidelity,
+differential fidelity, distributional fidelity and physical consistency.
+Across Poisson, Burgers and Allen--Cahn families, independently trained PINN
+checkpoints and three nested alignment initializations, we reweight the
+existing counterfactual PDE term rather than adding a new constraint. The
+effect is family-dependent. On Burgers, PDE reweighting reduces the held-out
+PDE residual by a median of 11.45\% and the second-derivative error by
+7.79\% while satisfying a pre-registered field non-inferiority margin
+(median field change $-0.0003$; 6/6 checkpoints improve; sign test
+$p=0.03125$). Poisson shows a reproducible trade-off: the PDE residual
+improves in all six checkpoints, but field fidelity fails the
+non-inferiority criterion. Allen--Cahn is practically neutral. A
+derivative-aware objective reduces the second-derivative error by 43.19\%
+but violates field non-inferiority, showing that differential and
+counterfactual fidelity are not interchangeable. These results indicate that
+physical consistency and causal-counterfactual fidelity are related but
+distinct properties of interventions in scientific machine learning.

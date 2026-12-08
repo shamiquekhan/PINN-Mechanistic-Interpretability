@@ -1,0 +1,14 @@
+% R15.0 impact statement (<=150 words).
+Mechanistic interpretability of scientific neural networks is often evaluated
+by reconstruction or feature alignment, which do not establish that a
+physical computation has been preserved. This work provides an evaluation
+framework that separates counterfactual field fidelity, differential
+fidelity, distributional fidelity and physical consistency, and applies it to
+distributed causal interventions in physics-informed neural networks. The
+results show that a reduction in a governing-equation residual can coexist
+with a counterfactual field cost, and that a large derivative improvement can
+violate field preservation. Practitioners should therefore report these
+fidelity dimensions separately instead of treating one metric as a proxy for
+another. The released protocols, checkpoints and artifact-to-claim mappings
+make the evaluation reproducible and directly reusable for other scientific
+machine-learning interventions.

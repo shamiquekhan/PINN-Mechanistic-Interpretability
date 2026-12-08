@@ -1,0 +1,27 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+\item \emph{Limited PDE families.} Three one-dimensional families are studied;
+the conclusions may not transfer to higher-dimensional or stiff systems.
+\item \emph{Limited architecture variation.} One primary architecture per
+family and one alternative Poisson/Fourier cohort; the Burgers/tanh cohort
+was excluded by the quality gate. Architecture independence is not
+established.
+\item \emph{Finite checkpoint cohort.} Six checkpoints per family; the exact
+sign test at $N=6$ is the minimum conventional threshold, and the
+field-non-inferiority intervals remain wide in Poisson.
+\item \emph{Single coefficient.} The main treatment uses
+$\lambda_{\mathrm{PDE}}=0.01$; the paper does not claim optimality or
+coefficient robustness.
+\item \emph{Nested initialization.} Three alignment initializations are
+nested within each checkpoint and are not independent PINN seeds.
+\item \emph{Solver and collocation dependence.} The reference solvers and
+coordinate samples are part of the pipeline; other choices could change the
+absolute errors.
+\item \emph{Incomplete MMD comparison.} The historical MMD runs used a
+detached source path; no coupled-source head-to-head ranking is claimed.
+\item \emph{No combined objective.} The derivative-only method fails field
+non-inferiority, so a combined derivative+physics objective was not
+implemented or validated.
+\end{itemize}

@@ -1,0 +1,26 @@
+\section{Distributional Fidelity}
+\label{sec:distribution}
+
+Field agreement can hide a large shift in the activation distribution. We
+calibrate a natural-to-natural baseline by splitting the training activations,
+estimating a regularized covariance, and measuring the Mahalanobis distance of
+held-out natural activations. The intervened activation is then scored against
+the same reference, and we report the excess over the natural-to-natural
+baseline together with a nearest-neighbour distance and the conditional
+distance to the source and target means.
+
+The primary R14 comparisons show a small distributional cost. On Burgers the
+median excess Mahalanobis change is approximately $-0.0016$ and the
+conditional target-distance change is $+0.0009$; Poisson shows a larger
+change in the excess Mahalanobis with a small positive target distance; and
+Allen--Cahn is essentially unchanged. These are secondary endpoints and are
+not used for the H1/H2 decision, but they prevent a field-only summary from
+hiding a manifold shift.
+
+\paragraph{Historical distribution objectives.}
+CL-inspired centroid regularization and conditional MMD were explored in
+R13.5.2. The MMD experiments used a detached source path and are not directly
+comparable to the coupled primary method. We therefore present them as
+exploratory objective-development evidence, not as a head-to-head ranking.
+A coupled-source MMD replication would be required before any comparative
+claim; it is left to future work.

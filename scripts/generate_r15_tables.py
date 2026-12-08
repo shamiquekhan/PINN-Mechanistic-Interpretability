@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""R15.0/R15.1: generate LaTeX tables from raw R14 artifacts.
+
+Rule: raw JSON -> this script -> paper/r15_fidelity/tables/*.tex.
+Fails if a study is incomplete or has the wrong checkpoint count.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import analyze_r14_family as fam
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = ROOT / "runs" / "r14_replication"
+OUT = ROOT / "paper" / "r15_fidelity" / "tables"
+
+
+def _load(rel):
+    p = ROOT / rel
+    if not p.exists():
+        raise SystemExit(f"missing artifact: {rel}")
+    return json.loads(p.read_text())
+
+
+def _pct(x):
+    return f"{x*100:+.2f}\\%"
+
+
+def _f(x, d=4):
+    return f"{x:+.{d}f}"
+
+
+def _require(rec, n, name):
+    got = rec.get("primary", {}).get("n_checkpoints") if "primary" in rec else rec.get("n_checkpoints")
+    if got != n:
+        raise SystemExit(f"{name}: expected {n} checkpoints, got {got}")
+
+
+def cross_pde():
+    d = _load("runs/r14_replication/statistics/cross_pde_summary_n6.json")
+    fams = d["families"]
+    for f, v in fams.items():
+        if v.get("n_checkpoints") != 6:
+            raise SystemExit(f"cross-pde {f}: expected 6 checkpoints")
+    lines = [
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\caption{Independent-checkpoint PDE-reweighting results (N=6 per family; checkpoint-level paired effects).}",
+        r"\label{tab:cross_pde}",
+        r"\begin{tabular}{lcccccc}",
+        r"\toprule",
+        r"PDE & $N$ & Median $\Delta$PDE & 90\% CI & Improving & Median $\Delta$field & Verdict \\",
+        r"\midrule",
+    ]
+    verdict = {"burgers": "success", "poisson": "trade-off", "allen_cahn": "neutral"}
+    for f in ("burgers", "poisson", "allen_cahn"):
+        v = fams[f]
+        ci = v["delta_pde_rel"]["ci90"]
+        label = {"burgers": "Burgers", "poisson": "Poisson",
+                 "allen_cahn": "Allen-Cahn"}[f]
+        lines.append(
+            f"{label} & {v['n_checkpoints']} & "
+            f"{_pct(v['delta_pde_rel']['median'])} & "
+            f"[{_pct(ci[0])}, {_pct(ci[1])}] & "
+            f"{v['delta_pde_rel']['n_improving']}/{v['n_checkpoints']} & "
+            f"{_f(v['delta_field']['median'])} & {verdict[f]} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+    (OUT / "cross_pde_main.tex").write_text("\n".join(lines))
+
+
+def ablation():
+    lines = [
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{PDE-off ablation (candidate $-$ standard; PDE-off removes the PDE term).}",
+        r"\label{tab:ablation}", r"\begin{tabular}{lccc}", r"\toprule",
+        r"PDE & Median $\Delta$PDE & Improving & Median $\Delta$field \\", r"\midrule"]
+    for f in ("burgers", "poisson", "allen_cahn"):
+        d = _load(f"runs/r14_replication/{f}/analysis_n6/summary.json")
+        a = d["ablation_pde_off"]
+        label = {"burgers": "Burgers", "poisson": "Poisson",
+                 "allen_cahn": "Allen-Cahn"}[f]
+        lines.append(f"{label} & {_pct(a['delta_pde_rel']['median'])} & "
+                     f"{a['delta_pde_rel']['n_checkpoints_improving']}/{a['n_checkpoints']} & "
+                     f"{_f(a['delta_field']['median'])} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "objective_ablation.tex").write_text("\n".join(lines))
+
+
+def architecture():
+    d = _load("runs/r14_replication/r14_7_arch/poisson_fourier/poisson/analysis/summary.json")
+    _require(d, 3, "architecture")
+    s = d["primary"]
+    lines = [
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{Architecture variant: Poisson/Fourier (primary Poisson is tanh).}",
+        r"\label{tab:architecture}", r"\begin{tabular}{lccccc}", r"\toprule",
+        r"Variant & $N$ & Median $\Delta$PDE & Median $\Delta$field & H1 & H2 \\", r"\midrule",
+        f"Poisson/Fourier & {s['n_checkpoints']} & {_pct(s['delta_pde_rel']['median'])} & "
+        f"{_f(s['delta_field']['median'])} & "
+        f"{'pass' if s['H1_physical_consistency']['pass'] else 'fail'} & "
+        f"{'pass' if s['H2_field_non_inferiority']['pass'] else 'fail'} \\\\",
+        r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "architecture_results.tex").write_text("\n".join(lines))
+
+
+def layers():
+    rows = []
+    for layer, rel in ((0, "runs/r14_replication/r14_7_layers/layer0/burgers/analysis/summary.json"),
+                       (2, "runs/r14_replication/r14_7_layers/layer2/burgers/analysis/summary.json")):
+        d = _load(rel)
+        _require(d, 3, f"layer{layer}")
+        rows.append((layer, d["primary"]))
+    prim = _load("runs/r14_replication/burgers/analysis_n6/summary.json")
+    subset = [r for r in prim["per_checkpoint_primary"] if r["seed"] in (7, 33, 123)]
+    rows.insert(1, (1, fam.summarize(subset)))
+    lines = [
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{Intervention-layer sensitivity (Burgers/Fourier; layers 0 and 2; layer 1 is the primary result).}",
+        r"\label{tab:layers}", r"\begin{tabular}{lcccc}", r"\toprule",
+        r"Layer & $N$ & Median $\Delta$PDE & Median $\Delta$field & H1/H2 \\", r"\midrule"]
+    for layer, s in rows:
+        lines.append(f"{layer} & {s['n_checkpoints']} & {_pct(s['delta_pde_rel']['median'])} & "
+                     f"{_f(s['delta_field']['median'])} & "
+                     f"{'pass' if s['H1_physical_consistency']['pass'] else 'fail'}/"
+                     f"{'pass' if s['H2_field_non_inferiority']['pass'] else 'fail'} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "layer_results.tex").write_text("\n".join(lines))
+
+
+def derivative():
+    d = _load("runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json")
+    if len(d["per_checkpoint"]) != 6:
+        raise SystemExit("derivative: expected 6 checkpoints")
+    lines = [
+        r"\begin{table}[t]", r"\centering",
+        r"\caption{Derivative-aware DAS versus Standard (Burgers; $N=6$).}",
+        r"\label{tab:derivative}", r"\begin{tabular}{lccc}", r"\toprule",
+        r"Endpoint & Median & 90\% CI & Decision \\", r"\midrule",
+        f"$\\Delta$PDE & {_pct(d['delta_pde_rel']['median'])} & "
+        f"[{_pct(d['delta_pde_rel']['bootstrap']['lo'])}, {_pct(d['delta_pde_rel']['bootstrap']['hi'])}] & "
+        f"D3: {'pass' if d['D3_physical_not_worse']['pass'] else 'fail'} \\\\",
+        f"$\\Delta u_{{xx}}$ & {_pct(d['delta_uxx_rel']['median'])} & "
+        f"[{_pct(d['delta_uxx_rel']['bootstrap']['lo'])}, {_pct(d['delta_uxx_rel']['bootstrap']['hi'])}] & "
+        f"D1: {'pass' if d['D1_differential']['pass'] else 'fail'} \\\\",
+        f"$\\Delta$field & {_f(d['delta_field']['median'])} & "
+        f"[{_f(d['delta_field']['bootstrap']['lo'])}, {_f(d['delta_field']['bootstrap']['hi'])}] & "
+        f"D2: {'pass' if d['D2_field_non_inferiority']['pass'] else 'fail'} \\\\",
+        r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "derivative_results.tex").write_text("\n".join(lines))
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    cross_pde()
+    ablation()
+    architecture()
+    layers()
+    derivative()
+    print(f"wrote 5 tables to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

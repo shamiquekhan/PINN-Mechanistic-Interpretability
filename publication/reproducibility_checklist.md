@@ -1,0 +1,42 @@
+# R15 reproducibility checklist
+
+Baseline: `7579162`. Manuscript: `paper/r15_fidelity/` (separate from the
+frozen v4.3 paper).
+
+## Evidence and counts
+- [x] 306 R14 alignment runs derived from raw per-run JSON
+      (`paper/r15_fidelity/run_inventory.json`).
+- [x] Five new PINN checkpoints committed with provenance
+      (Allen-Cahn 11/22; seed 33 for all three families).
+- [x] All runs coupled-source, frozen-PINN, finite, with manifest coordinates.
+- [x] R14 checksums: 737 entries verify.
+- [x] R11/R12/R13/R14/results grounding pass.
+- [x] Tests: 296 passed, 1 skipped.
+- [x] `final_repo_audit`: 33/33 on main.
+
+## Manuscript traceability
+- [x] `evidence_matrix.csv` maps 20 claims to artifacts, counts, metrics,
+      controls and status.
+- [x] `publication/table_to_data.csv` maps generated tables to artifacts and
+      `scripts/generate_r15_tables.py`.
+- [x] `publication/figure_to_data.csv` maps the six planned figures to data.
+- [x] Tables generated programmatically; no hand-typed numbers.
+- [x] `main.tex` compiles (6 pages) with no undefined citations.
+
+## Integrity disclosures
+- [x] Detached vs coupled source path documented; historical detached runs not
+      pooled.
+- [x] Invalidated CPU/CUDA coordinate-draw pass documented; corrected runs
+      only.
+- [x] Burgers/tanh architecture cohort excluded by the quality gate and
+      reported as a limitation.
+- [x] Poisson seed 123 retained; leave-one-out sensitivity reported.
+- [x] Fixed-budget sample counts stated (Burgers N=5; Poisson/Allen-Cahn N=6).
+- [x] BC/IC weak-gradient classification and exclusion documented.
+
+## Before public release
+- [ ] Verify licences for code, data and third-party dependencies.
+- [ ] Check repository for secrets/local configuration/personal information.
+- [ ] Confirm checkpoint-release permissions.
+- [ ] Select target venue and convert template if required.
+- [ ] Final R15.2 prose and R15.3 independent review.

@@ -1,0 +1,53 @@
+\section{Independent-Checkpoint Replication}
+\label{sec:replication}
+
+The central experiment repeats the matched comparison on six independently
+trained PINN checkpoints per PDE family. The inferential unit is the
+checkpoint; the three alignment initializations are nested and are averaged
+before inference. The planned cross-family effect figure and
+Table~\ref{tab:cross_pde} summarize the result.
+
+\input{tables/cross_pde_main}
+
+\paragraph{Burgers.}
+PDE reweighting passes both co-primary criteria. The median relative PDE
+change is $-11.45\%$ with a 90\% CI of $[-17.21,-6.98]\%$, all six checkpoints
+improve, and the median field change is $-0.0003$ with a CI of
+$[-0.0014,+0.0007]$. The strict sensitivity margin of $0.0015$ is also
+satisfied (CI upper $+0.00067$). The median $u_{xx}$ change is $-7.79\%$. The
+exact sign test is $6/6$ with $p=0.03125$. The PDE-off ablation removes the
+gain (Table~\ref{tab:ablation}), supporting the interpretation that the PDE
+component is responsible.
+
+\paragraph{Poisson.}
+The PDE endpoint improves in all six checkpoints (median $-7.74\%$,
+CI $[-11.79,-4.41]\%$), but the magnitude is below the pre-registered 10\%
+practical threshold and the field criterion fails: median field change
+$+0.0018$, CI upper $+0.0076$. This is a reproducible trade-off, not a weaker
+version of the Burgers success. Seed 123 contributes to the field tail; a
+leave-one-out sensitivity that drops it gives a median field change of
+$+0.00136$ and a median PDE change of $-8.00\%$, but the primary analysis
+retains all six checkpoints.
+
+\paragraph{Allen--Cahn.}
+All six checkpoints show a small PDE decrease, but the median is only
+$-0.54\%$ (CI $[-0.91,-0.20]\%$), far below the practical threshold. Field
+fidelity is unchanged (median $\approx 0$; CI upper $+0.00005$) and the
+median $u_{xx}$ change is $-0.12\%$. The direction is consistent but the
+effect is practically small under this protocol.
+
+\input{tables/objective_ablation}
+
+\paragraph{Multiplicity.}
+The three family-specific tests were pre-registered as separate family
+analyses; families are not pooled. The sign tests are reported as
+descriptive $6/6$ results, not as three independent confirmatory
+discoveries, and no family-combined $p$-value is computed. The H1/H2
+decision rules, not the sign test alone, determine success.
+
+\paragraph{Sensitivity.}
+The Burgers result is unchanged under a fixed 2000-step budget (N=5
+fixed-budget replication: median PDE $-13.33\%$, field $-0.0002$).
+Poisson and Allen--Cahn fixed-budget medians are $-7.12\%$ and $-1.07\%$,
+consistent with their selected results. All evaluated runs are numerically
+finite.

@@ -1,0 +1,57 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Physics-informed neural networks.}
+PINNs minimize a data or boundary loss together with a PDE residual evaluated
+by automatic differentiation \cite{raissi2019,karniadakis2021}. Their
+multi-objective nature makes weighting, collocation and optimization choices
+part of the method, not incidental implementation details. We therefore treat
+the PINN checkpoint, its training configuration and the evaluation coordinates
+as part of the experimental unit.
+
+\paragraph{Mechanistic interpretability and causal abstraction.}
+Causal abstraction and interchange interventions test whether a high-level
+variable is causally used by a network \cite{geiger2021,geiger2022}. In
+language models, distributed alignment search learns an orthogonal basis and
+interchanges a candidate subspace \cite{geiger2022}. We adapt that
+interchange to continuous PDE fields; the alignment is not a new causal
+discovery method.
+
+\paragraph{Distributed alignment and interchange.}
+DAS is an established intervention method. Our contribution is its systematic
+evaluation for parameter-dependent physical computation and the fidelity
+analysis, not the invention of distributed alignment. We use a coupled source
+path throughout the primary comparisons and explicitly separate it from
+detached historical runs.
+
+\paragraph{Sparse representations of PINNs.}
+Sparse-autoencoder (SAE) and PCA dictionaries have been used to interpret PINN
+activations \cite{physsae2026,anthropic2023,templeton2024}. Reconstruction and
+linear decodability are useful but do not by themselves establish causal use.
+This study asks a different question: can a parameter-dependent computation be
+causally transferred, and what else changes when it is?
+
+\paragraph{Multi-objective PINN optimization and distribution shift.}
+Loss weighting and gradient balancing affect PINN training
+\cite{kendall2018}. Intervened activations may leave the natural manifold even
+when the output field is close \cite{makelov2023}. We measure distributional
+distance alongside field, derivative and PDE endpoints, and we treat
+distribution-regularized objectives as exploratory because the historical MMD
+runs used a detached source path and are not directly comparable to the
+coupled primary experiments.
+
+\begin{table}[t]
+\centering
+\caption{Positioning relative to sparse PINN interpretation.}
+\label{tab:positioning}
+\begin{tabular}{p{0.22\columnwidth}p{0.34\columnwidth}p{0.34\columnwidth}}
+\toprule
+Dimension & Sparse PINN interpretation & This study \\
+\midrule
+Representation & Sparse features & Distributed causal alignments \\
+Core question & Which concepts are represented? & Can a parameter-dependent computation be transferred? \\
+Evaluation & Feature alignment/intervention & Field, derivative, distribution and physical fidelity \\
+Main concern & Feature interpretation & Counterfactual fidelity and physical consistency \\
+\bottomrule
+\end{tabular}
+\end{table}
