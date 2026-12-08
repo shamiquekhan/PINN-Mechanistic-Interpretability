@@ -1,0 +1,221 @@
+{
+  "protocol_id": "r14.0",
+  "status": "preregistered",
+  "baseline_commit": "3399fa9",
+  "experimental_commit": "594cab1",
+  "r14_0_scope": "protocol and evidence audit only; no PINN training, no alignment optimization",
+  "research_question": "Does PDE reweighting of distributed causal interventions in PINNs produce reproducible improvements in held-out physical consistency while preserving direct-source counterfactual fidelity across independently trained PINN checkpoints?",
+  "primary_methods": [
+    {
+      "id": "standard_raw",
+      "objective": "exact R11 raw objective",
+      "lambda_pde_raw": 0.001,
+      "source_path": "coupled"
+    },
+    {
+      "id": "pde_reweighted",
+      "objective": "same objective, normalized PDE coefficient",
+      "lambda_pde_normalized": 0.01,
+      "source_path": "coupled"
+    }
+  ],
+  "secondary_ablation": {
+    "id": "pde_off",
+    "source_path": "coupled"
+  },
+  "excluded_from_first_campaign": [
+    "BC penalty in objective",
+    "IC penalty in objective",
+    "derivative-aware objective",
+    "conditional MMD objective",
+    "CL-inspired objective",
+    "combined derivative+physics objective",
+    "adaptive loss balancing",
+    "architecture sweep",
+    "intervention-layer sweep"
+  ],
+  "hypotheses": {
+    "H1": {
+      "name": "physical consistency",
+      "statement": "PDE-reweighted DAS reduces held-out PDE global relative L2 on Burgers vs matched coupled Standard DAS",
+      "role": "primary"
+    },
+    "H2": {
+      "name": "counterfactual fidelity",
+      "statement": "The H1 reduction occurs without degrading direct-source field-counterfactual error beyond delta_u",
+      "role": "primary non-inferiority"
+    },
+    "H3": {
+      "name": "differential fidelity",
+      "statement": "PDE-reweighted DAS improves or preserves u_xx error",
+      "role": "secondary"
+    }
+  },
+  "endpoints": {
+    "primary_field": {
+      "metric": "field_error_vs_reference",
+      "definition": "mean_i(||u_cf - u_ref||_2 / RMS(u_ref))",
+      "direction": "lower_is_better"
+    },
+    "primary_pde": {
+      "metric": "pde_global_relative_l2",
+      "definition": "||r||_2 / ||u||_2 over the stacked batch",
+      "direction": "lower_is_better"
+    },
+    "secondary": [
+      "u_x_relative_error",
+      "u_t_relative_error",
+      "u_xx_relative_error",
+      "agreement_with_direct",
+      "excess_mahalanobis",
+      "conditional_distance_to_target_mean",
+      "bc_loss",
+      "ic_loss"
+    ],
+    "paired_definitions": {
+      "delta_field": "E_pde - E_standard (positive = worse field)",
+      "delta_pde_relative": "(P_pde - P_standard) / P_standard (negative = better PDE)",
+      "delta_xx_relative": "(X_xx_pde - X_xx_standard) / X_xx_standard"
+    }
+  },
+  "field_fidelity_margin": {
+    "delta_u": 0.003,
+    "delta_u_strict_sensitivity": 0.0015,
+    "gross_harm_guard": 0.006,
+    "ci_level": 0.9,
+    "justification": [
+      "within-checkpoint across-init paired-delta SD on matched Burgers approx 1.3e-4",
+      "delta_u equals approx 5% of the matched baseline field error 0.061",
+      "across-coordinate-set baseline level shift 0.0124 cancels because R14 fixes coordinates within a checkpoint"
+    ],
+    "rule": "H2 passes if median_j delta_field_j <= 0.003 and upper 90% bootstrap bound <= 0.006",
+    "not_changed_after_test": true
+  },
+  "h1_threshold": {
+    "median_relative_reduction": -0.1,
+    "minimum_improving_checkpoints": "4/5",
+    "rule": "H1 passes if median_j delta_pde_relative_j <= -0.10 and at least 4 of 5 checkpoints improve"
+  },
+  "cohorts": {
+    "burgers_fourier": {
+      "reusable_seeds": [7, 11, 22, 42, 123],
+      "missing_seeds": [],
+      "proposed_feasibility_n": 5
+    },
+    "poisson_tanh": {
+      "reusable_seeds": [7, 11, 22, 42, 123],
+      "missing_seeds": [],
+      "proposed_feasibility_n": 5
+    },
+    "allen_cahn_fourier": {
+      "reusable_seeds": [7, 42, 123],
+      "missing_seeds": [11, 22],
+      "proposed_feasibility_n": 5
+    },
+    "reserve_new_seeds": [33, 44, 55, 66, 77]
+  },
+  "alignment": {
+    "initializations_per_checkpoint": 3,
+    "init_indices": [0, 1, 2],
+    "init_seed_formula": "pinn_seed + 101 * init_index",
+    "layer_index": 1,
+    "k": 1,
+    "boundless": false,
+    "steps": 2000,
+    "optimizer": "Adam",
+    "lr": 0.003,
+    "scheduler": "CosineAnnealingLR",
+    "clip_grad_norm": 1.0,
+    "batch": 256
+  },
+  "coordinates": {
+    "generator": "causal_alignment/coordinate_sets.py",
+    "seed_formula": "pinn_seed + 600",
+    "n_train": 2048,
+    "n_val": 512,
+    "n_test": 96,
+    "disjoint": true,
+    "test_locked": true,
+    "same_coordinates_for_all_methods": true
+  },
+  "normalization": {
+    "scale_source": "direct-source field mean square",
+    "procedure": "causal_alignment/physics_losses.compute_scales",
+    "scale_seed": 1234,
+    "log_fields": [
+      "pde_raw_loss",
+      "field_scale",
+      "pde_normalized_loss",
+      "effective_raw_lambda = 0.01 / field_scale"
+    ]
+  },
+  "quality_gate": {
+    "document": "docs/r14_checkpoint_quality_protocol.md",
+    "inventory": "runs/r14_replication/audits/checkpoint_inventory.json",
+    "thresholds": {
+      "burgers": {"field_error_scaled_max": 0.12, "pde_global_max": 0.4, "bc_max_abs_max": 0.2, "ic_max_abs_max": 0.25},
+      "poisson": {"field_error_scaled_max": 0.1, "pde_global_max": 0.12, "bc_max_abs_max": 0.3, "ic_max_abs_max": null},
+      "allen_cahn": {"field_error_scaled_max": 0.1, "pde_global_max": 0.2, "bc_max_abs_max": 0.2, "ic_max_abs_max": 0.2}
+    },
+    "selection_independent_of_method_performance": true
+  },
+  "statistics": {
+    "inferential_unit": "PINN checkpoint",
+    "alignment_inits_are_independent_replicates": false,
+    "checkpoint_effect": "mean over K=3 alignment inits",
+    "reporting": [
+      "per-checkpoint paired effects",
+      "median and min/max across checkpoints",
+      "proportion of checkpoints improving",
+      "alignment-init range within checkpoint",
+      "bootstrap CI resampling whole checkpoints",
+      "exact paired sign test as secondary check"
+    ],
+    "bootstrap_resamples": 10000,
+    "multiple_comparisons": "co-primary H1/H2 gatekeeping; secondary Holm-adjusted and exploratory"
+  },
+  "power": {
+    "assume_163_checkpoints": false,
+    "estimate_from": [
+      "between-checkpoint SD of delta_pde_relative",
+      "between-checkpoint SD of delta_field",
+      "alignment-init SD",
+      "checkpoint acceptance rate",
+      "run attrition"
+    ],
+    "target_power": 0.8,
+    "alpha": 0.05,
+    "two_sided": true
+  },
+  "attrition": {
+    "retain_failed_runs": true,
+    "failure_classes": ["non_finite_loss", "did_not_converge", "gate_fail", "runtime_error", "interrupted"],
+    "primary_analysis": "complete-case over admitted checkpoints",
+    "sensitivity_analysis": "include failures at worst value or exclude explicitly"
+  },
+  "decision_rules": {
+    "h1_and_h2_pass": "proceed to Poisson and Allen-Cahn cross-PDE replication",
+    "h1_pass_h2_fail": "report PDE/field trade-off; no fidelity-preserving claim",
+    "h1_pass_two_or_fewer_checkpoints": "report checkpoint sensitivity; no pooling; no combined objective",
+    "h1_fail": "stop; no combined objective",
+    "large_heterogeneity": "power up before any universal claim"
+  },
+  "artifacts": {
+    "reconciliation": "docs/r13_burgers_result_reconciliation.md",
+    "protocol": "docs/r14_protocol.md",
+    "checkpoint_quality_protocol": "docs/r14_checkpoint_quality_protocol.md",
+    "checkpoint_inventory": "runs/r14_replication/audits/checkpoint_inventory.json",
+    "pilot_coordinate_reconstruction": "runs/r14_replication/audits/r13_burgers_pilot_coordinates.json"
+  },
+  "r14_0_executed_checks": {
+    "head_equals_origin_main_at_3399fa9": true,
+    "r13_checksums_ok": true,
+    "data_checksums_ok": true,
+    "r11_tag_ancestor": true,
+    "r12_tag_ancestor": true,
+    "merge_touched_r11_r12_r13_artifacts": false,
+    "checkpoints_audited": 13,
+    "checkpoints_reusable": 13,
+    "checkpoints_missing": ["allen_cahn_seed11", "allen_cahn_seed22"]
+  }
+}

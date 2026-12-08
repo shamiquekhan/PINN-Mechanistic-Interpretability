@@ -1,0 +1,16 @@
+{
+  "campaign": "r14_replication",
+  "r14_0_status": "audit_only_preregistered",
+  "baseline_commit": "3399fa9",
+  "experimental_commit": "594cab1",
+  "training_performed": false,
+  "alignment_runs_performed": false,
+  "files": [
+    "runs/r14_replication/audits/audit.log",
+    "runs/r14_replication/audits/checkpoint_inventory.json",
+    "runs/r14_replication/audits/r13_burgers_pilot_coordinates.json",
+    "runs/r14_replication/audits/repository_state.json",
+    "runs/r14_replication/configs/r14_protocol.json"
+  ],
+  "n_files": 5
+}

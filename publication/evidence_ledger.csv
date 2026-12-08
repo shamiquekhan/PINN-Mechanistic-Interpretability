@@ -36,7 +36,10 @@ R13.5.1 derivative-aware DAS,R13.5.1,runs/r13_physics_fidelity/objectives/deriva
 R13.5.2 distribution-aware DAS,R13.5.2,runs/r13_physics_fidelity/objectives/distribution_das/summary.json,complete pilot; distribution improves but differential fidelity collapses in Burgers/Allen-Cahn
 R13.5.3.1 physics-aware DAS implementation,R13.5.3.1,docs/r13_physics_das.md,complete; implementation and tests only; no training
 R13.5.3.2 physics-aware DAS pilot,R13.5.3.2,runs/r13_physics_fidelity/objectives/physics_das/summary.json,complete pilot; Poisson trade-off, Burgers promising single-init, Allen neutral, BC/IC inactive
-R13.5.3.2b Burgers matched replication,R13.5.3.2b,runs/r13_physics_fidelity/objectives/physics_das/burgers_replication/summary.json,complete; all 3 inits improve field/PDE/u_xx on locked test
+R13.5.3.2b Burgers matched replication,R13.5.3.2b,runs/r13_physics_fidelity/objectives/physics_das/burgers_replication/summary.json,complete for ONE frozen PINN checkpoint (3 alignment inits); all 3 improve field/PDE/u_xx; not independent-checkpoint replication
 R13.5.3.2c Allen-Cahn matched replication,R13.5.3.2c,runs/r13_physics_fidelity/objectives/physics_das/allen_cahn_replication/summary.json,complete; neutral, slight PDE degradation, u_xx flat; BC/IC weak-gradient
 R13.5.3.2d Poisson matched replication,R13.5.3.2d,runs/r13_physics_fidelity/objectives/physics_das/poisson_replication/summary.json,complete; matched split replication of the pilot trade-off
 R13.5.3.2d consolidated matched comparison,R13.5.3.2d,runs/r13_physics_fidelity/objectives/physics_das/consolidated/consolidated.json,complete; family-dependent PDE-reweighting effect
+R13 Burgers pilot vs matched reconciliation,R13.5.3.2,docs/r13_burgers_result_reconciliation.md,exploratory pilot vs primary matched locked test; same checkpoint/objective/source/scale; sign flip traced to alignment seed + coordinate draw; groups not pooled
+R14 independent-checkpoint replication protocol,R14.0,runs/r14_replication/configs/r14_protocol.json,preregistered; no training or alignment run executed
+R14 reusable PINN checkpoint inventory,R14.0,runs/r14_replication/audits/checkpoint_inventory.json,13 checkpoints audited; 13 reusable; Allen-Cahn seeds 11/22 missing; all pass pre-registered quality gate

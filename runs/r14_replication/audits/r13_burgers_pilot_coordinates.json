@@ -1,0 +1,25 @@
+{
+  "pde": "burgers",
+  "seed": 7,
+  "train": {
+    "generator": "sample_counterfactuals(seed=18)",
+    "coordinate_seed": 1009,
+    "n_rows": 2048,
+    "coords_sha256": "6390d529a0d6efedf7b3ad9c53c0ca68ebcb00989ca87aebe15792165c36866b",
+    "z_base_sha256": "fdc7a924d5514c15183dcc6d710bb738483cf3383b1e014d930d8fa9a9ffb14e"
+  },
+  "test": {
+    "generator": "enumerate_counterfactuals(seed=40)",
+    "coordinate_seed": 57,
+    "n_rows": 96,
+    "coords_sha256": "55ac4872e3f851219cc0526a13b9ccf179bfac4bd14d60d0481c7fd08fb408a3",
+    "z_base_sha256": "c2197c66fe15b34f148b91130321efcf5f30509da9723830aae2241074686e39"
+  },
+  "split_test_params": [
+    0.022499999031424522,
+    0.0325000025331974,
+    0.04500000178813934,
+    0.05000000074505806
+  ],
+  "note": "Pilot coordinates are reproducible but were not saved and are not reused by the matched replication. Pilot results remain exploratory."
+}

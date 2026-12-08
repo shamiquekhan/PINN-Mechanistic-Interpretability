@@ -1,0 +1,47 @@
+{
+  "head": "3399fa961a29d22c01b07ba224e5fdec1d0d8ea4",
+  "origin_main": "3399fa961a29d22c01b07ba224e5fdec1d0d8ea4",
+  "head_equals_origin_main": true,
+  "working_tree_clean_at_r14_0_start": true,
+  "working_tree_clean_when_audit_script_ran": false,
+  "note": "R14.0 audit artifacts were uncommitted when this script ran; the tree was clean at 3399fa9 before R14.0 edits and is committed immediately after.",
+  "merge_commit": "3399fa9",
+  "experimental_commit": "594cab1",
+  "merge_added_files": [
+    "analysis/activation_protocol.py",
+    "analysis/causal_calibration.py",
+    "analysis/intervention_audit.py",
+    "analysis/prospective_pilot.py",
+    "analysis/prospective_protocol.py",
+    "docs/audit_followup.md",
+    "docs/fresh_pipeline_rerun_2026-10-25.md",
+    "docs/preregistration_alignment_specificity_2026-10-25.md",
+    "docs/preregistration_statistical_audit_2026-10-25.md",
+    "docs/related_work_comparison.md",
+    "interventions/prospective.py",
+    "runs/statistical_calibration/causal_calibration_report.json",
+    "scripts/aggregate_prospective_pilot.py",
+    "scripts/build_prospective_power_plan.py",
+    "scripts/calibrate_causal_statistic.py",
+    "tests/unit/test_causal_calibration.py",
+    "tests/unit/test_prospective_protocol.py"
+  ],
+  "merge_changed_file_count": 371,
+  "merge_touched_r11_r12_r13_paths": [],
+  "r13_checksums": {
+    "path": "runs/r13_physics_fidelity/checksums.sha256",
+    "ok": true,
+    "failures": []
+  },
+  "data_checksums": {
+    "path": "data/checksums.sha256",
+    "ok": true,
+    "failures": []
+  },
+  "frozen_tags": {
+    "r11": "fe0ce8442235ac628276eaf641a7dbe01e38d2e3",
+    "r12": "83e54e517d7f1c8e3ca1b4b93e9602c1a37feb7c"
+  },
+  "training_performed_in_r14_0": false,
+  "alignment_runs_performed_in_r14_0": false
+}

@@ -31,3 +31,6 @@ Method,Burgers physics-aware DAS replication,runs/r13_physics_fidelity/objective
 Method,Allen-Cahn physics-aware DAS replication,runs/r13_physics_fidelity/objectives/physics_das/allen_cahn_replication/summary.json
 Method,Poisson physics-aware DAS matched replication,runs/r13_physics_fidelity/objectives/physics_das/poisson_replication/summary.json
 Method,Consolidated matched comparison,runs/r13_physics_fidelity/objectives/physics_das/consolidated/consolidated.json
+Fidelity study,R14 independent-checkpoint replication protocol (preregistered),runs/r14_replication/configs/r14_protocol.json
+Fidelity study,Burgers pilot vs matched result reconciliation,docs/r13_burgers_result_reconciliation.md
+Fidelity study,R14 reusable PINN checkpoint inventory,runs/r14_replication/audits/checkpoint_inventory.json

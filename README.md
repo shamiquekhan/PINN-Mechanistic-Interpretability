@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 272/273 Passed](https://img.shields.io/badge/Tests-272%2F273%20Passed-brightgreen.svg)](tests/)
+[![Tests: 278/279 Passed](https://img.shields.io/badge/Tests-278%2F279%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -429,6 +429,15 @@ Burgers 0.736 vs 0.244, and Allen-Cahn 0.054 vs 0.045. Field agreement is
 the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
+
+R14.0 independent-replication protocol: pre-registered, audit-only. Reuses
+locked coordinate sets and the R13 normalization; the inferential unit is the
+independently trained PINN checkpoint, with three nested alignment
+initializations. 13 existing checkpoints audited (all reusable; Allen-Cahn
+seeds 11/22 missing). No training or alignment run was executed. Burgers pilot
+vs matched results reconciled (not pooled). See `docs/r14_protocol.md`,
+`docs/r14_checkpoint_quality_protocol.md` and
+`docs/r13_burgers_result_reconciliation.md`.
 
 R13.5.3.2b/c matched replications: Burgers PDE reweighting (lambda_P=0.01)
 improves locked-test field, PDE residual and u_xx on all three alignment
