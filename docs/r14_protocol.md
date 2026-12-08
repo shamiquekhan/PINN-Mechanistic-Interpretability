@@ -154,6 +154,11 @@ Reuse `causal_alignment/coordinate_sets.py`; do not introduce a second sampler.
 - Train 2048 / validation 512 / test 96, pairwise disjoint, hashed.
 - Validation used only for stopping/selection; it never updates alignment
   parameters.
+- **Selection rule (predeclared):** evaluate the method's own validation
+  objective every 250 steps over a fixed 2000-step budget, then report the
+  step with the lowest validation objective. The rule is identical across
+  checkpoints, and each method selects on its own objective (not on test
+  metrics).
 - Test locked before any method is run; no test-based selection of coefficient,
   checkpoint, stopping step or layer.
 - The same coordinate arrays are used for every method on a checkpoint.

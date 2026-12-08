@@ -26,3 +26,18 @@ def test_counterfactual_set_uses_supplied_coordinates():
                                 device=DEVICE, dtype=DTYPE, coords=coords)
     assert torch.allclose(ds.coords, coords)
     assert ds.z_base.shape[0] == 20
+
+
+def test_deterministic_wrapper_is_device_independent():
+    pde = ParametricPoisson1D(0.5, 1.5)
+    from causal_alignment.coordinate_sets import make_coordinate_sets_deterministic
+    cpu = make_coordinate_sets_deterministic(pde, 16, 8, 4, torch.device("cpu"),
+                                             DTYPE, seed=11)
+    assert cpu["train"].device.type == "cpu"
+    if torch.cuda.is_available():
+        gpu = make_coordinate_sets_deterministic(pde, 16, 8, 4,
+                                                 torch.device("cuda"), DTYPE,
+                                                 seed=11)
+        assert gpu["train_hash"] == cpu["train_hash"]
+        assert gpu["test_hash"] == cpu["test_hash"]
+        assert gpu["train"].device.type == "cuda"

@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 278/279 Passed](https://img.shields.io/badge/Tests-278%2F279%20Passed-brightgreen.svg)](tests/)
+[![Tests: 288/289 Passed](https://img.shields.io/badge/Tests-288%2F289%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -429,6 +429,13 @@ Burgers 0.736 vs 0.244, and Allen-Cahn 0.054 vs 0.045. Field agreement is
 the worst. Calibrated distribution excess is largest in Poisson. A
 distribution-regularized DAS pilot shows a field/residual/distribution
 trade-off but is not yet a selected method. See `docs/r13_results.md`.
+
+R14.2 Burgers independent-checkpoint replication (5 frozen PINN checkpoints,
+3 nested alignment inits): PDE reweighting passes physical-consistency H1
+(median PDE -12.7%, 5/5 checkpoints), field non-inferiority H2 (median
+field -0.0005, CI upper +0.0019 <= 0.003) and secondary differential H3
+(u_xx -9.6%); the PDE-off ablation removes the gain. Overall SUCCESS. See
+`docs/r14_burgers_replication.md`.
 
 R14.0 independent-replication protocol: pre-registered, audit-only. Reuses
 locked coordinate sets and the R13 normalization; the inferential unit is the

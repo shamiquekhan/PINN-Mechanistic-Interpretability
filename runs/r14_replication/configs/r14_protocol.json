@@ -98,25 +98,54 @@
   },
   "cohorts": {
     "burgers_fourier": {
-      "reusable_seeds": [7, 11, 22, 42, 123],
+      "reusable_seeds": [
+        7,
+        11,
+        22,
+        42,
+        123
+      ],
       "missing_seeds": [],
       "proposed_feasibility_n": 5
     },
     "poisson_tanh": {
-      "reusable_seeds": [7, 11, 22, 42, 123],
+      "reusable_seeds": [
+        7,
+        11,
+        22,
+        42,
+        123
+      ],
       "missing_seeds": [],
       "proposed_feasibility_n": 5
     },
     "allen_cahn_fourier": {
-      "reusable_seeds": [7, 42, 123],
-      "missing_seeds": [11, 22],
+      "reusable_seeds": [
+        7,
+        42,
+        123
+      ],
+      "missing_seeds": [
+        11,
+        22
+      ],
       "proposed_feasibility_n": 5
     },
-    "reserve_new_seeds": [33, 44, 55, 66, 77]
+    "reserve_new_seeds": [
+      33,
+      44,
+      55,
+      66,
+      77
+    ]
   },
   "alignment": {
     "initializations_per_checkpoint": 3,
-    "init_indices": [0, 1, 2],
+    "init_indices": [
+      0,
+      1,
+      2
+    ],
     "init_seed_formula": "pinn_seed + 101 * init_index",
     "layer_index": 1,
     "k": 1,
@@ -153,9 +182,24 @@
     "document": "docs/r14_checkpoint_quality_protocol.md",
     "inventory": "runs/r14_replication/audits/checkpoint_inventory.json",
     "thresholds": {
-      "burgers": {"field_error_scaled_max": 0.12, "pde_global_max": 0.4, "bc_max_abs_max": 0.2, "ic_max_abs_max": 0.25},
-      "poisson": {"field_error_scaled_max": 0.1, "pde_global_max": 0.12, "bc_max_abs_max": 0.3, "ic_max_abs_max": null},
-      "allen_cahn": {"field_error_scaled_max": 0.1, "pde_global_max": 0.2, "bc_max_abs_max": 0.2, "ic_max_abs_max": 0.2}
+      "burgers": {
+        "field_error_scaled_max": 0.12,
+        "pde_global_max": 0.4,
+        "bc_max_abs_max": 0.2,
+        "ic_max_abs_max": 0.25
+      },
+      "poisson": {
+        "field_error_scaled_max": 0.1,
+        "pde_global_max": 0.12,
+        "bc_max_abs_max": 0.3,
+        "ic_max_abs_max": null
+      },
+      "allen_cahn": {
+        "field_error_scaled_max": 0.1,
+        "pde_global_max": 0.2,
+        "bc_max_abs_max": 0.2,
+        "ic_max_abs_max": 0.2
+      }
     },
     "selection_independent_of_method_performance": true
   },
@@ -189,7 +233,13 @@
   },
   "attrition": {
     "retain_failed_runs": true,
-    "failure_classes": ["non_finite_loss", "did_not_converge", "gate_fail", "runtime_error", "interrupted"],
+    "failure_classes": [
+      "non_finite_loss",
+      "did_not_converge",
+      "gate_fail",
+      "runtime_error",
+      "interrupted"
+    ],
     "primary_analysis": "complete-case over admitted checkpoints",
     "sensitivity_analysis": "include failures at worst value or exclude explicitly"
   },
@@ -216,6 +266,16 @@
     "merge_touched_r11_r12_r13_artifacts": false,
     "checkpoints_audited": 13,
     "checkpoints_reusable": 13,
-    "checkpoints_missing": ["allen_cahn_seed11", "allen_cahn_seed22"]
+    "checkpoints_missing": [
+      "allen_cahn_seed11",
+      "allen_cahn_seed22"
+    ]
+  },
+  "selection": {
+    "rule": "minimum validation objective of the same method",
+    "val_every_steps": 250,
+    "training_budget_steps": 2000,
+    "uses_test_metrics": false,
+    "same_rule_all_checkpoints": true
   }
 }

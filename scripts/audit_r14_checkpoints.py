@@ -20,7 +20,9 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from causal_alignment.coordinate_sets import make_coordinate_sets  # noqa: E402
+from causal_alignment.coordinate_sets import (  # noqa: E402
+    make_coordinate_sets_deterministic,
+)
 from causal_alignment.counterfactual_dataset import (  # noqa: E402
     enumerate_counterfactuals, split_parameter_values,
 )
@@ -65,8 +67,8 @@ def _param_count(state) -> int:
 
 
 def _evaluate(cfg, pde, model, splits, report):
-    coords = make_coordinate_sets(pde, 256 * 8, 64 * 8, 12 * 8,
-                                  DEVICE, DTYPE, seed=cfg.seed + 600)
+    coords = make_coordinate_sets_deterministic(pde, 256 * 8, 64 * 8, 12 * 8,
+                                                DEVICE, DTYPE, seed=cfg.seed + 600)
     test = enumerate_counterfactuals(pde, splits["test"].tolist(), 8,
                                      DEVICE, DTYPE, seed=cfg.seed + 33,
                                      coords=coords["test"])

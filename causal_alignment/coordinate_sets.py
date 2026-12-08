@@ -56,3 +56,26 @@ def make_coordinate_sets(
         "val_hash": hash_coords(val),
         "test_hash": hash_coords(test),
     }
+
+
+def make_coordinate_sets_deterministic(
+    pde: ParametricPDE,
+    n_train: int,
+    n_val: int,
+    n_test: int,
+    device: torch.device,
+    dtype: torch.dtype,
+    seed: int = 0,
+) -> Dict[str, object]:
+    """Device-independent coordinate sets.
+
+    Draws on CPU (so the hash does not depend on whether the compute device is
+    CPU or CUDA) and moves the returned tensors to ``device``.  The hashes are
+    computed from the CPU draws and are therefore stable across hardware.
+    """
+    cpu = make_coordinate_sets(pde, n_train, n_val, n_test,
+                               torch.device("cpu"), dtype, seed)
+    out = {}
+    for k, v in cpu.items():
+        out[k] = v.to(device) if torch.is_tensor(v) else v
+    return out

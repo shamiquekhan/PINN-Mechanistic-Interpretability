@@ -48,13 +48,14 @@ Observed audited envelopes:
 
 | Family | Field range | PDE global range | BC max range | IC max range |
 | --- | --- | --- | --- | --- |
-| Burgers | 0.0697–0.0850 | 0.0922–0.2598 | 0.0790–0.1269 | 0.0975–0.1558 |
-| Poisson | 0.0349–0.0485 | 0.0383–0.0584 | 0.1432–0.1696 | n/a |
-| Allen-Cahn | 0.0398–0.0604 | 0.0240–0.0879 | 0.0699–0.1124 | 0.0702–0.1129 |
+| Burgers | 0.0555–0.0947 | 0.1036–0.2024 | 0.0384–0.0829 | 0.1014–0.1534 |
+| Poisson | 0.0321–0.0430 | 0.0346–0.0576 | 0.1432–0.1696 | n/a |
+| Allen-Cahn | 0.0347–0.0583 | 0.0242–0.0915 | 0.0503–0.0798 | 0.0693–0.1130 |
 
 Field error is the canonical scaled direct-source error
 `mean_i(||u_direct − u_ref||₂ / RMS(u_ref))` on the deterministic R14 test
-coordinates (seed `pinn_seed + 600`). PDE/BC/IC follow
+coordinates (seed `pinn_seed + 600`, drawn device-independently on CPU via
+`make_coordinate_sets_deterministic`, so the hash is stable across hardware). PDE/BC/IC follow
 `causal_alignment/residual_metrics.py` and `causal_alignment/physics_losses.py`.
 
 ## 3. Audit result for existing checkpoints
