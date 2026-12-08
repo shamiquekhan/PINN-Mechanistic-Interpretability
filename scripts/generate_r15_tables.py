@@ -152,14 +152,52 @@ def derivative():
     (OUT / "derivative_results.tex").write_text("\n".join(lines))
 
 
+def configurations():
+    import torch
+    rows = []
+    specs = {"burgers": ("fourier", 6), "poisson": ("tanh", 6),
+             "allen_cahn": ("fourier", 6)}
+    for fam, (arch, n) in specs.items():
+        ckpt = ROOT / "runs" / "r11_causal_alignment" / "pinn" / f"{fam}_{arch}_seed7" / "checkpoint.pt"
+        cfg = torch.load(ckpt, map_location="cpu", weights_only=True)["config"]
+        rows.append((fam.replace("_", "-"), arch, n,
+                     f"${cfg['hidden_layers']}$", str(cfg["fourier_embed"]),
+                     cfg["steps"], cfg["batch_size"], cfg["lr"]))
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{PINN checkpoint configurations (six checkpoints per family).}",
+             r"\label{tab:config}", r"\begin{tabular}{llcccccc}", r"\toprule",
+             r"PDE & arch & $N$ & layers & Fourier & steps & batch & lr \\", r"\midrule"]
+    for r in rows:
+        lines.append(" & ".join(str(x) for x in r) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "configurations.tex").write_text("\n".join(lines))
+
+
+def metrics_table():
+    lines = [r"\begin{table}[t]", r"\centering",
+             r"\caption{Fidelity metrics (all oriented so lower is better).}",
+             r"\label{tab:metrics}", r"\begin{tabular}{p{0.22\columnwidth}p{0.68\columnwidth}}",
+             r"\toprule", r"Metric & Definition \\", r"\midrule",
+             r"Field & $\frac{1}{n}\sum_i \|\hat u_{cf,i}-u_{src,i}\|_2/\mathrm{RMS}(u_{src})$ \\",
+             r"Differential & $\frac{1}{n}\sum_i \|\partial\hat u_{cf,i}-\partial u_{src,i}\|_2 / \overline{\|\partial u_{src}\|_2}$ \\",
+             r"Physical & $\|\mathcal{N}_{\mu_{src}}[\hat u_{cf}]\|_2/\|\hat u_{cf}\|_2$ (global) \\",
+             r"Agreement & scaled field error against the direct source output \\",
+             r"Distribution & excess Mahalanobis; conditional target distance \\",
+             r"BC/IC & mean-squared and maximum absolute violation (diagnostic) \\",
+             r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "metrics.tex").write_text("\n".join(lines))
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    configurations()
+    metrics_table()
     cross_pde()
     ablation()
     architecture()
     layers()
     derivative()
-    print(f"wrote 5 tables to {OUT}")
+    print(f"wrote 7 tables to {OUT}")
 
 
 if __name__ == "__main__":

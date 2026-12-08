@@ -1,7 +1,7 @@
-figure_id,planned_file,content,data_sources,generator,status
-F1,paper/r15_fidelity/figures/architecture_overview.pdf,Intervention and evaluation framework,conceptual; docs/r13_physics_objective_audit.md; docs/r14_protocol.md,scripts/make_r15_figures.py,planned
-F2,paper/r15_fidelity/figures/field_counterfactuals.pdf,Field counterfactual fidelity,runs/r14_replication/*/analysis_n6/summary.json; runs/r13_physics_fidelity/objectives/*,scripts/make_r15_figures.py,planned
-F3,paper/r15_fidelity/figures/derivative_fidelity.pdf,Differential fidelity,runs/r14_replication/*/analysis_n6/summary.json; runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json,scripts/make_r15_figures.py,planned
-F4,paper/r15_fidelity/figures/activation_distribution.pdf,Distributional fidelity,runs/r13_physics_fidelity/distribution/*.json; runs/r14_replication/*/seed*/distribution_secondary.json,scripts/make_r15_figures.py,planned
-F5,paper/r15_fidelity/figures/cross_pde_effects.pdf,Independent-checkpoint effects,runs/r14_replication/statistics/cross_pde_summary_n6.json,scripts/make_r15_figures.py,planned
-F6,paper/r15_fidelity/figures/layer_sensitivity.pdf,Layer and architecture variation,runs/r14_replication/statistics/r14_7_summary.json,scripts/make_r15_figures.py,planned
+figure_id,file,content,data_sources,generator,status
+F1,paper/r15_fidelity/figures/architecture_overview.pdf,Intervention and evaluation framework,conceptual; docs/r13_physics_objective_audit.md; docs/r14_protocol.md,scripts/make_r15_figures.py,generated
+F2,paper/r15_fidelity/figures/field_counterfactuals.pdf,Field counterfactual fidelity,runs/r14_replication/*/seed7/pde_norm_init0.pt; seed7 checkpoints,scripts/make_r15_figures.py,generated
+F3,paper/r15_fidelity/figures/derivative_fidelity.pdf,Differential fidelity,runs/r14_replication/*/seed*/standard_raw_init*.json; pde_norm_init*.json; r14_6_derivative analysis,scripts/make_r15_figures.py,generated
+F4,paper/r15_fidelity/figures/activation_distribution.pdf,Distributional fidelity,paper/r15_fidelity/supplementary/distribution.csv; runs/r14_replication/*/seed*/distribution_secondary.json,scripts/make_r15_figures.py,generated
+F5,paper/r15_fidelity/figures/cross_pde_effects.pdf,Independent-checkpoint effects,runs/r14_replication/*/analysis_n6/summary.json,scripts/make_r15_figures.py,generated
+F6,paper/r15_fidelity/figures/layer_sensitivity.pdf,Layer and architecture variation,runs/r14_replication/statistics/r14_7_summary.json,scripts/make_r15_figures.py,generated

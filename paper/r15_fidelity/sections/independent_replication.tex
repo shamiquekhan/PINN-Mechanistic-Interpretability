@@ -4,8 +4,7 @@
 The central experiment repeats the matched comparison on six independently
 trained PINN checkpoints per PDE family. The inferential unit is the
 checkpoint; the three alignment initializations are nested and are averaged
-before inference. The planned cross-family effect figure and
-Table~\ref{tab:cross_pde} summarize the result.
+before inference. Figure~\ref{fig:cross} and Table~\ref{tab:cross_pde} summarize the result.
 
 \input{tables/cross_pde_main}
 
@@ -51,3 +50,12 @@ fixed-budget replication: median PDE $-13.33\%$, field $-0.0002$).
 Poisson and Allen--Cahn fixed-budget medians are $-7.12\%$ and $-1.07\%$,
 consistent with their selected results. All evaluated runs are numerically
 finite.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cross_pde_effects.pdf}
+\caption{Checkpoint-level paired effects of PDE reweighting. Left: relative
+PDE change; right: field change. Dashed lines are checkpoint medians. Families
+are not pooled.}
+\label{fig:cross}
+\end{figure*}

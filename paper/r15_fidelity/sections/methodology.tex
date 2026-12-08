@@ -12,6 +12,8 @@ checkpoints: seeds 7, 11, 22, 33, 42 and 123. The seed-33 checkpoints and the
 two missing Allen--Cahn checkpoints were trained with the frozen seed-7 recipe;
 all pass a pre-registered direct-source quality gate.
 
+\input{tables/configurations}
+
 \paragraph{Alignment optimization.}
 For each checkpoint we train three alignments with initialization seeds
 $\text{pinn\_seed}+101k$, $k\in\{0,1,2\}$. The primary layer is $\ell=1$,
@@ -54,3 +56,13 @@ five of six checkpoints improving; H2 requires a median field change at most
 $+0.003$ with a 90\% CI upper bound at most $+0.006$; H3 (secondary) requires
 the median $u_{xx}$ change to be non-positive. Family success is H1 and H2;
 the three families are not pooled.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture_overview.pdf}
+\caption{Intervention and evaluation framework. A frozen PINN produces a
+target field, a direct source field and a hidden activation. DAS learns an
+alignment, the interchange produces the counterfactual, and the four fidelity
+dimensions are evaluated.}
+\label{fig:framework}
+\end{figure*}

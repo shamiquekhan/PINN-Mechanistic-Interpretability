@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{PINN checkpoint configurations (six checkpoints per family).}
+\label{tab:config}
+\begin{tabular}{llcccccc}
+\toprule
+PDE & arch & $N$ & layers & Fourier & steps & batch & lr \\
+\midrule
+burgers & fourier & 6 & $[64, 64, 64]$ & True & 4000 & 256 & 0.001 \\
+poisson & tanh & 6 & $[64, 64, 64]$ & False & 4000 & 256 & 0.001 \\
+allen-cahn & fourier & 6 & $[64, 64, 64]$ & True & 4000 & 256 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

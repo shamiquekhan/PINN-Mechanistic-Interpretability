@@ -1,6 +1,6 @@
 table_id,file,content,data_sources,generator,status
-T1,paper/r15_fidelity/tables/configurations.tex,Families/architectures/checkpoints,runs/r14_replication/audits/checkpoint_inventory.json,scripts/generate_r15_tables.py,planned
-T2,paper/r15_fidelity/tables/metrics.tex,Metric definitions,causal_alignment/residual_metrics.py; docs/r14_protocol.md,manual (definition table),planned
+T1,paper/r15_fidelity/tables/configurations.tex,Families/architectures/checkpoints,seed-7 checkpoint configs; runs/r14_replication/audits/checkpoint_inventory.json,scripts/generate_r15_tables.py,generated
+T2,paper/r15_fidelity/tables/metrics.tex,Metric definitions,causal_alignment/residual_metrics.py; docs/r14_protocol.md,scripts/generate_r15_tables.py (definitions),generated
 T3,paper/r15_fidelity/tables/cross_pde_main.tex,N=6 cross-PDE results,runs/r14_replication/statistics/cross_pde_summary_n6.json,scripts/generate_r15_tables.py,generated
 T4,paper/r15_fidelity/tables/objective_ablation.tex,PDE-off ablation,runs/r14_replication/*/analysis_n6/summary.json,scripts/generate_r15_tables.py,generated
 T5,paper/r15_fidelity/tables/architecture_results.tex; paper/r15_fidelity/tables/layer_results.tex,Architecture and layer,runs/r14_replication/r14_7_*,scripts/generate_r15_tables.py,generated
