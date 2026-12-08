@@ -200,7 +200,11 @@ See `docs/r13_results.md`.
 R14.4 cross-PDE replication complete: 90/90 alignment runs (Poisson 45,
 Allen-Cahn 45); two missing Allen-Cahn PINNs trained and gated. Burgers
 positive, Poisson trade-off, Allen-Cahn neutral; family-dependent, not pooled.
-See `docs/r14_4_cross_pde_analysis.md`. R15.1 results/figures pipeline complete: 6 figures, 7 tables and 6
+See `docs/r14_4_cross_pde_analysis.md`. R15.2/R15.3 full manuscript draft and structured review complete: 8-page
+IEEE TAI draft, six figures, seven tables; camera-ready items listed in
+`docs/r15_reviewer_audit.md`.
+
+R15.1 results/figures pipeline complete: 6 figures, 7 tables and 6
 supplementary CSVs generated from raw artifacts; manuscript compiles (8 pages).
 
 R15.0 evidence audit and separate IEEE TAI manuscript setup complete:

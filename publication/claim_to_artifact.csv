@@ -45,3 +45,5 @@ Fidelity study,Derivative-aware DAS replication (D1/D3 pass, D2 fail),runs/r14_r
 Fidelity study,R15 publication synthesis (new manuscript),docs/r15_publication_synthesis.md
 Fidelity study,R15.0 evidence audit and manuscript setup,paper/r15_fidelity/evidence_matrix.csv
 Fidelity study,R15.1 results and figures pipeline,paper/r15_fidelity/run_inventory.json
+Fidelity study,R15.2 full manuscript draft,paper/r15_fidelity/main.pdf
+Fidelity study,R15.3 structured review audit,docs/r15_reviewer_audit.md

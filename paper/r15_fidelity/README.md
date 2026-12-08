@@ -3,7 +3,7 @@
 **Working title:** *Physical and Counterfactual Fidelity of Distributed Causal
 Interventions in Physics-Informed Neural Networks*
 
-**Status:** R15.1 results/figures pipeline complete; R15.2 prose next. The experimental programme (R11–R14.7) is frozen
+**Status:** R15.2 full draft and R15.3 structured review complete. The experimental programme (R11–R14.7) is frozen
 at commit `7579162`. This directory is a new manuscript; `paper/main.tex`
 (the v4.3 SAE/PINN paper) is not modified.
 

@@ -53,6 +53,28 @@ criterion. The paper therefore argues for separate reporting of physical
 consistency and counterfactual fidelity in scientific-machine-learning
 interventions.
 
+\paragraph{Contributions.}
+This paper makes four contributions. First, it defines a four-dimensional
+fidelity evaluation for distributed causal interventions in PINNs and shows
+that the dimensions are not interchangeable. Second, it provides a
+pre-registered, matched independent-checkpoint replication across three PDE
+families (``$N=6$'' checkpoints per family), with checkpoint-level confidence
+intervals and a PDE-off causal ablation. Third, it shows that the treatment
+effect is family-dependent: a fidelity-preserving improvement for Burgers, a
+reproducible physical/field trade-off for Poisson, and a practically neutral
+response for Allen--Cahn. Fourth, it reports a derivative-aware
+counterexample: a large differential and physical improvement that fails the
+field-preservation criterion, which rules out a combined objective on the
+current evidence. All protocols, per-run artifacts and claim-to-artifact
+mappings are released.
+
+\paragraph{Evidence tiers.}
+We distinguish verified software properties (autograd gates, exact baseline
+equivalence, frozen weights), reproduced pilot findings, independent-checkpoint
+results, architecture/layer generalization checks, and exploratory analyses
+(such as the baseline-residual association). The abstract and conclusions use
+only the independent-checkpoint tier for the main claims.
+
 \paragraph{Research questions.}
 (i) Can distributed causal interchange recover parameter-dependent PINN
 computations? (ii) Is field agreement sufficient to establish differential or

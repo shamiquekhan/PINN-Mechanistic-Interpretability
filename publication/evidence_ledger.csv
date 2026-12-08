@@ -55,3 +55,5 @@ R14.6a derivative-aware DAS replication,R14.6a,runs/r14_replication/r14_6_deriva
 R15 publication synthesis (new manuscript),R15,docs/r15_publication_synthesis.md,synthesis only; frozen v4.3 paper unmodified; verified claim-to-artifact map, figures/tables plan and threats to validity
 R15.0 evidence audit and manuscript setup,R15.0,paper/r15_fidelity/main.tex,complete; 306 runs verified from raw artifacts; 20-claim evidence matrix; generated tables; separate IEEE TAI manuscript compiles; v4.3 paper untouched
 R15.1 results and figures pipeline,R15.1,paper/r15_fidelity/figures/cross_pde_effects.pdf,complete; 6 figures, 7 tables and 6 supplementary CSVs generated from raw artifacts; R15 grounding gate passes
+R15.2 full manuscript draft,R15.2,paper/r15_fidelity/main.pdf,complete; 8-page IEEE TAI draft with six generated figures and seven tables; methods/results grounded
+R15.3 structured review audit,R15.3,docs/r15_reviewer_audit.md,complete; three review passes; no blocking inconsistency; camera-ready items listed

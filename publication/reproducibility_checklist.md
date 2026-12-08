@@ -21,7 +21,9 @@ frozen v4.3 paper).
       `scripts/generate_r15_tables.py`.
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
-- [x] `main.tex` compiles (6 pages) with no undefined citations.
+- [x] `main.tex` compiles (8 pages with figures/tables) with no undefined citations.
+- [x] Six main figures and seven tables generated from raw artifacts.
+- [x] Six supplementary CSVs generated.
 
 ## Integrity disclosures
 - [x] Detached vs coupled source path documented; historical detached runs not
@@ -39,4 +41,5 @@ frozen v4.3 paper).
 - [ ] Check repository for secrets/local configuration/personal information.
 - [ ] Confirm checkpoint-release permissions.
 - [ ] Select target venue and convert template if required.
-- [ ] Final R15.2 prose and R15.3 independent review.
+- [x] R15.2 full draft and R15.3 structured review completed.
+- [ ] Camera-ready: reference-solver convergence table and per-run no-swap controls.
