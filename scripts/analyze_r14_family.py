@@ -211,13 +211,16 @@ def main():
     ap.add_argument("--family", required=True,
                     choices=["poisson", "allen_cahn", "burgers"])
     ap.add_argument("--base", default=None)
+    ap.add_argument("--seeds", default="7,11,22,42,123")
+    ap.add_argument("--out-name", default="analysis")
     args = ap.parse_args()
-    global BASE
+    global BASE, SEEDS
     if args.base:
         BASE = ROOT / args.base
+    SEEDS = tuple(int(x) for x in args.seeds.split(",") if x.strip())
     family = args.family
     base, runs, missing = load(family)
-    out_dir = base / "analysis"
+    out_dir = base / args.out_name
     out_dir.mkdir(parents=True, exist_ok=True)
     primary = checkpoint_effects(runs)
     ablation = checkpoint_effects(runs, "pde_off", "standard_raw")

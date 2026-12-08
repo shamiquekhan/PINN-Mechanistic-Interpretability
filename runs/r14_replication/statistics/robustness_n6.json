@@ -1,0 +1,83 @@
+{
+  "stage": "r14_4_robustness",
+  "families": [
+    {
+      "family": "burgers",
+      "baseline_pde_median": 0.383436843752861,
+      "delta_pde_median": -0.11451882572528947,
+      "spearman_baseline_vs_delta": -0.942857142857143,
+      "spearman_p": 0.004804664723032055,
+      "init_spread_median": 0.037392635745379044,
+      "init_spread_max": 0.4087073521663071
+    },
+    {
+      "family": "poisson",
+      "baseline_pde_median": 1.1067326664924622,
+      "delta_pde_median": -0.07738345380151387,
+      "spearman_baseline_vs_delta": 0.2571428571428572,
+      "spearman_p": 0.6227871720116619,
+      "init_spread_median": 0.01443828099654184,
+      "init_spread_max": 0.05518363124169424
+    },
+    {
+      "family": "allen_cahn",
+      "baseline_pde_median": 0.05189003422856331,
+      "delta_pde_median": -0.005446210385457262,
+      "spearman_baseline_vs_delta": -0.7714285714285715,
+      "spearman_p": 0.07239650145772594,
+      "init_spread_median": 0.0020874474927670243,
+      "init_spread_max": 0.01017044871866712
+    }
+  ],
+  "field_margin_sensitivity": {
+    "burgers": {
+      "median_field": -0.00032195448875427246,
+      "ci_upper": 0.0006721603373686473,
+      "pass_by_margin": {
+        "0.0015": true,
+        "0.003": true,
+        "0.006": true
+      }
+    },
+    "poisson": {
+      "median_field": 0.0018414563188950221,
+      "ci_upper": 0.007645854105552038,
+      "pass_by_margin": {
+        "0.0015": false,
+        "0.003": false,
+        "0.006": false
+      }
+    },
+    "allen_cahn": {
+      "median_field": 4.0978193283081055e-06,
+      "ci_upper": 4.703924059867859e-05,
+      "pass_by_margin": {
+        "0.0015": true,
+        "0.003": true,
+        "0.006": true
+      }
+    }
+  },
+  "numerical_stability": {
+    "families": {
+      "burgers": {
+        "n_runs": 54,
+        "all_finite": true
+      },
+      "poisson": {
+        "n_runs": 54,
+        "all_finite": true
+      },
+      "allen_cahn": {
+        "n_runs": 54,
+        "all_finite": true
+      }
+    },
+    "all_finite": true
+  },
+  "notes": [
+    "Spearman correlation is exploratory (N=5 per family).",
+    "Field-margin sensitivity uses the pre-registered median+CI rule.",
+    "Init spread is max-min of the three alignment-level delta_PDE."
+  ]
+}

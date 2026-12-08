@@ -434,7 +434,7 @@ R14.4 cross-PDE replication complete: Burgers positive (H1+H2), Poisson
 trade-off (PDE improves 5/5 but below the 10% threshold; field non-inferiority
 fails), Allen-Cahn neutral (sub-1% PDE change, field unchanged). Families are
 not pooled and no universal winner is claimed. See
-`docs/r14_4_cross_pde_analysis.md`. Preliminary R14.5 robustness: Burgers passes the 0.003 field margin but not a stricter 0.0015 margin; Poisson fails all margins; all runs finite (`docs/r14_5_robustness.md`).
+`docs/r14_4_cross_pde_analysis.md`. R14.5 N=6 replication: Burgers remains a success (median PDE -11.45%, sign p=0.03125, strict 0.0015 field margin now passes), Poisson remains a trade-off, Allen-Cahn remains neutral. See `docs/r14_5_results.md`.
 
 R14.2 Burgers independent-checkpoint replication (5 frozen PINN checkpoints,
 3 nested alignment inits): PDE reweighting passes physical-consistency H1

@@ -1,0 +1,29 @@
+{
+  "burgers": {
+    "n_checkpoints": 6,
+    "required_n_pde_observed": 2,
+    "required_n_pde_min_effect_10pct": 3,
+    "required_n_field_noninf": null,
+    "sd_between_checkpoints_pde": 0.056523890879941224,
+    "sd_between_checkpoints_field": 0.0013697461553917579,
+    "sign_power_n5": 0.5904900000000001
+  },
+  "poisson": {
+    "n_checkpoints": 6,
+    "required_n_pde_observed": 4,
+    "required_n_pde_min_effect_10pct": 2,
+    "required_n_field_noninf": 71,
+    "sd_between_checkpoints_pde": 0.04870128886961841,
+    "sd_between_checkpoints_field": 0.005507341914106017,
+    "sign_power_n5": 0.5904900000000001
+  },
+  "allen_cahn": {
+    "n_checkpoints": 6,
+    "required_n_pde_observed": 4,
+    "required_n_pde_min_effect_10pct": 1,
+    "required_n_field_noninf": 663,
+    "sd_between_checkpoints_pde": 0.0037373447087021778,
+    "sd_between_checkpoints_field": 3.7651328220284355e-05,
+    "sign_power_n5": 0.5904900000000001
+  }
+}

@@ -19,12 +19,22 @@ FAMILIES = ("burgers", "poisson", "allen_cahn")
 MARGINS = (0.0015, 0.003, 0.006)
 
 
+ANALYSIS = "analysis"
+
+
 def _analysis(fam):
-    p = BASE / fam / "analysis" / "summary.json"
+    p = BASE / fam / ANALYSIS / "summary.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n6", action="store_true")
+    args = ap.parse_args()
+    global ANALYSIS
+    ANALYSIS = "analysis_n6" if args.n6 else "analysis"
+    suffix = "_n6" if args.n6 else ""
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     margin = {}
@@ -90,7 +100,7 @@ def main():
             "Init spread is max-min of the three alignment-level delta_PDE.",
         ],
     }
-    (OUT / "robustness.json").write_text(json.dumps(rec, indent=2, default=float))
+    (OUT / f"robustness{suffix}.json").write_text(json.dumps(rec, indent=2, default=float))
     print(json.dumps(rows, indent=2))
     print("margins", json.dumps(margin, indent=2))
     print("stability", stability["all_finite"])

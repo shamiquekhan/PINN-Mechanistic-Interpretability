@@ -9,13 +9,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "runs" / "r14_replication"
-SEEDS = (7, 11, 22, 42, 123)
+SEEDS = (7, 11, 22, 33, 42, 123)
 MODES = ("standard_raw", "pde_norm", "pde_off")
 FAMILIES = ("burgers", "poisson", "allen_cahn")
-CUSTOM = {
-    ("allen_cahn", 11): BASE / "allen_cahn" / "checkpoints" / "allen_cahn_fourier_seed11",
-    ("allen_cahn", 22): BASE / "allen_cahn" / "checkpoints" / "allen_cahn_fourier_seed22",
-}
+CUSTOM = {}
+for _fam, _arch in (("burgers", "fourier"), ("poisson", "tanh"),
+                    ("allen_cahn", "fourier")):
+    for _seed in (11, 22, 33):
+        CUSTOM[(_fam, _seed)] = (BASE / _fam / "checkpoints" /
+                                 f"{_fam}_{_arch}_seed{_seed}")
 failures = 0
 
 
@@ -46,10 +48,12 @@ def main():
             if man.get("steps") != 2000:
                 fail(f"{family}/seed{seed}: steps != 2000")
             custom = CUSTOM.get((family, seed))
-            ckpt = custom / "checkpoint.pt" if custom else (
-                ROOT / "runs" / "r11_causal_alignment" / "pinn" /
-                f"{family}_{'tanh' if family == 'poisson' else 'fourier'}_seed{seed}" /
-                "checkpoint.pt")
+            if custom is not None and (custom / "checkpoint.pt").exists():
+                ckpt = custom / "checkpoint.pt"
+            else:
+                ckpt = (ROOT / "runs" / "r11_causal_alignment" / "pinn" /
+                        f"{family}_{'tanh' if family == 'poisson' else 'fourier'}_seed{seed}" /
+                        "checkpoint.pt")
             if ckpt.exists():
                 if hashlib.sha256(ckpt.read_bytes()).hexdigest() != man["checkpoint_sha256"]:
                     fail(f"{family}/seed{seed}: checkpoint hash mismatch")
@@ -88,6 +92,13 @@ def main():
                 fail(f"{family}: analysis reports missing runs")
             if not s.get("primary") or s["primary"].get("n_checkpoints") != 5:
                 fail(f"{family}: primary analysis does not cover 5 checkpoints")
+        n6 = root / "analysis_n6" / "summary.json"
+        if n6.exists():
+            s6 = json.loads(n6.read_text())
+            if not s6.get("primary") or s6["primary"].get("n_checkpoints") != 6:
+                fail(f"{family}: N=6 analysis does not cover 6 checkpoints")
+        else:
+            fail(f"{family}: analysis_n6/summary.json missing")
     fb = BASE / "burgers_fixed_budget" / "burgers"
     if fb.exists():
         n = len(list(fb.glob("seed*/*_init*.json")))

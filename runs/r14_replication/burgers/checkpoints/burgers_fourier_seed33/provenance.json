@@ -1,0 +1,59 @@
+{
+  "stage": "r14_5_train_checkpoint",
+  "family": "burgers",
+  "arch": "fourier",
+  "seed": 33,
+  "train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": true,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+  "source_recipe": "runs/r11_causal_alignment/pinn/burgers_fourier_seed7/checkpoint.pt",
+  "checkpoint_sha256": "19723becd50478b2df77f53434b87ba7a51a66b92e405a860bb4901a752e2500",
+  "best_val_error": 0.14270035363733768,
+  "best_step": 3999,
+  "wall_time_s": 70.26155968999956,
+  "quality": {
+    "field_error_scaled_mean": 0.09137585759162903,
+    "pde_global_relative_l2": 0.08133455365896225,
+    "pde_raw_mean_sq": 0.001634459476917982,
+    "bc_loss": 0.002550122095271945,
+    "bc_max_abs": 0.11712411046028137,
+    "ic_loss": 0.008880987763404846,
+    "ic_max_abs": 0.16175472736358643,
+    "coordinate_hashes": {
+      "train": "d3f48a0b86cab36027fc8299df268217503a1a6f4496b5d0c0bebb0537038f2b",
+      "val": "04a03a311bcaa8348446fb29ad385c39e0a19277aa6e1bdc72bf21c3f3ef3051",
+      "test": "6f48d68de6c8c53a5929690bd0bbe9a0a63feaa8db4f5ab851ec97307da478fd"
+    }
+  },
+  "quality_gate": {
+    "field": 0.12,
+    "pde": 0.4,
+    "bc": 0.2,
+    "ic": 0.25
+  },
+  "gate_pass": true,
+  "splits_test": [
+    0.022499999031424522,
+    0.0325000025331974,
+    0.04500000178813934,
+    0.05000000074505806
+  ]
+}

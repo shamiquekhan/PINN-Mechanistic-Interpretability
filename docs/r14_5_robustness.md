@@ -1,6 +1,7 @@
 # R14.5 preliminary robustness summary
 
-**Status:** read-only analysis over the committed R14.2/R14.4 artifacts.
+**Status:** preliminary N=5 robustness. Superseded by the full N=6 results in
+`docs/r14_5_results.md`; this file is retained as the N=5 record.
 **Artifact:** `runs/r14_replication/statistics/robustness.json`.
 **Scope:** no new training, no new objective, no coefficient tuning.
 

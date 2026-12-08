@@ -20,8 +20,11 @@ ALPHA = 0.05
 POWER = 0.8
 
 
+ANALYSIS = "analysis"
+
+
 def _load(family):
-    p = BASE / family / "analysis" / "summary.json"
+    p = BASE / family / ANALYSIS / "summary.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
@@ -53,11 +56,18 @@ def _sign_power(n, p_true=0.9):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n6", action="store_true")
+    args = ap.parse_args()
+    global ANALYSIS
+    ANALYSIS = "analysis_n6" if args.n6 else "analysis"
+    suffix = "_n6" if args.n6 else ""
     OUT.mkdir(parents=True, exist_ok=True)
     families = {}
     for fam in FAMILIES:
         d = _load(fam)
-        if fam == "burgers":
+        if fam == "burgers" and ANALYSIS == "analysis":
             fbalt = BASE / "burgers_fixed_budget" / "burgers" / "analysis" / "summary.json"
             if fbalt.exists():
                 alt = json.loads(fbalt.read_text())
@@ -130,13 +140,13 @@ def main():
         "pooled_across_families": False,
         "note": "Families are reported separately; no pooled average is computed.",
     }
-    (OUT / "cross_pde_summary.json").write_text(json.dumps(rec, indent=2,
-                                                           default=float))
-    (OUT / "bootstrap_results.json").write_text(json.dumps({
+    (OUT / f"cross_pde_summary{suffix}.json").write_text(json.dumps(rec, indent=2,
+                                                                   default=float))
+    (OUT / f"bootstrap_results{suffix}.json").write_text(json.dumps({
         f: {"delta_pde_rel": families[f].get("delta_pde_rel"),
             "delta_field": families[f].get("delta_field")}
         for f in FAMILIES}, indent=2, default=float))
-    (OUT / "power_update.json").write_text(json.dumps({
+    (OUT / f"power_update{suffix}.json").write_text(json.dumps({
         f: {"n_checkpoints": families[f].get("n_checkpoints"),
             "required_n_pde_observed": families[f].get("required_n_pde_observed"),
             "required_n_pde_min_effect_10pct": (

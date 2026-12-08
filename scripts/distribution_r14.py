@@ -31,7 +31,7 @@ from experiments.r14_replicate_alignment import _load_custom_pinn  # noqa: E402
 
 BASE = ROOT / "runs" / "r14_replication"
 ARCH = {"burgers": "fourier", "poisson": "tanh", "allen_cahn": "fourier"}
-SEEDS = (7, 11, 22, 42, 123)
+SEEDS = (7, 11, 22, 33, 42, 123)
 MODES = ("standard_raw", "pde_norm", "pde_off")
 
 

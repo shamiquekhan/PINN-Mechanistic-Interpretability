@@ -1,0 +1,59 @@
+{
+  "stage": "r14_5_train_checkpoint",
+  "family": "poisson",
+  "arch": "tanh",
+  "seed": 33,
+  "train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": false,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+  "source_recipe": "runs/r11_causal_alignment/pinn/poisson_tanh_seed7/checkpoint.pt",
+  "checkpoint_sha256": "268d8859ee40987a0cd31989af3f7beeb7259a096f747bd20fa3c481d7e9dc7f",
+  "best_val_error": 0.04885154403746128,
+  "best_step": 3999,
+  "wall_time_s": 46.0164971070044,
+  "quality": {
+    "field_error_scaled_mean": 0.036588557064533234,
+    "pde_global_relative_l2": 0.03274531662464142,
+    "pde_raw_mean_sq": 0.0008231417741626501,
+    "bc_loss": 0.007519838400185108,
+    "bc_max_abs": 0.15972621738910675,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "coordinate_hashes": {
+      "train": "1af988ba7a47e191be6e618dfc56618c112c8ed0fd21a3a7a9d06c9cc1708990",
+      "val": "ffb6b455ec66d5606a50c8800b78be8b343d40c56a33f3bd76ae139f39893b2e",
+      "test": "323dfc860cd75dd448f93be655087f72870f78b8166e14a6ddc43c3f30a35262"
+    }
+  },
+  "quality_gate": {
+    "field": 0.1,
+    "pde": 0.12,
+    "bc": 0.3,
+    "ic": null
+  },
+  "gate_pass": true,
+  "splits_test": [
+    0.8125,
+    1.0625,
+    1.375,
+    1.5
+  ]
+}
