@@ -48,6 +48,10 @@ def main():
             if man.get("steps") != 2000:
                 fail(f"{family}/seed{seed}: steps != 2000")
             custom = CUSTOM.get((family, seed))
+            required_custom = ((family, seed) in (("allen_cahn", 11),
+                                                 ("allen_cahn", 22)) or seed == 33)
+            if required_custom and (custom is None or not (custom / "checkpoint.pt").exists()):
+                fail(f"{family}/seed{seed}: required trained checkpoint missing")
             if custom is not None and (custom / "checkpoint.pt").exists():
                 ckpt = custom / "checkpoint.pt"
             else:
