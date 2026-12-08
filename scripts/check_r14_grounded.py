@@ -88,6 +88,19 @@ def main():
                 fail(f"{family}: analysis reports missing runs")
             if not s.get("primary") or s["primary"].get("n_checkpoints") != 5:
                 fail(f"{family}: primary analysis does not cover 5 checkpoints")
+    fb = BASE / "burgers_fixed_budget" / "burgers"
+    if fb.exists():
+        n = len(list(fb.glob("seed*/*_init*.json")))
+        if n < 45:
+            fail(f"burgers fixed-budget runs incomplete: {n}/45")
+        for p in fb.glob("seed*/*_init*.json"):
+            if "test_final_budget" not in json.loads(p.read_text()):
+                fail(f"burgers fixed-budget missing test_final_budget: {p.name}")
+    for rel in ("statistics/cross_pde_summary.json",
+                "statistics/power_update.json",
+                "statistics/bootstrap_results.json"):
+        if not (BASE / rel).exists():
+            fail(f"missing {rel}")
     cs = BASE / "checksums.sha256"
     if not cs.exists():
         fail("r14 checksums.sha256 missing")

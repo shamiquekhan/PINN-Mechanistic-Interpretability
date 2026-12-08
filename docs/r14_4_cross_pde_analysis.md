@@ -55,13 +55,13 @@ as exploratory evidence.
 | --- | --- | --- | --- | --- |
 | Poisson | −7.47% | −7.01% | +0.0023 | +0.0018 |
 | Allen-Cahn | −0.53% | −0.95% | −0.0000 | +0.0000 |
-| Burgers | −12.71% | not captured | −0.0005 | not captured |
+| Burgers | −12.71% | −13.33% | −0.0005 | −0.0002 |
 
-The Poisson and Allen-Cahn conclusions are unchanged at the common 2000-step
-budget. Burgers fixed-budget was not captured because the R14.2 runner
-predates the `test_final_budget` field; re-running would regenerate the
-validated R14.2 artifacts, so it is declared a limitation rather than silently
-substituted.
+All three families are unchanged at the common 2000-step budget. The Burgers
+fixed-budget replication was run in a separate artifact tree
+(`runs/r14_replication/burgers_fixed_budget/`) so the validated R14.2 artifacts
+were not overwritten; its selected-checkpoint rerun reproduces the original
+R14.2 medians exactly (ΔPDE −12.71%, Δfield −0.00052).
 
 ## 5. Scientific conclusion
 
@@ -91,7 +91,8 @@ fidelity and the family dependence of PDE reweighting.
   bootstrap interval is wide.
 - The Allen-Cahn null is at one weight; a larger coefficient could change it,
   but that would be a new pre-registered experiment.
-- Burgers fixed-budget sensitivity is unavailable (declared above).
+- All families report fixed-budget sensitivity; the primary remains the
+  validation-selected result.
 
 ## 7. Recommended next phase
 

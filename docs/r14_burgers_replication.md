@@ -114,6 +114,18 @@ Validation selection (no run selected at step 0):
 | pde_norm | 1250 | 250–1999 |
 | pde_off | 1000 | 250–1999 |
 
+## 6b. Fixed-budget sensitivity (2000 steps)
+
+A separate replication in `runs/r14_replication/burgers_fixed_budget/` evaluates
+the final 2000-step aligner (no validation-based step selection). It
+reproduces the selected-checkpoint medians exactly and gives:
+
+- median ΔPDE **−13.33%** (selected: −12.71%);
+- median Δfield **−0.0002** (selected: −0.0005);
+- H1 **pass**, H2 **pass**.
+
+The conclusion is therefore not an artifact of the validation-selection rule.
+
 ## 7. Robustness sensitivity (post hoc; not the pre-registered primary)
 
 | Analysis | median ΔPDE | median Δfield | H1 | H2 |

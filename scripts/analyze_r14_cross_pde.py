@@ -57,6 +57,12 @@ def main():
     families = {}
     for fam in FAMILIES:
         d = _load(fam)
+        if fam == "burgers":
+            fbalt = BASE / "burgers_fixed_budget" / "burgers" / "analysis" / "summary.json"
+            if fbalt.exists():
+                alt = json.loads(fbalt.read_text())
+                if d is not None and alt.get("fixed_budget", {}).get("available"):
+                    d["fixed_budget"] = alt["fixed_budget"]
         if d is None or not d.get("primary"):
             families[fam] = {"available": False}
             continue

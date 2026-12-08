@@ -181,7 +181,7 @@ def _load_custom_pinn(family, arch, seed, checkpoint_dir):
 
 
 def run_seed(family: str, seed: int, methods, inits, force: bool = False,
-             checkpoint_dir=None):
+             checkpoint_dir=None, out_base=None):
     arch = ARCH[family]
     if checkpoint_dir is not None:
         cfg, pde, model, splits, ckpt_state = _load_custom_pinn(
@@ -206,7 +206,7 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
                                      DEVICE, DTYPE, seed=seed + 33,
                                      coords=coords["test"])
     scale = compute_scales(model, pde, train.param_src[:128]).pde
-    out = OUT_BASE / family / f"seed{seed}"
+    out = (Path(out_base) if out_base else OUT_BASE) / family / f"seed{seed}"
     out.mkdir(parents=True, exist_ok=True)
     state = ckpt_state
     rec_manifest = {
@@ -286,11 +286,12 @@ def main():
     ap.add_argument("--init", type=int, default=-1)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--checkpoint-dir", default=None)
+    ap.add_argument("--out-base", default=None)
     args = ap.parse_args()
     methods = METHODS if args.method == "all" else (args.method,)
     inits = (0, 1, 2) if args.init < 0 else (args.init,)
     run_seed(args.family, args.seed, methods, inits, args.force,
-             args.checkpoint_dir)
+             args.checkpoint_dir, args.out_base)
 
 
 if __name__ == "__main__":

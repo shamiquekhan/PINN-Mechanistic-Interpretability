@@ -35,7 +35,68 @@
         "median_delta_field": 8.059044679005941e-06,
         "n_improving": 0
       },
-      "fixed_budget": null,
+      "fixed_budget": {
+        "n_checkpoints": 5,
+        "delta_field": {
+          "median": -0.00021939227978388468,
+          "min": -0.0028975854317347207,
+          "max": 0.0018535877267519634,
+          "bootstrap": {
+            "point": -0.00021939227978388468,
+            "ci90_lower": -0.0028975854317347207,
+            "ci90_upper": 0.0018535877267519634,
+            "n_boot": 10000
+          }
+        },
+        "delta_pde_rel": {
+          "median": -0.1332839696059335,
+          "min": -0.2226955191946823,
+          "max": -0.03815234893932299,
+          "bootstrap": {
+            "point": -0.1332839696059335,
+            "ci90_lower": -0.2226955191946823,
+            "ci90_upper": -0.03815234893932299,
+            "n_boot": 10000
+          },
+          "n_checkpoints_improving": 5,
+          "sign_test": {
+            "n": 5,
+            "better": 5,
+            "worse": 0,
+            "p_two_sided": 0.0625
+          }
+        },
+        "delta_uxx_rel": {
+          "median": -0.08181060517792564,
+          "min": -0.19264035457367848,
+          "max": 0.0006659198962424991
+        },
+        "delta_pde_ex_rel": {
+          "median": -0.08738256017587731,
+          "min": -0.27452017984084226,
+          "max": -0.03083230549417704
+        },
+        "delta_agreement_rel": {
+          "median": -0.07429850250694663,
+          "min": -0.0976837517164465,
+          "max": -4.8211427964429055e-05
+        },
+        "H1_physical_consistency": {
+          "pass": true,
+          "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+        },
+        "H2_field_non_inferiority": {
+          "pass": true,
+          "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+          "delta_u": 0.003,
+          "delta_u_ci": 0.006
+        },
+        "H3_differential": {
+          "support": true,
+          "role": "secondary; does not establish success"
+        },
+        "overall_success": true
+      },
       "distribution_secondary": [
         {
           "seed": 7,

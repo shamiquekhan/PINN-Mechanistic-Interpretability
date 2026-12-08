@@ -210,7 +210,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--family", required=True,
                     choices=["poisson", "allen_cahn", "burgers"])
+    ap.add_argument("--base", default=None)
     args = ap.parse_args()
+    global BASE
+    if args.base:
+        BASE = ROOT / args.base
     family = args.family
     base, runs, missing = load(family)
     out_dir = base / "analysis"
