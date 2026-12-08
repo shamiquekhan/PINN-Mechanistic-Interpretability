@@ -42,4 +42,4 @@ frozen v4.3 paper).
 - [ ] Confirm checkpoint-release permissions.
 - [ ] Select target venue and convert template if required.
 - [x] R15.2 full draft and R15.3 structured review completed.
-- [ ] Camera-ready: reference-solver convergence table and per-run no-swap controls.
+- [ ] Camera-ready: reference-solver convergence table and per-run no-swap controls; dependency-licence review; venue selection.
