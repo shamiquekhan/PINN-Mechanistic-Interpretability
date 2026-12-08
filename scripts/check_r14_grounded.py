@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grounding gate for the R14.2 Burgers replication."""
+"""Grounding gate for the R14.2/R14.4 replications."""
 from __future__ import annotations
 
 import hashlib
@@ -8,9 +8,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "runs" / "r14_replication" / "burgers"
+BASE = ROOT / "runs" / "r14_replication"
 SEEDS = (7, 11, 22, 42, 123)
 MODES = ("standard_raw", "pde_norm", "pde_off")
+FAMILIES = ("burgers", "poisson", "allen_cahn")
+CUSTOM = {
+    ("allen_cahn", 11): BASE / "allen_cahn" / "checkpoints" / "allen_cahn_fourier_seed11",
+    ("allen_cahn", 22): BASE / "allen_cahn" / "checkpoints" / "allen_cahn_fourier_seed22",
+}
 failures = 0
 
 
@@ -21,54 +26,72 @@ def fail(msg):
 
 
 def main():
-    for seed in SEEDS:
-        d = BASE / f"seed{seed}"
-        man_path = d / "manifest.json"
-        if not man_path.exists():
-            fail(f"seed{seed}: manifest.json missing")
+    for family in FAMILIES:
+        root = BASE / family
+        if not (root / "seed7").exists():
+            if family == "burgers":
+                fail("burgers replication missing")
             continue
-        man = json.loads(man_path.read_text())
-        if man.get("family") != "burgers" or man.get("pinn_seed") != seed:
-            fail(f"seed{seed}: manifest family/seed mismatch")
-        if not man.get("checkpoint_sha256"):
-            fail(f"seed{seed}: missing checkpoint hash")
-        if man.get("steps") != 2000:
-            fail(f"seed{seed}: steps != 2000")
-        for mode in MODES:
-            for init in range(3):
-                p = d / f"{mode}_init{init}.json"
-                if not p.exists():
-                    fail(f"seed{seed}: missing {p.name}")
-                    continue
-                r = json.loads(p.read_text())
-                if r.get("source_path") != "coupled":
-                    fail(f"seed{seed}/{p.name}: source_path != coupled")
-                if not r.get("frozen_pinn_unchanged"):
-                    fail(f"seed{seed}/{p.name}: PINN changed")
-                if r.get("init_seed") != seed + 101 * init:
-                    fail(f"seed{seed}/{p.name}: init_seed mismatch")
-                if r.get("coordinates") != man.get("coordinates"):
-                    fail(f"seed{seed}/{p.name}: coordinate hash mismatch")
-                sel = r.get("selection", {})
-                steps = [h.get("step") for h in sel.get("val_history", [])
-                         if "val_total" in h]
-                if sel.get("selected_step") not in steps:
-                    fail(f"seed{seed}/{p.name}: selected step absent from val history")
-                if r.get("mode") == "standard_raw" and abs(r["lambda_pde"] - 1e-3) > 1e-12:
-                    fail(f"seed{seed}/{p.name}: standard raw lambda != 1e-3")
-                if r.get("mode") == "pde_norm" and abs(r["lambda_pde"] - 0.01) > 1e-12:
-                    fail(f"{seed}/{p.name}: normalized lambda != 0.01")
-    summary = BASE / "analysis" / "summary.json"
-    if not summary.exists():
-        fail("analysis/summary.json missing")
+        for seed in SEEDS:
+            d = root / f"seed{seed}"
+            man_path = d / "manifest.json"
+            if not man_path.exists():
+                fail(f"{family}/seed{seed}: manifest.json missing")
+                continue
+            man = json.loads(man_path.read_text())
+            if man.get("family") != family or man.get("pinn_seed") != seed:
+                fail(f"{family}/seed{seed}: manifest family/seed mismatch")
+            if not man.get("checkpoint_sha256"):
+                fail(f"{family}/seed{seed}: missing checkpoint hash")
+            if man.get("steps") != 2000:
+                fail(f"{family}/seed{seed}: steps != 2000")
+            custom = CUSTOM.get((family, seed))
+            ckpt = custom / "checkpoint.pt" if custom else (
+                ROOT / "runs" / "r11_causal_alignment" / "pinn" /
+                f"{family}_{'tanh' if family == 'poisson' else 'fourier'}_seed{seed}" /
+                "checkpoint.pt")
+            if ckpt.exists():
+                if hashlib.sha256(ckpt.read_bytes()).hexdigest() != man["checkpoint_sha256"]:
+                    fail(f"{family}/seed{seed}: checkpoint hash mismatch")
+            for mode in MODES:
+                for init in range(3):
+                    p = d / f"{mode}_init{init}.json"
+                    if not p.exists():
+                        fail(f"{family}/seed{seed}: missing {p.name}")
+                        continue
+                    r = json.loads(p.read_text())
+                    if r.get("source_path") != "coupled":
+                        fail(f"{family}/{seed}/{p.name}: source_path != coupled")
+                    if not r.get("frozen_pinn_unchanged"):
+                        fail(f"{family}/{seed}/{p.name}: PINN changed")
+                    if r.get("init_seed") != seed + 101 * init:
+                        fail(f"{family}/{seed}/{p.name}: init_seed mismatch")
+                    if r.get("coordinates") != man.get("coordinates"):
+                        fail(f"{family}/{seed}/{p.name}: coordinate hash mismatch")
+                    sel = r.get("selection", {})
+                    steps = [h.get("step") for h in sel.get("val_history", [])
+                             if "val_total" in h]
+                    if sel.get("selected_step") not in steps:
+                        fail(f"{family}/{seed}/{p.name}: selected step absent")
+                    if mode == "standard_raw" and abs(r["lambda_pde"] - 1e-3) > 1e-12:
+                        fail(f"{family}/{seed}/{p.name}: raw lambda != 1e-3")
+                    if mode == "pde_norm" and abs(r["lambda_pde"] - 0.01) > 1e-12:
+                        fail(f"{family}/{seed}/{p.name}: norm lambda != 0.01")
+                    if family in ("poisson", "allen_cahn") and "test_final_budget" not in r:
+                        fail(f"{family}/{seed}/{p.name}: fixed-budget test missing")
+        summary = root / "analysis" / "summary.json"
+        if not summary.exists():
+            fail(f"{family}: analysis/summary.json missing")
+        else:
+            s = json.loads(summary.read_text())
+            if s.get("missing_runs"):
+                fail(f"{family}: analysis reports missing runs")
+            if not s.get("primary") or s["primary"].get("n_checkpoints") != 5:
+                fail(f"{family}: primary analysis does not cover 5 checkpoints")
+    cs = BASE / "checksums.sha256"
+    if not cs.exists():
+        fail("r14 checksums.sha256 missing")
     else:
-        s = json.loads(summary.read_text())
-        if s.get("missing_runs"):
-            fail(f"analysis reports missing runs: {s['missing_runs']}")
-        if s.get("primary", {}).get("n_checkpoints") != 5:
-            fail("primary analysis does not cover 5 checkpoints")
-    cs = BASE.parent / "checksums.sha256"
-    if cs.exists():
         for line in cs.read_text().splitlines():
             if not line.strip():
                 continue
@@ -76,12 +99,10 @@ def main():
             f = ROOT / rel.strip()
             if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != digest:
                 fail(f"checksum mismatch: {rel.strip()}")
-    else:
-        fail("burgers checksums.sha256 missing")
     if failures:
         print(f"\n{failures} R14 grounding failure(s)")
         return 1
-    print("OK  R14.2 Burgers replication grounded")
+    print("OK  R14.2/R14.4 replications grounded")
     return 0
 
 

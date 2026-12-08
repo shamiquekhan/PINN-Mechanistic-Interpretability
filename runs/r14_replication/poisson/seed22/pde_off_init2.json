@@ -1,0 +1,135 @@
+{
+  "stage": "r14_replication",
+  "family": "poisson",
+  "arch": "tanh",
+  "pinn_seed": 22,
+  "mode": "pde_off",
+  "init": 2,
+  "init_seed": 224,
+  "source_path": "coupled",
+  "lambda_pde": 0.0,
+  "field_scale": 0.3879759907722473,
+  "effective_raw_lambda_pde": 0.0,
+  "selection": {
+    "selected_step": 1500,
+    "selected_val_total": 0.15786772966384888,
+    "selected_val_field": 0.002918034791946411,
+    "selected_val_pde_global": 1.6202210187911987,
+    "val_history": [
+      {
+        "val_total": 0.3934793472290039,
+        "val_field": 0.2385215163230896,
+        "val_pde_global": 4.356377124786377,
+        "val_pde_raw": 12.881312370300293,
+        "step": 0
+      },
+      {
+        "val_total": 0.1610005795955658,
+        "val_field": 0.006079648621380329,
+        "val_pde_global": 1.716269612312317,
+        "val_pde_raw": 1.8927733898162842,
+        "step": 250
+      },
+      {
+        "val_total": 0.15846437215805054,
+        "val_field": 0.0035396560560911894,
+        "val_pde_global": 1.7096827030181885,
+        "val_pde_raw": 1.867892861366272,
+        "step": 500
+      },
+      {
+        "val_total": 0.15845589339733124,
+        "val_field": 0.0035124493297189474,
+        "val_pde_global": 1.6426138877868652,
+        "val_pde_raw": 1.7359603643417358,
+        "step": 750
+      },
+      {
+        "val_total": 0.15821754932403564,
+        "val_field": 0.0032688721548765898,
+        "val_pde_global": 1.6353306770324707,
+        "val_pde_raw": 1.7185542583465576,
+        "step": 1000
+      },
+      {
+        "val_total": 0.15793444216251373,
+        "val_field": 0.002988798078149557,
+        "val_pde_global": 1.6340256929397583,
+        "val_pde_raw": 1.712731122970581,
+        "step": 1250
+      },
+      {
+        "val_total": 0.15786772966384888,
+        "val_field": 0.002918034791946411,
+        "val_pde_global": 1.6202210187911987,
+        "val_pde_raw": 1.685032844543457,
+        "step": 1500
+      },
+      {
+        "val_total": 0.1579773873090744,
+        "val_field": 0.003027289407327771,
+        "val_pde_global": 1.6172924041748047,
+        "val_pde_raw": 1.6809087991714478,
+        "step": 1750
+      },
+      {
+        "val_total": 0.15801095962524414,
+        "val_field": 0.0030609171371906996,
+        "val_pde_global": 1.6178555488586426,
+        "val_pde_raw": 1.6822476387023926,
+        "step": 1999
+      }
+    ]
+  },
+  "validation": {
+    "selected_step": 1500,
+    "selected_val_total": 0.15786772966384888,
+    "selected_val_field": 0.002918034791946411,
+    "selected_val_pde_global": 1.6202210187911987
+  },
+  "test": {
+    "field_error_vs_reference": 0.04847082123160362,
+    "agreement_with_direct": 0.048386722803115845,
+    "derivative_relative_errors": {
+      "u": 0.054661624133586884,
+      "u_x": 0.08521290123462677,
+      "u_xx": 0.09826675802469254
+    },
+    "pde_per_example_relative_mean": 1.756250023841858,
+    "pde_global_relative_l2": 1.142808198928833,
+    "pde_raw_mean_sq": 1.0753244161605835,
+    "bc_loss": 0.00597769720479846,
+    "bc_max_abs": 0.14650794863700867,
+    "bc_mean_abs": 0.06164169684052467,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null
+  },
+  "test_final_budget": {
+    "field_error_vs_reference": 0.0509534515440464,
+    "agreement_with_direct": 0.050878655165433884,
+    "derivative_relative_errors": {
+      "u": 0.0574767030775547,
+      "u_x": 0.08504833281040192,
+      "u_xx": 0.09806043654680252
+    },
+    "pde_per_example_relative_mean": 1.537013053894043,
+    "pde_global_relative_l2": 1.139687418937683,
+    "pde_raw_mean_sq": 1.0720375776290894,
+    "bc_loss": 0.005977682303637266,
+    "bc_max_abs": 0.1465088427066803,
+    "bc_mean_abs": 0.061641938984394073,
+    "ic_loss": null,
+    "ic_max_abs": null,
+    "ic_mean_abs": null
+  },
+  "frozen_pinn_unchanged": true,
+  "coordinates": {
+    "train": "460e2c285b0524ce45b81a4753f8cf7077a0213ec48f6a532f4573f5c01802a7",
+    "val": "fe7008e421e4516b08200ea23f1e43e746d907763b8f6c03d130e283f760af7b",
+    "test": "1216d9281c84076d0791275f7a7eb6c1f4d19c0f1cf0579f278f600c0064f8be",
+    "n_train": 2048,
+    "n_val": 512,
+    "n_test": 96
+  }
+}

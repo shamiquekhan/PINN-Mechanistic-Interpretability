@@ -35,3 +35,6 @@ Fidelity study,R14 independent-checkpoint replication protocol (preregistered),r
 Fidelity study,Burgers pilot vs matched result reconciliation,docs/r13_burgers_result_reconciliation.md
 Fidelity study,R14 reusable PINN checkpoint inventory,runs/r14_replication/audits/checkpoint_inventory.json
 Fidelity study,Burgers independent-checkpoint replication (H1 pass, H2 fail),runs/r14_replication/burgers/analysis/summary.json
+Fidelity study,Poisson independent-checkpoint replication (trade-off),runs/r14_replication/poisson/analysis/summary.json
+Fidelity study,Allen-Cahn independent-checkpoint replication (neutral),runs/r14_replication/allen_cahn/analysis/summary.json
+Fidelity study,Cross-PDE consolidation (family-dependent),runs/r14_replication/statistics/cross_pde_summary.json

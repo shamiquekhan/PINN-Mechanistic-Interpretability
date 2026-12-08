@@ -1,0 +1,332 @@
+{
+  "stage": "r14_cross_pde",
+  "families": {
+    "burgers": {
+      "available": true,
+      "n_checkpoints": 5,
+      "delta_pde_rel": {
+        "median": -0.12709934546832038,
+        "min": -0.18153876027095003,
+        "max": -0.037968420683366075,
+        "ci90": [
+          -0.18153876027095003,
+          -0.037968420683366075
+        ],
+        "n_improving": 5,
+        "sd_between_checkpoints": 0.05813310152972048,
+        "sign_p": 0.0625
+      },
+      "delta_field": {
+        "median": -0.000515433649222056,
+        "min": -0.0023050581415494284,
+        "max": 0.0018597543239593506,
+        "ci90": [
+          -0.0023050581415494284,
+          0.0018597543239593506
+        ],
+        "sd_between_checkpoints": 0.0015291471241228104
+      },
+      "delta_uxx_rel_median": -0.09599057894588758,
+      "H1": true,
+      "H2": true,
+      "overall": true,
+      "ablation_pde_off": {
+        "median_delta_pde_rel": 0.006269870862722793,
+        "median_delta_field": 8.059044679005941e-06,
+        "n_improving": 0
+      },
+      "fixed_budget": null,
+      "distribution_secondary": [
+        {
+          "seed": 7,
+          "delta_excess_mahalanobis": 0.017184786157741588,
+          "delta_conditional_target": 0.007245227694511414
+        },
+        {
+          "seed": 11,
+          "delta_excess_mahalanobis": -0.003959532555768123,
+          "delta_conditional_target": 0.0007935023556152979
+        },
+        {
+          "seed": 22,
+          "delta_excess_mahalanobis": 0.2576524365262391,
+          "delta_conditional_target": 0.04249742875496546
+        },
+        {
+          "seed": 42,
+          "delta_excess_mahalanobis": 0.0006923613298868148,
+          "delta_conditional_target": 0.0009699240326881409
+        },
+        {
+          "seed": 123,
+          "delta_excess_mahalanobis": -0.03843497044503863,
+          "delta_conditional_target": -0.0007266203562418619
+        }
+      ],
+      "required_n_pde_observed": 2,
+      "required_n_pde_min_effect_10pct": 3,
+      "required_n_field_noninf": null
+    },
+    "poisson": {
+      "available": true,
+      "n_checkpoints": 5,
+      "delta_pde_rel": {
+        "median": -0.07474740071559144,
+        "min": -0.1606318156521517,
+        "max": -0.02791847240544044,
+        "ci90": [
+          -0.1606318156521517,
+          -0.02791847240544044
+        ],
+        "n_improving": 5,
+        "sd_between_checkpoints": 0.054401331807733135,
+        "sign_p": 0.0625
+      },
+      "delta_field": {
+        "median": 0.0023261656363805137,
+        "min": -0.00316925843556722,
+        "max": 0.012965542574723562,
+        "ci90": [
+          -0.00316925843556722,
+          0.012965542574723562
+        ],
+        "sd_between_checkpoints": 0.0061180561138527165
+      },
+      "delta_uxx_rel_median": -0.07178788408648416,
+      "H1": false,
+      "H2": false,
+      "overall": false,
+      "ablation_pde_off": {
+        "median_delta_pde_rel": 0.015128573465714007,
+        "median_delta_field": 0.0004848763346672058,
+        "n_improving": 0
+      },
+      "fixed_budget": {
+        "n_checkpoints": 5,
+        "delta_field": {
+          "median": 0.0017811208963394165,
+          "min": -0.001166100303332011,
+          "max": 0.013280662397543589,
+          "bootstrap": {
+            "point": 0.0017811208963394165,
+            "ci90_lower": -0.001166100303332011,
+            "ci90_upper": 0.013280662397543589,
+            "n_boot": 10000
+          }
+        },
+        "delta_pde_rel": {
+          "median": -0.0700542056877846,
+          "min": -0.1497764028009975,
+          "max": -0.023125578620785625,
+          "bootstrap": {
+            "point": -0.0700542056877846,
+            "ci90_lower": -0.1497764028009975,
+            "ci90_upper": -0.023125578620785625,
+            "n_boot": 10000
+          },
+          "n_checkpoints_improving": 5,
+          "sign_test": {
+            "n": 5,
+            "better": 5,
+            "worse": 0,
+            "p_two_sided": 0.0625
+          }
+        },
+        "delta_uxx_rel": {
+          "median": -0.06771756004631097,
+          "min": -0.1520341126827661,
+          "max": -0.022258985463346617
+        },
+        "delta_pde_ex_rel": {
+          "median": -0.04363868432706423,
+          "min": -0.30901215286507894,
+          "max": 2.0656540214297485
+        },
+        "delta_agreement_rel": {
+          "median": -0.031140965102925407,
+          "min": -0.1482625578913288,
+          "max": 0.1433055765525557
+        },
+        "H1_physical_consistency": {
+          "pass": false,
+          "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+        },
+        "H2_field_non_inferiority": {
+          "pass": false,
+          "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+          "delta_u": 0.003,
+          "delta_u_ci": 0.006
+        },
+        "H3_differential": {
+          "support": true,
+          "role": "secondary; does not establish success"
+        },
+        "overall_success": false
+      },
+      "distribution_secondary": [
+        {
+          "seed": 7,
+          "delta_excess_mahalanobis": -0.13366426633599104,
+          "delta_conditional_target": 0.008998622496922811
+        },
+        {
+          "seed": 11,
+          "delta_excess_mahalanobis": 0.013225328636453574,
+          "delta_conditional_target": 0.0010658496369918187
+        },
+        {
+          "seed": 22,
+          "delta_excess_mahalanobis": 0.012624964527950144,
+          "delta_conditional_target": 0.00241012250383695
+        },
+        {
+          "seed": 42,
+          "delta_excess_mahalanobis": -0.01914173033353424,
+          "delta_conditional_target": 0.0018274150788784027
+        },
+        {
+          "seed": 123,
+          "delta_excess_mahalanobis": -0.1525790284988903,
+          "delta_conditional_target": 0.011436750491460165
+        }
+      ],
+      "required_n_pde_observed": 5,
+      "required_n_pde_min_effect_10pct": 3,
+      "required_n_field_noninf": 55
+    },
+    "allen_cahn": {
+      "available": true,
+      "n_checkpoints": 5,
+      "delta_pde_rel": {
+        "median": -0.0053261013623130795,
+        "min": -0.00944242827245434,
+        "max": -5.889013200214812e-05,
+        "ci90": [
+          -0.00944242827245434,
+          -5.889013200214812e-05
+        ],
+        "n_improving": 5,
+        "sd_between_checkpoints": 0.003617240639453405,
+        "sign_p": 0.0625
+      },
+      "delta_field": {
+        "median": -3.0919909477233887e-07,
+        "min": -3.130485614140829e-05,
+        "max": 6.151571869850159e-05,
+        "ci90": [
+          -3.130485614140829e-05,
+          6.151571869850159e-05
+        ],
+        "sd_between_checkpoints": 4.208727905374757e-05
+      },
+      "delta_uxx_rel_median": -0.0010387152087847587,
+      "H1": false,
+      "H2": true,
+      "overall": false,
+      "ablation_pde_off": {
+        "median_delta_pde_rel": 0.000340412454246286,
+        "median_delta_field": 8.940696716308594e-08,
+        "n_improving": 0
+      },
+      "fixed_budget": {
+        "n_checkpoints": 5,
+        "delta_field": {
+          "median": 2.345691124598185e-06,
+          "min": -0.00025029852986335754,
+          "max": 4.7766913970311485e-05,
+          "bootstrap": {
+            "point": 2.345691124598185e-06,
+            "ci90_lower": -0.00025029852986335754,
+            "ci90_upper": 4.7766913970311485e-05,
+            "n_boot": 10000
+          }
+        },
+        "delta_pde_rel": {
+          "median": -0.009533220670686673,
+          "min": -0.02498622649186832,
+          "max": -0.0030139356102886167,
+          "bootstrap": {
+            "point": -0.009533220670686673,
+            "ci90_lower": -0.02498622649186832,
+            "ci90_upper": -0.0030139356102886167,
+            "n_boot": 10000
+          },
+          "n_checkpoints_improving": 5,
+          "sign_test": {
+            "n": 5,
+            "better": 5,
+            "worse": 0,
+            "p_two_sided": 0.0625
+          }
+        },
+        "delta_uxx_rel": {
+          "median": -0.0014499768037183507,
+          "min": -0.012175797390625236,
+          "max": 0.0036835212230491767
+        },
+        "delta_pde_ex_rel": {
+          "median": -0.008285292724577937,
+          "min": -0.00913922310138666,
+          "max": -0.007519754206294078
+        },
+        "delta_agreement_rel": {
+          "median": -0.007258724985564614,
+          "min": -0.017110725210849654,
+          "max": 0.005416168340021372
+        },
+        "H1_physical_consistency": {
+          "pass": false,
+          "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+        },
+        "H2_field_non_inferiority": {
+          "pass": true,
+          "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+          "delta_u": 0.003,
+          "delta_u_ci": 0.006
+        },
+        "H3_differential": {
+          "support": true,
+          "role": "secondary; does not establish success"
+        },
+        "overall_success": false
+      },
+      "distribution_secondary": [
+        {
+          "seed": 7,
+          "delta_excess_mahalanobis": 0.0001604903402367223,
+          "delta_conditional_target": -6.767859061559041e-05
+        },
+        {
+          "seed": 11,
+          "delta_excess_mahalanobis": -1.1556714844355536e-06,
+          "delta_conditional_target": -1.0651225845019023e-06
+        },
+        {
+          "seed": 22,
+          "delta_excess_mahalanobis": 0.0019131774750091128,
+          "delta_conditional_target": 2.3895253737767536e-05
+        },
+        {
+          "seed": 42,
+          "delta_excess_mahalanobis": -0.0014369830833137105,
+          "delta_conditional_target": -0.0004069805145263672
+        },
+        {
+          "seed": 123,
+          "delta_excess_mahalanobis": 0.0014215262800421808,
+          "delta_conditional_target": 0.0003340567151705424
+        }
+      ],
+      "required_n_pde_observed": 4,
+      "required_n_pde_min_effect_10pct": 1,
+      "required_n_field_noninf": null
+    }
+  },
+  "pattern_table": {
+    "burgers": "positive within field margin",
+    "poisson": "trade-off (PDE improves, field non-inferiority fails)",
+    "allen_cahn": "small positive below 10% threshold (neutral)"
+  },
+  "pooled_across_families": false,
+  "note": "Families are reported separately; no pooled average is computed."
+}

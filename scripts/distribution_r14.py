@@ -27,6 +27,7 @@ from causal_alignment.das import (  # noqa: E402
 from experiments.r11_das_pinn import (  # noqa: E402
     DEVICE, DTYPE, R11Config, _build_or_load_pinn, _build_pde, _train_dir,
 )
+from experiments.r14_replicate_alignment import _load_custom_pinn  # noqa: E402
 
 BASE = ROOT / "runs" / "r14_replication"
 ARCH = {"burgers": "fourier", "poisson": "tanh", "allen_cahn": "fourier"}
@@ -45,15 +46,20 @@ def _nn(x, ref):
 
 
 def main() -> None:
-    for family in ("burgers",):
+    for family in ("burgers", "poisson", "allen_cahn"):
         arch = ARCH[family]
         for seed in SEEDS:
             d = BASE / family / f"seed{seed}"
             if not d.exists():
                 continue
-            cfg = R11Config(pde=family, arch=arch, seed=seed)
-            pde = _build_pde(cfg)
-            model, splits, _ = _build_or_load_pinn(cfg, pde, _train_dir(cfg))
+            custom = BASE / family / "checkpoints" / f"{family}_{arch}_seed{seed}"
+            if custom.exists():
+                cfg, pde, model, splits, _ = _load_custom_pinn(
+                    family, arch, seed, custom)
+            else:
+                cfg = R11Config(pde=family, arch=arch, seed=seed)
+                pde = _build_pde(cfg)
+                model, splits, _ = _build_or_load_pinn(cfg, pde, _train_dir(cfg))
             model.eval()
             for p in model.parameters():
                 p.requires_grad_(False)

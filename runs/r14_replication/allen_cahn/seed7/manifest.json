@@ -1,0 +1,56 @@
+{
+  "family": "allen_cahn",
+  "arch": "fourier",
+  "pinn_seed": 7,
+  "checkpoint_sha256": "0638b40f5ff1cf6bd8c52051ffb4c8b2f197d2b305d5b21e203db452d5b4c5d6",
+  "checkpoint_train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": true,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "field_scale": 0.5611938238143921,
+  "effective_raw_lambda": 0.017819155478281556,
+  "steps": 2000,
+  "val_every": 250,
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.003,
+    "scheduler": "CosineAnnealingLR",
+    "clip": 1.0
+  },
+  "coordinates": {
+    "train": "ff948b5230a7af3f2e78845d0f88bded373fe36e8d0bd931689b1848c7a4406b",
+    "val": "060739bb1f398f3476e13f4d5fe4723d33351577b6b13fdc6c02b12c9830be61",
+    "test": "5ecf8b2e788ca9edf27f20e1d9b828cc0815fd0f5f529c9ebbbf6579ec20e4cf",
+    "n_train": 2048,
+    "n_val": 512,
+    "n_test": 96
+  },
+  "selected_by": "minimum validation objective of the same method",
+  "runs": [
+    "standard_raw_init0",
+    "standard_raw_init1",
+    "standard_raw_init2",
+    "pde_norm_init0",
+    "pde_norm_init1",
+    "pde_norm_init2",
+    "pde_off_init0",
+    "pde_off_init1",
+    "pde_off_init2"
+  ]
+}

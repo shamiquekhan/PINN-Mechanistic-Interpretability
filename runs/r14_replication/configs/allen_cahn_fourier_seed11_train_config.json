@@ -1,0 +1,27 @@
+{
+  "family": "allen_cahn",
+  "arch": "fourier",
+  "seed": 11,
+  "train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": true,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+  "source_recipe": "allen_cahn_fourier_seed7/checkpoint.pt"
+}

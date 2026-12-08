@@ -1,0 +1,332 @@
+{
+  "stage": "r14_4_readiness",
+  "head": "abda0fd5fa979109c00d9954e1fa1c322f8cdf11",
+  "origin_main": "abda0fd5fa979109c00d9954e1fa1c322f8cdf11",
+  "head_equals_origin_main": true,
+  "working_tree_clean_at_start": true,
+  "r14_2": {
+    "commit": "abda0fd",
+    "burgers_checkpoint_hashes": {
+      "7": "e9f8c49a761a36503bbd7f12fe868b46fa26faad5e15f5f7cd421850615a6bac",
+      "11": "3c073d4de0bf4feafcff970d654a9b68e012de69d8fa5b0eae225471f1df6540",
+      "22": "9dd78958c118d6556e12cfe27b9108aeee8e40fe89243f67870b712a02a98ac3",
+      "42": "f36bd30fae323c494902b62d1d6bc45716c8985e83c45fba9bba31180b1dc71b",
+      "123": "44be1cbd7eaa5d706c2c9e2da2c74686731b84d00671408d26715194bb64a8ee"
+    },
+    "burgers_run_count": 45,
+    "analysis_summary_present": true,
+    "checksums_ok": true
+  },
+  "poisson": {
+    "arch": "tanh",
+    "cells": [
+      {
+        "seed": 7,
+        "directory": "runs/r11_causal_alignment/pinn/poisson_tanh_seed7",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "5a7f0ceb1873a0aced10bab57184c6c77eac1bb69f25c6c1326038878740c2a8",
+        "pde": "parametric_poisson_1d",
+        "best_val_error": 0.054278663359582424,
+        "best_step": 3999,
+        "parameter_count": 8577,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": false,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+        "report_path": "runs/r11_causal_alignment/pinn/poisson_tanh_seed7/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 11,
+        "directory": "runs/r11_causal_alignment/pinn/poisson_tanh_seed11",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "cad33fb19d5a4a2e4660dac3ddbc0bdd7d12347ec6797a565beaf9ab323345c9",
+        "pde": "parametric_poisson_1d",
+        "best_val_error": 0.04426905745640397,
+        "best_step": 3999,
+        "parameter_count": 8577,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": false,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+        "report_path": "runs/r11_causal_alignment/pinn/poisson_tanh_seed11_repl/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 22,
+        "directory": "runs/r11_causal_alignment/pinn/poisson_tanh_seed22",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "6e91ef204aa429416ab90e54c0e76bf518a911ca685fd098a4ddacd76c4dceba",
+        "pde": "parametric_poisson_1d",
+        "best_val_error": 0.045479297172278166,
+        "best_step": 3999,
+        "parameter_count": 8577,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": false,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+        "report_path": "runs/r11_causal_alignment/pinn/poisson_tanh_seed22_repl/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 42,
+        "directory": "runs/r11_causal_alignment/pinn/poisson_tanh_seed42",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "423fb9c549aab4c89b873afa00c32f28d4317c0de9f1cc4d6c0d31f3fb5024ce",
+        "pde": "parametric_poisson_1d",
+        "best_val_error": 0.04796217894181609,
+        "best_step": 3999,
+        "parameter_count": 8577,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": false,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+        "report_path": "runs/r11_causal_alignment/pinn/poisson_tanh_seed42/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 123,
+        "directory": "runs/r11_causal_alignment/pinn/poisson_tanh_seed123",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "8063463fb440b5e4ae9719503737649f1f50391ec3e17ec20452e6a02e95467f",
+        "pde": "parametric_poisson_1d",
+        "best_val_error": 0.04526482382789254,
+        "best_step": 3999,
+        "parameter_count": 8577,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": false,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "7d477b2aa056cc9db04ccb281bd516cffe1a5ed956ba152bbb987e8e3242ced1",
+        "report_path": "runs/r11_causal_alignment/pinn/poisson_tanh_seed123/report.json",
+        "reusable": true
+      }
+    ],
+    "reusable_seeds": [
+      7,
+      11,
+      22,
+      42,
+      123
+    ],
+    "n_reusable": 5
+  },
+  "allen_cahn": {
+    "arch": "fourier",
+    "cells": [
+      {
+        "seed": 7,
+        "directory": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed7",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "0638b40f5ff1cf6bd8c52051ffb4c8b2f197d2b305d5b21e203db452d5b4c5d6",
+        "pde": "parametric_allen_cahn_1d",
+        "best_val_error": 0.046003750525414944,
+        "best_step": 3999,
+        "parameter_count": 10593,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": true,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+        "report_path": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed7/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 11,
+        "directory": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed11",
+        "checkpoint_present": false,
+        "reusable": false
+      },
+      {
+        "seed": 22,
+        "directory": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed22",
+        "checkpoint_present": false,
+        "reusable": false
+      },
+      {
+        "seed": 42,
+        "directory": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed42",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "81b647f517c282451e53d2815bff9180edb20726fa6c3b228e76b4c246fceeb1",
+        "pde": "parametric_allen_cahn_1d",
+        "best_val_error": 0.08217457868158817,
+        "best_step": 3999,
+        "parameter_count": 10593,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": true,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+        "report_path": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed42/report.json",
+        "reusable": true
+      },
+      {
+        "seed": 123,
+        "directory": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed123",
+        "checkpoint_present": true,
+        "checkpoint_sha256": "e0abf3ebd0d6bf1e968b702c68689cf72143c12d4403089baab5263cf299c2a2",
+        "pde": "parametric_allen_cahn_1d",
+        "best_val_error": 0.07369570806622505,
+        "best_step": 3999,
+        "parameter_count": 10593,
+        "train_config": {
+          "hidden_layers": [
+            64,
+            64,
+            64
+          ],
+          "activation": "tanh",
+          "fourier_embed": true,
+          "fourier_n_freq": 16,
+          "fourier_scale": 0.25,
+          "steps": 4000,
+          "batch_size": 256,
+          "lr": 0.001,
+          "lambda_bc": 1.0,
+          "grad_clip": 10.0,
+          "log_every": 250,
+          "val_every": 500,
+          "val_points": 400,
+          "early_stop_patience": 4
+        },
+        "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+        "report_path": "runs/r11_causal_alignment/pinn/allen_cahn_fourier_seed123/report.json",
+        "reusable": true
+      }
+    ],
+    "reusable_seeds": [
+      7,
+      42,
+      123
+    ],
+    "missing_seeds": [
+      11,
+      22
+    ],
+    "n_reusable": 3
+  },
+  "expected_alignment_runs": {
+    "poisson": 45,
+    "allen_cahn_after_training": 45,
+    "total": 90
+  },
+  "blockers": [],
+  "training_performed": false,
+  "alignment_runs_performed": false
+}

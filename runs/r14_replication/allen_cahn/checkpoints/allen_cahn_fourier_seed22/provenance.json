@@ -1,0 +1,59 @@
+{
+  "stage": "r14_4b_train_allen_cahn",
+  "family": "allen_cahn",
+  "arch": "fourier",
+  "seed": 22,
+  "train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": true,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "train_config_sha256": "2e031ec97a261fb8ec35046c56558cf560e18c72c5d1401e3aca8fda84c4c3db",
+  "source_recipe": "allen_cahn_fourier_seed7/checkpoint.pt",
+  "checkpoint_sha256": "c7f85160560a0d4ab65ce38e0beb79e2ae05078567fc08fdf81d424506461957",
+  "best_val_error": 0.07352826371788979,
+  "best_step": 3999,
+  "wall_time_s": 61.6155127940001,
+  "quality": {
+    "field_error_scaled_mean": 0.05710337683558464,
+    "pde_global_relative_l2": 0.03825061023235321,
+    "pde_raw_mean_sq": 0.0007769817020744085,
+    "bc_loss": 0.0009162260685116053,
+    "bc_max_abs": 0.08091339468955994,
+    "ic_loss": 0.004604983143508434,
+    "ic_max_abs": 0.1103823184967041,
+    "coordinate_hashes": {
+      "train": "c3eb5dda9a4174b6bf950ee152a42bf318807a685069ecfa8c471377f79d44b8",
+      "val": "ef113c0933888216b728eab65564baae5ac20cb12ff45b6a1b06c8a3239e66fe",
+      "test": "3f10c21571a13ab9db23b1bb773660b378fec91d35b34cc52a9606ab1398400b"
+    }
+  },
+  "quality_gate": {
+    "field_error_scaled_max": 0.1,
+    "pde_global_max": 0.2,
+    "bc_max_abs_max": 0.2,
+    "ic_max_abs_max": 0.2
+  },
+  "gate_pass": true,
+  "splits_test": [
+    0.0456249974668026,
+    0.058125000447034836,
+    0.07374999672174454,
+    0.07999999821186066
+  ]
+}

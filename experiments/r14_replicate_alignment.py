@@ -38,6 +38,11 @@ from causal_alignment.physics_losses import (  # noqa: E402
 from causal_alignment.residual_metrics import (  # noqa: E402
     field_derivatives, residual_statistics, residual_terms,
 )
+from causal_alignment.counterfactual_dataset import (  # noqa: E402
+    assert_disjoint_splits, split_parameter_values,
+)
+from causal_alignment.das import freeze_module  # noqa: E402
+from causal_alignment.train_pinn import PINNTrainConfig, build_model  # noqa: E402
 from experiments.r11_das_pinn import (  # noqa: E402
     DEVICE, DTYPE, R11Config, _build_or_load_pinn, _build_pde, _train_dir,
 )
@@ -146,6 +151,8 @@ def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
                 best_state = copy.deepcopy(
                     {k: v.detach().cpu().clone()
                      for k, v in aligner.state_dict().items()})
+    final_state = {k: v.detach().cpu().clone()
+                   for k, v in aligner.state_dict().items()}
     if best is not None:
         aligner.load_state_dict(best_state)
     aligner.eval()
@@ -155,14 +162,37 @@ def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
         "selected_val_field": None if best is None else best["val_field"],
         "selected_val_pde_global": None if best is None else best["val_pde_global"],
         "val_history": history,
-    }
+    }, final_state
 
 
-def run_seed(family: str, seed: int, methods, inits, force: bool = False):
-    arch = ARCH[family]
+def _load_custom_pinn(family, arch, seed, checkpoint_dir):
     cfg = R11Config(pde=family, arch=arch, seed=seed)
     pde = _build_pde(cfg)
-    model, splits, train_info = _build_or_load_pinn(cfg, pde, _train_dir(cfg))
+    state = torch.load(Path(checkpoint_dir) / "checkpoint.pt",
+                       map_location=DEVICE, weights_only=True)
+    train_cfg = PINNTrainConfig(**state["config"])
+    model = build_model(pde, train_cfg, seed, DEVICE, DTYPE)
+    model.load_state_dict(state["model"])
+    model.eval()
+    freeze_module(model)
+    splits = split_parameter_values(pde, n_values=17)
+    assert_disjoint_splits(splits)
+    return cfg, pde, model, splits, state
+
+
+def run_seed(family: str, seed: int, methods, inits, force: bool = False,
+             checkpoint_dir=None):
+    arch = ARCH[family]
+    if checkpoint_dir is not None:
+        cfg, pde, model, splits, ckpt_state = _load_custom_pinn(
+            family, arch, seed, checkpoint_dir)
+        ckpt_path = Path(checkpoint_dir) / "checkpoint.pt"
+    else:
+        cfg = R11Config(pde=family, arch=arch, seed=seed)
+        pde = _build_pde(cfg)
+        model, splits, train_info = _build_or_load_pinn(cfg, pde, _train_dir(cfg))
+        ckpt_path = _train_dir(cfg) / "checkpoint.pt"
+        ckpt_state = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     model.eval()
     for p in model.parameters():
         p.requires_grad_(False)
@@ -178,12 +208,11 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False):
     scale = compute_scales(model, pde, train.param_src[:128]).pde
     out = OUT_BASE / family / f"seed{seed}"
     out.mkdir(parents=True, exist_ok=True)
-    state = torch.load(_train_dir(cfg) / "checkpoint.pt", map_location="cpu",
-                       weights_only=True)
+    state = ckpt_state
     rec_manifest = {
         "family": family, "arch": arch, "pinn_seed": seed,
         "checkpoint_sha256": __import__("hashlib").sha256(
-            (_train_dir(cfg) / "checkpoint.pt").read_bytes()).hexdigest(),
+            ckpt_path.read_bytes()).hexdigest(),
         "checkpoint_train_config": state.get("config"),
         "field_scale": scale,
         "effective_raw_lambda": LAMBDA_NORM / scale,
@@ -206,10 +235,17 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False):
                 rec_manifest["runs"].append(path.stem)
                 continue
             before = {k: v.detach().clone() for k, v in model.state_dict().items()}
-            aligner, sel = train_one(model, pde, cfg, seed, mode, init, coords,
-                                     train, val, scale)
+            aligner, sel, final_state = train_one(model, pde, cfg, seed, mode,
+                                                  init, coords, train, val, scale)
             test_metrics = _eval(model, pde, test, aligner, cfg, "coupled",
                                  bc_ic_seed=20261208)
+            final_aligner = DASAligner(aligner.width, k=cfg.k,
+                                       boundless=cfg.boundless,
+                                       init_seed=seed + 101 * init)
+            final_aligner.load_state_dict(final_state)
+            final_aligner.eval()
+            test_final = _eval(model, pde, test, final_aligner, cfg, "coupled",
+                               bc_ic_seed=20261208)
             frozen = all(torch.equal(before[k], model.state_dict()[k])
                          for k in before)
             rec = {
@@ -227,6 +263,7 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False):
                 "selection": sel,
                 "validation": {k: sel[k] for k in sel if k != "val_history"},
                 "test": test_metrics,
+                "test_final_budget": test_final,
                 "frozen_pinn_unchanged": bool(frozen),
                 "coordinates": rec_manifest["coordinates"],
             }
@@ -248,10 +285,12 @@ def main():
     ap.add_argument("--method", choices=METHODS + ("all",), default="all")
     ap.add_argument("--init", type=int, default=-1)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--checkpoint-dir", default=None)
     args = ap.parse_args()
     methods = METHODS if args.method == "all" else (args.method,)
     inits = (0, 1, 2) if args.init < 0 else (args.init,)
-    run_seed(args.family, args.seed, methods, inits, args.force)
+    run_seed(args.family, args.seed, methods, inits, args.force,
+             args.checkpoint_dir)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,128 @@
+{
+  "standard_raw_init0": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.79356769594609,
+      "nearest_neighbour_mean": 1.0920783281326294
+    },
+    "excess_mahalanobis": 0.30389534797770823,
+    "excess_nearest_neighbour": 0.3642081618309021,
+    "conditional_distance_to_source_mean": 0.0888686254620552,
+    "conditional_distance_to_target_mean": 0.05903947725892067
+  },
+  "pde_norm_init0": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.795395270921974,
+      "nearest_neighbour_mean": 1.092250108718872
+    },
+    "excess_mahalanobis": 0.30572292295359205,
+    "excess_nearest_neighbour": 0.3643799424171448,
+    "conditional_distance_to_source_mean": 0.08874056488275528,
+    "conditional_distance_to_target_mean": 0.05923359468579292
+  },
+  "pde_off_init0": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.793549199976594,
+      "nearest_neighbour_mean": 1.0921043157577515
+    },
+    "excess_mahalanobis": 0.30387685200821224,
+    "excess_nearest_neighbour": 0.36423414945602417,
+    "conditional_distance_to_source_mean": 0.08887328952550888,
+    "conditional_distance_to_target_mean": 0.05903235077857971
+  },
+  "standard_raw_init1": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.72350819499024,
+      "nearest_neighbour_mean": 1.0740609169006348
+    },
+    "excess_mahalanobis": 0.23383584702185845,
+    "excess_nearest_neighbour": 0.34619075059890747,
+    "conditional_distance_to_source_mean": 0.08977878838777542,
+    "conditional_distance_to_target_mean": 0.05765419080853462
+  },
+  "pde_norm_init1": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.728886320694386,
+      "nearest_neighbour_mean": 1.0731667280197144
+    },
+    "excess_mahalanobis": 0.2392139727260041,
+    "excess_nearest_neighbour": 0.34529656171798706,
+    "conditional_distance_to_source_mean": 0.08961737155914307,
+    "conditional_distance_to_target_mean": 0.057908494025468826
+  },
+  "pde_off_init1": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.7232350428435645,
+      "nearest_neighbour_mean": 1.0741004943847656
+    },
+    "excess_mahalanobis": 0.23356269487518277,
+    "excess_nearest_neighbour": 0.34623032808303833,
+    "conditional_distance_to_source_mean": 0.08978966623544693,
+    "conditional_distance_to_target_mean": 0.0576370470225811
+  },
+  "standard_raw_init2": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.8101248507684744,
+      "nearest_neighbour_mean": 1.0958579778671265
+    },
+    "excess_mahalanobis": 0.32045250280009263,
+    "excess_nearest_neighbour": 0.36798781156539917,
+    "conditional_distance_to_source_mean": 0.08812540769577026,
+    "conditional_distance_to_target_mean": 0.060116589069366455
+  },
+  "pde_norm_init2": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.8086586825134723,
+      "nearest_neighbour_mean": 1.0950698852539062
+    },
+    "excess_mahalanobis": 0.3189863345450905,
+    "excess_nearest_neighbour": 0.36719971895217896,
+    "conditional_distance_to_source_mean": 0.08838164806365967,
+    "conditional_distance_to_target_mean": 0.0597398541867733
+  },
+  "pde_off_init2": {
+    "natural_natural": {
+      "mahalanobis_mean": 3.4896723479683818,
+      "nearest_neighbour_mean": 0.7278701663017273
+    },
+    "das_natural": {
+      "mahalanobis_mean": 3.810379444758482,
+      "nearest_neighbour_mean": 1.0960267782211304
+    },
+    "excess_mahalanobis": 0.3207070967901,
+    "excess_nearest_neighbour": 0.3681566119194031,
+    "conditional_distance_to_source_mean": 0.0880863294005394,
+    "conditional_distance_to_target_mean": 0.06017370522022247
+  }
+}

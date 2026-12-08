@@ -50,7 +50,7 @@ Observed audited envelopes:
 | --- | --- | --- | --- | --- |
 | Burgers | 0.0555–0.0947 | 0.1036–0.2024 | 0.0384–0.0829 | 0.1014–0.1534 |
 | Poisson | 0.0321–0.0430 | 0.0346–0.0576 | 0.1432–0.1696 | n/a |
-| Allen-Cahn | 0.0347–0.0583 | 0.0242–0.0915 | 0.0503–0.0798 | 0.0693–0.1130 |
+| Allen-Cahn | 0.0347–0.0583 | 0.0242–0.0915 | 0.0503–0.0809 | 0.0693–0.1130 |
 
 Field error is the canonical scaled direct-source error
 `mean_i(||u_direct − u_ref||₂ / RMS(u_ref))` on the deterministic R14 test
@@ -69,7 +69,7 @@ Burgers and Allen-Cahn additionally use Fourier features
 | --- | --- | --- | --- |
 | Burgers (Fourier) | 7, 11, 22, 42, 123 | all 5 | — |
 | Poisson (tanh) | 7, 11, 22, 42, 123 | all 5 | — |
-| Allen-Cahn (Fourier) | 7, 11, 22, 42, 123 | 7, 42, 123 | 11, 22 |
+| Allen-Cahn (Fourier) | 7, 11, 22, 42, 123 | 7, 11, 22, 42, 123 (11/22 trained in R14.4) | — |
 
 All reused checkpoints satisfy:
 - stored config matches the declared cell for `pde/arch/seed/k/layer/boundless`;
