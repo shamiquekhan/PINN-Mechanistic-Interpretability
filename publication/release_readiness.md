@@ -3,7 +3,7 @@
 **Status:** release-ready research package and journal draft. Not yet
 submitted; no target venue selected.
 **Commit at R15.4:** see the final commit for this file.
-**Manuscript:** `paper/r15_fidelity/main.pdf` (8 pages, IEEE TAI class).
+**Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
 ## 1. Package inventory
 
@@ -13,13 +13,14 @@ submitted; no target venue selected.
 | Class and bibliography style | `paper/r15_fidelity/IEEEtai.cls`, `IEEEtran.bst` |
 | Bibliography | `paper/r15_fidelity/references.bib` |
 | Main figures (6) | `paper/r15_fidelity/figures/*.pdf` |
-| Main tables (7) | `paper/r15_fidelity/tables/*.tex` |
+| Main tables (9) | `paper/r15_fidelity/tables/*.tex` |
 | Supplementary CSVs (6) | `paper/r15_fidelity/supplementary/*.csv` |
 | Evidence matrix | `paper/r15_fidelity/evidence_matrix.csv` |
 | Run inventory | `paper/r15_fidelity/run_inventory.json` |
 | Data maps | `publication/{figure_to_data,table_to_data}.csv` |
 | Review audit | `docs/r15_reviewer_audit.md` |
 | Reproducibility checklist | `publication/reproducibility_checklist.md` |
+| Dependency record | `publication/dependency_licences.md`, `publication/dependency_versions.csv` |
 
 ## 2. Build and verification
 
@@ -28,15 +29,16 @@ cd paper/r15_fidelity
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-Verified result: 8 pages, no undefined citations or references.
+Verified result: 9 pages, no undefined citations, references or overfull boxes.
 
 ```bash
 python scripts/inventory_r15_runs.py          # 306/306 clean runs
-python scripts/generate_r15_tables.py         # 7 tables, count-checked
+python scripts/generate_r15_tables.py         # 9 tables, count-checked
 python scripts/generate_r15_supplementary.py  # 6 CSVs
 python scripts/make_r15_figures.py            # 6 figures
 python scripts/check_r15_grounded.py          # PASS
 python scripts/check_results_grounded.py      # PASS
+python scripts/check_dependency_licences.py   # 8 dependency rows
 python scripts/check_r11/r12/r13/r14_grounded.py
 python -m pytest tests/ -q                    # 296 passed, 1 skipped
 python scripts/final_repo_audit.py            # 33/33
@@ -59,20 +61,25 @@ python scripts/final_repo_audit.py            # 33/33
 - Trained checkpoints for the replication are committed with provenance and
   hashes; they derive from the repository's own PINN training code and
   synthetic reference solvers, not third-party data.
-- Third-party software licences (PyTorch, NumPy, SciPy, Matplotlib, LaTeX
-  packages) still require a dependency-licence review before a public release
-  announcement. This is a release-process item, not a manuscript claim.
+- Dependency-licence review is recorded in
+  `publication/dependency_licences.md`; installed versions are generated in
+  `publication/dependency_versions.csv` by
+  `scripts/check_dependency_licences.py`. Runtime dependencies are
+  BSD/MIT/PSF-style; LaTeX is LPPL. The IEEE class/bibliography files are
+  template files, and their redistribution terms should be confirmed before
+  a public release announcement.
 
 ## 5. Remaining camera-ready items
 
 From `docs/r15_reviewer_audit.md`:
 
-1. Add a reference-solver convergence table.
-2. Add a per-run no-swap control summary.
-3. Consider a larger Poisson checkpoint cohort for the field interval.
-4. State the PDE residual as a sampled estimator in the methods.
-5. Select a target venue and convert the template if required.
-6. Complete the third-party dependency-licence review.
+1. Consider a larger Poisson checkpoint cohort for the field interval.
+2. Select a target venue and convert the template if required.
+3. Repeat no-swap/full-donor controls for every R14 checkpoint; the paper
+   currently reports the R12 validation controls and states that scope.
+4. Confirm IEEE template redistribution terms before a public release
+   announcement.
+5. Obtain external peer review before submission.
 
 ## 6. What the package supports
 
@@ -81,6 +88,7 @@ From `docs/r15_reviewer_audit.md`:
 - Allen-Cahn N=6: practically neutral.
 - Derivative-aware: differential/PDE gain with field-cost failure.
 - Architecture and layer generalization checks.
+- Reference-solver resolution check and R12 identity/damage controls.
 - Full artifact-to-claim traceability and reproducibility scripts.
 
 ## 7. What it does not support

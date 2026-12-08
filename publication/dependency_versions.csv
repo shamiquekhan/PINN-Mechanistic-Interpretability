@@ -1,0 +1,9 @@
+package,version,licence,role
+python,3.13.9,PSF-2.0,runtime
+torch,2.6.0+cu124,BSD-3-Clause,"PINN training, autograd, interventions"
+numpy,2.5.3,BSD-3-Clause,numerical arrays and reference caching
+scipy,1.18.1,BSD-3-Clause,scientific utilities
+matplotlib,3.10.6,PSF-based (BSD-compatible),figures
+pandas,2.3.3,BSD-3-Clause,result tables and CSV handling
+pytest,9.0.3,MIT,test suite
+PyYAML,6.0.3,MIT,configuration files

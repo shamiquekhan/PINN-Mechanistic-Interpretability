@@ -34,7 +34,8 @@ def main():
         if len(rows) < 20:
             fail(f"evidence matrix too small: {len(rows)}")
     for t in ("configurations", "metrics", "cross_pde_main", "objective_ablation",
-              "architecture_results", "layer_results", "derivative_results"):
+              "architecture_results", "layer_results", "derivative_results",
+              "solver_validation", "controls"):
         p = P / "tables" / f"{t}.tex"
         if not p.exists() or p.stat().st_size < 50:
             fail(f"table missing/empty: {t}")

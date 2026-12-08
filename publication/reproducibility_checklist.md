@@ -21,9 +21,12 @@ frozen v4.3 paper).
       `scripts/generate_r15_tables.py`.
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
-- [x] `main.tex` compiles (8 pages with figures/tables) with no undefined citations.
-- [x] Six main figures and seven tables generated from raw artifacts.
+- [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
+- [x] Six main figures and nine tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
+- [x] Reference-solver resolution table generated from R12 solver validation.
+- [x] R12 identity/damage controls tabulated; per-run R14 repetition remains a
+      stated limitation.
 
 ## Integrity disclosures
 - [x] Detached vs coupled source path documented; historical detached runs not
@@ -37,9 +40,12 @@ frozen v4.3 paper).
 - [x] BC/IC weak-gradient classification and exclusion documented.
 
 ## Before public release
-- [ ] Verify licences for code, data and third-party dependencies.
-- [ ] Check repository for secrets/local configuration/personal information.
-- [ ] Confirm checkpoint-release permissions.
+- [x] Verify licences for code, data and third-party dependencies
+      (`publication/dependency_licences.md`).
+- [x] Check repository for secrets/local configuration/personal information.
+- [x] Confirm checkpoint-release permissions: checkpoints are repository-generated
+      and covered by CC BY 4.0.
+- [ ] Confirm IEEE template redistribution terms.
 - [ ] Select target venue and convert template if required.
 - [x] R15.2 full draft and R15.3 structured review completed.
-- [ ] Camera-ready: reference-solver convergence table and per-run no-swap controls; dependency-licence review; venue selection.
+- [ ] External peer review before submission.

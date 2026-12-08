@@ -160,13 +160,16 @@ def configurations():
     for fam, (arch, n) in specs.items():
         ckpt = ROOT / "runs" / "r11_causal_alignment" / "pinn" / f"{fam}_{arch}_seed7" / "checkpoint.pt"
         cfg = torch.load(ckpt, map_location="cpu", weights_only=True)["config"]
+        hidden = cfg["hidden_layers"]
         rows.append((fam.replace("_", "-"), arch, n,
-                     f"${cfg['hidden_layers']}$", str(cfg["fourier_embed"]),
+                     f"{len(hidden)}$\\times${hidden[0]}",
+                     "yes" if cfg["fourier_embed"] else "no",
                      cfg["steps"], cfg["batch_size"], cfg["lr"]))
-    lines = [r"\begin{table}[t]", r"\centering",
+    lines = [r"\begin{table}[t]", r"\centering", r"\small",
+             r"\setlength{\tabcolsep}{2.5pt}",
              r"\caption{PINN checkpoint configurations (six checkpoints per family).}",
              r"\label{tab:config}", r"\begin{tabular}{llcccccc}", r"\toprule",
-             r"PDE & arch & $N$ & layers & Fourier & steps & batch & lr \\", r"\midrule"]
+             r"PDE & arch & $N$ & hidden & Fourier & steps & batch & lr \\", r"\midrule"]
     for r in rows:
         lines.append(" & ".join(str(x) for x in r) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
@@ -188,6 +191,69 @@ def metrics_table():
     (OUT / "metrics.tex").write_text("\n".join(lines))
 
 
+def _sci(x):
+    mant, exp = f"{x:.2e}".split("e")
+    return f"${mant}\\times10^{{{int(exp)}}}$"
+
+
+def solver_validation():
+    d = _load("runs/r12_fidelity/metrics/solver_validation.json")
+    fams = d["families"]
+    for name in ("burgers", "allen_cahn"):
+        if name not in fams:
+            raise SystemExit(f"solver validation missing {name}")
+    lines = [
+        r"\begin{table}[t]", r"\centering", r"\small",
+        r"\caption{Reference-solver resolution check. Relative $L_2$ difference "
+        r"between successive Chebyshev resolutions; lower is better. Poisson "
+        r"uses its closed-form solution.}",
+        r"\label{tab:solver}", r"\begin{tabular}{lcc}", r"\toprule",
+        r"Family & Coarse vs medium & Medium vs fine \\", r"\midrule",
+        f"Burgers ($\\nu=0.03$) & {_sci(fams['burgers']['coarse_vs_medium'])} & "
+        f"{_sci(fams['burgers']['medium_vs_fine'])} \\\\",
+        f"Allen--Cahn ($\\varepsilon=0.05$) & "
+        f"{_sci(fams['allen_cahn']['coarse_vs_medium'])} & "
+        f"{_sci(fams['allen_cahn']['medium_vs_fine'])} \\\\",
+        r"Poisson ($a=1.0$) & exact & exact \\",
+        r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "solver_validation.tex").write_text("\n".join(lines))
+
+
+def controls():
+    rows = []
+    for fam, label in (("poisson_tanh", "Poisson"),
+                       ("burgers_fourier", "Burgers"),
+                       ("allen_cahn_fourier", "Allen--Cahn")):
+        d = _load(f"runs/r12_fidelity/reports/{fam}_seed7.json")
+        c = d["controls"]
+        if c["full_donor"]["agreement_with_direct"] > 1e-6:
+            raise SystemExit(f"{fam}: full-donor control is not exact")
+        if c["no_swap"]["agreement_with_target"] > 1e-6:
+            raise SystemExit(f"{fam}: no-swap control is not exact")
+        rows.append((label, d["direct_vs_reference"]["mean"],
+                     d["das_vs_reference"]["mean"],
+                     c["no_swap"]["agreement_with_target"],
+                     c["full_donor"]["agreement_with_direct"],
+                     c["random"]["mean"], c["shuffled_donor"]["mean"]))
+    lines = [
+        r"\begin{table}[t]", r"\centering", r"\footnotesize",
+        r"\setlength{\tabcolsep}{1.5pt}",
+        r"\caption{Intervention controls at the R12 validation checkpoint "
+        r"(seed 7; 12 pairs per family). $^\dagger$ Scaled field error against "
+        r"the reference (lower is better). $^\ddagger$ Identity agreement: "
+        r"no-swap against the target, full donor against the direct output; "
+        r"both are exact by construction.}",
+        r"\label{tab:controls}", r"\begin{tabular}{lcccccc}", r"\toprule",
+        r"PDE & Direct$^\dagger$ & DAS$^\dagger$ & No-swap$^\ddagger$ & "
+        r"Full donor$^\ddagger$ & Random$^\dagger$ & Shuffled$^\dagger$ \\",
+        r"\midrule"]
+    for r in rows:
+        lines.append(f"{r[0]} & {r[1]:.4f} & {r[2]:.4f} & {r[3]:.4f} & "
+                     f"{r[4]:.4f} & {r[5]:.4f} & {r[6]:.4f} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    (OUT / "controls.tex").write_text("\n".join(lines))
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     configurations()
@@ -197,7 +263,9 @@ def main():
     architecture()
     layers()
     derivative()
-    print(f"wrote 7 tables to {OUT}")
+    solver_validation()
+    controls()
+    print(f"wrote 9 tables to {OUT}")
 
 
 if __name__ == "__main__":

@@ -434,9 +434,10 @@ R14.4 cross-PDE replication complete: Burgers positive (H1+H2), Poisson
 trade-off (PDE improves 5/5 but below the 10% threshold; field non-inferiority
 fails), Allen-Cahn neutral (sub-1% PDE change, field unchanged). Families are
 not pooled and no universal winner is claimed. See
-`docs/r14_4_cross_pde_analysis.md`. R15.4 release-readiness package complete: manuscript, figures, tables,
-supplementary data, evidence/data maps, review audit and licence/provenance
-notes. Draft not yet submitted; venue selection remains.
+`docs/r14_4_cross_pde_analysis.md`. R15.4 release-readiness package complete:
+9-page manuscript, six figures, nine generated tables, supplementary data,
+evidence/data maps, review audit, solver/control tables and dependency/licence
+provenance. Draft not yet submitted; venue selection and external review remain.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page IEEE
 TAI draft with six generated figures and seven tables; review audit lists

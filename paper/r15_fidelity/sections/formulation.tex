@@ -47,16 +47,16 @@ the primary experiments; detached runs are labelled separately.
 For a batch of $n$ examples, with $\partial\in\{u_x,u_t,u_{xx}\}$ evaluated by
 automatic differentiation, we report
 \begin{align}
-\Efield &= \frac{1}{n}\sum_{i=1}^{n}
-  \frac{\|\hat{u}_{\mathrm{cf},i}-u_{\mathrm{src},i}\|_2}
-       {\mathrm{RMS}(u_{\mathrm{src}})}, \\
-\Ederiv &= \frac{1}{n}\sum_{i=1}^{n}
-  \frac{\|\partial\hat{u}_{\mathrm{cf},i}-\partial u_{\mathrm{src},i}\|_2}
-       {\frac{1}{n}\sum_j\|\partial u_{\mathrm{src},j}\|_2}, \\
+\Efield &= \frac{1}{n}\sum_i
+  \|\hat{u}_{\mathrm{cf},i}-u_{\mathrm{src},i}\|_2
+  \big/ \mathrm{RMS}(u_{\mathrm{src}}), \\
+\Ederiv &= \frac{1}{n}\sum_i
+  \|\partial\hat{u}_{\mathrm{cf},i}-\partial u_{\mathrm{src},i}\|_2
+  \big/ \Bigl(\frac{1}{n}\sum_j\|\partial u_{\mathrm{src},j}\|_2\Bigr), \\
 \Epde &= \frac{\|\mathcal{N}_{\mu_{\mathrm{src}}}[\hat{u}_{\mathrm{cf}}]\|_2}
               {\|\hat{u}_{\mathrm{cf}}\|_2}, \\
-D &= \text{excess Mahalanobis and conditional distance to the natural
-     activation distribution.}
+D &= \text{excess Mahalanobis and conditional distance} \notag\\
+  &\quad \text{to the natural activation distribution.}
 \end{align}
 All errors are oriented so that lower is better. Interchange agreement is the
 scaled field error against the direct source output. The PDE metric is the

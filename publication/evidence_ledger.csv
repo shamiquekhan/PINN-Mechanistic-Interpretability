@@ -58,3 +58,4 @@ R15.1 results and figures pipeline,R15.1,paper/r15_fidelity/figures/cross_pde_ef
 R15.2 full manuscript draft,R15.2,paper/r15_fidelity/main.pdf,complete; 8-page IEEE TAI draft with six generated figures and seven tables; methods/results grounded
 R15.3 structured review audit,R15.3,docs/r15_reviewer_audit.md,complete; three review passes; no blocking inconsistency; camera-ready items listed
 R15.4 release-readiness package,R15.4,publication/release_readiness.md,complete; manuscript/figures/tables/supplementary/evidence maps/review/licence notes; not yet submitted; venue and dependency-licence review remain
+R15.4 camera-ready validation tables,R15.4,paper/r15_fidelity/tables/solver_validation.tex,complete; solver resolution sweep and R12 identity/damage controls tabulated; sampled-residual wording added; dependency/licence record generated; manuscript 9 pages with no overfull boxes

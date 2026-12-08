@@ -5,3 +5,5 @@ T3,paper/r15_fidelity/tables/cross_pde_main.tex,N=6 cross-PDE results,runs/r14_r
 T4,paper/r15_fidelity/tables/objective_ablation.tex,PDE-off ablation,runs/r14_replication/*/analysis_n6/summary.json,scripts/generate_r15_tables.py,generated
 T5,paper/r15_fidelity/tables/architecture_results.tex; paper/r15_fidelity/tables/layer_results.tex,Architecture and layer,runs/r14_replication/r14_7_*,scripts/generate_r15_tables.py,generated
 T6,paper/r15_fidelity/tables/derivative_results.tex,Derivative-aware replication,runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json,scripts/generate_r15_tables.py,generated
+T7,paper/r15_fidelity/tables/solver_validation.tex,Reference-solver resolution check,runs/r12_fidelity/metrics/solver_validation.json,scripts/generate_r15_tables.py,generated
+T8,paper/r15_fidelity/tables/controls.tex,Intervention identity/damage controls,runs/r12_fidelity/reports/*.json,scripts/generate_r15_tables.py,generated

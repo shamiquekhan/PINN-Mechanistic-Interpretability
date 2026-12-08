@@ -48,3 +48,6 @@ Fidelity study,R15.1 results and figures pipeline,paper/r15_fidelity/run_invento
 Fidelity study,R15.2 full manuscript draft,paper/r15_fidelity/main.pdf
 Fidelity study,R15.3 structured review audit,docs/r15_reviewer_audit.md
 Fidelity study,R15.4 release-readiness package,publication/release_readiness.md
+Fidelity study,R15.4 reference-solver resolution check,paper/r15_fidelity/tables/solver_validation.tex
+Fidelity study,R15.4 intervention identity/damage controls,paper/r15_fidelity/tables/controls.tex
+Fidelity study,R15.4 dependency and licence provenance,publication/dependency_licences.md

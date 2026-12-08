@@ -27,7 +27,9 @@ locked and never used for selection.
 For each checkpoint we draw disjoint training (2048), validation (512) and
 test (96) coordinates with a device-independent CPU generator and a fixed seed
 $(\text{pinn\_seed}+600)$. The same coordinates are used for every method on a
-checkpoint. The PDE normalization scale $s_u$ is the mean square of the
+checkpoint. The PDE residual endpoint is evaluated on these 96 locked test
+coordinates; it is a sample-based estimator of the residual norm, not a
+continuum norm. The PDE normalization scale $s_u$ is the mean square of the
 direct-source field, estimated from training parameters only. The normalized
 coefficient is $\lambda_{\mathrm{PDE}}=0.01$, so the effective raw coefficient
 is $0.01/s_u$ and is logged per checkpoint.

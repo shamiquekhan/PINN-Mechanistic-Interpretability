@@ -15,6 +15,30 @@ alignment parameters, and the checkpoint hash is unchanged after every run.
 This separates an intervention on a frozen computation from fine-tuning the
 underlying model.
 
+\paragraph{Reference-solver adequacy.}
+Poisson uses the closed-form field $a\sin(\pi x)$. Burgers and Allen--Cahn
+use a Chebyshev collocation reference. Table~\ref{tab:solver} reports a
+three-resolution sweep: the coarse-to-medium relative difference is 8.1\% for
+Burgers and 2.2\% for Allen--Cahn, while the medium-to-fine difference falls
+to 0.21\% and 0.07\%, respectively. The production grids lie in the
+medium--fine regime, so reference discretization error is small relative to
+the model differences interpreted here.
+
+\input{tables/solver_validation}
+
+\paragraph{Intervention identity controls.}
+Table~\ref{tab:controls} reports the R12 validation controls. The full-donor
+hook reproduces the direct source output exactly, and the no-swap hook
+reproduces the target exactly (both 0.0000), so the implementation does not
+manufacture a counterfactual when the interchange is trivial. Random and
+shuffled interchanges degrade field fidelity in Poisson; in Burgers and
+Allen--Cahn the random control is already close to the direct baseline, so
+those families are less discriminative at the field level. These controls
+were run at the R12 validation checkpoint; the R14 campaign inherits the same
+hook and code but does not repeat the identity controls for every checkpoint.
+
+\input{tables/controls}
+
 \paragraph{Source-path correction.}
 An earlier implementation detached the source activation from the coordinate
 graph. That is sufficient for a forward field comparison but not for a

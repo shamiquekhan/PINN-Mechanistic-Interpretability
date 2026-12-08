@@ -117,7 +117,7 @@ The full matrix is `paper/r15_fidelity/evidence_matrix.csv`. Key statuses:
 ## 7. LaTeX compilation
 
 `paper/r15_fidelity/main.tex` compiles with the provided `IEEEtai.cls` and
-`IEEEtran.bst` (8 pages with the six generated figures, no undefined citations or references). The v4.3
+`IEEEtran.bst` (9 pages with six generated figures and nine generated tables; no undefined citations, references or overfull boxes). The v4.3
 `paper/main.tex` is untouched.
 
 ## 8. Deliverables
