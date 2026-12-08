@@ -1,0 +1,197 @@
+{
+  "stage": "r14_7_readiness",
+  "architecture_variants": [
+    {
+      "family": "burgers",
+      "arch": "tanh",
+      "seed": 7,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "4f89ef3fdeb8749adffdf4d28461b894a48d0eee80c351e0d1ac793c33a6b9ae",
+      "pde": "parametric_burgers_1d",
+      "fourier_embed": false,
+      "parameter_count": 8641,
+      "best_step": 4999,
+      "quality": {
+        "field_error_scaled_mean": 0.13768766820430756,
+        "pde_global_relative_l2": 0.15766319632530212,
+        "pde_raw_mean_sq": 0.005941867362707853,
+        "bc_loss": 0.0030548349022865295,
+        "bc_max_abs": 0.14417241513729095,
+        "ic_loss": 0.01614535041153431,
+        "ic_max_abs": 0.19154971837997437,
+        "coordinate_hashes": {
+          "train": "ff948b5230a7af3f2e78845d0f88bded373fe36e8d0bd931689b1848c7a4406b",
+          "val": "060739bb1f398f3476e13f4d5fe4723d33351577b6b13fdc6c02b12c9830be61",
+          "test": "5ecf8b2e788ca9edf27f20e1d9b828cc0815fd0f5f529c9ebbbf6579ec20e4cf"
+        }
+      },
+      "compatible": true,
+      "gate_pass": false
+    },
+    {
+      "family": "burgers",
+      "arch": "tanh",
+      "seed": 11,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "abe1f7d0a3d39dd373109943e0e157790ff8ba68a3486289b01c006018810c31",
+      "pde": "parametric_burgers_1d",
+      "fourier_embed": false,
+      "parameter_count": 8641,
+      "best_step": 4999,
+      "quality": {
+        "field_error_scaled_mean": 0.11595481634140015,
+        "pde_global_relative_l2": 0.1668497622013092,
+        "pde_raw_mean_sq": 0.00718408590182662,
+        "bc_loss": 0.003690615762025118,
+        "bc_max_abs": 0.1436169445514679,
+        "ic_loss": 0.010502912104129791,
+        "ic_max_abs": 0.19444376230239868,
+        "coordinate_hashes": {
+          "train": "eda417ccd6e468f75c29ef42519d16d73b959c1b53ad005078a9178bb3ff3a96",
+          "val": "0a6ac7de62ed67361e855fdde4ebe97b14b58c0b4d8c3fc28ededc6c6ad6da7a",
+          "test": "51ddb7109f6183db87412f565250032aa2e9af074cd2095faf408e4d89d9e569"
+        }
+      },
+      "compatible": true,
+      "gate_pass": true
+    },
+    {
+      "family": "burgers",
+      "arch": "tanh",
+      "seed": 22,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "9a7ce2e4020cbf472f5242d0ac1adafbaa805c5f56816e4b02114a2a5548e31d",
+      "pde": "parametric_burgers_1d",
+      "fourier_embed": false,
+      "parameter_count": 8641,
+      "best_step": 4999,
+      "quality": {
+        "field_error_scaled_mean": 0.16710010170936584,
+        "pde_global_relative_l2": 0.17466013133525848,
+        "pde_raw_mean_sq": 0.007030435837805271,
+        "bc_loss": 0.0038827890530228615,
+        "bc_max_abs": 0.13019666075706482,
+        "ic_loss": 0.019533364102244377,
+        "ic_max_abs": 0.2378273606300354,
+        "coordinate_hashes": {
+          "train": "c3eb5dda9a4174b6bf950ee152a42bf318807a685069ecfa8c471377f79d44b8",
+          "val": "ef113c0933888216b728eab65564baae5ac20cb12ff45b6a1b06c8a3239e66fe",
+          "test": "3f10c21571a13ab9db23b1bb773660b378fec91d35b34cc52a9606ab1398400b"
+        }
+      },
+      "compatible": true,
+      "gate_pass": false
+    },
+    {
+      "family": "poisson",
+      "arch": "fourier",
+      "seed": 7,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "be14c17f162be4e1427511924d711f22efcbefaa645ab2249249cd461c7e5d3c",
+      "pde": "parametric_poisson_1d",
+      "fourier_embed": true,
+      "parameter_count": 10577,
+      "best_step": 3999,
+      "quality": {
+        "field_error_scaled_mean": 0.0227817352861166,
+        "pde_global_relative_l2": 0.03979867696762085,
+        "pde_raw_mean_sq": 0.001245273626409471,
+        "bc_loss": 0.002642266917973757,
+        "bc_max_abs": 0.08406846225261688,
+        "ic_loss": null,
+        "ic_max_abs": null,
+        "coordinate_hashes": {
+          "train": "9b78b88b9026b6545b4cbc298981acf861460f348939c9002af362de8016e3cd",
+          "val": "cc9a5bd3c835960b541260539b6a8ea18b29a0225ff2f2fc672b80ec09d8396a",
+          "test": "e372c32a7c5b42393459b5729e00430ef26bd03c6811f8420ef8559e5836ec3c"
+        }
+      },
+      "compatible": true,
+      "gate_pass": true
+    },
+    {
+      "family": "poisson",
+      "arch": "fourier",
+      "seed": 11,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "5d8af1800304421a49e7aeb9efae6f4dba227aba7d6620be347b6c78aa35ff2e",
+      "pde": "parametric_poisson_1d",
+      "fourier_embed": true,
+      "parameter_count": 10577,
+      "best_step": 3999,
+      "quality": {
+        "field_error_scaled_mean": 0.01999450847506523,
+        "pde_global_relative_l2": 0.05075804144144058,
+        "pde_raw_mean_sq": 0.002099239267408848,
+        "bc_loss": 0.0016972767189145088,
+        "bc_max_abs": 0.06362177431583405,
+        "ic_loss": null,
+        "ic_max_abs": null,
+        "coordinate_hashes": {
+          "train": "5e0c18711af627801ac69de2df7a5a1a4264894965896cacd846d4792620ff35",
+          "val": "4995d27e4385fc1a37a07e823eedc920eb3acb6381fb456fa37d804d3d2666bd",
+          "test": "943bcb5746bc620ce2cd47b6c569d7eda896854df2eeb11025836e1588b39956"
+        }
+      },
+      "compatible": true,
+      "gate_pass": true
+    },
+    {
+      "family": "poisson",
+      "arch": "fourier",
+      "seed": 22,
+      "checkpoint_present": true,
+      "checkpoint_sha256": "676f35053fee21c5b086c042bea4f1077874d7ab81056f82254494454b2d4f0e",
+      "pde": "parametric_poisson_1d",
+      "fourier_embed": true,
+      "parameter_count": 10577,
+      "best_step": 3999,
+      "quality": {
+        "field_error_scaled_mean": 0.0201195627450943,
+        "pde_global_relative_l2": 0.03947395086288452,
+        "pde_raw_mean_sq": 0.0012442251900210977,
+        "bc_loss": 0.0019941190257668495,
+        "bc_max_abs": 0.07588903605937958,
+        "ic_loss": null,
+        "ic_max_abs": null,
+        "coordinate_hashes": {
+          "train": "460e2c285b0524ce45b81a4753f8cf7077a0213ec48f6a532f4573f5c01802a7",
+          "val": "fe7008e421e4516b08200ea23f1e43e746d907763b8f6c03d130e283f760af7b",
+          "test": "1216d9281c84076d0791275f7a7eb6c1f4d19c0f1cf0579f278f600c0064f8be"
+        }
+      },
+      "compatible": true,
+      "gate_pass": true
+    }
+  ],
+  "layer_sweep": {
+    "burgers_fourier_seed7": {
+      "checkpoint_present": true,
+      "layers": [
+        0,
+        1,
+        2
+      ],
+      "note": "layer is an alignment property; the PINN checkpoint is shared"
+    },
+    "burgers_fourier_seed33": {
+      "checkpoint_present": true,
+      "layers": [
+        0,
+        1,
+        2
+      ],
+      "note": "layer is an alignment property; the PINN checkpoint is shared"
+    },
+    "burgers_fourier_seed123": {
+      "checkpoint_present": true,
+      "layers": [
+        0,
+        1,
+        2
+      ],
+      "note": "layer is an alignment property; the PINN checkpoint is shared"
+    }
+  },
+  "blockers": []
+}

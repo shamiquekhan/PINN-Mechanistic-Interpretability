@@ -122,7 +122,8 @@ def summarize(rows):
     med_pde, med_field = float(np.median(pdes)), float(np.median(fields))
     ci_pde, ci_field = bootstrap_median(pdes), bootstrap_median(fields)
     n_improve = int(sum(p < 0 for p in pdes))
-    h1 = med_pde <= H1_REL and n_improve >= 4
+    required = max(1, len(rows) - 1)
+    h1 = med_pde <= H1_REL and n_improve >= required
     h2 = med_field <= DELTA_U and ci_field["ci90_upper"] <= DELTA_U_CI
     return {
         "n_checkpoints": len(rows),
@@ -142,7 +143,8 @@ def summarize(rows):
                                 "min": float(min(agrees)),
                                 "max": float(max(agrees))},
         "H1_physical_consistency": {"pass": bool(h1),
-            "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"},
+            "rule": (f"median delta_pde_rel <= -0.10 and >={required}/"
+                     f"{len(rows)} checkpoints improve")},
         "H2_field_non_inferiority": {"pass": bool(h2),
             "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
             "delta_u": DELTA_U, "delta_u_ci": DELTA_U_CI},

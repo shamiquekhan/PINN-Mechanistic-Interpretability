@@ -165,8 +165,8 @@ def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
     }, final_state
 
 
-def _load_custom_pinn(family, arch, seed, checkpoint_dir):
-    cfg = R11Config(pde=family, arch=arch, seed=seed)
+def _load_custom_pinn(family, arch, seed, checkpoint_dir, layer=1):
+    cfg = R11Config(pde=family, arch=arch, seed=seed, layer_index=layer)
     pde = _build_pde(cfg)
     state = torch.load(Path(checkpoint_dir) / "checkpoint.pt",
                        map_location=DEVICE, weights_only=True)
@@ -181,14 +181,15 @@ def _load_custom_pinn(family, arch, seed, checkpoint_dir):
 
 
 def run_seed(family: str, seed: int, methods, inits, force: bool = False,
-             checkpoint_dir=None, out_base=None):
-    arch = ARCH[family]
+             checkpoint_dir=None, out_base=None, arch=None, layer=1,
+             out_name=None):
+    arch = arch or ARCH[family]
     if checkpoint_dir is not None:
         cfg, pde, model, splits, ckpt_state = _load_custom_pinn(
-            family, arch, seed, checkpoint_dir)
+            family, arch, seed, checkpoint_dir, layer=layer)
         ckpt_path = Path(checkpoint_dir) / "checkpoint.pt"
     else:
-        cfg = R11Config(pde=family, arch=arch, seed=seed)
+        cfg = R11Config(pde=family, arch=arch, seed=seed, layer_index=layer)
         pde = _build_pde(cfg)
         model, splits, train_info = _build_or_load_pinn(cfg, pde, _train_dir(cfg))
         ckpt_path = _train_dir(cfg) / "checkpoint.pt"
@@ -206,11 +207,13 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
                                      DEVICE, DTYPE, seed=seed + 33,
                                      coords=coords["test"])
     scale = compute_scales(model, pde, train.param_src[:128]).pde
-    out = (Path(out_base) if out_base else OUT_BASE) / family / f"seed{seed}"
+    out = (Path(out_base) if out_base else OUT_BASE) / family / (
+        out_name or f"seed{seed}")
     out.mkdir(parents=True, exist_ok=True)
     state = ckpt_state
     rec_manifest = {
         "family": family, "arch": arch, "pinn_seed": seed,
+        "layer_index": layer,
         "checkpoint_sha256": __import__("hashlib").sha256(
             ckpt_path.read_bytes()).hexdigest(),
         "checkpoint_train_config": state.get("config"),
@@ -251,7 +254,9 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
             rec = {
                 "stage": "r14_replication",
                 "family": family, "arch": arch, "pinn_seed": seed,
+        "layer_index": layer,
                 "mode": mode, "init": init, "init_seed": seed + 101 * init,
+                "layer_index": layer,
                 "source_path": "coupled",
                 "lambda_pde": (cfg.lambda_pde if mode == "standard_raw"
                                else (LAMBDA_NORM if mode == "pde_norm" else 0.0)),
@@ -287,11 +292,15 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--checkpoint-dir", default=None)
     ap.add_argument("--out-base", default=None)
+    ap.add_argument("--arch", default=None)
+    ap.add_argument("--layer", type=int, default=1)
+    ap.add_argument("--out-name", default=None)
     args = ap.parse_args()
     methods = METHODS if args.method == "all" else (args.method,)
     inits = (0, 1, 2) if args.init < 0 else (args.init,)
     run_seed(args.family, args.seed, methods, inits, args.force,
-             args.checkpoint_dir, args.out_base)
+             args.checkpoint_dir, args.out_base, args.arch, args.layer,
+             args.out_name)
 
 
 if __name__ == "__main__":

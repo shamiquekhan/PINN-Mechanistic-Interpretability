@@ -435,27 +435,27 @@
   "distribution_secondary": [
     {
       "seed": 7,
-      "delta_excess_mahalanobis": -0.13366426633599104,
+      "delta_excess_mahalanobis": -0.13366411388590116,
       "delta_conditional_target": 0.008998622496922811
     },
     {
       "seed": 11,
-      "delta_excess_mahalanobis": 0.013225328636453574,
-      "delta_conditional_target": 0.0010658496369918187
+      "delta_excess_mahalanobis": 0.013225345459647375,
+      "delta_conditional_target": 0.0010658502578735352
     },
     {
       "seed": 22,
-      "delta_excess_mahalanobis": 0.012624964527950144,
-      "delta_conditional_target": 0.00241012250383695
+      "delta_excess_mahalanobis": 0.012624983601100167,
+      "delta_conditional_target": 0.002410124366482099
     },
     {
       "seed": 42,
-      "delta_excess_mahalanobis": -0.01914173033353424,
-      "delta_conditional_target": 0.0018274150788784027
+      "delta_excess_mahalanobis": -0.019141558340974345,
+      "delta_conditional_target": 0.0018274237712224324
     },
     {
       "seed": 123,
-      "delta_excess_mahalanobis": -0.1525790284988903,
+      "delta_excess_mahalanobis": -0.15257922619007078,
       "delta_conditional_target": 0.011436750491460165
     }
   ],

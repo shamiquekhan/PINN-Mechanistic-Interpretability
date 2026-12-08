@@ -415,7 +415,7 @@
     },
     "H1_physical_consistency": {
       "pass": true,
-      "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+      "rule": "median delta_pde_rel <= -0.10 and >=5/6 checkpoints improve"
     },
     "H2_field_non_inferiority": {
       "pass": true,
@@ -477,7 +477,7 @@
     },
     "H1_physical_consistency": {
       "pass": false,
-      "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+      "rule": "median delta_pde_rel <= -0.10 and >=5/6 checkpoints improve"
     },
     "H2_field_non_inferiority": {
       "pass": true,
@@ -594,7 +594,7 @@
     },
     "H1_physical_consistency": {
       "pass": true,
-      "rule": "median delta_pde_rel <= -0.10 and >=4/5 checkpoints improve"
+      "rule": "median delta_pde_rel <= -0.10 and >=5/6 checkpoints improve"
     },
     "H2_field_non_inferiority": {
       "pass": true,

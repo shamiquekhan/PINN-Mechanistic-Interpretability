@@ -111,6 +111,25 @@ def main():
         for p in fb.glob("seed*/*_init*.json"):
             if "test_final_budget" not in json.loads(p.read_text()):
                 fail(f"burgers fixed-budget missing test_final_budget: {p.name}")
+    arch = BASE / "r14_7_arch" / "poisson_fourier" / "poisson"
+    if arch.exists():
+        n = len(list(arch.glob("seed*/*_init*.json")))
+        if n < 27:
+            fail(f"R14.7 architecture runs incomplete: {n}/27")
+        a = arch / "analysis" / "summary.json"
+        if not a.exists():
+            fail("R14.7 architecture analysis missing")
+    for layer in (0, 2):
+        d = BASE / "r14_7_layers" / f"layer{layer}" / "burgers"
+        if d.exists():
+            n = len(list(d.glob("seed*/*_init*.json")))
+            if n < 27:
+                fail(f"R14.7 layer{layer} runs incomplete: {n}/27")
+            if not (d / "analysis" / "summary.json").exists():
+                fail(f"R14.7 layer{layer} analysis missing")
+    if (BASE / "r14_7_arch").exists() and not (
+            BASE / "statistics" / "r14_7_summary.json").exists():
+        fail("R14.7 consolidated summary missing")
     for rel in ("statistics/cross_pde_summary.json",
                 "statistics/power_update.json",
                 "statistics/bootstrap_results.json"):

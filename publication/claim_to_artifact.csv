@@ -40,3 +40,4 @@ Fidelity study,Allen-Cahn independent-checkpoint replication (neutral),runs/r14_
 Fidelity study,Cross-PDE consolidation (family-dependent),runs/r14_replication/statistics/cross_pde_summary.json
 Fidelity study,R14.5 preliminary robustness summary,runs/r14_replication/statistics/robustness.json
 Fidelity study,R14.5 N=6 robustness replication,runs/r14_replication/statistics/cross_pde_summary_n6.json
+Fidelity study,R14.7 architecture and intervention-layer generalization,runs/r14_replication/statistics/r14_7_summary.json

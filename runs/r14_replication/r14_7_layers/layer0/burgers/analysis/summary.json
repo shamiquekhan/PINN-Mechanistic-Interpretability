@@ -1,0 +1,636 @@
+{
+  "stage": "r14_burgers_analysis",
+  "family": "burgers",
+  "seeds": [
+    7,
+    33,
+    123
+  ],
+  "methods": [
+    "standard_raw",
+    "pde_norm",
+    "pde_off"
+  ],
+  "missing_runs": [],
+  "per_checkpoint_primary": [
+    {
+      "seed": 7,
+      "n_inits": 3,
+      "delta_field": 0.0027070107559363046,
+      "delta_pde_rel": -0.29493297037201177,
+      "delta_pde_ex_rel": -0.1192800937844168,
+      "delta_agreement_rel": -0.08560246394308374,
+      "delta_uxx_rel": -0.2220682533334847,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": 0.001488231122493744,
+          "delta_pde_rel": -0.2554945639592065,
+          "delta_uxx_rel": -0.19560393921881053
+        },
+        {
+          "init": 1,
+          "delta_field": 0.002449389547109604,
+          "delta_pde_rel": -0.31926274689860235,
+          "delta_uxx_rel": -0.2460661960414808
+        },
+        {
+          "init": 2,
+          "delta_field": 0.004183411598205566,
+          "delta_pde_rel": -0.3100416002582265,
+          "delta_uxx_rel": -0.22453462474016284
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "n_inits": 3,
+      "delta_field": 0.000975648562113444,
+      "delta_pde_rel": -0.1509776644116053,
+      "delta_pde_ex_rel": -0.13482601608888942,
+      "delta_agreement_rel": -0.032086336405940684,
+      "delta_uxx_rel": -0.161520093614246,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": 0.0006470829248428345,
+          "delta_pde_rel": -0.06994094793693,
+          "delta_uxx_rel": -0.028117981652942287
+        },
+        {
+          "init": 1,
+          "delta_field": 0.0019819512963294983,
+          "delta_pde_rel": -0.30649452648558634,
+          "delta_uxx_rel": -0.3707474140598676
+        },
+        {
+          "init": 2,
+          "delta_field": 0.00029791146516799927,
+          "delta_pde_rel": -0.07649751881229949,
+          "delta_uxx_rel": -0.08569488512992811
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "n_inits": 3,
+      "delta_field": 0.0010978182156880696,
+      "delta_pde_rel": -0.1391980803668207,
+      "delta_pde_ex_rel": 0.005064341156658637,
+      "delta_agreement_rel": -0.07355947870198219,
+      "delta_uxx_rel": -0.039763480224928295,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": 0.0019186735153198242,
+          "delta_pde_rel": -0.1152934135122107,
+          "delta_uxx_rel": -0.026224389808136805
+        },
+        {
+          "init": 1,
+          "delta_field": 0.0008803978562355042,
+          "delta_pde_rel": -0.14131694225550043,
+          "delta_uxx_rel": -0.04382798692461532
+        },
+        {
+          "init": 2,
+          "delta_field": 0.0004943832755088806,
+          "delta_pde_rel": -0.1609838853327509,
+          "delta_uxx_rel": -0.04923806394203278
+        }
+      ]
+    }
+  ],
+  "per_checkpoint_ablation_pde_off": [
+    {
+      "seed": 7,
+      "n_inits": 3,
+      "delta_field": -9.957825144131978e-05,
+      "delta_pde_rel": 0.012554859930009987,
+      "delta_pde_ex_rel": 0.007620876836976526,
+      "delta_agreement_rel": 0.005297616056456618,
+      "delta_uxx_rel": 0.009790733186691202,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": -0.00013321638107299805,
+          "delta_pde_rel": 0.01287815341687694,
+          "delta_uxx_rel": 0.010371358374632262
+        },
+        {
+          "init": 1,
+          "delta_field": -0.00015816465020179749,
+          "delta_pde_rel": 0.012894127783427356,
+          "delta_uxx_rel": 0.009175011731624936
+        },
+        {
+          "init": 2,
+          "delta_field": -7.353723049163818e-06,
+          "delta_pde_rel": 0.011892298589725665,
+          "delta_uxx_rel": 0.00982582945381641
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "n_inits": 3,
+      "delta_field": 8.131066958109537e-06,
+      "delta_pde_rel": 0.0022012760019661805,
+      "delta_pde_ex_rel": 0.005320384275063896,
+      "delta_agreement_rel": 0.0002399845928184065,
+      "delta_uxx_rel": 0.0013424713653069995,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": 2.4884939193725586e-06,
+          "delta_pde_rel": 0.0017610115881184028,
+          "delta_uxx_rel": 0.0002932540081386479
+        },
+        {
+          "init": 1,
+          "delta_field": -3.129243850708008e-06,
+          "delta_pde_rel": 0.001716181886796179,
+          "delta_uxx_rel": 0.0002488086841017244
+        },
+        {
+          "init": 2,
+          "delta_field": 2.5033950805664062e-05,
+          "delta_pde_rel": 0.0031266345309839596,
+          "delta_uxx_rel": 0.003485351403680626
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "n_inits": 3,
+      "delta_field": 2.800673246383667e-05,
+      "delta_pde_rel": 0.00836805084937338,
+      "delta_pde_ex_rel": 0.002440197795649275,
+      "delta_agreement_rel": 0.0030122824116424526,
+      "delta_uxx_rel": 0.0024504854240955526,
+      "per_init": [
+        {
+          "init": 0,
+          "delta_field": 1.1183321475982666e-05,
+          "delta_pde_rel": 0.008317994348750454,
+          "delta_uxx_rel": 0.002074848767357582
+        },
+        {
+          "init": 1,
+          "delta_field": 4.354119300842285e-05,
+          "delta_pde_rel": 0.007941725643174219,
+          "delta_uxx_rel": 0.0027237628728387594
+        },
+        {
+          "init": 2,
+          "delta_field": 2.9295682907104492e-05,
+          "delta_pde_rel": 0.008844432556195471,
+          "delta_uxx_rel": 0.0025528446320903166
+        }
+      ]
+    }
+  ],
+  "primary": {
+    "n_checkpoints": 3,
+    "delta_field": {
+      "median": 0.0010978182156880696,
+      "min": 0.000975648562113444,
+      "max": 0.0027070107559363046,
+      "bootstrap": {
+        "point": 0.0010978182156880696,
+        "ci90_lower": 0.000975648562113444,
+        "ci90_upper": 0.0027070107559363046,
+        "n_boot": 10000
+      }
+    },
+    "delta_pde_rel": {
+      "median": -0.1509776644116053,
+      "min": -0.29493297037201177,
+      "max": -0.1391980803668207,
+      "bootstrap": {
+        "point": -0.1509776644116053,
+        "ci90_lower": -0.29493297037201177,
+        "ci90_upper": -0.1391980803668207,
+        "n_boot": 10000
+      },
+      "n_checkpoints_improving": 3,
+      "sign_test": {
+        "n": 3,
+        "better": 3,
+        "worse": 0,
+        "p_two_sided": 0.25
+      }
+    },
+    "delta_uxx_rel": {
+      "median": -0.161520093614246,
+      "min": -0.2220682533334847,
+      "max": -0.039763480224928295
+    },
+    "delta_pde_ex_rel": {
+      "median": -0.1192800937844168,
+      "min": -0.13482601608888942,
+      "max": 0.005064341156658637
+    },
+    "delta_agreement_rel": {
+      "median": -0.07355947870198219,
+      "min": -0.08560246394308374,
+      "max": -0.032086336405940684
+    },
+    "H1_physical_consistency": {
+      "pass": true,
+      "rule": "median delta_pde_rel <= -0.10 and >=2/3 checkpoints improve"
+    },
+    "H2_field_non_inferiority": {
+      "pass": true,
+      "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+      "delta_u": 0.003,
+      "delta_u_ci": 0.006
+    },
+    "H3_differential": {
+      "support": true,
+      "role": "secondary; does not establish success"
+    },
+    "overall_success": true
+  },
+  "ablation_pde_off": {
+    "n_checkpoints": 3,
+    "delta_field": {
+      "median": 8.131066958109537e-06,
+      "min": -9.957825144131978e-05,
+      "max": 2.800673246383667e-05,
+      "bootstrap": {
+        "point": 8.131066958109537e-06,
+        "ci90_lower": -9.957825144131978e-05,
+        "ci90_upper": 2.800673246383667e-05,
+        "n_boot": 10000
+      }
+    },
+    "delta_pde_rel": {
+      "median": 0.00836805084937338,
+      "min": 0.0022012760019661805,
+      "max": 0.012554859930009987,
+      "bootstrap": {
+        "point": 0.00836805084937338,
+        "ci90_lower": 0.0022012760019661805,
+        "ci90_upper": 0.012554859930009987,
+        "n_boot": 10000
+      },
+      "n_checkpoints_improving": 0,
+      "sign_test": {
+        "n": 3,
+        "better": 0,
+        "worse": 3,
+        "p_two_sided": 0.25
+      }
+    },
+    "delta_uxx_rel": {
+      "median": 0.0024504854240955526,
+      "min": 0.0013424713653069995,
+      "max": 0.009790733186691202
+    },
+    "delta_pde_ex_rel": {
+      "median": 0.005320384275063896,
+      "min": 0.002440197795649275,
+      "max": 0.007620876836976526
+    },
+    "delta_agreement_rel": {
+      "median": 0.0030122824116424526,
+      "min": 0.0002399845928184065,
+      "max": 0.005297616056456618
+    },
+    "H1_physical_consistency": {
+      "pass": false,
+      "rule": "median delta_pde_rel <= -0.10 and >=2/3 checkpoints improve"
+    },
+    "H2_field_non_inferiority": {
+      "pass": true,
+      "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+      "delta_u": 0.003,
+      "delta_u_ci": 0.006
+    },
+    "H3_differential": {
+      "support": false,
+      "role": "secondary; does not establish success"
+    },
+    "overall_success": false
+  },
+  "distribution_secondary": [],
+  "selection": {
+    "standard_raw": {
+      "n": 9,
+      "selected_step_median": 1500.0,
+      "selected_step_min": 250,
+      "selected_step_max": 1999,
+      "selected_at_step0": 0
+    },
+    "pde_norm": {
+      "n": 9,
+      "selected_step_median": 1500.0,
+      "selected_step_min": 250,
+      "selected_step_max": 1999,
+      "selected_at_step0": 0
+    },
+    "pde_off": {
+      "n": 9,
+      "selected_step_median": 1500.0,
+      "selected_step_min": 250,
+      "selected_step_max": 1999,
+      "selected_at_step0": 0
+    }
+  },
+  "sensitivity_init_median": {
+    "n_checkpoints": 3,
+    "delta_field": {
+      "median": 0.0008803978562355042,
+      "min": 0.0006470829248428345,
+      "max": 0.002449389547109604,
+      "bootstrap": {
+        "point": 0.0008803978562355042,
+        "ci90_lower": 0.0006470829248428345,
+        "ci90_upper": 0.002449389547109604,
+        "n_boot": 10000
+      }
+    },
+    "delta_pde_rel": {
+      "median": -0.14131694225550043,
+      "min": -0.3100416002582265,
+      "max": -0.07649751881229949,
+      "bootstrap": {
+        "point": -0.14131694225550043,
+        "ci90_lower": -0.3100416002582265,
+        "ci90_upper": -0.07649751881229949,
+        "n_boot": 10000
+      },
+      "n_checkpoints_improving": 3,
+      "sign_test": {
+        "n": 3,
+        "better": 3,
+        "worse": 0,
+        "p_two_sided": 0.25
+      }
+    },
+    "delta_uxx_rel": {
+      "median": -0.08569488512992811,
+      "min": -0.22453462474016284,
+      "max": -0.04382798692461532
+    },
+    "delta_pde_ex_rel": {
+      "median": -0.05970569567253589,
+      "min": -0.14734953835455827,
+      "max": -0.04435143702434125
+    },
+    "delta_agreement_rel": {
+      "median": -0.07243321923357676,
+      "min": -0.10568545019961643,
+      "max": -0.04035118334066757
+    },
+    "H1_physical_consistency": {
+      "pass": true,
+      "rule": "median delta_pde_rel <= -0.10 and >=2/3 checkpoints improve"
+    },
+    "H2_field_non_inferiority": {
+      "pass": true,
+      "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+      "delta_u": 0.003,
+      "delta_u_ci": 0.006
+    },
+    "H3_differential": {
+      "support": true,
+      "role": "secondary; does not establish success"
+    },
+    "overall_success": true
+  },
+  "sensitivity_leave_one_checkpoint_out": [
+    {
+      "dropped_seed": 7,
+      "median_delta_field": 0.0010367333889007568,
+      "median_delta_pde_rel": -0.145087872389213
+    },
+    {
+      "dropped_seed": 33,
+      "median_delta_field": 0.0019024144858121872,
+      "median_delta_pde_rel": -0.21706552536941623
+    },
+    {
+      "dropped_seed": 123,
+      "median_delta_field": 0.0018413296590248742,
+      "median_delta_pde_rel": -0.22295531739180852
+    }
+  ],
+  "fixed_budget": {
+    "available": true,
+    "per_checkpoint_primary": [
+      {
+        "seed": 7,
+        "n_inits": 3,
+        "delta_field": 0.004440543552239736,
+        "delta_pde_rel": -0.31248327217761157,
+        "delta_pde_ex_rel": -0.385405086390502,
+        "delta_agreement_rel": -0.10499268702726429,
+        "delta_uxx_rel": -0.2371739589742502,
+        "per_init": [
+          {
+            "init": 0,
+            "delta_field": 0.004113979637622833,
+            "delta_pde_rel": -0.30083878572249495,
+            "delta_uxx_rel": -0.23559386668701213
+          },
+          {
+            "init": 1,
+            "delta_field": 0.004312250763177872,
+            "delta_pde_rel": -0.3166111521075791,
+            "delta_uxx_rel": -0.2365637039142207
+          },
+          {
+            "init": 2,
+            "delta_field": 0.004895400255918503,
+            "delta_pde_rel": -0.3199998787027607,
+            "delta_uxx_rel": -0.2393643063215177
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "n_inits": 3,
+        "delta_field": 0.00025767584641774494,
+        "delta_pde_rel": -0.1457964134286492,
+        "delta_pde_ex_rel": -0.14920026056183786,
+        "delta_agreement_rel": -0.028744559836786948,
+        "delta_uxx_rel": -0.1560719441905363,
+        "per_init": [
+          {
+            "init": 0,
+            "delta_field": -0.0006563812494277954,
+            "delta_pde_rel": -0.0615863758811218,
+            "delta_uxx_rel": -0.024442961701699087
+          },
+          {
+            "init": 1,
+            "delta_field": 0.0013567805290222168,
+            "delta_pde_rel": -0.3026508135713198,
+            "delta_uxx_rel": -0.3710317347212167
+          },
+          {
+            "init": 2,
+            "delta_field": 7.262825965881348e-05,
+            "delta_pde_rel": -0.07315205083350598,
+            "delta_uxx_rel": -0.07274113614869313
+          }
+        ]
+      },
+      {
+        "seed": 123,
+        "n_inits": 3,
+        "delta_field": 0.0004863068461418152,
+        "delta_pde_rel": -0.157623972843535,
+        "delta_pde_ex_rel": -0.04381534372244666,
+        "delta_agreement_rel": -0.0556482190360195,
+        "delta_uxx_rel": -0.05137432933624413,
+        "per_init": [
+          {
+            "init": 0,
+            "delta_field": 0.00044767558574676514,
+            "delta_pde_rel": -0.1540267197074821,
+            "delta_uxx_rel": -0.04559144069237933
+          },
+          {
+            "init": 1,
+            "delta_field": 0.0005168616771697998,
+            "delta_pde_rel": -0.15786131349037194,
+            "delta_uxx_rel": -0.05929348337432027
+          },
+          {
+            "init": 2,
+            "delta_field": 0.0004943832755088806,
+            "delta_pde_rel": -0.1609838853327509,
+            "delta_uxx_rel": -0.04923806394203278
+          }
+        ]
+      }
+    ],
+    "primary": {
+      "n_checkpoints": 3,
+      "delta_field": {
+        "median": 0.0004863068461418152,
+        "min": 0.00025767584641774494,
+        "max": 0.004440543552239736,
+        "bootstrap": {
+          "point": 0.0004863068461418152,
+          "ci90_lower": 0.00025767584641774494,
+          "ci90_upper": 0.004440543552239736,
+          "n_boot": 10000
+        }
+      },
+      "delta_pde_rel": {
+        "median": -0.157623972843535,
+        "min": -0.31248327217761157,
+        "max": -0.1457964134286492,
+        "bootstrap": {
+          "point": -0.157623972843535,
+          "ci90_lower": -0.31248327217761157,
+          "ci90_upper": -0.1457964134286492,
+          "n_boot": 10000
+        },
+        "n_checkpoints_improving": 3,
+        "sign_test": {
+          "n": 3,
+          "better": 3,
+          "worse": 0,
+          "p_two_sided": 0.25
+        }
+      },
+      "delta_uxx_rel": {
+        "median": -0.1560719441905363,
+        "min": -0.2371739589742502,
+        "max": -0.05137432933624413
+      },
+      "delta_pde_ex_rel": {
+        "median": -0.14920026056183786,
+        "min": -0.385405086390502,
+        "max": -0.04381534372244666
+      },
+      "delta_agreement_rel": {
+        "median": -0.0556482190360195,
+        "min": -0.10499268702726429,
+        "max": -0.028744559836786948
+      },
+      "H1_physical_consistency": {
+        "pass": true,
+        "rule": "median delta_pde_rel <= -0.10 and >=2/3 checkpoints improve"
+      },
+      "H2_field_non_inferiority": {
+        "pass": true,
+        "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+        "delta_u": 0.003,
+        "delta_u_ci": 0.006
+      },
+      "H3_differential": {
+        "support": true,
+        "role": "secondary; does not establish success"
+      },
+      "overall_success": true
+    },
+    "ablation_pde_off": {
+      "n_checkpoints": 3,
+      "delta_field": {
+        "median": 7.965912421544393e-06,
+        "min": 5.7220458984375e-06,
+        "max": 4.488478104273478e-05,
+        "bootstrap": {
+          "point": 7.965912421544393e-06,
+          "ci90_lower": 5.7220458984375e-06,
+          "ci90_upper": 4.488478104273478e-05,
+          "n_boot": 10000
+        }
+      },
+      "delta_pde_rel": {
+        "median": 0.008895448352532956,
+        "min": 0.0020781920915690067,
+        "max": 0.012334458105039234,
+        "bootstrap": {
+          "point": 0.008895448352532956,
+          "ci90_lower": 0.0020781920915690067,
+          "ci90_upper": 0.012334458105039234,
+          "n_boot": 10000
+        },
+        "n_checkpoints_improving": 0,
+        "sign_test": {
+          "n": 3,
+          "better": 0,
+          "worse": 3,
+          "p_two_sided": 0.25
+        }
+      },
+      "delta_uxx_rel": {
+        "median": 0.0026572406284820177,
+        "min": 0.001318731203935506,
+        "max": 0.010617901485311367
+      },
+      "delta_pde_ex_rel": {
+        "median": 0.0033460214682576417,
+        "min": -0.040015915600134705,
+        "max": 0.005921636963846916
+      },
+      "delta_agreement_rel": {
+        "median": 0.0027926300579002587,
+        "min": 0.00040826538028086186,
+        "max": 0.004144054948521205
+      },
+      "H1_physical_consistency": {
+        "pass": false,
+        "rule": "median delta_pde_rel <= -0.10 and >=2/3 checkpoints improve"
+      },
+      "H2_field_non_inferiority": {
+        "pass": true,
+        "rule": "median delta_field <= 0.003 and 90% CI upper <= 0.006",
+        "delta_u": 0.003,
+        "delta_u_ci": 0.006
+      },
+      "H3_differential": {
+        "support": false,
+        "role": "secondary; does not establish success"
+      },
+      "overall_success": false
+    }
+  }
+}

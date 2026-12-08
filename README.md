@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 292/293 Passed](https://img.shields.io/badge/Tests-292%2F293%20Passed-brightgreen.svg)](tests/)
+[![Tests: 294/295 Passed](https://img.shields.io/badge/Tests-294%2F295%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -434,7 +434,12 @@ R14.4 cross-PDE replication complete: Burgers positive (H1+H2), Poisson
 trade-off (PDE improves 5/5 but below the 10% threshold; field non-inferiority
 fails), Allen-Cahn neutral (sub-1% PDE change, field unchanged). Families are
 not pooled and no universal winner is claimed. See
-`docs/r14_4_cross_pde_analysis.md`. R14.5 N=6 replication: Burgers remains a success (median PDE -11.45%, sign p=0.03125, strict 0.0015 field margin now passes), Poisson remains a trade-off, Allen-Cahn remains neutral. See `docs/r14_5_results.md`.
+`docs/r14_4_cross_pde_analysis.md`. R14.7 architecture/layer generalization: the Poisson trade-off is
+architecture-robust (Fourier vs tanh); the Burgers PDE benefit appears at
+layers 0/1/2 with field within margin; Burgers/tanh checkpoints were excluded
+by the quality gate. See `docs/r14_7_architecture_layer.md`.
+
+R14.5 N=6 replication: Burgers remains a success (median PDE -11.45%, sign p=0.03125, strict 0.0015 field margin now passes), Poisson remains a trade-off, Allen-Cahn remains neutral. See `docs/r14_5_results.md`.
 
 R14.2 Burgers independent-checkpoint replication (5 frozen PINN checkpoints,
 3 nested alignment inits): PDE reweighting passes physical-consistency H1
