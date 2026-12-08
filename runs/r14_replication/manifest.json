@@ -430,8 +430,9 @@
     "runs/r14_replication/poisson/seed7/standard_raw_init2.pt",
     "runs/r14_replication/statistics/bootstrap_results.json",
     "runs/r14_replication/statistics/cross_pde_summary.json",
-    "runs/r14_replication/statistics/power_update.json"
+    "runs/r14_replication/statistics/power_update.json",
+    "runs/r14_replication/statistics/robustness.json"
   ],
-  "n_files": 425,
+  "n_files": 426,
   "r14_2_status": "burgers independent-checkpoint campaign"
 }

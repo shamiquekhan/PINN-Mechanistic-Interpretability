@@ -89,6 +89,8 @@ fidelity and the family dependence of PDE reweighting.
   PINN checkpoints.
 - The Poisson field failure is driven by one checkpoint (123); with `N=5` the
   bootstrap interval is wide.
+- Burgers passes the pre-registered `δ_u=0.003` field margin but would fail a
+  stricter 0.0015 margin (CI upper +0.00186); see `docs/r14_5_robustness.md`.
 - The Allen-Cahn null is at one weight; a larger coefficient could change it,
   but that would be a new pre-registered experiment.
 - All families report fixed-budget sensitivity; the primary remains the

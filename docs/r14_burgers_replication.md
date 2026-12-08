@@ -81,7 +81,7 @@ Sign test on the checkpoint-level ΔPDE: 5 better / 0 worse, two-sided
 | Hypothesis | Outcome | Evidence |
 | --- | --- | --- |
 | **H1** physical consistency | **PASS** | median ΔPDE −12.71% ≤ −10%; 5/5 checkpoints improve |
-| **H2** field non-inferiority | **PASS** | median Δfield −0.0005 ≤ `δ_u=0.003`; 90% CI upper +0.0019 ≤ 0.006 |
+| **H2** field non-inferiority | **PASS** | median Δfield −0.0005 ≤ `δ_u=0.003`; 90% CI upper +0.0019 ≤ 0.006. At the stricter 0.0015 sensitivity margin the CI upper would fail; disclosed in `docs/r14_5_robustness.md`. |
 | **H3** differential (secondary) | supported | median Δu_xx −9.60%; 5/5 negative |
 | **Overall (H1 ∧ H2)** | **SUCCESS** | both co-primary criteria pass |
 

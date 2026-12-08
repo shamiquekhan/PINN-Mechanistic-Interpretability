@@ -200,7 +200,7 @@ See `docs/r13_results.md`.
 R14.4 cross-PDE replication complete: 90/90 alignment runs (Poisson 45,
 Allen-Cahn 45); two missing Allen-Cahn PINNs trained and gated. Burgers
 positive, Poisson trade-off, Allen-Cahn neutral; family-dependent, not pooled.
-See `docs/r14_4_cross_pde_analysis.md`.
+See `docs/r14_4_cross_pde_analysis.md`. Preliminary R14.5 robustness in `docs/r14_5_robustness.md`.
 
 R14.2 Burgers independent-checkpoint replication complete: 45/45 runs;
 H1 pass (median PDE -12.71%, 5/5 checkpoints), H2 pass (median field

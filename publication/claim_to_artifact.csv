@@ -38,3 +38,4 @@ Fidelity study,Burgers independent-checkpoint replication (H1 pass, H2 fail),run
 Fidelity study,Poisson independent-checkpoint replication (trade-off),runs/r14_replication/poisson/analysis/summary.json
 Fidelity study,Allen-Cahn independent-checkpoint replication (neutral),runs/r14_replication/allen_cahn/analysis/summary.json
 Fidelity study,Cross-PDE consolidation (family-dependent),runs/r14_replication/statistics/cross_pde_summary.json
+Fidelity study,R14.5 preliminary robustness summary,runs/r14_replication/statistics/robustness.json
