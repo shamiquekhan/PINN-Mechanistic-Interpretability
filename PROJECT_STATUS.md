@@ -4,7 +4,7 @@
 **Experimental campaign:** frozen (no new experiments)
 **R7+ intermediate replication:** complete, R7+b inconclusive
 **Full-power R7+ target (163 checkpoints):** registered extension, not part of the core frozen claim set
-**Verification:** 294 passed, 1 skipped (295 collected) · grounding PASS · 33/33 frozen checksums
+**Verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
 ---
@@ -69,7 +69,7 @@ Each item: what ran → where the output lives.
 | R7+ equivalence replication (v4.3) | `python -m experiments.r7plus_equivalence` | `runs/r7plus_equivalence/r7plus_report.json` | **R7+b (inconclusive at higher power) — complete at intermediate n.** 20 new seeds through the identical batteries; combined 31 ckpts: mean −0.0049 (sign moved past zero — not stable), cluster SD 0.0419 (−19%), 90% CI [−0.0174, +0.0062] still overlapping δ=0.01; TOST p 0.251; achieved power 0.38/0.80. **Registered full-power extension (163 checkpoints) remains optional future work — does not block the paper.** |
 | R1 side-by-side reconciliation table (v4.2) | `python scripts/r1_reconciliation_table.py` | `runs/r1_physSAE/reconciliation_table.json` | The basis × criteria matrix from the committed R1 artifact: L1 alignment generic (all bases 0.77–0.99 incl. random), L4 concentration SAE-specific (2.1–3.5× vs PCA AND random), L3 survivors scatter without basis-specificity (SAE 1–5, PCA/ICA 1–2/run, random 0 floor), L0 recon SAE-best — the R1b dissociation in one table |
 | Monitors + controller + monitor-source ablation | `--stages 6,7` | `runs/monitor_report.json`, `runs/controller_demo/` | AUROC 0.875/0.877 (gradient arm real); rescue 0.421→0.0002 (config-faithful); SAE arm bit-identical to random |
-| Unit tests | `python -m pytest tests/ -q` | — | **294 passed, 1 skipped** (2026-12-08; includes R11/R12/R13 causal-alignment, reconciliation, objective, physics-loss, coordinate-set and replication-artifact tests) |
+| Unit tests | `python -m pytest tests/ -q` | — | **296 passed, 1 skipped** (2026-12-08; includes R11/R12/R13 causal-alignment, reconciliation, objective, physics-loss, coordinate-set and replication-artifact tests) |
 | Smoke test | `bash scripts/run_smoke_test.sh` | transient `runs/ci_smoke/` (cleaned) | PASSED (tests + 60-step train + geometry) |
 | Figures | `bash scripts/generate_figures.sh` | `figures/generated/*.png` | 9/9 generated |
 | Tables | `bash scripts/generate_tables.sh` | `paper/tables/*.tex` | 7/7 generated from artifacts |
@@ -200,7 +200,11 @@ See `docs/r13_results.md`.
 R14.4 cross-PDE replication complete: 90/90 alignment runs (Poisson 45,
 Allen-Cahn 45); two missing Allen-Cahn PINNs trained and gated. Burgers
 positive, Poisson trade-off, Allen-Cahn neutral; family-dependent, not pooled.
-See `docs/r14_4_cross_pde_analysis.md`. R14.7 architecture/layer generalization complete: Poisson/Fourier trade-off
+See `docs/r14_4_cross_pde_analysis.md`. R14.6a derivative-aware DAS replication complete: 18 runs; D1/D3 pass, D2
+fail (field +0.0047); no combined objective. See
+`docs/r14_6_derivative_results.md`.
+
+R14.7 architecture/layer generalization complete: Poisson/Fourier trade-off
 reproduced; Burgers PDE benefit layer-robust (0/1/2) with field within margin;
 Burgers/tanh excluded by the gate. See `docs/r14_7_architecture_layer.md`.
 
@@ -284,7 +288,7 @@ counterfactual, not a fully faithful physical mechanism.
 ```bash
 git clone https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability
 cd PINN-Mechanistic-Interpretability
-python -m pytest tests/ -q                              # 295 collected, 294 passed, 1 skipped
+python -m pytest tests/ -q                              # 297 collected, 296 passed, 1 skipped
 python scripts/check_results_grounded.py                # doc/artifact grounding
 sha256sum -c data/checksums.sha256                      # artifact integrity
 python -m experiments.run_pipeline --stages 5           # re-run any stage

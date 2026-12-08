@@ -50,14 +50,39 @@ from experiments.r13_physics_das import _eval  # noqa: E402
 
 OUT_BASE = ROOT / "runs" / "r14_replication"
 ARCH = {"burgers": "fourier", "poisson": "tanh", "allen_cahn": "fourier"}
-METHODS = ("standard_raw", "pde_norm", "pde_off")
+METHODS = ("standard_raw", "pde_norm", "pde_off", "derivative")
 STEPS = 2000
 VAL_EVERY = 250
 LAMBDA_NORM = 0.01
+LAMBDA_DERIV = 1.0
+DERIV_WEIGHTS = {"u": 1.0, "u_x": 1.0, "u_t": 1.0, "u_xx": 1.0}
+
+
+def _derivative_scales(model, pde, train, n=256):
+    zb = train.z_base[:n].detach().clone().requires_grad_(True)
+    zs = pde.make_input(zb[:, :pde.coord_dim], train.param_src[:n])
+    with torch.enable_grad():
+        u = model(zs)
+        d = field_derivatives(u, zb, pde.coord_dim)
+    return {k: float((v ** 2).mean()) + 1e-8 for k, v in d.items()}
+
+
+def _deriv_loss(pred, direct, zb, pde, scales):
+    dp = field_derivatives(pred, zb, pde.coord_dim)
+    dd = field_derivatives(direct, zb, pde.coord_dim)
+    total = pred.new_tensor(0.0)
+    terms = {}
+    for key, weight in DERIV_WEIGHTS.items():
+        if key not in dp or key not in dd:
+            continue
+        val = ((dp[key] - dd[key]) ** 2).mean() / scales[key]
+        terms[key] = float(val.detach())
+        total = total + weight * val
+    return total, terms
 
 
 def _components(model, pde, aligner, cfg, zb, ps, y, scale, mode, preserve,
-                compute_global=False):
+                compute_global=False, dscales=None):
     zs = pde.make_input(zb[:, :pde.coord_dim], ps)
     h_s = capture_activation(model, zs, cfg.layer_index, preserve_graph=preserve)
     hook = DASIntervention(aligner, h_s, hard=True, detach_source=not preserve)
@@ -70,7 +95,15 @@ def _components(model, pde, aligner, cfg, zb, ps, y, scale, mode, preserve,
     field = relative_field_loss(pred, y)
     pde_raw = pde_raw_loss(pde, pred, zb, ps)
     cl = counterfactual_latent_loss(h_cf, h_s.mean(dim=0, keepdim=True).detach())
-    if mode == "standard_raw":
+    if mode == "derivative":
+        with torch.enable_grad():
+            direct = model(pde.make_input(zb[:, :pde.coord_dim], ps))
+            deriv, dterms = _deriv_loss(pred, direct, zb, pde, dscales)
+        terms = standard_loss(field, pde_raw, cl, cfg.lambda_pde, cfg.epsilon_cl)
+        terms["total"] = terms["total"] + LAMBDA_DERIV * deriv
+        terms["derivative"] = deriv
+        terms["derivative_terms"] = dterms
+    elif mode == "standard_raw":
         terms = standard_loss(field, pde_raw, cl, cfg.lambda_pde, cfg.epsilon_cl)
     elif mode == "pde_norm":
         terms = physics_loss(field, pde_raw, scale, None, None, None, None, cl,
@@ -92,7 +125,7 @@ def _components(model, pde, aligner, cfg, zb, ps, y, scale, mode, preserve,
 
 
 @torch.no_grad()
-def _val_metrics(model, pde, aligner, cfg, val, scale, mode):
+def _val_metrics(model, pde, aligner, cfg, val, scale, mode, dscales=None):
     aligner.eval()
     zb = val.z_base.detach().clone().requires_grad_(True)
     # Gradients w.r.t. alignment parameters are not needed; keep the input graph
@@ -100,7 +133,7 @@ def _val_metrics(model, pde, aligner, cfg, val, scale, mode):
     with torch.enable_grad():
         terms = _components(model, pde, aligner, cfg, zb, val.param_src,
                             val.y_cf, scale, mode, preserve=True,
-                            compute_global=True)
+                            compute_global=True, dscales=dscales)
     return {
         "val_total": float(terms["total"].detach()),
         "val_field": terms["field_value"],
@@ -109,7 +142,8 @@ def _val_metrics(model, pde, aligner, cfg, val, scale, mode):
     }
 
 
-def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
+def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale,
+              dscales=None):
     h_train = capture_activation(model, train.z_base, cfg.layer_index)
     width = h_train.shape[1]
     init_seed = seed + 101 * init
@@ -131,7 +165,7 @@ def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
         ps = train.param_src[idx]
         y = train.y_cf[idx]
         terms = _components(model, pde, aligner, cfg, zb, ps, y, scale, mode,
-                            preserve=True)
+                            preserve=True, dscales=dscales)
         loss = terms["total"]
         if not torch.isfinite(loss):
             history.append({"step": step, "non_finite": True})
@@ -142,7 +176,8 @@ def train_one(model, pde, cfg, seed, mode, init, coords, train, val, scale):
         opt.step()
         sched.step()
         if step % VAL_EVERY == 0 or step == STEPS - 1:
-            vm = _val_metrics(model, pde, aligner, cfg, val, scale, mode)
+            vm = _val_metrics(model, pde, aligner, cfg, val, scale, mode,
+                              dscales=dscales)
             vm["step"] = step
             history.append(vm)
             if best is None or vm["val_total"] < best["val_total"]:
@@ -207,6 +242,7 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
                                      DEVICE, DTYPE, seed=seed + 33,
                                      coords=coords["test"])
     scale = compute_scales(model, pde, train.param_src[:128]).pde
+    dscales = _derivative_scales(model, pde, train) if "derivative" in methods else None
     out = (Path(out_base) if out_base else OUT_BASE) / family / (
         out_name or f"seed{seed}")
     out.mkdir(parents=True, exist_ok=True)
@@ -239,7 +275,8 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
                 continue
             before = {k: v.detach().clone() for k, v in model.state_dict().items()}
             aligner, sel, final_state = train_one(model, pde, cfg, seed, mode,
-                                                  init, coords, train, val, scale)
+                                                  init, coords, train, val, scale,
+                                                  dscales)
             test_metrics = _eval(model, pde, test, aligner, cfg, "coupled",
                                  bc_ic_seed=20261208)
             final_aligner = DASAligner(aligner.width, k=cfg.k,
@@ -258,12 +295,13 @@ def run_seed(family: str, seed: int, methods, inits, force: bool = False,
                 "mode": mode, "init": init, "init_seed": seed + 101 * init,
                 "layer_index": layer,
                 "source_path": "coupled",
-                "lambda_pde": (cfg.lambda_pde if mode == "standard_raw"
+                "lambda_pde": (cfg.lambda_pde if mode in ("standard_raw", "derivative")
                                else (LAMBDA_NORM if mode == "pde_norm" else 0.0)),
+                "lambda_deriv": LAMBDA_DERIV if mode == "derivative" else 0.0,
                 "field_scale": scale,
                 "effective_raw_lambda_pde": (
                     0.0 if mode == "pde_off" else
-                    (cfg.lambda_pde if mode == "standard_raw"
+                    (cfg.lambda_pde if mode in ("standard_raw", "derivative")
                      else LAMBDA_NORM / scale)),
                 "selection": sel,
                 "validation": {k: sel[k] for k in sel if k != "val_history"},

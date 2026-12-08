@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 294/295 Passed](https://img.shields.io/badge/Tests-294%2F295%20Passed-brightgreen.svg)](tests/)
+[![Tests: 296/297 Passed](https://img.shields.io/badge/Tests-296%2F297%20Passed-brightgreen.svg)](tests/)
 [![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
@@ -434,7 +434,12 @@ R14.4 cross-PDE replication complete: Burgers positive (H1+H2), Poisson
 trade-off (PDE improves 5/5 but below the 10% threshold; field non-inferiority
 fails), Allen-Cahn neutral (sub-1% PDE change, field unchanged). Families are
 not pooled and no universal winner is claimed. See
-`docs/r14_4_cross_pde_analysis.md`. R14.7 architecture/layer generalization: the Poisson trade-off is
+`docs/r14_4_cross_pde_analysis.md`. R14.6a derivative-aware DAS replication: strong differential gain (median
+u_xx -43.2%, 6/6) and PDE gain (-21.2%), but field non-inferiority fails
+(median +0.0047); the combined derivative+physics objective is not justified.
+See `docs/r14_6_derivative_results.md`.
+
+R14.7 architecture/layer generalization: the Poisson trade-off is
 architecture-robust (Fourier vs tanh); the Burgers PDE benefit appears at
 layers 0/1/2 with field within margin; Burgers/tanh checkpoints were excluded
 by the quality gate. See `docs/r14_7_architecture_layer.md`.

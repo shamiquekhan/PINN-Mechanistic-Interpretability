@@ -1,0 +1,51 @@
+{
+  "family": "burgers",
+  "arch": "fourier",
+  "pinn_seed": 42,
+  "layer_index": 1,
+  "checkpoint_sha256": "f36bd30fae323c494902b62d1d6bc45716c8985e83c45fba9bba31180b1dc71b",
+  "checkpoint_train_config": {
+    "hidden_layers": [
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "fourier_embed": true,
+    "fourier_n_freq": 16,
+    "fourier_scale": 0.25,
+    "steps": 4000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lambda_bc": 1.0,
+    "grad_clip": 10.0,
+    "log_every": 250,
+    "val_every": 500,
+    "val_points": 400,
+    "early_stop_patience": 4
+  },
+  "field_scale": 0.25719889998435974,
+  "effective_raw_lambda": 0.03888041512078046,
+  "steps": 2000,
+  "val_every": 250,
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.003,
+    "scheduler": "CosineAnnealingLR",
+    "clip": 1.0
+  },
+  "coordinates": {
+    "train": "6ec54fd55c25a0fe992fd234a0d08223de5adf9a2938ee03652369ed130f15de",
+    "val": "456f1bcfc3dd0f825f07ed590692f62729e49a1992c31de4308ab2fc4034d193",
+    "test": "5eba17d8faf573818816a81d3f76cf4ed1f4506fad24719b2c05f5ec3048602e",
+    "n_train": 2048,
+    "n_val": 512,
+    "n_test": 96
+  },
+  "selected_by": "minimum validation objective of the same method",
+  "runs": [
+    "derivative_init0",
+    "derivative_init1",
+    "derivative_init2"
+  ]
+}

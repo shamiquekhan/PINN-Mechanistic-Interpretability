@@ -130,6 +130,18 @@ def main():
     if (BASE / "r14_7_arch").exists() and not (
             BASE / "statistics" / "r14_7_summary.json").exists():
         fail("R14.7 consolidated summary missing")
+    der = BASE / "r14_6_derivative" / "burgers"
+    if der.exists():
+        n = len(list(der.glob("seed*/derivative_init*.json")))
+        if n < 18:
+            fail(f"R14.6 derivative runs incomplete: {n}/18")
+        a = der / "analysis" / "summary.json"
+        if not a.exists():
+            fail("R14.6 derivative analysis missing")
+        else:
+            d = json.loads(a.read_text())
+            if d.get("n_checkpoints") != 6 and len(d.get("per_checkpoint", [])) != 6:
+                fail("R14.6 derivative analysis does not cover 6 checkpoints")
     for rel in ("statistics/cross_pde_summary.json",
                 "statistics/power_update.json",
                 "statistics/bootstrap_results.json"):

@@ -41,3 +41,4 @@ Fidelity study,Cross-PDE consolidation (family-dependent),runs/r14_replication/s
 Fidelity study,R14.5 preliminary robustness summary,runs/r14_replication/statistics/robustness.json
 Fidelity study,R14.5 N=6 robustness replication,runs/r14_replication/statistics/cross_pde_summary_n6.json
 Fidelity study,R14.7 architecture and intervention-layer generalization,runs/r14_replication/statistics/r14_7_summary.json
+Fidelity study,Derivative-aware DAS replication (D1/D3 pass, D2 fail),runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json
