@@ -182,6 +182,108 @@ The WP2 contracts for the audit/checksum/dependency utilities are binding:
 [`docs/audit_script_contracts.md`](../docs/audit_script_contracts.md) and
 [`docs/audit_script_side_effects.json`](../docs/audit_script_side_effects.json).
 
+### 5.1 Classification of the campaign layer
+
+Every campaign script carries two independent labels: **role** (why it exists)
+and **status** (whether it is a live entry point). Roles are not exclusive — a
+reporting script can also be write-capable.
+
+Role codes: `EXP` production experiment runner · `AN` analysis/reporting ·
+`VER` evidence verifier · `CKPT` checkpoint/aligner utility · `LEG` legacy/exploratory ·
+`WR` write-capable utility.
+
+Status codes: `active` (confirmed, documented entry point) · `historical`
+(committed output, superseded or one-off) · `uncertain` (no static reference;
+cannot be confirmed either way from source alone).
+
+| Script | Role | Status | Why the status |
+| --- | --- | --- | --- |
+| `experiments/r14_train_pinn_checkpoints.py` | EXP, WR | active | Named in the R14 guide; used to train seeds 11/22/33 |
+| `experiments/r14_replicate_alignment.py` | EXP, WR, CKPT | active | Produced all 306 alignments; source of `_load_custom_pinn` |
+| `scripts/run_r15_identity_controls.py` | EXP (evaluation), WR | active | Produced the 108 controls; fully documented |
+| `scripts/check_r15_identity_controls.py` | VER | active | Read-only gate; runs in the acceptance sequence |
+| `scripts/check_r{11,12,13,14,15}_grounded.py` | VER | active | All five pass on this baseline |
+| `scripts/check_results_grounded.py` | VER | active | CI `results_check.yml` entry point |
+| `scripts/final_repo_audit.py` | VER | active | CI `repository-check.yml` entry point |
+| `scripts/refresh_r14_checksums.py` | VER, WR | active | `--check` is the manifest gate; `--write` is opt-in |
+| `scripts/refresh_r13_checksums.py` | VER, WR | active | Same contract; reports the 37-missing gap |
+| `scripts/audit_r14_checkpoints.py` | VER, CKPT | active | Checkpoint inventory, read-only |
+| `scripts/audit_r14_4_readiness.py` | VER | active | Cross-PDE readiness, read-only |
+| `scripts/audit_r14_7_readiness.py` | VER | active | Architecture/layer readiness, read-only |
+| `scripts/audit_r14_repository_state.py` | VER | active | Repository-state audit, read-only |
+| `scripts/check_dependency_licences.py` | VER, WR | active | Dependency provenance, `--check` default |
+| `scripts/analyze_r14_burgers.py` | AN, WR | active | Produces `burgers/analysis/` |
+| `scripts/analyze_r14_family.py` | AN, WR | active | Produces Poisson/Allen–Cahn/alt-arm analysis |
+| `scripts/analyze_r14_cross_pde.py` | AN, WR | active | Produces `statistics/cross_pde_*`, `power_update*` |
+| `scripts/analyze_r14_robustness.py` | AN, WR | active | Produces `statistics/robustness*` |
+| `scripts/analyze_r14_6.py` | AN, WR | active | Derivative arm analysis |
+| `scripts/analyze_r14_7.py` | AN, WR | active | Architecture/layer consolidation |
+| `scripts/distribution_r14.py` | AN, WR | active | Secondary distribution endpoints (no CLI — see §9) |
+| `scripts/inventory_r15_runs.py` | AN, WR | active | `paper/r15_fidelity/run_inventory.json`; asserts 306 |
+| `scripts/generate_r15_tables.py` | AN, WR | active | 9 LaTeX tables |
+| `scripts/generate_r15_supplementary.py` | AN, WR | active | 6 supplementary CSVs |
+| `scripts/make_r15_figures.py` | AN, WR | active | 6 PDF figures |
+| `experiments/r11_das_pinn.py` | EXP, WR | active | Produced the 13 R11 checkpoints |
+| `experiments/r11_das_synthetic.py` | EXP | historical | Planted-feature gate; passed, not re-run |
+| `experiments/r12_input_counterfactuals.py` | EXP, CKPT | active | Source of `NoOpHook`/`FullDonorHook` |
+| `experiments/r12_distribution_audit.py` | EXP, WR | historical | R12 evidence committed |
+| `experiments/r12_intervention_path.py` | EXP, WR | historical | R12 evidence committed |
+| `experiments/r12_parameter_sensitivity.py` | AN | uncertain | No static reference; output may be embedded |
+| `experiments/r12_solver_validation.py` | AN | uncertain | No static reference; output may be embedded |
+| `experiments/r13_physics_das.py` | EXP, CKPT | active | Source of `_eval` used by R14 |
+| `experiments/r13_autograd_audit.py` | EXP, WR | historical | R13 evidence committed |
+| `experiments/r13_distribution_calibration.py` | EXP, WR | historical | R13 evidence committed |
+| `experiments/r13_{burgers,poisson,allen_cahn}_replication.py` | EXP, WR | historical | R13.5.3.2 evidence committed |
+| `experiments/r13_{derivative,distribution,cl}_das.py` | EXP, WR | historical | R13 pilots, superseded by R14 |
+| `experiments/r13_random_control.py` | EXP | uncertain | No static reference; matched control |
+| `experiments/r13_bc_ic_gradient_audit.py` | EXP | uncertain | No static reference; diagnostic |
+| `experiments/r13_residual_reconciliation.py` | AN | historical | R13.5.0 reconciliation |
+| `scripts/r11_*.py`, `scripts/run_r11_*.sh` | AN, WR / driver | historical | Report-level R11 evidence committed |
+| `scripts/summarize_r13*.py` | AN, WR | historical | Report-level R13 evidence committed |
+| `scripts/distribution_r13_replication.py` | AN, WR | historical | R13.5.3.2 secondary endpoints |
+| `scripts/reeval_r13_bc_ic.py`, `scripts/reconstruct_r13_pilot_coords.py` | AN, WR | historical | Re-evaluation utilities for committed aligners |
+| `scripts/verify_r13_replication_frozen.py` | VER, WR | historical | Frozen-weight evidence for R13.5.3.2 |
+| `scripts/run_r12_fidelity.sh` | driver | historical | R12 block; replaced by documented sequence |
+| `experiments/run_pipeline.py` | EXP, WR | active | 15-stage orchestrator for stages 1–15 |
+| `experiments/train.py` | EXP, WR | active | v2-core single-config trainer |
+| `scripts/reproduce_main_results.sh` | driver | active | Rebuilds stages 2–15 from committed artifacts |
+| `scripts/run_smoke_test.sh` | driver | active | CPU smoke test |
+| `scripts/generate_tables.sh`, `scripts/generate_figures.sh` | driver | active | Publication rebuild |
+
+`uncertain` is not a synonym for dead. These modules may be invoked directly
+from a shell; only the committed artifact set shows they ran. Per the roadmap,
+they are classified before anything is deleted.
+
+The v4.1 reconciliation modules (`r1_…`–`r9_…`, `architecture_boundary`,
+`operator_*`, `ntk_bridge`, `sota_baselines`, `controller_failure_battery`,
+`monitor_label_audit`, `positive_control`, `qualification`, `pca_causal`,
+`causal_abstraction`, `dimensional_boundary*`, `width_scaling`) are all
+`EXP, WR` and `historical`: their outputs are committed under `runs/` and they
+are catalogued in [`docs/experiment_matrix.md`](../docs/experiment_matrix.md).
+
+### 5.2 Source/documentation discrepancies (recorded, not fixed)
+
+Found while writing these guides. Each is a documentation or tooling defect
+that was deliberately **not** repaired in WP3, per the documentation-only
+scope. Treat them as follow-up items.
+
+| # | Discrepancy | Evidence | Suggested owner |
+| --- | --- | --- | --- |
+| D1 | Method is named `pde_reweighted` in the preregistration but `pde_norm` in code and every artifact | `docs/r14_protocol.md` §2 vs `MODES` in both R14 runners | Documentation fix |
+| D2 | `distribution_r14.py` has no argument parser, so any flag — including `--help` — runs the full analysis and rewrites 18 frozen JSON files | `scripts/distribution_r14.py` (no `argparse`) | WP4/WP6 (shared guard) |
+| D3 | `analyze_r14_{burgers,6,7}.py`, `inventory_r15_runs.py`, `generate_r15_*.py`, `make_r15_figures.py` also have no parser and write on execution | same pattern | WP4/WP6 |
+| D4 | Analysis and R15 generator scripts write directly into frozen roots, bypassing `scripts/audit_io.py` entirely | `prepare_output` is imported only by the seven WP2 utilities | WP4/WP6 |
+| D5 | `r14_replicate_alignment.py` trains a PINN when a checkpoint is missing, rather than failing | `_build_or_load_pinn` with `reuse_checkpoint=True` | WP4/WP6 (explicit failure) |
+| D6 | `r14_train_pinn_checkpoints.py` has no `--force` and no skip check, so a re-run silently overwrites a committed checkpoint | runner body | WP4/WP6 |
+| D7 | `analyze_r14_burgers.py` hard-codes Burgers paths and a fixed output directory, unlike `analyze_r14_family.py` | `BASE`/`OUT` module constants | WP4/WP6 (consolidation) |
+| D8 | `script_inventory.md` still reports baseline `689ca28` counts (33 unreferenced scripts, 7 modules) that no longer describe this tree | `docs/script_inventory.md` §2 | WP3 follow-up |
+| D9 | The roadmap names `docs/campaign_entry_points.md` and `docs/baselines.md` as WP3 deliverables; this guide covers that need in `experiments/README.md` §5.1 instead | `docs/repository_refactor_roadmap.md` §WP3 | Roadmap reconciliation |
+| D10 | `summary.json` in the R15.5.0 evidence embeds a wall-clock timestamp, so the file is not byte-reproducible even with identical controls | `generated_utc` field | Documented, not changed |
+
+D1, D9 and D10 are documentation-level. D2–D8 are behaviour-level and belong to
+the refactor work packages; changing them here would have violated the WP3
+scope.
+
 ## 6. Analysis and evaluation utilities
 
 `scripts/` holds the operator-facing layer. Relevant groups:

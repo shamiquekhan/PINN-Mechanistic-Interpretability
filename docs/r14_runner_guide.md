@@ -241,7 +241,7 @@ Behaviour that matters for reproduction:
 | Primary matrix | `all` | 1e-3 / 0.01-normalized / 0 | `<family>/seed<k>/` |
 | Fixed-budget sensitivity | `all` with `--out-base runs/r14_replication/burgers_fixed_budget` | same | `burgers/seed<k>/` |
 | Architecture | `all` with `--arch fourier --out-base …/r14_7_arch/poisson_fourier` | same | `poisson/seed<k>/` |
-| Layer sweep | `all` with `--layer 0|2 --out-base …/r14_7_layers/layer<L>` | same | `burgers/seed<k>/` |
+| Layer sweep | `all` with `--layer 0` or `--layer 2`, `--out-base …/r14_7_layers/layer<L>` | same | `burgers/seed<k>/` |
 | Derivative | `derivative` with `--out-base …/r14_6_derivative` | 1e-3 + `lambda_deriv=1.0` | `burgers/seed<k>/` |
 
 ## 7. Evaluation and analysis
@@ -383,10 +383,43 @@ WP2 on its own branch.
 
 These are real and must stay visible.
 
+### 12.1 Evidence availability by campaign
+
+Read this before quoting any R-number as reproducible. "Grounded" and
+"complete" are different properties.
+
+| Campaign | Evidence in the integrated baseline | What may be claimed | What may not |
+| --- | --- | --- | --- |
+| **R11** | 83/166 manifest entries; 83 missing, **0 hash mismatches**; 12 reports grounded | Report-level grounding passes; the committed reports and the R14/R15-required checkpoints are present | "R11 is fully reproducible." The 166-artifact historical collection is incomplete |
+| **R12** | 12/12 manifest entries verified (`sha256sum -c runs/r12_fidelity/checksums.sha256`); 3 reports + 8 metric files grounded | The R12 validation block is present, hash-complete and grounded | Anything about R14 per-checkpoint scope — R12 evidence is R12-scoped |
+| **R13** | 37 logs missing, **0 mismatched**, 0 extra; 3 autograd + 3 distribution audits grounded | Existing grounding passes; nothing is corrupt | "R13 log coverage is complete." 37 logs are absent |
+| **R14** | **737/737** manifest entries verified | The R14 evidence inventory is complete and unmodified | That R14 supersedes R11 history |
+| **R15** | **5/5** evidence checksums verified; R15.1 figures/tables/supplementary grounded | Publication evidence is grounded | Manuscript acceptance |
+| **R15.5.0** | **108/108** identity controls, 18 checkpoints, 108 aligners, all hash-matching | Implementation identity holds for the evaluated aligners | Scientific validity, causal-subspace recovery, or R14 effect significance |
+
+Three separate failure classes, never collapsed:
+
+```text
+missing artifact    — file absent; coverage gap
+hash mismatch       — file present but altered; integrity failure
+present and matching — verified
+```
+
+A missing file is never a mismatch, and a passing grounding gate is never
+evidence that a historical collection is whole. `check_r11_grounded.py`
+validates the JSON reports; it does not certify the 166-entry manifest.
+
+On this branch `audit_r14_repository_state.py` exits `1` because R13 coverage
+is incomplete. That exit status is a correct report, not a defect, and it must
+not be forced to zero.
+
+### 12.2 Per-area limitations
+
 | Area | State | Correct reading |
 | --- | --- | --- |
 | R14 manifest | 737/737 entries present and hash-matching | The R14 evidence inventory is complete |
 | R11 manifest | 83/166 present, 83 missing, **0 hash mismatches** | Historical R11 artifacts are incomplete; nothing is corrupt |
+| R12 manifest | 12/12 present and hash-matching | The R12 validation block is complete |
 | R13 manifest | 37 logs missing, **0 mismatches** | R13 log distribution is incomplete |
 | R11 grounding | 12 reports pass | Report-level grounding only — it does not prove the 166-artifact collection exists |
 | R14 spatial claim | 96 held-out rows per checkpoint | A sample-based residual estimator, not a continuum norm |
