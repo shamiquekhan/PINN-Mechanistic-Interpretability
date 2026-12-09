@@ -1,0 +1,14 @@
+burgers_fourier_seed7: reusable field=0.0555 pde=0.1456
+burgers_fourier_seed11: reusable field=0.0885 pde=0.2024
+burgers_fourier_seed22: reusable field=0.0659 pde=0.1036
+burgers_fourier_seed42: reusable field=0.0805 pde=0.1913
+burgers_fourier_seed123: reusable field=0.0947 pde=0.1435
+poisson_tanh_seed7: reusable field=0.0430 pde=0.0366
+poisson_tanh_seed11: reusable field=0.0375 pde=0.0346
+poisson_tanh_seed22: reusable field=0.0321 pde=0.0576
+poisson_tanh_seed42: reusable field=0.0395 pde=0.0396
+poisson_tanh_seed123: reusable field=0.0370 pde=0.0449
+allen_cahn_fourier_seed7: reusable field=0.0347 pde=0.0425
+allen_cahn_fourier_seed42: reusable field=0.0583 pde=0.0915
+allen_cahn_fourier_seed123: reusable field=0.0550 pde=0.0242
+wrote /home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r14_replication/audits/checkpoint_inventory.json

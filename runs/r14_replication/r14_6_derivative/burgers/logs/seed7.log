@@ -1,0 +1,2 @@
+burgers seed7 derivative init1 val_total=0.3764 test_field=0.0543 test_pde=0.4095
+burgers seed7 derivative init2 val_total=0.3748 test_field=0.0554 test_pde=0.4004

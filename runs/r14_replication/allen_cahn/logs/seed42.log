@@ -1,0 +1,9 @@
+allen_cahn seed42 standard_raw init0 val_total=0.2245 test_field=0.0577 test_pde=0.0975
+allen_cahn seed42 standard_raw init1 val_total=0.2246 test_field=0.0576 test_pde=0.0995
+allen_cahn seed42 standard_raw init2 val_total=0.2247 test_field=0.0576 test_pde=0.1020
+allen_cahn seed42 pde_norm init0 val_total=0.2246 test_field=0.0577 test_pde=0.0970
+allen_cahn seed42 pde_norm init1 val_total=0.2247 test_field=0.0577 test_pde=0.0988
+allen_cahn seed42 pde_norm init2 val_total=0.2247 test_field=0.0576 test_pde=0.1014
+allen_cahn seed42 pde_off init0 val_total=0.2245 test_field=0.0577 test_pde=0.0975
+allen_cahn seed42 pde_off init1 val_total=0.2246 test_field=0.0576 test_pde=0.0995
+allen_cahn seed42 pde_off init2 val_total=0.2247 test_field=0.0576 test_pde=0.1020
