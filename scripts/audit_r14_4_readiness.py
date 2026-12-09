@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""R14.4.0 read-only cross-PDE readiness audit.
+"""R14.4.0 cross-PDE readiness audit.
 
-Verifies R14.2 freeze, Poisson/Allen-Cahn checkpoint availability and
-compatibility, and records the missing Allen-Cahn checkpoint recipe.
-Trains nothing and runs no alignments.
+Verifies R14.2 freeze and Poisson/Allen-Cahn checkpoint availability and
+compatibility.  Trains nothing and runs no alignments.  Read-only by default:
+the report is printed to stdout.  Missing configs are reported, never created.
+Use ``--output PATH`` for an explicit candidate report.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -14,6 +16,8 @@ import sys
 from pathlib import Path
 
 import torch
+
+from audit_io import ProtectedPathError, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 PINN = ROOT / "runs" / "r11_causal_alignment" / "pinn"
@@ -67,27 +71,23 @@ def _audit_family(family: str, required: int):
     return cells
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    CONFIGS.mkdir(parents=True, exist_ok=True)
+def collect_readiness() -> dict:
     head = _git("rev-parse", "HEAD")
     origin = _git("rev-parse", "origin/main")
-    inv = json.loads((OUT / "checkpoint_inventory.json").read_text())
+    inventory_path = OUT / "checkpoint_inventory.json"
+    inventory_present = inventory_path.exists()
+    inv = json.loads(inventory_path.read_text()) if inventory_present else []
     inv_by = {(r["pde"], r["seed"]): r for r in inv if r["classification"] != "missing"}
 
     poisson = _audit_family("poisson", 5)
     allen = _audit_family("allen_cahn", 5)
 
-    # Missing Allen-Cahn recipe copied from the frozen seed-7 checkpoint.
-    seed7 = PINN / "allen_cahn_fourier_seed7" / "checkpoint.pt"
-    recipe = torch.load(seed7, map_location="cpu", weights_only=True)["config"]
-    for seed in (11, 22):
-        (CONFIGS / f"allen_cahn_fourier_seed{seed}_train_config.json").write_text(
-            json.dumps({"family": "allen_cahn", "arch": "fourier", "seed": seed,
-                        "train_config": recipe,
-                        "train_config_sha256": _config_hash(recipe),
-                        "source_recipe": "allen_cahn_fourier_seed7/checkpoint.pt"},
-                       indent=2))
+    missing_configs = [
+        str((CONFIGS / f"allen_cahn_fourier_seed{seed}_train_config.json")
+            .relative_to(ROOT))
+        for seed in (11, 22)
+        if not (CONFIGS / f"allen_cahn_fourier_seed{seed}_train_config.json").exists()
+    ]
 
     def _reuse(cells):
         return [c["seed"] for c in cells if c.get("reusable")]
@@ -121,10 +121,14 @@ def main():
             "allen_cahn_after_training": 5 * 3 * 3,
             "total": len(_reuse(poisson)) * 3 * 3 + 5 * 3 * 3,
         },
+        "checkpoint_inventory_present": inventory_present,
+        "allen_cahn_train_configs": {"missing": missing_configs},
         "blockers": [],
         "training_performed": False,
         "alignment_runs_performed": False,
     }
+    if not inventory_present:
+        rec["blockers"].append("missing checkpoint inventory")
     # Cross-check the inventory quality rows exist for reusable cells.
     for fam, key in (("poisson", "poisson"), ("allen_cahn", "allen_cahn")):
         for s in rec[key]["reusable_seeds"]:
@@ -134,16 +138,10 @@ def main():
         rec["blockers"].append("Poisson cohort is not 5 reusable checkpoints")
     if not rec["r14_2"]["checksums_ok"]:
         rec["blockers"].append("R14.2 checksums failed")
-    (OUT / "r14_4_checkpoint_readiness.json").write_text(json.dumps(rec, indent=2))
-    print(json.dumps({
-        "poisson_reusable": rec["poisson"]["reusable_seeds"],
-        "allen_cahn_reusable": rec["allen_cahn"]["reusable_seeds"],
-        "allen_cahn_missing": rec["allen_cahn"]["missing_seeds"],
-        "expected_runs": rec["expected_alignment_runs"],
-        "blockers": rec["blockers"],
-    }, indent=2))
-    if rec["blockers"]:
-        sys.exit(1)
+    if missing_configs:
+        rec["blockers"].append(
+            "missing Allen-Cahn train configs: " + ", ".join(missing_configs))
+    return rec
 
 
 def _check_checksums(path: Path) -> bool:
@@ -159,5 +157,25 @@ def _check_checksums(path: Path) -> bool:
     return True
 
 
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", help="write the readiness JSON to this path")
+    parser.add_argument("--force", action="store_true",
+                        help="allow overwriting an existing non-protected output")
+    args = parser.parse_args(argv)
+
+    rec = collect_readiness()
+    if args.output:
+        try:
+            path = write_json(ROOT, args.output, rec, force=args.force)
+        except (ProtectedPathError, FileExistsError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 2
+        print(f"wrote {path}")
+    else:
+        print(json.dumps(rec, indent=2, default=float))
+    return 1 if rec["blockers"] else 0
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

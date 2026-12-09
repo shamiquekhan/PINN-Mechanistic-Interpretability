@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""R14.7 readiness audit: architecture variants and intervention layers."""
+"""R14.7 readiness audit: architecture variants and intervention layers.
+
+Read-only by default: the report is printed to stdout.  Use ``--output PATH``
+for an explicit candidate report.  Frozen audit files are never overwritten.
+"""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -9,16 +14,17 @@ from pathlib import Path
 
 import torch
 
+from audit_io import ProtectedPathError, write_json
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from experiments.r11_das_pinn import (  # noqa: E402
-    DEVICE, DTYPE, R11Config, _build_or_load_pinn, _build_pde, _train_dir,
+    R11Config, _build_or_load_pinn, _build_pde, _train_dir,
 )
 from experiments.r14_train_pinn_checkpoints import _quality  # noqa: E402
 
 PINN = ROOT / "runs" / "r11_causal_alignment" / "pinn"
-OUT = ROOT / "runs" / "r14_replication" / "audits"
 CELLS = [
     ("burgers", "tanh", (7, 11, 22)),
     ("poisson", "fourier", (7, 11, 22)),
@@ -34,8 +40,7 @@ def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+def collect_readiness() -> dict:
     rec = {"stage": "r14_7_readiness", "architecture_variants": [],
            "layer_sweep": {}, "blockers": []}
     for family, arch, seeds in CELLS:
@@ -91,11 +96,28 @@ def main():
         }
         if not ok:
             rec["blockers"].append(f"layer base {name} missing")
-    (OUT / "r14_7_readiness.json").write_text(json.dumps(rec, indent=2, default=float))
-    print(json.dumps({"blockers": rec["blockers"]}, indent=2))
-    if rec["blockers"]:
-        sys.exit(1)
+    return rec
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", help="write the readiness JSON to this path")
+    parser.add_argument("--force", action="store_true",
+                        help="allow overwriting an existing non-protected output")
+    args = parser.parse_args(argv)
+
+    rec = collect_readiness()
+    if args.output:
+        try:
+            path = write_json(ROOT, args.output, rec, force=args.force)
+        except (ProtectedPathError, FileExistsError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 2
+        print(f"wrote {path}")
+    else:
+        print(json.dumps(rec, indent=2, default=float))
+    return 1 if rec["blockers"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

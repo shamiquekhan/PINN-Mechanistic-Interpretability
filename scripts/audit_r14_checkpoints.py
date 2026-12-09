@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""R14.0 read-only audit of existing R11 PINN checkpoints.
+"""R14.0 audit of existing R11 PINN checkpoints.
 
 Trains nothing and optimizes nothing.  For each candidate checkpoint it
 records provenance, configuration compatibility, checkpoint hash and
 independent direct-source field/PDE/BC/IC quality on a deterministic held-out
 coordinate set.
 
-Output: runs/r14_replication/audits/checkpoint_inventory.json
+Read-only by default: the inventory is printed to stdout.  Use
+``--output PATH`` for an explicit candidate file.  Frozen audit files are
+never overwritten.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
 
 import torch
+
+from audit_io import ProtectedPathError, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -38,7 +43,6 @@ from experiments.r11_das_pinn import (  # noqa: E402
 )
 
 PINN = ROOT / "runs" / "r11_causal_alignment" / "pinn"
-OUT = ROOT / "runs" / "r14_replication" / "audits"
 
 FAMILIES = {
     "burgers": ("fourier", (7, 11, 22, 42, 123)),
@@ -111,8 +115,7 @@ def _evaluate(cfg, pde, model, splits, report):
     }
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def collect_inventory() -> list:
     inventory = []
     for family, (arch, seeds) in FAMILIES.items():
         for seed in seeds:
@@ -148,13 +151,14 @@ def main() -> None:
                     "best_step": state.get("best_step"),
                 }
                 rec["checkpoint_train_config"] = state.get("config")
-            met = json.loads((d / "metrics.json").read_text())
+            metrics_path = d / "metrics.json"
+            met = json.loads(metrics_path.read_text()) if metrics_path.exists() else {}
             rec["training"] = {
                 "best_val_error": met.get("best_val_error"),
                 "best_step": met.get("best_step"),
                 "wall_time_s": met.get("wall_time"),
                 "final_val_rel_l2": (met.get("history") or [{}])[-1].get("val_rel_l2"),
-            }
+            } if met else None
 
             cfg = R11Config(pde=family, arch=arch, seed=seed)
             pde = _build_pde(cfg)
@@ -200,12 +204,30 @@ def main() -> None:
             inventory.append(rec)
             print(f"{name}: {rec['classification']} "
                   f"field={rec['quality']['field_error_scaled_mean']:.4f} "
-                  f"pde={rec['quality']['pde_global_relative_l2']:.4f}")
+                  f"pde={rec['quality']['pde_global_relative_l2']:.4f}",
+                  file=sys.stderr)
+    return inventory
 
-    (OUT / "checkpoint_inventory.json").write_text(
-        json.dumps(inventory, indent=2, default=float))
-    print(f"wrote {OUT / 'checkpoint_inventory.json'}")
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", help="write the inventory JSON to this path")
+    parser.add_argument("--force", action="store_true",
+                        help="allow overwriting an existing non-protected output")
+    args = parser.parse_args(argv)
+
+    inventory = collect_inventory()
+    if args.output:
+        try:
+            path = write_json(ROOT, args.output, inventory, force=args.force)
+        except (ProtectedPathError, FileExistsError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 2
+        print(f"wrote {path}")
+    else:
+        print(json.dumps(inventory, indent=2, default=float))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
