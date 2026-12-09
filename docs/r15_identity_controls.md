@@ -172,13 +172,13 @@ Tracked R14 checkpoints (5): Allen-Cahn seeds 11, 22, 33; Burgers seed 33;
 Poisson seed 33. Copied and hash-verified R11 checkpoints (13): the remaining
 Burgers, Poisson and Allen-Cahn seeds.
 
-The R11 checksum manifest also lists 52 R11 aligners and 31 R11 logs that are
-not required by R14/R15 and remain local-only. WP1 deliberately did not stage
-them. Consequently, `sha256sum -c
-runs/r11_causal_alignment/checksums.sha256` is not expected to pass in a clean
-clone; the R11 grounding gate does pass because it validates the JSON reports.
-R15.5.3 must decide whether to distribute those files or declare that manifest
-local-only.
+The R11 checksum manifest also lists 52 R11 `.pt` entries (39 aligners and 13
+pilot/alternate-architecture checkpoints) and 31 R11 logs that are not required
+by R14/R15 and remain local-only. WP1 deliberately did not stage them.
+Consequently, `sha256sum -c runs/r11_causal_alignment/checksums.sha256` is not
+expected to pass in a clean clone; the R11 grounding gate does pass because it
+validates the JSON reports. R15.5.3 must decide whether to distribute those
+files or declare that manifest local-only.
 
 ### R14 log distribution
 

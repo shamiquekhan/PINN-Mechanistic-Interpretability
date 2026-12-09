@@ -49,13 +49,13 @@ checkpoints were copied, verified against their R14 manifest SHA-256 and the
 frozen R11 checksum manifest, and force-added unchanged in the WP1 evidence
 commit. They are now reproducible from the submission branch.
 
-The R11 checksum manifest also lists 52 R11 aligners and 31 R11 logs that are
-not required by R14/R15. WP1 deliberately did not stage them because its
-explicit scope is the 13 downstream checkpoints and 43 R14 logs. Those R11
-files remain local-only, so `sha256sum -c
-runs/r11_causal_alignment/checksums.sha256` is not expected to pass in a clean
-clone even though the R11 grounding gate (which validates JSON reports) does.
-R15.5.3 owns that residual decision.
+The R11 checksum manifest also lists 52 R11 `.pt` entries (39 aligners and 13
+pilot/alternate-architecture checkpoints) and 31 R11 logs that are not required
+by R14/R15. WP1 deliberately did not stage them because its explicit scope is
+the 13 downstream checkpoints and 43 R14 logs. Those R11 files remain
+local-only, so `sha256sum -c runs/r11_causal_alignment/checksums.sha256` is not
+expected to pass in a clean clone even though the R11 grounding gate (which
+validates JSON reports) does. R15.5.3 owns that residual decision.
 
 ### R15.5.0 result
 
