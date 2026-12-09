@@ -200,7 +200,7 @@ claim the original hashes.
 
 ```bash
 cd "../pinn-r15-submission"
-git rev-parse --short HEAD            # must be 689ca28
+git rev-parse --short HEAD            # must contain WP1 evidence commit 5389f1b
 CUDA_VISIBLE_DEVICES="" /home/shamique/anaconda3/bin/python \
   scripts/run_r15_identity_controls.py
 sha256sum -c runs/r15_submission/identity_controls/checksums.sha256
@@ -228,6 +228,9 @@ sha256sum -c runs/r14_replication/checksums.sha256
       `Branch = main` checks fail in this worktree.
 - [x] Committed with the force-added 13 R11 checkpoints and 43 R14 logs
       unchanged (WP1).
+- [x] Tracked-file clean clone: 13/13 checkpoints, 43/43 logs, R14 737/737,
+      R15 evidence 5/5, all grounding gates and verifier pass, 311 passed /
+      1 skipped.
 - [x] R14 log treatment resolved in WP1: distribute unchanged, preserve
       737/737; R15.5.3 still owns the residual R11 aligner/log gap.
 - [ ] Reviewer sign-off that the R12 and R15.5.0 evidence tiers are kept

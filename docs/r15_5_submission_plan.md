@@ -119,7 +119,7 @@ audit should treat side-effectful audit scripts as a health finding.
 | `final_repo_audit.py` | 31/33; only `Git tree clean` and `Branch = main` fail, both expected in the submission worktree |
 | Ruff on new scripts/tests | all checks passed |
 | Evidence checksums | 5/5 verified |
-| Clean-clone reproducibility | tracked-file clone checked in WP1; result recorded below |
+| Clean-clone reproducibility | OK; 13 checkpoints + 43 logs, R14 737/737, R15 5/5, R11–R15 and results gates, verifier, 311 passed / 1 skipped |
 
 ## Acceptance gate for R15.5.0
 
