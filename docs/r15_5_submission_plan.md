@@ -17,7 +17,7 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 | --- | --- | --- | --- |
 | R15.5.0 | Per-checkpoint no-swap and full-donor controls | 108 R14 primary aligners evaluated; hashes, coordinates, identity errors; failures retained | Complete; committed in WP1 |
 | R15.5.1 | Poisson field-fidelity sample-size update | Checkpoint-level N=6 variance; margin sensitivity 0.0015/0.003/0.006; attrition; decision on expansion | Complete; see [`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md) |
-| R15.5.2 | Numerical and statistical audit | Sampled-residual wording; seed-123 primary/LOO; sign-test interpretation; multiple testing; bounded architecture claim | Complete; 60/60 checks pass; one manuscript-scope correction queued; see [`docs/r15_5_2_statistical_audit.md`](r15_5_2_statistical_audit.md) |
+| R15.5.2 | Numerical and statistical audit | Sampled-residual wording; seed-123 primary/LOO; sign-test interpretation; multiple testing; bounded architecture claim | Complete; 60/60 checks pass; validation-selection paragraph corrected (F1); see [`docs/r15_5_2_statistical_audit.md`](r15_5_2_statistical_audit.md) |
 | R15.5.3 | Licence and provenance audit | Dependency table; checkpoint provenance; secret scan; release terms | Partly complete at R15.4 |
 | R15.5.4 | Venue selection and conversion | Current official requirements; comparison; converted submission master | Not started; human action required |
 | R15.5.5 | External review package | Three reviewer briefs; protocol/evidence access; comment log | Not started; human action required |
@@ -196,14 +196,14 @@ audit should treat side-effectful audit scripts as a health finding.
 - The four statistical items pass. The sign test is correctly treated as
   descriptive at the $N=6$ minimum; seed 123 is retained with its LOO reported;
   families are not pooled; architecture independence is explicitly disclaimed.
-- **F1 (moderate):** the validation-selection paragraph reports the
+- **F1 (moderate):** the validation-selection paragraph reported the
   Burgers-only **N=5** medians `1000/1250/1000` and "no run selected step 0" as
   if they described the three-family **N=6** study. The N=6 medians are
   `1250/1375/1250` (Burgers), `1250/1250/1250` (Poisson), `750/750/750`
   (Allen–Cahn), and 12 of 162 runs selected step 0 (four per method in
   Allen–Cahn, seeds 11 and 123). No H1/H2 verdict changes; selection was
-  validation-only and frozen. Exact replacement text is in the audit doc,
-  queued for review because R15.5.2 is analysis-only.
+  validation-only and frozen. The paragraph is **corrected in this branch**,
+  with the audit text and a regression test pinning the replacement.
 - **F2 (minor):** the manuscript omits the protocol's Holm clause for secondary
   endpoints. No secondary $p$-value is reported, so no inference is affected.
 

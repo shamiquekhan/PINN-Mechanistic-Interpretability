@@ -197,11 +197,10 @@ def audit_sampled_residual(a: Audit) -> None:
 def audit_validation_selection(a: Audit) -> None:
     """Selected validation step per family/method, and step-0 counts.
 
-    The manuscript currently asserts a Burgers-only N=5 result ("no run
+    The manuscript originally asserted a Burgers-only N=5 result ("no run
     selected step 0") as if it held for the whole three-family N=6 study.
     These are the artifact-derived N=6 values, plus a provenance check that
-    the manuscript's 1000/1250/1000 trio is indeed the earlier N=5 Burgers
-    replication.
+    the old 1000/1250/1000 trio is indeed the earlier N=5 Burgers replication.
     """
     seeds = (7, 11, 22, 33, 42, 123)
     tab: dict[tuple[str, str], list[int]] = {}
@@ -266,8 +265,12 @@ FINDINGS = [
     {
         "id": "R15.5.2-F1",
         "severity": "moderate",
-        "status": "requires-manuscript-correction",
-        "location": "paper/r15_fidelity/sections/independent_replication.tex:46-52",
+        "status": "corrected",
+        "location": "paper/r15_fidelity/sections/independent_replication.tex:47-54",
+        "resolution": ("Corrected in this branch: the paragraph now reports the "
+                       "N=6 medians and the 12 Allen-Cahn step-0 runs. The "
+                       "validation-only selection rule and every result are "
+                       "unchanged."),
         "claim": ("Validation-based selection chose a non-trivial step in every "
                   "run: median 1000 (Standard), 1250 (PDE-reweighted), 1000 "
                   "(PDE-off), and no run selected step 0."),

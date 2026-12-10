@@ -1,6 +1,7 @@
 # R15.5.2 — Numerical and statistical audit
 
-**Status:** complete. Read-only audit of the frozen R14/R15 result artifacts.
+**Status:** complete; F1 corrected in the manuscript. Read-only audit of the
+frozen R14/R15 result artifacts.
 **Branch:** `research/r15-5-1-poisson-power` (from `research/wp9-r11-availability`).
 **Audit artifact:** [`docs/r15_5_2_audit.json`](r15_5_2_audit.json).
 **Reproduce with:** `scripts/audit_r15_5_2_claims.py`.
@@ -136,9 +137,10 @@ table.
 
 ## 5. Finding R15.5.2-F1 — validation-selection sentence is the N=5 cohort
 
-**Severity: moderate. Status: requires manuscript correction at review.**
+**Severity: moderate. Status: corrected in this branch.**
 
-`paper/r15_fidelity/sections/independent_replication.tex:46-52` says:
+`paper/r15_fidelity/sections/independent_replication.tex` (now `:47-54`)
+said:
 
 > Validation-based selection chose a non-trivial step in every run: the median
 > selected step is 1000 for Standard, 1250 for PDE-reweighted and 1000 for the
@@ -169,7 +171,7 @@ the paragraph became a three-family N=6 summary. The source document
 `docs/r14_burgers_replication.md` is correct for its own N=5 scope and must not
 be changed.
 
-**Correction (to apply at review, not silently):**
+**Correction (applied in this branch):**
 
 > Validation selected a non-trivial step in every Burgers and Poisson run
 > (median 1250; 1375 for Burgers/PDE-reweighted) and in 42 of 54 Allen–Cahn
@@ -177,9 +179,11 @@ be changed.
 > seeds 11 and 123) selected step 0, the identity alignment. The test set was
 > never used for selection.
 
-This is the only claim-level defect found. It is recorded here rather than
-edited into the manuscript because R15.5.2 is analysis-only until review; the
-replacement text is exact so the review can apply it as a one-paragraph change.
+This is the only claim-level defect found. The replacement changes only the
+descriptive paragraph; the validation-only selection rule, the frozen artifacts
+and every H1/H2 outcome are unchanged. The audit script records the finding as
+`corrected` and a unit test pins the corrected paragraph so the N=5 numbers
+cannot silently return.
 
 ## 6. Finding R15.5.2-F2 — Holm clause omitted
 
@@ -198,7 +202,8 @@ label. No change is required for the current results.
 - H1/H2 verdicts are untouched: Burgers passes both, Poisson fails both,
   Allen–Cahn is a practical null.
 - No architecture-independence or universal-superiority claim is added.
-- The frozen manuscript is not edited by this task; F1 is queued for review.
+- The R15 manuscript's validation-selection paragraph is corrected (F1); no
+  experimental number, endpoint or margin changes.
 
 ## 8. Reproduction
 
