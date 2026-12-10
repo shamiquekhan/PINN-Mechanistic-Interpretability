@@ -1,0 +1,114 @@
+name: publication
+
+# Layer 4 of 4. The two manuscripts, their generated tables/figures, and the
+# run inventory that backs them.
+#
+# Neither PDF is committed by CI; each build happens in a temporary copy so a
+# build can never write into paper/ or publication/.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "paper/**"
+      - "publication/**"
+      - "figures/**"
+      - "scripts/generate_*"
+      - "scripts/make_r15_figures.py"
+      - "scripts/inventory_r15_runs.py"
+      - ".github/workflows/publication.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: manuscript build and grounding
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-pub-${{ hashFiles('requirements.txt') }}
+          restore-keys: ${{ runner.os }}-pip-pub-
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra texlive-science
+
+      - name: R15 run inventory (306 alignment runs, no problems)
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          d = json.loads(Path("paper/r15_fidelity/run_inventory.json").read_text())
+          total, expected = d.get("total_alignment_runs"), d.get("expected_total")
+          problems = d.get("problems")
+          ok = problems in (0, [], None) and total == expected == 306
+          print(f"inventory: {total}/{expected} problems={problems!r}")
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: R15.1 figures, tables and supplementary grounded
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: python scripts/check_r15_grounded.py
+
+      - name: Build paper/main.tex in a temporary copy
+        run: |
+          tmp=$(mktemp -d)
+          cp -r paper "$tmp/paper"
+          cd "$tmp/paper"
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex > build.log 2>&1 \
+            || { tail -40 build.log; exit 1; }
+          cp main.pdf "$GITHUB_WORKSPACE/main.pdf"
+          echo "main.pdf: $(stat -c%s main.pdf) bytes"
+
+      - name: Build paper/r15_fidelity/main.tex in a temporary copy
+        run: |
+          tmp=$(mktemp -d)
+          cp -r paper "$tmp/paper"
+          cd "$tmp/paper/r15_fidelity"
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex > build.log 2>&1 \
+            || { tail -40 build.log; exit 1; }
+          cp main.pdf "$GITHUB_WORKSPACE/r15_fidelity.pdf"
+          echo "r15_fidelity.pdf: $(stat -c%s main.pdf) bytes"
+
+      - name: Assert no manuscript or generated table was rewritten
+        run: |
+          changed=$(git status --porcelain -- paper publication figures || true)
+          if [ -n "$changed" ]; then
+            echo "::error::The publication job modified tracked manuscript files."
+            echo "$changed"
+            exit 1
+          fi
+          echo "no tracked manuscript files modified"
+
+      - name: Upload built PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscripts
+          path: |
+            main.pdf
+            r15_fidelity.pdf
+          if-no-files-found: warn
+          retention-days: 14

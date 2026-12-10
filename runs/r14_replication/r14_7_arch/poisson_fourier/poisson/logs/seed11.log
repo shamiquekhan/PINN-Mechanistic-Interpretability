@@ -1,0 +1,9 @@
+poisson seed11 standard_raw init0 val_total=0.0740 test_field=0.0370 test_pde=0.8008
+poisson seed11 standard_raw init1 val_total=0.0740 test_field=0.0367 test_pde=0.8122
+poisson seed11 standard_raw init2 val_total=0.0738 test_field=0.0359 test_pde=0.8133
+poisson seed11 pde_norm init0 val_total=0.0912 test_field=0.0405 test_pde=0.7453
+poisson seed11 pde_norm init1 val_total=0.0912 test_field=0.0412 test_pde=0.7384
+poisson seed11 pde_norm init2 val_total=0.0908 test_field=0.0408 test_pde=0.7473
+poisson seed11 pde_off init0 val_total=0.0733 test_field=0.0369 test_pde=0.8346
+poisson seed11 pde_off init1 val_total=0.0732 test_field=0.0370 test_pde=0.8434
+poisson seed11 pde_off init2 val_total=0.0731 test_field=0.0359 test_pde=0.8474

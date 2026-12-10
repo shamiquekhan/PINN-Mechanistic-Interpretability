@@ -1,0 +1,256 @@
+{
+  "stage": "r15_5_1_poisson_power",
+  "source": {
+    "path": "runs/r14_replication/poisson/analysis_n6/summary.json",
+    "sha256": "098e9ae43d0fb7888a16901f53139049de31c893149d61c74859125f14e40806",
+    "n_checkpoints": 6,
+    "n_inits_per_checkpoint": 3.0,
+    "seed_123_retained": true
+  },
+  "alpha": 0.05,
+  "target_power": 0.8,
+  "variance_components": {
+    "n_checkpoints": 6,
+    "n_inits_per_checkpoint": 3.0,
+    "within_init_sd": 0.0014800358494989078,
+    "between_checkpoint_sd": 0.005440647595057192,
+    "checkpoint_mean_sd": 0.005507341914106017,
+    "single_init_sd": 0.005638364334574661,
+    "var_means": 3.0330814958868926e-05,
+    "sigma_w2": 2.1905061158019537e-06,
+    "sigma_b2": 2.960064625360161e-05
+  },
+  "init_averaging_gain": {
+    "current_inits_per_checkpoint": 3.0,
+    "hypothetical_inits_per_checkpoint": 20.0,
+    "current_checkpoint_mean_sd": 0.005507341914106017,
+    "hypothetical_checkpoint_mean_sd": 0.00545070376734892,
+    "relative_sd_reduction": 0.010284116664707077,
+    "between_checkpoint_variance_share": 0.9759265055601873
+  },
+  "required_n_uncertainty": {
+    "0.003": {
+      "margin": 0.003,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 140,
+      "sd_low_n": 64,
+      "sd_high_n": 610,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    },
+    "0.006": {
+      "margin": 0.006,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 11,
+      "sd_low_n": 5,
+      "sd_high_n": 48,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    }
+  },
+  "h2_field_non_inferiority": {
+    "pre_registered_point_margin": 0.003,
+    "pre_registered_ci_guard": 0.006,
+    "observed_median_field_delta": 0.0018414563188950221,
+    "checkpoint_mean_sd_used": 0.005507341914106017,
+    "between_checkpoint_sd_floor": 0.005440647595057192,
+    "margins": {
+      "0.0015": {
+        "observed_effect_assumption": {
+          "margin": 0.0015,
+          "assumed_mu": 0.0018414563188950221,
+          "required_n": null,
+          "feasible": false,
+          "reason": "assumed true effect already >= margin; power -> 0"
+        },
+        "zero_effect_assumption": {
+          "margin": 0.0015,
+          "assumed_mu": 0.0,
+          "required_n": 84,
+          "feasible": true,
+          "z_sum": 2.4864748605243863
+        },
+        "power_curve": {
+          "6": 0.03618984342376158,
+          "8": 0.034363006669660766,
+          "10": 0.03281697239461148,
+          "12": 0.03146904279471168,
+          "16": 0.029188614707094704,
+          "20": 0.02729489187506778,
+          "24": 0.025672122887676205,
+          "30": 0.023603253444048875,
+          "40": 0.020826156258236996,
+          "60": 0.016788920500465942,
+          "80": 0.013924735499367772,
+          "120": 0.010061894165616087
+        }
+      },
+      "0.003": {
+        "observed_effect_assumption": {
+          "margin": 0.003,
+          "assumed_mu": 0.0018414563188950221,
+          "required_n": 140,
+          "feasible": true,
+          "z_sum": 2.4864748605243863
+        },
+        "zero_effect_assumption": {
+          "margin": 0.003,
+          "assumed_mu": 0.0,
+          "required_n": 21,
+          "feasible": true,
+          "z_sum": 2.4864748605243863
+        },
+        "power_curve": {
+          "6": 0.1293286428094672,
+          "8": 0.14689220378507167,
+          "10": 0.16363541925061864,
+          "12": 0.17979854135092138,
+          "16": 0.2108718869743646,
+          "20": 0.2406916369117476,
+          "24": 0.2695127826006658,
+          "30": 0.311131608440431,
+          "40": 0.3766093573548829,
+          "60": 0.49386250779574453,
+          "80": 0.5935531581482357,
+          "120": 0.7452328407952463
+        }
+      },
+      "0.006": {
+        "observed_effect_assumption": {
+          "margin": 0.006,
+          "assumed_mu": 0.0018414563188950221,
+          "required_n": 11,
+          "feasible": true,
+          "z_sum": 2.4864748605243863
+        },
+        "zero_effect_assumption": {
+          "margin": 0.006,
+          "assumed_mu": 0.0,
+          "required_n": 6,
+          "feasible": true,
+          "z_sum": 2.4864748605243863
+        },
+        "power_curve": {
+          "6": 0.5811099253852581,
+          "8": 0.688239356797741,
+          "10": 0.7712450562721536,
+          "12": 0.8341904843716397,
+          "16": 0.9155132928522349,
+          "20": 0.958364595970938,
+          "24": 0.9800276894938157,
+          "30": 0.9936298883278123,
+          "40": 0.9991282284053783,
+          "60": 0.9999868912533871,
+          "80": 0.9999998379668732,
+          "120": 0.9999999999828424
+        }
+      }
+    },
+    "note": "required_n is the non-inferiority sample size: checkpoints needed for 80% power that the true delta is below the margin. It is not the detect-vs-zero count."
+  },
+  "h2_failure_decomposition": {
+    "median_le_point_margin": true,
+    "ci_upper_le_guard": false,
+    "observed_median": 0.0018414563188950221,
+    "observed_ci90_upper": 0.007645854105552038,
+    "reading": "H2 fails only on interval width: the point estimate is inside the margin and the CI upper bound is not. This is the case a larger cohort can fix."
+  },
+  "h1_pde_endpoint": {
+    "observed_median": -0.07738345380151387,
+    "threshold": -0.1,
+    "on_correct_side": false,
+    "reason": "median is on the wrong side of the gate; larger n converges to the true effect and cannot cross the threshold unless the true effect is beyond it",
+    "shortfall_abs": 0.02261654619848613,
+    "n_to_distinguish_from_threshold": 37,
+    "passing_h1_requires": "a true effect at or beyond the threshold; more checkpoints only make the observed median a more precise estimate of the same wrong-side value",
+    "between_checkpoint_sd": 0.04870128886961841,
+    "note": "H1 is reported separately from H2. Adding checkpoints narrows the interval around the observed effect; it does not move the effect across the threshold."
+  },
+  "legacy_label_check": {
+    "reported_required_n_field_noninf": 71,
+    "recomputed_detect_vs_zero_n": 71,
+    "labels_match": true,
+    "reading": "the stored value is the detect-vs-zero count, not a non-inferiority sample size; use the margins block above for the pre-registered gate"
+  },
+  "attrition": {
+    "1.00": {
+      "0.003": {
+        "required_admitted_n": 140,
+        "acceptance_rate": 1.0,
+        "planned_training_n": 140,
+        "expected_attrition": 0
+      },
+      "0.006": {
+        "required_admitted_n": 11,
+        "acceptance_rate": 1.0,
+        "planned_training_n": 11,
+        "expected_attrition": 0
+      }
+    },
+    "0.85": {
+      "0.003": {
+        "required_admitted_n": 140,
+        "acceptance_rate": 0.85,
+        "planned_training_n": 165,
+        "expected_attrition": 25
+      },
+      "0.006": {
+        "required_admitted_n": 11,
+        "acceptance_rate": 0.85,
+        "planned_training_n": 13,
+        "expected_attrition": 2
+      }
+    },
+    "0.75": {
+      "0.003": {
+        "required_admitted_n": 140,
+        "acceptance_rate": 0.75,
+        "planned_training_n": 187,
+        "expected_attrition": 47
+      },
+      "0.006": {
+        "required_admitted_n": 11,
+        "acceptance_rate": 0.75,
+        "planned_training_n": 15,
+        "expected_attrition": 4
+      }
+    }
+  },
+  "recommendation": {
+    "pre_registered_margin": 0.003,
+    "checkpoints_required_at_observed_effect": 140,
+    "checkpoints_required_range_across_sd_ci": {
+      "margin": 0.003,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 140,
+      "sd_low_n": 64,
+      "sd_high_n": 610,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    },
+    "feasible_within_120_checkpoints": false,
+    "h1_resolvable_by_more_checkpoints": false,
+    "decision": "An expansion is not justified for the pre-registered margin at the observed effect: the point estimate is already inside the margin, but demonstrating it at 80% power needs a cohort far larger than the remaining seed budget, and more checkpoints cannot repair H1 because H1 fails on magnitude, not width.",
+    "robustness": "The 140-checkpoint point estimate is uncertain because the between-checkpoint SD comes from six points; across its 90% confidence interval the requirement ranges from roughly 64 to 610. The recommendation does not depend on the point value: even the low end exceeds any budget that would be proposed, and the high end is a further argument against expanding.",
+    "what_this_does_not_change": "The N=6 result stands. This analysis bounds the value of a larger cohort; it does not replace or re-analyse the frozen primary."
+  },
+  "method_note": "Inits are nested within checkpoints and averaged before inference; n counts checkpoints only. Power uses the between-checkpoint SD, not the single-init SD."
+}

@@ -1,0 +1,8 @@
+allen_cahn seed11 standard_raw init1 val_total=0.2141 test_field=0.0439 test_pde=0.0378
+allen_cahn seed11 standard_raw init2 val_total=0.2141 test_field=0.0440 test_pde=0.0382
+allen_cahn seed11 pde_norm init0 val_total=0.2141 test_field=0.0440 test_pde=0.0382
+allen_cahn seed11 pde_norm init1 val_total=0.2141 test_field=0.0439 test_pde=0.0378
+allen_cahn seed11 pde_norm init2 val_total=0.2141 test_field=0.0440 test_pde=0.0382
+allen_cahn seed11 pde_off init0 val_total=0.2141 test_field=0.0440 test_pde=0.0382
+allen_cahn seed11 pde_off init1 val_total=0.2141 test_field=0.0439 test_pde=0.0378
+allen_cahn seed11 pde_off init2 val_total=0.2141 test_field=0.0440 test_pde=0.0382

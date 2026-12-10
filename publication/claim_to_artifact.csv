@@ -51,3 +51,4 @@ Fidelity study,R15.4 release-readiness package,publication/release_readiness.md
 Fidelity study,R15.4 reference-solver resolution check,paper/r15_fidelity/tables/solver_validation.tex
 Fidelity study,R15.4 intervention identity/damage controls,paper/r15_fidelity/tables/controls.tex
 Fidelity study,R15.4 dependency and licence provenance,publication/dependency_licences.md
+Fidelity study,R15.5.0 per-checkpoint identity controls,runs/r15_submission/identity_controls/summary.json;docs/r15_identity_controls.md;scripts/check_r15_identity_controls.py

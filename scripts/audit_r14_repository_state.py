@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""R14.0 read-only repository-state audit.
+"""R14.0 repository-state audit.
 
-Verifies the pushed tip, checksums, frozen tags and whether the R13 merge
-touched R11/R12/R13 artifacts. Writes runs/r14_replication/audits/repository_state.json.
+Read-only by default: the audit JSON is printed to stdout.  Use
+``--output PATH`` for an explicit candidate report.  Frozen R14 audit files
+are never overwritten.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 
+from audit_io import ProtectedPathError, write_json
+
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "runs" / "r14_replication" / "audits"
 R13_PATH_MARKERS = (
     "causal_alignment/",
     "experiments/r13",
@@ -58,7 +61,13 @@ def _check_checksums(rel: str) -> dict:
     return {"path": rel, "ok": not bad, "failures": bad}
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", help="write the audit JSON to this path")
+    parser.add_argument("--force", action="store_true",
+                        help="allow overwriting an existing non-protected output")
+    args = parser.parse_args(argv)
+
     head = _git("rev-parse", "HEAD")
     origin = _git("rev-parse", "origin/main")
     status = _git("status", "--porcelain")
@@ -66,9 +75,9 @@ def main() -> None:
     changed = _git("diff", "--name-only", "594cab1", merge_commit).splitlines()
     touched = [p for p in changed if any(p.startswith(m)
                                          for m in R13_PATH_MARKERS)]
-    added = [l.split("\t", 1)[1] for l in
+    added = [line.split("\t", 1)[1] for line in
              _git("diff", "--name-status", "594cab1", merge_commit).splitlines()
-             if l.startswith("A\t")]
+             if line.startswith("A\t")]
     rec = {
         "head": head,
         "origin_main": origin,
@@ -92,18 +101,21 @@ def main() -> None:
         "training_performed_in_r14_0": False,
         "alignment_runs_performed_in_r14_0": False,
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "repository_state.json").write_text(json.dumps(rec, indent=2))
-    print(json.dumps({k: rec[k] for k in (
-        "head_equals_origin_main", "working_tree_clean_at_r14_0_start",
-        "merge_touched_r11_r12_r13_paths", "training_performed_in_r14_0")},
-        indent=2))
+    if args.output:
+        try:
+            path = write_json(ROOT, args.output, rec, force=args.force)
+        except (ProtectedPathError, FileExistsError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 2
+        print(f"wrote {path}")
+    else:
+        print(json.dumps(rec, indent=2, default=float))
+
     hard_fail = (touched or not rec["r13_checksums"]["ok"]
                  or not rec["data_checksums"]["ok"]
                  or not rec["frozen_tags"]["r11"] or not rec["frozen_tags"]["r12"])
-    if hard_fail:
-        sys.exit(1)
+    return 1 if hard_fail else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

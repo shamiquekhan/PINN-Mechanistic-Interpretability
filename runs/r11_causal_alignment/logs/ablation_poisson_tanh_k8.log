@@ -1,0 +1,92 @@
+/home/shamique/anaconda3/lib/python3.13/site-packages/torch/autograd/graph.py:823: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:180.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{
+  "das": {
+    "field_error_mean": 0.04765202850103378,
+    "field_error_median": 0.03758004307746887,
+    "residual_norm": 1.5404846668243408
+  },
+  "pca": {
+    "field_error_mean": 0.04598424583673477,
+    "field_error_median": 0.0269368477165699,
+    "residual_norm": 9.030898094177246
+  },
+  "sae": {
+    "field_error_mean": 0.10835731029510498,
+    "field_error_median": 0.05846986919641495,
+    "residual_norm": 6.725898742675781
+  },
+  "probe": {
+    "field_error_mean": 0.23010823130607605,
+    "field_error_median": 0.18126976490020752,
+    "residual_norm": 4.394496917724609
+  },
+  "random": {
+    "field_error_mean": 0.29922711849212646,
+    "field_error_median": 0.223894864320755,
+    "residual_norm": 5.411806106567383
+  },
+  "das_shuffled": {
+    "field_error_mean": 0.18791191279888153,
+    "field_error_median": 0.15671680867671967,
+    "residual_norm": NaN
+  },
+  "das_no_swap": {
+    "field_error_mean": 0.25372314453125,
+    "field_error_median": 0.18530969321727753,
+    "residual_norm": NaN
+  }
+}
+{
+  "das_vs_random": {
+    "mean_advantage": 0.25157507594364387,
+    "ci_lower": 0.1619095368718263,
+    "ci_upper": 0.35213043188365795,
+    "p_sign_flip": 0.0011997600479904018,
+    "n_pairs": 12,
+    "frac_positive": 0.9166666666666666
+  },
+  "das_vs_pca": {
+    "mean_advantage": -0.0016677867000301678,
+    "ci_lower": -0.010167140773652742,
+    "ci_upper": 0.008287973094653957,
+    "p_sign_flip": 0.7324535092981403,
+    "n_pairs": 12,
+    "frac_positive": 0.3333333333333333
+  },
+  "das_vs_sae": {
+    "mean_advantage": 0.06070528140602013,
+    "ci_lower": 0.029827409848803655,
+    "ci_upper": 0.10101833301984395,
+    "p_sign_flip": 0.0021995600879824036,
+    "n_pairs": 12,
+    "frac_positive": 0.8333333333333334
+  },
+  "das_vs_probe": {
+    "mean_advantage": 0.18245618875759342,
+    "ci_lower": 0.11343392863636836,
+    "ci_upper": 0.2616229564611179,
+    "p_sign_flip": 0.0011997600479904018,
+    "n_pairs": 12,
+    "frac_positive": 0.9166666666666666
+  }
+}
+{
+  "code": "R11b",
+  "label": "no causal-subspace advantage detected",
+  "detail": "DAS does not beat matched random at the registered bar; estimator confound reduced",
+  "p_raw": {
+    "random": 0.0011997600479904018,
+    "pca": 0.7324535092981403,
+    "sae": 0.0021995600879824036,
+    "probe": 0.0011997600479904018
+  },
+  "p_holm": {
+    "random": 0.004799040191961607,
+    "probe": 0.004799040191961607,
+    "sae": 0.004799040191961607,
+    "pca": 0.7324535092981403
+  },
+  "stability_ok": false,
+  "control_ok": true
+}

@@ -1,0 +1,9 @@
+burgers seed7 standard_raw init0 val_total=0.3189 test_field=0.0514 test_pde=0.7743
+burgers seed7 standard_raw init1 val_total=0.3190 test_field=0.0509 test_pde=0.7592
+burgers seed7 standard_raw init2 val_total=0.3190 test_field=0.0507 test_pde=0.7557
+burgers seed7 pde_norm init0 val_total=0.3200 test_field=0.0488 test_pde=0.2636
+burgers seed7 pde_norm init1 val_total=0.3201 test_field=0.0482 test_pde=0.2859
+burgers seed7 pde_norm init2 val_total=0.3200 test_field=0.0478 test_pde=0.2682
+burgers seed7 pde_off init0 val_total=0.3189 test_field=0.0518 test_pde=0.8221
+burgers seed7 pde_off init1 val_total=0.3189 test_field=0.0512 test_pde=0.8049
+burgers seed7 pde_off init2 val_total=0.3189 test_field=0.0513 test_pde=0.8087

@@ -1,0 +1,3 @@
+burgers seed22 derivative init0 val_total=0.4968 test_field=0.0669 test_pde=0.3481
+burgers seed22 derivative init1 val_total=0.5029 test_field=0.0697 test_pde=0.3488
+burgers seed22 derivative init2 val_total=0.4991 test_field=0.0670 test_pde=0.3363

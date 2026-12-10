@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "base_commit": "f4b1ddd",
+  "guard": "scripts/audit_io.py",
+  "utilities": [
+    {
+      "path": "scripts/audit_r14_repository_state.py",
+      "category": "audit",
+      "default_mode": "read_only_stdout",
+      "legacy_writes": [
+        "runs/r14_replication/audits/repository_state.json"
+      ],
+      "write_mode": {
+        "flag": "--output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r14_replication/audits/repository_state.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "audit passed",
+        "1": "audit finding or missing/failed evidence",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/audit_r14_checkpoints.py",
+      "category": "audit",
+      "default_mode": "read_only_stdout",
+      "legacy_writes": [
+        "runs/r14_replication/audits/checkpoint_inventory.json"
+      ],
+      "write_mode": {
+        "flag": "--output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r14_replication/audits/checkpoint_inventory.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "audit completed",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/audit_r14_4_readiness.py",
+      "category": "audit",
+      "default_mode": "read_only_stdout",
+      "legacy_writes": [
+        "runs/r14_replication/audits/r14_4_checkpoint_readiness.json",
+        "runs/r14_replication/configs/allen_cahn_fourier_seed11_train_config.json",
+        "runs/r14_replication/configs/allen_cahn_fourier_seed22_train_config.json"
+      ],
+      "write_mode": {
+        "flag": "--output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r14_replication/audits/r14_4_checkpoint_readiness.json",
+          "runs/r14_replication/configs/allen_cahn_fourier_seed11_train_config.json",
+          "runs/r14_replication/configs/allen_cahn_fourier_seed22_train_config.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "audit passed",
+        "1": "audit blockers",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/audit_r14_7_readiness.py",
+      "category": "audit",
+      "default_mode": "read_only_stdout",
+      "legacy_writes": [
+        "runs/r14_replication/audits/r14_7_readiness.json"
+      ],
+      "write_mode": {
+        "flag": "--output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r14_replication/audits/r14_7_readiness.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "audit passed",
+        "1": "audit blockers",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/refresh_r13_checksums.py",
+      "category": "checksum_refresher",
+      "default_mode": "verify_existing_checksums",
+      "legacy_writes": [
+        "runs/r13_physics_fidelity/checksums.sha256",
+        "runs/r13_physics_fidelity/manifest.json"
+      ],
+      "write_mode": {
+        "flags": "--write --output PATH",
+        "optional": "--manifest-output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r13_physics_fidelity/checksums.sha256",
+          "runs/r13_physics_fidelity/manifest.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "checksums match or candidate written",
+        "1": "missing, mismatched or extra evidence",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/refresh_r14_checksums.py",
+      "category": "checksum_refresher",
+      "default_mode": "verify_existing_checksums",
+      "legacy_writes": [
+        "runs/r14_replication/checksums.sha256",
+        "runs/r14_replication/manifest.json"
+      ],
+      "write_mode": {
+        "flags": "--write --output PATH",
+        "optional": "--manifest-output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "runs/r14_replication/checksums.sha256",
+          "runs/r14_replication/manifest.json"
+        ]
+      },
+      "exit_codes": {
+        "0": "checksums match or candidate written",
+        "1": "missing, mismatched or extra evidence",
+        "2": "protected output or overwrite refusal"
+      }
+    },
+    {
+      "path": "scripts/check_dependency_licences.py",
+      "category": "dependency_recorder",
+      "default_mode": "compare_installed_with_recorded",
+      "legacy_writes": [
+        "publication/dependency_versions.csv"
+      ],
+      "write_mode": {
+        "flags": "--write --output PATH",
+        "overwrite_non_protected": "--force",
+        "protected_outputs": [
+          "publication/dependency_versions.csv"
+        ]
+      },
+      "exit_codes": {
+        "0": "versions match or candidate written",
+        "1": "missing package or version mismatch",
+        "2": "protected output or overwrite refusal"
+      }
+    }
+  ],
+  "excluded_read_only": {
+    "path": "scripts/final_repo_audit.py",
+    "reason": "Prints its report to stdout and does not write files. It requires a clean main checkout and fails in feature worktrees by design."
+  }
+}

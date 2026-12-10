@@ -1,0 +1,202 @@
+name: evidence-integrity
+
+# Layer 3 of 4.
+#
+# Integrity and coverage are reported as TWO SEPARATE VERDICTS. A missing
+# historical artifact is a coverage gap, not a checksum mismatch, and never a
+# successful complete verification.
+#
+#   integrity job  -- any present file that does not hash-match    -> red
+#   coverage job   -- coverage below the recorded floor            -> red
+#                     known historical gaps                      -> annotated, green
+#
+# Neither job writes: no manifest is regenerated, no evidence is rewritten.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "runs/**"
+      - "data/**"
+      - "paper/**"
+      - "publication/**"
+      - "scripts/**"
+      - "tests/unit/test_audit_safety.py"
+      - "tests/unit/test_r15_identity_controls.py"
+      - ".github/workflows/evidence-integrity.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: integrity (hash match)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: WP2 read-only audit-safety contract
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: python -m pytest tests/unit/test_audit_safety.py -q
+
+      - name: Evidence integrity (fails only on a checksum mismatch)
+        id: integrity
+        run: |
+          set +e
+          python scripts/check_evidence_coverage.py --json > coverage.json
+          rc=$?
+          set -e
+          python - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path("coverage.json").read_text())
+          lines = ["| campaign | integrity | coverage | present |",
+                   "| --- | --- | --- | --- |"]
+          for c in d["campaigns"]:
+              integ = "UNREADABLE" if c["error"] else (
+                  "MISMATCH" if c["mismatched"] else
+                  ("TRUNCATED" if c["truncated"] else "OK"))
+              lines.append(f"| {c['name']} | {integ} | {c['present']}/{c['total']} "
+                           f"| {c['missing']} missing |")
+          pathlib.Path("integrity.md").write_text("\n".join(lines) + "\n")
+          PY
+          cat integrity.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = "1" ]; then
+            echo "::error::Evidence integrity failure: a present file does not match its recorded digest, or a manifest is truncated."
+            exit 1
+          fi
+          if [ "$rc" = "3" ]; then
+            echo "::error::An evidence manifest is missing or unreadable."
+            exit 1
+          fi
+          echo "integrity clean (coverage gaps, if any, are reported by the coverage job)"
+
+      - name: Upload integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-integrity-report
+          path: |
+            coverage.json
+            integrity.md
+          retention-days: 14
+
+  coverage:
+    name: coverage (presence vs floor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Evidence coverage against recorded floor
+        run: |
+          set +e
+          python scripts/check_evidence_coverage.py --json > coverage.json
+          rc=$?
+          set -e
+          python - <<'PY'
+          import json, pathlib, sys
+          d = json.loads(pathlib.Path("coverage.json").read_text())
+          announce, gaps, below = [], [], []
+          for c in d["campaigns"]:
+              if c["error"]:
+                  announce.append(f"::error::{c['name']} manifest unreadable: {c['error']}")
+                  below.append(c["name"])
+                  continue
+              if c["missing"]:
+                  gaps.append(f"{c['name']}: {c['missing']} of {c['total']} absent "
+                              f"(known historical gap)")
+              if not c["coverage_ok"]:
+                  below.append(c["name"])
+          for g in gaps:
+              print(f"::notice title=Incomplete coverage::{g}")
+          for a in announce:
+              print(a)
+          summary = ["### Coverage", ""] + ([f"- {g}" for g in gaps] or ["- complete"])
+          pathlib.Path("gaps.md").write_text("\n".join(summary) + "\n")
+          print("below-floor campaigns:", below or "none")
+          pathlib.Path("below.txt").write_text(",".join(below))
+          PY
+          cat gaps.md >> "$GITHUB_STEP_SUMMARY"
+          below=$(cat below.txt)
+          if [ -n "$below" ]; then
+            echo "::error::Coverage below the recorded floor for: $below"
+            exit 2
+          fi
+          echo "coverage meets the recorded floor (historical gaps are annotated above)"
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-coverage-report
+          path: |
+            coverage.json
+            gaps.md
+          retention-days: 14
+
+  grounding:
+    name: grounding gates and frozen evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Grounding gates
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: |
+          python scripts/check_r11_grounded.py
+          python scripts/check_r12_grounded.py
+          python scripts/check_r13_grounded.py
+          python scripts/check_r14_grounded.py
+          python scripts/check_r15_grounded.py
+          python scripts/check_results_grounded.py
+
+      - name: R15.5.0 identity verifier (read-only, 108/108)
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: python scripts/check_r15_identity_controls.py
+
+      - name: R14 checkpoint inventory
+        run: python scripts/audit_r14_checkpoints.py
+
+      - name: Repository-state contract (37 missing R13 logs, 0 mismatched)
+        run: python scripts/check_state_contract.py
+
+      - name: Assert no evidence file was rewritten
+        run: |
+          changed=$(git status --porcelain -- runs data paper publication || true)
+          if [ -n "$changed" ]; then
+            echo "::error::A verification step modified tracked evidence."
+            echo "$changed"
+            exit 1
+          fi
+          echo "no tracked evidence modified"

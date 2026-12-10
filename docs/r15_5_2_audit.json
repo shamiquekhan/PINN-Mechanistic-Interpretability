@@ -1,0 +1,631 @@
+{
+  "stage": "r15_5_2_numerical_statistical_audit",
+  "n_checks": 60,
+  "n_failed": 0,
+  "all_pass": true,
+  "findings": [
+    {
+      "id": "R15.5.2-F1",
+      "severity": "moderate",
+      "status": "corrected",
+      "location": "paper/r15_fidelity/sections/independent_replication.tex:47-54",
+      "resolution": "Corrected in this branch: the paragraph now reports the N=6 medians and the 12 Allen-Cahn step-0 runs. The validation-only selection rule and every result are unchanged.",
+      "claim": "Validation-based selection chose a non-trivial step in every run: median 1000 (Standard), 1250 (PDE-reweighted), 1000 (PDE-off), and no run selected step 0.",
+      "artifact": "N=6 medians are 1250/1375/1250 (Burgers), 1250/1250/1250 (Poisson) and 750/750/750 (Allen-Cahn). Twelve of 162 runs selected step 0, all Allen-Cahn (four of 18 per method, at seeds 11 and 123). The manuscript's 1000/1250/1000 trio and its zero step-0 count are the earlier Burgers-only N=5 replication.",
+      "impact": "No H1/H2 decision changes: selection was validation-only, frozen and applied uniformly; the fixed-budget check is unaffected. The sentence is a scope error about which cohort the numbers describe.",
+      "proposed_correction": "Validation selected a non-trivial step in every Burgers and Poisson run (median 1250; 1375 for Burgers/PDE-reweighted) and in 42 of 54 Allen-Cahn runs (median 750). The other 12 Allen-Cahn runs (four of 18 per method, at seeds 11 and 123) selected step 0, the identity alignment. The test set was never used for selection."
+    },
+    {
+      "id": "R15.5.2-F2",
+      "severity": "minor",
+      "status": "documentation-note",
+      "location": "paper/r15_fidelity/sections/independent_replication.tex:40-45",
+      "claim": "The multiplicity paragraph describes family-level gatekeeping but not the protocol's Holm adjustment for secondary endpoints.",
+      "artifact": "docs/r14_protocol.md:196-197 requires Holm adjustment for secondary endpoints. The manuscript reports no secondary-endpoint p-values, so no uncorrected secondary inference is made.",
+      "impact": "No numeric or inferential error; protocol-to-text gap only.",
+      "proposed_correction": "Optional clause: secondary endpoints are not tested with reported p-values; any such test would use Holm adjustment and be labelled exploratory."
+    }
+  ],
+  "checks": [
+    {
+      "item": "burgers",
+      "claim": "median dPDE -11.45%",
+      "expected": -11.45,
+      "actual": -11.451882572528946,
+      "abs_delta": 0.0018825725289470796,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "dPDE CI low -17.21%",
+      "expected": -17.21,
+      "actual": -17.205659641180272,
+      "abs_delta": 0.004340358819728607,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "dPDE CI high -6.98%",
+      "expected": -6.98,
+      "actual": -6.982198493712562,
+      "abs_delta": 0.0021984937125614223,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "6/6 checkpoints improve",
+      "expected": 6,
+      "actual": 6.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "median field -0.0003",
+      "expected": -0.0003,
+      "actual": -0.00032195448875427246,
+      "abs_delta": 2.1954488754272487e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "field CI high +0.00067 <= 0.0015",
+      "expected": 0.00067,
+      "actual": 0.0006721603373686473,
+      "abs_delta": 2.160337368647307e-06,
+      "tolerance": 1e-05,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "median uxx -7.79%",
+      "expected": -7.79,
+      "actual": -7.790236291280365,
+      "abs_delta": 0.00023629128036528613,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "burgers",
+      "claim": "sign test p=0.03125",
+      "expected": 0.03125,
+      "actual": 0.03125,
+      "abs_delta": 0.0,
+      "tolerance": 1e-06,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "poisson",
+      "claim": "median dPDE -7.74%",
+      "expected": -7.74,
+      "actual": -7.7383453801513875,
+      "abs_delta": 0.001654619848612704,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "poisson",
+      "claim": "dPDE CI [-11.79,-4.41]",
+      "expected": -11.79,
+      "actual": -11.785832109946465,
+      "abs_delta": 0.004167890053533796,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "poisson",
+      "claim": "median field +0.0018",
+      "expected": 0.0018,
+      "actual": 0.0018414563188950221,
+      "abs_delta": 4.1456318895022196e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "poisson",
+      "claim": "field CI upper +0.0076",
+      "expected": 0.0076,
+      "actual": 0.007645854105552038,
+      "abs_delta": 4.585410555203815e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "allen_cahn",
+      "claim": "median dPDE -0.54%",
+      "expected": -0.54,
+      "actual": -0.5446210385457262,
+      "abs_delta": 0.004621038545726153,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "allen_cahn",
+      "claim": "dPDE CI high -0.20%",
+      "expected": -0.2,
+      "actual": -0.19759995353425788,
+      "abs_delta": 0.0024000464657421283,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "allen_cahn",
+      "claim": "field CI upper +0.00005",
+      "expected": 5e-05,
+      "actual": 4.703924059867859e-05,
+      "abs_delta": 2.9607594013214135e-06,
+      "tolerance": 1e-05,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "allen_cahn",
+      "claim": "median uxx -0.12%",
+      "expected": -0.12,
+      "actual": -0.12029233765341114,
+      "abs_delta": 0.00029233765341114826,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "poisson_loo",
+      "claim": "drop seed 123 -> field +0.00136",
+      "expected": 0.00136,
+      "actual": 0.0013567470014095306,
+      "abs_delta": 3.252998590469458e-06,
+      "tolerance": 1e-05,
+      "pass": true,
+      "source": "poisson/analysis_n6/summary.json"
+    },
+    {
+      "item": "poisson_loo",
+      "claim": "drop seed 123 -> PDE -8.00%",
+      "expected": -8.0,
+      "actual": -8.00195068874363,
+      "abs_delta": 0.0019506887436300246,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "poisson/analysis_n6/summary.json"
+    },
+    {
+      "item": "poisson_loo",
+      "claim": "primary retains seed 123",
+      "expected": true,
+      "actual": true,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "poisson/analysis_n6/summary.json"
+    },
+    {
+      "item": "fixed_budget",
+      "claim": "poisson fixed-budget -7.12%",
+      "expected": -7.12,
+      "actual": -7.118812749962208,
+      "abs_delta": 0.0011872500377920758,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "fixed_budget",
+      "claim": "allen_cahn fixed-budget -1.07%",
+      "expected": -1.07,
+      "actual": -1.0693778135225307,
+      "abs_delta": 0.0006221864774693664,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "statistics/cross_pde_summary_n6.json"
+    },
+    {
+      "item": "fixed_budget",
+      "claim": "burgers fixed-budget N=5",
+      "expected": 5,
+      "actual": 5.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "burgers_fixed_budget/burgers/analysis/summary.json"
+    },
+    {
+      "item": "fixed_budget",
+      "claim": "burgers fixed-budget -13.33%",
+      "expected": -13.33,
+      "actual": -13.32839696059335,
+      "abs_delta": 0.0016030394066497422,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "burgers_fixed_budget/burgers/analysis/summary.json"
+    },
+    {
+      "item": "fixed_budget",
+      "claim": "burgers fixed-budget field -0.0002",
+      "expected": -0.0002,
+      "actual": -0.00021939227978388468,
+      "abs_delta": 1.9392279783884666e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "burgers_fixed_budget/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "median uxx -43.19%",
+      "expected": -43.19,
+      "actual": -43.19197006018382,
+      "abs_delta": 0.0019700601838223974,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "uxx CI low -51.02%",
+      "expected": -51.02,
+      "actual": -51.017596126965636,
+      "abs_delta": 0.0024038730343676207,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "uxx CI high -35.49%",
+      "expected": -35.49,
+      "actual": -35.48647575854071,
+      "abs_delta": 0.003524241459288646,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "median PDE -21.18%",
+      "expected": -21.18,
+      "actual": -21.17609992558161,
+      "abs_delta": 0.0039000744183894653,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "median field +0.0047",
+      "expected": 0.0047,
+      "actual": 0.00471636156241099,
+      "abs_delta": 1.6361562410989634e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "derivative",
+      "claim": "violates field non-inferiority (D2 fails)",
+      "expected": false,
+      "actual": false,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_6_derivative/burgers/analysis/summary.json"
+    },
+    {
+      "item": "architecture",
+      "claim": "Poisson/Fourier N=3",
+      "expected": 3,
+      "actual": 3.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_7_arch/poisson_fourier/poisson/analysis/summary.json"
+    },
+    {
+      "item": "architecture",
+      "claim": "median PDE -6.43%",
+      "expected": -6.43,
+      "actual": -6.428846213223263,
+      "abs_delta": 0.0011537867767366095,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_7_arch/poisson_fourier/poisson/analysis/summary.json"
+    },
+    {
+      "item": "architecture",
+      "claim": "median field +0.0021",
+      "expected": 0.0021,
+      "actual": 0.002119705080986023,
+      "abs_delta": 1.970508098602308e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "r14_7_arch/poisson_fourier/poisson/analysis/summary.json"
+    },
+    {
+      "item": "architecture",
+      "claim": "H2 passes",
+      "expected": true,
+      "actual": true,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_7_arch/poisson_fourier/poisson/analysis/summary.json"
+    },
+    {
+      "item": "architecture",
+      "claim": "H1 fails",
+      "expected": false,
+      "actual": false,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_7_arch/poisson_fourier/poisson/analysis/summary.json"
+    },
+    {
+      "item": "layers",
+      "claim": "layer0 uses matched seeds (7, 33, 123)",
+      "expected": true,
+      "actual": true,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_7_layers/layer0/burgers/analysis/summary.json"
+    },
+    {
+      "item": "layers",
+      "claim": "layer2 uses matched seeds (7, 33, 123)",
+      "expected": true,
+      "actual": true,
+      "abs_delta": null,
+      "tolerance": 0,
+      "pass": true,
+      "source": "r14_7_layers/layer2/burgers/analysis/summary.json"
+    },
+    {
+      "item": "layers",
+      "claim": "layer0 median PDE -15.10%",
+      "expected": -15.1,
+      "actual": -15.097766441160529,
+      "abs_delta": 0.0022335588394710726,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_7_layers/layer0/burgers/analysis/summary.json"
+    },
+    {
+      "item": "layers",
+      "claim": "layer2 median PDE -25.03%",
+      "expected": -25.03,
+      "actual": -25.032986907103734,
+      "abs_delta": 0.0029869071037325057,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "r14_7_layers/layer2/burgers/analysis/summary.json"
+    },
+    {
+      "item": "layers",
+      "claim": "layer1 matched subset median PDE -6.98%",
+      "expected": -6.98,
+      "actual": -6.982198493712562,
+      "abs_delta": 0.0021984937125614223,
+      "tolerance": 0.01,
+      "pass": true,
+      "source": "burgers/analysis_n6/summary.json (seeds 7,33,123)"
+    },
+    {
+      "item": "layers",
+      "claim": "layer1 matched subset median field -0.0001",
+      "expected": -0.0001,
+      "actual": -0.00012847532828648886,
+      "abs_delta": 2.8475328286488855e-05,
+      "tolerance": 0.0001,
+      "pass": true,
+      "source": "burgers/analysis_n6/summary.json (seeds 7,33,123)"
+    },
+    {
+      "item": "sampled_residual",
+      "claim": "all primary runs use n_test=96",
+      "expected": 162,
+      "actual": 162.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (coordinates.n_test)"
+    },
+    {
+      "item": "sampled_residual",
+      "claim": "runs scanned",
+      "expected": 162,
+      "actual": 162.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "burgers/standard_raw median selected step 1250",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "burgers/pde_norm median selected step 1375",
+      "expected": 1375,
+      "actual": 1375.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "burgers/pde_off median selected step 1250",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "poisson/standard_raw median selected step 1250",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "poisson/pde_norm median selected step 1250",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "poisson/pde_off median selected step 1250",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "allen_cahn/standard_raw median selected step 750",
+      "expected": 750,
+      "actual": 750.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "allen_cahn/pde_norm median selected step 750",
+      "expected": 750,
+      "actual": 750.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "allen_cahn/pde_off median selected step 750",
+      "expected": 750,
+      "actual": 750.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json (selection.selected_step)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "step-0 runs overall = 12 (Allen-Cahn)",
+      "expected": 12,
+      "actual": 12.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "step-0 runs in Allen-Cahn = 12",
+      "expected": 12,
+      "actual": 12.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "step-0 runs in Burgers+Poisson = 0",
+      "expected": 0,
+      "actual": 0.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "Burgers N=5 standard_raw median 1000 (manuscript provenance)",
+      "expected": 1000,
+      "actual": 1000.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "burgers/seed*/** (seeds 7,11,22,42,123)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "Burgers N=5 pde_norm median 1250 (manuscript provenance)",
+      "expected": 1250,
+      "actual": 1250.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "burgers/seed*/** (seeds 7,11,22,42,123)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "Burgers N=5 pde_off median 1000 (manuscript provenance)",
+      "expected": 1000,
+      "actual": 1000.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "burgers/seed*/** (seeds 7,11,22,42,123)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "Burgers N=5 step-0 runs = 0",
+      "expected": 0,
+      "actual": 0.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "burgers/seed*/** (seeds 7,11,22,42,123)"
+    },
+    {
+      "item": "validation_selection",
+      "claim": "step-0 runs per Allen-Cahn method = 4",
+      "expected": 4,
+      "actual": 4.0,
+      "abs_delta": 0.0,
+      "tolerance": 0,
+      "pass": true,
+      "source": "*/seed*/*_init*.json"
+    }
+  ]
+}
