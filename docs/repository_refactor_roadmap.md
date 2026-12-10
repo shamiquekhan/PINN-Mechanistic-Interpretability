@@ -148,6 +148,10 @@ unavailable (39 aligners, 13 pilot/alternate-architecture checkpoints, 31
 logs). This is H6 and is owned by WP9; do not claim 166/166 historical
 coverage.
 
+> *At `6bd50b7`.* WP9 (`168cf7f`) subsequently resolved H6: the 83 originals
+> were recovered and verified, and R11 now verifies 166/166. This paragraph
+> records the WP1 gate, not current state.
+
 **Rollback:** `git rm --cached` the added evidence and revert the additive
 scripts/docs; keep the local copies. Do not rewrite the frozen manifests.
 
@@ -472,13 +476,32 @@ original path from the recorded hash manifest.
 
 **Indicative effort:** 1-2 days.
 
-### WP9 — R11 historical evidence decision (Phase 4)
+### WP9 — R11 historical evidence decision (Phase 4) — **COMPLETE (Option A)**
+
+**Status:** completed on `research/wp9-r11-availability`; commit `168cf7f`.
+**Result:** all 83 missing artifacts were recovered, hash-verified and
+committed. R11 verifies **166/166** with **0 mismatches**. The availability
+report is [`docs/r11_availability.md`](r11_availability.md).
 
 **Objective:** resolve or precisely bound the 83 missing entries in the
 166-entry R11 manifest without rewriting history.
 
 **Prerequisites:** Phase 0 accepted; R14/R15.5 evidence remains green; access
 to the original local campaign collection; no retraining.
+
+**Outcome (Option A):** the 83 originals were found on the local `main`
+worktree, verified against the frozen manifest (sha256 83/83, torch.load 52/52,
+31 non-empty logs), and force-added unchanged. No checkpoint was retrained, no
+manifest regenerated. The CI coverage floor for R11 was raised 83 -> 166 so a
+future regression fails. See [`docs/r11_availability.md`](r11_availability.md).
+
+**Method note — why Option A applied.** Option B (formally limit the claim)
+was the fallback if the originals could not be hash-verified. It did not apply:
+the 83 files survived only because the `main` worktree's disk was never
+cleaned. The decision is therefore explicitly contingent — the recovery is a
+one-time recovery from a single disk, not evidence that the ignore-pattern
+defect is fixed. `.gitignore` still excludes `*.pt`/`*.log` repo-wide; WP9
+added R11-scoped negations only.
 
 **Files affected:** a new `docs/r11_artifact_availability.md` (and/or
 `runs/r11_causal_alignment/availability.json`), the R15.5 provenance note,
@@ -617,8 +640,9 @@ frozen v4.3 manuscript files. Those are never moved by this roadmap.
    both refresh scripts and the dependency recorder read-only by default.
 3. Run **WP3** (registry and R14 runner documentation) in parallel if needed,
    then **WP5** (CI grounding) after WP2’s check-mode tests exist.
-4. Start **WP9** as a read-only inventory of the 83 missing R11 entries; do not
-   train or regenerate anything. Decide Option A/B only after the inventory.
+4. ~~Start **WP9** as a read-only inventory of the 83 missing R11 entries; do not
+   train or regenerate anything. Decide Option A/B only after the inventory.~~
+   **Done** (`168cf7f`): Option A — all 83 recovered, hash-verified, 166/166.
 5. Proceed with R15.5.1 (Poisson power update) independently of Phases 2-4.
 6. Do not start WP4 or WP6 without a separate Phase 3 refactor approval; do
    not start WP7/WP8/WP10 before the Phase 4 entry gate.

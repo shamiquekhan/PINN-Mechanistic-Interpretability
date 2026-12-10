@@ -162,6 +162,9 @@ Every destructive test runs on `tmp_path`; no test writes to the real R14 tree.
   R14 **737/737**, R11 **83/166 with 0 mismatches**, R14 grounding OK, and all
   13 inventory checkpoints hash-matching. The full suite remained **309
   passed, 1 skipped**. The overlay was removed and was never committed.
+  *(R11 read 83/166 at the WP2 branch base `f4b1ddd`; WP9 later recovered the
+  remaining 83 entries, so R11 is 166/166 on current branches. This line
+  records the WP2 verification run, not current state.)*
 - Submission worktree `6bd50b7` remains unchanged: R14 **737/737**, R15.5.0
   **5/5**, verifier **108/108**.
 

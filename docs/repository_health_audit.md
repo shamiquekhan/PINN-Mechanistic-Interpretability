@@ -6,6 +6,13 @@
 **Mode:** read-only. Only this document and its three companions were created.
 No code, evidence, frozen path or manuscript file was modified.
 
+> **Status note (WP9, `168cf7f`).** This audit is a point-in-time record at
+> `689ca28`/`6bd50b7` and is **not** rewritten. Its central R11 finding (H6,
+> 83/166) has since been resolved: all 83 missing artifacts were recovered,
+> hash-verified and committed. R11 now verifies **166/166** with 0 mismatches.
+> See [`docs/r11_availability.md`](r11_availability.md). Read every 83/166 figure
+> below as the state at the audit baseline, not as current state.
+
 The findings below preserve the baseline evidence and add a post-WP1 status
 review. The side-effectful repository-state audit was **not** executed during
 the review; its source and the frozen hash were inspected instead.
@@ -199,6 +206,10 @@ documentation risks.
 - **Roadmap:** WP5.
 
 #### H6 — The broader R11 historical collection remains 83/166 incomplete
+
+> **Resolved in WP9 (`168cf7f`).** All 83 entries were recovered, hash-verified
+> and committed; R11 now verifies 166/166. The finding below is preserved as the
+> audit-time record. See [`docs/r11_availability.md`](r11_availability.md).
 
 - **Evidence:** in the clean clone at `6bd50b7`,
   `sha256sum -c runs/r11_causal_alignment/checksums.sha256` reports **83 OK,

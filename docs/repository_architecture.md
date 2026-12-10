@@ -39,8 +39,10 @@ the R14 manifest verifies 737/737 in a clean clone, and the R15.5.0 identity
 evidence verifies 5/5 with 108/108 controls.
 
 The remaining architectural risk is narrower but still material. The broader
-R11 manifest is 83/166 in a post-WP1 clean clone: 39 historical aligners, 13
-pilot/alternate-architecture checkpoints and 31 logs remain local-only.
+R11 manifest is now complete at 166/166: the 83 entries that were local-only in
+a post-WP1 clean clone (39 historical aligners, 13 pilot/alternate-architecture
+checkpoints and 31 logs) were recovered and hash-verified under WP9. R13 still
+has 37 missing historical logs.
 Baseline metadata is also spread across four campaign checksum manifests plus
 the R15.5.0 manifest, multiple "frozen" commits, three paper trees and static
 test counts that no longer match the suite. Tooling can still rewrite frozen R14 evidence, and the production
@@ -250,10 +252,11 @@ adds `runs/r15_submission/identity_controls/checksums.sha256`. This is a
 federated provenance model, not a single repository-wide manifest.
 
 At `6bd50b7` the R14 manifest verifies **737/737** and the R15.5.0 manifest
-**5/5**. The broader R11 manifest still verifies **83/166**: the unavailable
-entries are 39 historical aligners, 13 pilot/alternate-architecture
-checkpoints and 31 logs. The R11 grounding gate is report-level and does not
-claim that the missing historical run collection is present.
+**5/5**. The R11 manifest verified **83/166** at that baseline; WP9 (`168cf7f`)
+recovered the 83 local-only entries (39 historical aligners, 13
+pilot/alternate-architecture checkpoints and 31 logs) after hash verification,
+so R11 now verifies **166/166**. The R11 grounding gate is report-level and
+remains a separate claim from manifest completeness.
 
 ## 9. Frozen and active boundaries
 
@@ -292,11 +295,12 @@ correct pattern for a new validation tier.
 
 ## 11. Architectural risks
 
-1. **Residual historical R11 evidence outside version control.** WP1 fixed
-   the 13 checkpoints required by R14/R15.5 and the 43 R14 logs, but the
-   broader R11 manifest is 83/166 in a clean clone. The missing 39 aligners,
-   13 pilot/alternate-architecture checkpoints and 31 logs limit complete
-   historical reproduction, not the report-level R11 grounding or R14/R15.
+1. ~~**Residual historical R11 evidence outside version control.**~~ **Resolved
+   in WP9 (`168cf7f`).** WP1 fixed the 13 checkpoints required by R14/R15.5 and
+   the 43 R14 logs; WP9 then recovered the remaining 83 entries (39 aligners, 13
+   pilot/alternate-architecture checkpoints and 31 logs) after verifying every
+   file against the frozen manifest. R11 now verifies 166/166. The adjacent
+   open risk is R13, whose 37 historical logs remain absent.
 2. **Frozen R14 evidence can be rewritten by audit tools.** Four
    `audit_r14_*` scripts write files listed in the 737-entry R14 manifest.
    `audit_r14_repository_state.py` rewrote `repository_state.json` once and

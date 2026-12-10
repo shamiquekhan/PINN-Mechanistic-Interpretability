@@ -302,11 +302,11 @@ Correct reading:
   meaningful; that is the R14 analysis's claim, and it depends on the same
   frozen checkpoints.
 - The verifier depends on both frozen manifests. On this branch the R11 manifest
-  verifies at **83/166** (83 missing, 0 mismatched), and R13 logs are **37
-  missing** (0 mismatched). That historic incompleteness does not affect the
-  108 controls — all 18 checkpoints and 108 aligners they reference are present
-  and hash-matching — but a reader must not infer that the R11 collection is
-  whole. See [`docs/r14_runner_guide.md`](r14_runner_guide.md) §12.
+  verifies at **166/166** (0 mismatched after WP9 recovery), and R13 logs are
+  **37 missing** (0 mismatched). The R11 collection is now complete; the R13
+  log gap does not affect the 108 controls — all 18 checkpoints and 108
+  aligners they reference are present and hash-matching. See
+  [`docs/r14_runner_guide.md`](r14_runner_guide.md) §12.
 - The committed `summary.json` timestamp means the evidence file is
   not byte-reproducible; only the control values are.
 

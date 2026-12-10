@@ -52,10 +52,16 @@ commit. They are now reproducible from the submission branch.
 The R11 checksum manifest also lists 52 R11 `.pt` entries (39 aligners and 13
 pilot/alternate-architecture checkpoints) and 31 R11 logs that are not required
 by R14/R15. WP1 deliberately did not stage them because its explicit scope is
-the 13 downstream checkpoints and 43 R14 logs. Those R11 files remain
-local-only, so `sha256sum -c runs/r11_causal_alignment/checksums.sha256` is not
-expected to pass in a clean clone even though the R11 grounding gate (which
-validates JSON reports) does. R15.5.3 owns that residual decision.
+the 13 downstream checkpoints and 43 R14 logs.
+
+**Resolved by WP9 (`168cf7f`).** Those 83 entries were located on the local
+`main` worktree, verified against the frozen manifest (sha256 83/83,
+`torch.load` 52/52, 31 non-empty logs) and committed unchanged. R11 now verifies
+**166/166** with 0 mismatches, so `sha256sum -c
+runs/r11_causal_alignment/checksums.sha256` does pass in a clean clone. This is
+evidence completeness, not a re-run. See
+[`docs/r11_availability.md`](r11_availability.md). The earlier assignment of
+this decision to R15.5.3 is superseded; R15.5.3 keeps only the R13 log gap.
 
 ### R15.5.0 result
 

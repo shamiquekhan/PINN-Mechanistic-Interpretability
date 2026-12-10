@@ -85,18 +85,19 @@ Recorded state on this baseline:
 
 | Campaign | Integrity | Coverage | Floor |
 | --- | --- | --- | ---: |
-| R11 | OK | 83/166 | 83 |
+| R11 | OK | 166/166 | 166 |
 | R12 | OK | 12/12 | 12 |
 | R13 | OK | 152/189 | 152 |
 | R14 | OK | 737/737 | 737 |
 | R15.5.0 | OK | 5/5 | 5 |
 | data | OK | 33/33 | 33 |
 
-R11 and R13 have known coverage gaps — **0 checksum mismatches**, 83 and 37
-absent files respectively. The `coverage` job emits a `::notice` for each gap
-rather than a silent pass, and the floor is a recorded historical fact. Raising
-a floor requires recovering an artifact; lowering one to make CI green is
-explicitly forbidden.
+R11 was 83/166 until WP9 recovered the missing artifacts; it is now complete
+(see [`docs/r11_availability.md`](r11_availability.md)). R13 still has a known
+coverage gap — **0 checksum mismatches**, 37 absent logs. The `coverage` job
+emits a `::notice` for each gap rather than a silent pass, and the floor is a
+recorded historical fact. Raising a floor requires recovering an artifact;
+lowering one to make CI green is explicitly forbidden.
 
 ## 2. The lint gate is a ratchet, not a clean-tree assertion
 
@@ -185,7 +186,9 @@ exist on the checksum refreshers but are never invoked in CI.
 
 ## 6. What this CI does not claim
 
-- It does not prove R11 is fully reproducible — 83 of 166 artifacts are absent.
+- It does not prove R11 is fully reproducible — the evidence inventory is now
+  complete (166/166 after WP9), but no R11 experiment was re-run to demonstrate
+  end-to-end reproducibility from scratch.
 - It does not prove R13 log coverage is complete — 37 logs are absent.
 - It does not run CUDA paths; committed evidence is a CPU run.
 - It does not run training or alignment; a green build is not a new scientific

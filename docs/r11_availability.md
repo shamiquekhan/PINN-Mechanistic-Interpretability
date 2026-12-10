@@ -105,11 +105,20 @@ that R11 evidence specifically is trackable:
 | R11 manifest coverage | 83/166 | **166/166** |
 | R11 checksum integrity | 0 mismatched | 0 mismatched |
 | R11 report grounding | 12 reports | 12 reports |
-| "R11 is fully reproducible" | **not claimable** | **now claimable** |
+| "The R11 evidence inventory is complete and unmodified" | **not claimable** | **now claimable** |
+| "R11 is fully reproducible" | not claimable | **still not claimable** — no re-run |
 
-The R11 tag `r11-completed-fe0ce84` is an ancestor of `main`, so the recovered
-bytes are consistent with the tagged state: the manifest that lists them was
-committed at that tag, and the recovered files hash-match it exactly.
+The tag `r11-completed-fe0ce84` is an annotated tag: the tag object is
+`d235e6a`, and it peels to commit `fe0ce84`, which is an ancestor of `main`. The
+recovered bytes are consistent with the tagged state: the manifest listing them
+was committed at that tag and the recovered files hash-match it exactly.
+
+This is worth stating explicitly because plain `git rev-parse
+r11-completed-fe0ce84` returns `d235e6a`, not `fe0ce84`. That is ordinary
+annotated-tag behaviour, not an inconsistency: `scripts/audit_r14_repository_state.py`
+peels with `^{commit}`, and the frozen `repository_state.json` records
+`fe0ce8442235ac…`. Documentation and tooling agree; no fix is required. Anyone
+verifying by hand should use `git rev-parse 'r11-completed-fe0ce84^{commit}'`.
 
 ## 8. What this does not establish
 

@@ -354,7 +354,7 @@ Read-only sequence, safe on the integrated tree:
 export CUDA_VISIBLE_DEVICES=""
 
 sha256sum -c runs/r14_replication/checksums.sha256          # 737/737
-sha256sum -c runs/r11_causal_alignment/checksums.sha256     # 83/166 (see §12)
+sha256sum -c runs/r11_causal_alignment/checksums.sha256     # 166/166 (see §12)
 python scripts/refresh_r14_checksums.py --check              # 737 entries, nothing written
 python scripts/check_r14_grounded.py                         # OK  R14.2/R14.4 grounded
 python scripts/audit_r14_checkpoints.py                      # stdout inventory
@@ -390,7 +390,7 @@ Read this before quoting any R-number as reproducible. "Grounded" and
 
 | Campaign | Evidence in the integrated baseline | What may be claimed | What may not |
 | --- | --- | --- | --- |
-| **R11** | 83/166 manifest entries; 83 missing, **0 hash mismatches**; 12 reports grounded | Report-level grounding passes; the committed reports and the R14/R15-required checkpoints are present | "R11 is fully reproducible." The 166-artifact historical collection is incomplete |
+| **R11** | **166/166** manifest entries verified; 12 reports grounded | The R11 evidence inventory is complete and unmodified | That the campaign was re-run — the evidence is the original bytes, not a fresh reproduction |
 | **R12** | 12/12 manifest entries verified (`sha256sum -c runs/r12_fidelity/checksums.sha256`); 3 reports + 8 metric files grounded | The R12 validation block is present, hash-complete and grounded | Anything about R14 per-checkpoint scope — R12 evidence is R12-scoped |
 | **R13** | 37 logs missing, **0 mismatched**, 0 extra; 3 autograd + 3 distribution audits grounded | Existing grounding passes; nothing is corrupt | "R13 log coverage is complete." 37 logs are absent |
 | **R14** | **737/737** manifest entries verified | The R14 evidence inventory is complete and unmodified | That R14 supersedes R11 history |
@@ -409,22 +409,23 @@ A missing file is never a mismatch, and a passing grounding gate is never
 evidence that a historical collection is whole. `check_r11_grounded.py`
 validates the JSON reports; it does not certify the 166-entry manifest.
 
-The 83 R11 gaps are not a single block. Measured directly from
-`sha256sum -c` output on this branch:
+**R11 gap resolution (WP9).** The R11 manifest verified 83/166 before WP9.
+The 83 gaps were not a single block:
 
-| Kind | Count | What is absent |
+| Kind | Count | What was absent |
 | --- | ---: | --- |
 | Aligner state dicts | 39 | `pinn/*/aligners/init_{0,1,2}.pt` for 13 historical/audit/replication runs |
 | PINN checkpoints | 13 | 10 `pinn/*/checkpoint.pt` (historical and `*_audit` runs) plus 3 `pilots/*/checkpoint.pt` |
 | Run logs | 31 | `logs/*.log`, including the ablation and aggregate logs |
 
-All 83 are absent files; **none** is a checksum mismatch. The gaps fall in
-historical, `*_audit` and pilot artifacts, not in the checkpoints the downstream
-campaigns load: the 13 `runs/r11_causal_alignment/pinn/*/checkpoint.pt` files
-that R14 resolves are all present and hash-matching, and R15.5.0 additionally
-uses 5 R14-trained checkpoints for 18 in total. That is why the campaigns still
-run end to end. Use `grep -c` on the manifest, not a pass/fail summary, if you
-need to reproduce this split.
+All 83 were absent files; **none** was a checksum mismatch. They were never in
+any commit — `.gitignore` excludes `*.pt` and `*.log`, so `git add` skipped them
+silently. WP9 located the original bytes on the local `main` worktree, verified
+all 83 against the frozen manifest (`sha256` match 83/83, `torch.load` 52/52,
+31 non-empty logs), and committed them. R11 now verifies **166/166**.
+
+This is evidence completeness, not reproducibility: no R11 experiment was
+re-run. See [`docs/r11_availability.md`](r11_availability.md).
 
 On this branch `audit_r14_repository_state.py` exits `1` because R13 coverage
 is incomplete. That exit status is a correct report, not a defect, and it must
@@ -435,10 +436,10 @@ not be forced to zero.
 | Area | State | Correct reading |
 | --- | --- | --- |
 | R14 manifest | 737/737 entries present and hash-matching | The R14 evidence inventory is complete |
-| R11 manifest | 83/166 present, 83 missing, **0 hash mismatches** | Historical R11 artifacts are incomplete; nothing is corrupt |
+| R11 manifest | **166/166** present and hash-matching | The R11 evidence inventory is complete; not a re-run |
 | R12 manifest | 12/12 present and hash-matching | The R12 validation block is complete |
 | R13 manifest | 37 logs missing, **0 mismatches** | R13 log distribution is incomplete |
-| R11 grounding | 12 reports pass | Report-level grounding only — it does not prove the 166-artifact collection exists |
+| R11 grounding | 12 reports pass | Report-level grounding — separate from manifest completeness |
 | R14 spatial claim | 96 held-out rows per checkpoint | A sample-based residual estimator, not a continuum norm |
 | R14 field/BC/IC | single deterministic draw, seed `20261208` | Diagnostic, not a second independent test set |
 | Upstream ablation | only seed 33 as a top-up in the primary arms | N=6 for Burgers/Poisson/Allen–Cahn, not N=8+ |
