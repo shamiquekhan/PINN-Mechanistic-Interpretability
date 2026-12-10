@@ -30,7 +30,7 @@ from __future__ import annotations
 from typing import Any, Dict, Iterable, Sequence
 
 import numpy as np
-from scipy.stats import norm
+from scipy.stats import chi2, norm
 
 # Pre-registered gate constants (docs/r14_protocol.md section 5).
 DELTA_U = 0.0030        # point-estimate field margin
@@ -257,3 +257,35 @@ def minimum_n_for_power(mu: float, sd: float, margin: float,
     n = ((z_alpha + z_power) * sd / (margin - mu)) ** 2
     n = int(np.ceil(n))
     return n if n <= n_max else None
+
+
+def sd_confidence_interval(sd: float, n: int, level: float = 0.90) -> Dict[str, float]:
+    """Chi-square interval for an SD estimated from ``n`` checkpoints.
+
+    ``n`` is the number of independent checkpoints, not inits.  The required
+    cohort scales with ``sd^2``, so this interval translates directly into a
+    wide range of plausible sample sizes.  Reporting the point estimate alone
+    would overstate precision.
+    """
+    if n < 2:
+        raise ValueError("need at least two checkpoints")
+    df = n - 1
+    lo = float(np.sqrt(df * sd ** 2 / chi2.ppf(1 - (1 - level) / 2, df)))
+    hi = float(np.sqrt(df * sd ** 2 / chi2.ppf((1 - level) / 2, df)))
+    return {"sd": float(sd), "n": int(n), "df": int(df),
+            "level": float(level), "sd_lower": lo, "sd_upper": hi}
+
+
+def required_n_range(mu: float, sd: float, margin: float,
+                     n_for_sd_ci: int, target: float = POWER,
+                     alpha: float = ALPHA) -> Dict[str, Any]:
+    """Required n at the SD point estimate and across its confidence interval."""
+    ci = sd_confidence_interval(sd, n_for_sd_ci)
+    point = minimum_n_for_power(mu, sd, margin, target=target, alpha=alpha)
+    at_lo = minimum_n_for_power(mu, ci["sd_lower"], margin, target=target,
+                                alpha=alpha)
+    at_hi = minimum_n_for_power(mu, ci["sd_upper"], margin, target=target,
+                                alpha=alpha)
+    return {"margin": float(margin), "assumed_mu": float(mu),
+            "point": point, "sd_low_n": at_lo, "sd_high_n": at_hi,
+            "sd_ci": ci}

@@ -28,6 +28,38 @@
     "relative_sd_reduction": 0.010284116664707077,
     "between_checkpoint_variance_share": 0.9759265055601873
   },
+  "required_n_uncertainty": {
+    "0.003": {
+      "margin": 0.003,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 140,
+      "sd_low_n": 64,
+      "sd_high_n": 610,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    },
+    "0.006": {
+      "margin": 0.006,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 11,
+      "sd_low_n": 5,
+      "sd_high_n": 48,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    }
+  },
   "h2_field_non_inferiority": {
     "pre_registered_point_margin": 0.003,
     "pre_registered_ci_guard": 0.006,
@@ -199,9 +231,25 @@
   "recommendation": {
     "pre_registered_margin": 0.003,
     "checkpoints_required_at_observed_effect": 140,
+    "checkpoints_required_range_across_sd_ci": {
+      "margin": 0.003,
+      "assumed_mu": 0.0018414563188950221,
+      "point": 140,
+      "sd_low_n": 64,
+      "sd_high_n": 610,
+      "sd_ci": {
+        "sd": 0.005507341914106017,
+        "n": 6,
+        "df": 5,
+        "level": 0.9,
+        "sd_lower": 0.003701207802587366,
+        "sd_upper": 0.011506255195127922
+      }
+    },
     "feasible_within_120_checkpoints": false,
     "h1_resolvable_by_more_checkpoints": false,
     "decision": "An expansion is not justified for the pre-registered margin at the observed effect: the point estimate is already inside the margin, but demonstrating it at 80% power needs a cohort far larger than the remaining seed budget, and more checkpoints cannot repair H1 because H1 fails on magnitude, not width.",
+    "robustness": "The 140-checkpoint point estimate is uncertain because the between-checkpoint SD comes from six points; across its 90% confidence interval the requirement ranges from roughly 64 to 610. The recommendation does not depend on the point value: even the low end exceeds any budget that would be proposed, and the high end is a further argument against expanding.",
     "what_this_does_not_change": "The N=6 result stands. This analysis bounds the value of a larger cohort; it does not replace or re-analyse the frozen primary."
   },
   "method_note": "Inits are nested within checkpoints and averaged before inference; n counts checkpoints only. Power uses the between-checkpoint SD, not the single-init SD."

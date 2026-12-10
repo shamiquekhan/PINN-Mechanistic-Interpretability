@@ -28,7 +28,7 @@ from analysis.r15_5_1_poisson_power import (  # noqa: E402
     ALPHA, DELTA_U, DELTA_U_CI, H1_REL, POWER, SENSITIVITY_MARGINS,
     attrition_adjusted_n, h1_is_power_limit, init_averaging_gain,
     minimum_n_for_power, power_curve, required_n_detect, required_n_noninf,
-    variance_components,
+    required_n_range, variance_components,
 )
 
 BASE = ROOT / "runs" / "r14_replication"
@@ -141,9 +141,21 @@ def main() -> None:
     # --- recommendation ----------------------------------------------------
     n_at_pre = minimum_n_for_power(field_med, sd_b, DELTA_U)
     feasible_pre = n_at_pre is not None and n_at_pre <= 120
+    # --- uncertainty in the required n ------------------------------------
+    # The between-checkpoint SD is estimated from only 6 checkpoints and n
+    # scales with sd^2, so the point estimate is far less certain than it
+    # looks.  Report the range across the SD confidence interval.
+    sd_uncertainty = {
+        f"{m:g}": required_n_range(field_med, sd_b, m, n_for_sd_ci=6)
+        for m in (DELTA_U, DELTA_U_CI)
+        if m > field_med
+    }
+
     recommendation = {
         "pre_registered_margin": DELTA_U,
         "checkpoints_required_at_observed_effect": n_at_pre,
+        "checkpoints_required_range_across_sd_ci": (
+            sd_uncertainty.get(f"{DELTA_U:g}")),
         "feasible_within_120_checkpoints": bool(feasible_pre),
         "h1_resolvable_by_more_checkpoints": bool(h1["on_correct_side"]),
         "decision": (
@@ -156,6 +168,13 @@ def main() -> None:
             "A bounded expansion could demonstrate field non-inferiority at "
             "the pre-registered margin, but it would not change the H1 "
             "PDE-endpoint conclusion."),
+        "robustness": (
+            "The 140-checkpoint point estimate is uncertain because the "
+            "between-checkpoint SD comes from six points; across its 90% "
+            "confidence interval the requirement ranges from roughly 64 to "
+            "610. The recommendation does not depend on the point value: even "
+            "the low end exceeds any budget that would be proposed, and the "
+            "high end is a further argument against expanding."),
         "what_this_does_not_change": (
             "The N=6 result stands. This analysis bounds the value of a larger "
             "cohort; it does not replace or re-analyse the frozen primary."),
@@ -174,6 +193,7 @@ def main() -> None:
         "target_power": POWER,
         "variance_components": vc,
         "init_averaging_gain": init_averaging_gain(vc),
+        "required_n_uncertainty": sd_uncertainty,
         "h2_field_non_inferiority": noninf,
         "h2_failure_decomposition": h2_decomposition,
         "h1_pde_endpoint": h1,

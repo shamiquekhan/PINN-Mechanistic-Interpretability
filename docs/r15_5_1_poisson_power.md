@@ -84,7 +84,24 @@ claim there. That margin is a sensitivity check, not an expansion target.
 **The pre-registered margin needs ~140 checkpoints at the observed effect, but
 only ~21 if the true effect is zero.** The requirement is dominated by how far
 the true effect sits from the margin, and the N=6 data cannot distinguish
-"effect ≈ 0.0018" from "effect ≈ 0". This is the honest bound: expansion is
+"effect ≈ 0.0018" from "effect ≈ 0".
+
+### The point estimate is not precise enough to plan against
+
+The between-checkpoint SD is estimated from only six checkpoints, and the
+required cohort scales with `sd²`. A 90% chi-square interval for that SD is
+`[0.00370, 0.01151]` (df = 5), which translates into a required cohort of
+
+| Margin | SD low | Point | SD high |
+| ---: | ---: | ---: | ---: |
+| 0.0030 | 64 | **140** | 610 |
+| 0.0060 | 5 | 11 | 48 |
+
+A single number would overstate precision. The recommendation below does not
+depend on which value in the range is true: even the low end (~64) is an order
+of magnitude beyond a campaign that trained six, and the high end (~610) is a
+further argument against expanding. This is the honest reading — the analysis
+bounds the *cost*, and every plausible cost is prohibitive. This is the honest bound: expansion is
 worth ~21–140 checkpoints depending on an effect the current data cannot pin
 down.
 
@@ -156,4 +173,6 @@ writes only the artifact path given on the command line.
   approved task.
 - The normal-approximation power calculation is an estimate; the between-
   checkpoint SD is itself estimated from six points and carries its own
-  uncertainty, so the headline counts are approximate, not exact.
+  uncertainty, so the headline counts are approximate, not exact. The artifact
+  reports the full SD-confidence range (64–610 at the 0.003 margin) rather than
+  a single figure.

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from analysis.r15_5_1_poisson_power import (  # noqa: E402
     attrition_adjusted_n, h1_is_power_limit, init_averaging_gain,
     minimum_n_for_power, power_curve, required_n_detect, required_n_noninf,
-    variance_components,
+    required_n_range, sd_confidence_interval, variance_components,
 )
 
 
@@ -119,3 +119,22 @@ def test_h1_wrong_side_is_not_resolvable_by_n():
 def test_h1_correct_side_is_resolvable():
     out = h1_is_power_limit(-0.15, -0.10, sd=0.0487, n_checkpoints=6)
     assert out["on_correct_side"] is True
+
+
+def test_sd_confidence_interval_brackets_estimate():
+    ci = sd_confidence_interval(0.0055, 6)
+    assert ci["sd_lower"] < 0.0055 < ci["sd_upper"]
+    assert ci["df"] == 5
+
+
+def test_required_n_range_is_wide_and_ordered():
+    rng = required_n_range(0.00184, 0.005507, 0.003, n_for_sd_ci=6)
+    assert rng["sd_low_n"] < rng["point"] < rng["sd_high_n"]
+    # With 6 checkpoints the SD is poorly determined, so the range must not be
+    # reported as a single number.
+    assert rng["sd_high_n"] / rng["sd_low_n"] > 3
+
+
+def test_required_n_range_marks_infeasible_margin():
+    rng = required_n_range(0.002, 0.0055, 0.0015, n_for_sd_ci=6)
+    assert rng["point"] is None
