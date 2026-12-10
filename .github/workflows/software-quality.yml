@@ -1,0 +1,77 @@
+name: software-quality
+
+# Layer 1 of 4. Fast, every push and pull request.
+# The tree is not lint-clean; the ratchet fails on *new* findings only.
+# See docs/ci_verification.md for why a plain pass/fail would be dishonest.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  software:
+    name: software quality (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ matrix.python-version }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: ${{ runner.os }}-pip-${{ matrix.python-version }}-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          # Pinned: the lint baseline is version-specific. A different ruff can
+          # report different findings and make the ratchet lie.
+          pip install ruff==0.12.0
+
+      - name: Byte-compile all packages
+        run: |
+          python -m compileall -q analysis controller experiments interventions \
+            monitoring operators pinn pinn_logging sae causal_alignment scripts tests
+
+      - name: Import smoke
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: |
+          python -c "import pinn, analysis, controller, experiments, interventions, monitoring, operators, pinn_logging, sae, causal_alignment"
+
+      - name: Ruff E9/F ratchet (blocking on new findings)
+        run: python scripts/check_lint_ratchet.py
+
+      - name: Ruff full-tree report (advisory)
+        run: python -m ruff check . || true
+
+      - name: Configuration tests
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: python -m pytest tests/unit/test_config.py -q
+
+      # final_repo_audit.py asserts ``branch == main``. That is a release gate;
+      # on a PR the checkout is a feature branch by design. --allow-branch
+      # excuses only that one assertion -- every other check still gates, and a
+      # dirty tree or a missing required file still fails.
+      - name: Repository integrity audit
+        run: python scripts/check_repo_audit.py --allow-branch

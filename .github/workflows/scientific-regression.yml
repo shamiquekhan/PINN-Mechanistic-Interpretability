@@ -1,0 +1,64 @@
+name: scientific-regression
+
+# Layer 2 of 4. PDE operators, derivative/autograd paths, graph preservation,
+# coordinate determinism, residual metrics, loss regressions, R14/R15 protocol
+# invariants and the frozen-weight checks.
+#
+# Every test file runs in exactly one layer: config tests are layer 1, the
+# audit-safety contract is layer 3, everything else is here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scientific:
+    name: scientific regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-sci-${{ hashFiles('requirements.txt') }}
+          restore-keys: ${{ runner.os }}-pip-sci-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # CPU-only. The committed evidence was produced on CPU, and CUDA-specific
+      # paths are not exercised in CI.
+      - name: Scientific unit tests (CPU)
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: |
+          python -m pytest tests/ -q --durations=10 \
+            --ignore=tests/unit/test_config.py \
+            --ignore=tests/unit/test_audit_safety.py
+
+      - name: Verify no evidence file was modified by the test run
+        run: |
+          changed=$(git status --porcelain -- runs data paper publication || true)
+          if [ -n "$changed" ]; then
+            echo "Tests modified tracked evidence:"
+            echo "$changed"
+            exit 1
+          fi
+          echo "no tracked evidence modified"
