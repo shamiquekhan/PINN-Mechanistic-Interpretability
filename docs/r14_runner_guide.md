@@ -409,6 +409,23 @@ A missing file is never a mismatch, and a passing grounding gate is never
 evidence that a historical collection is whole. `check_r11_grounded.py`
 validates the JSON reports; it does not certify the 166-entry manifest.
 
+The 83 R11 gaps are not a single block. Measured directly from
+`sha256sum -c` output on this branch:
+
+| Kind | Count | What is absent |
+| --- | ---: | --- |
+| Aligner state dicts | 39 | `pinn/*/aligners/init_{0,1,2}.pt` for 13 historical/audit/replication runs |
+| PINN checkpoints | 13 | 10 `pinn/*/checkpoint.pt` (historical and `*_audit` runs) plus 3 `pilots/*/checkpoint.pt` |
+| Run logs | 31 | `logs/*.log`, including the ablation and aggregate logs |
+
+All 83 are absent files; **none** is a checksum mismatch. The gaps fall in
+historical, `*_audit` and pilot artifacts, not in the checkpoints the downstream
+campaigns load: the 13 `runs/r11_causal_alignment/pinn/*/checkpoint.pt` files
+that R14 resolves are all present and hash-matching, and R15.5.0 additionally
+uses 5 R14-trained checkpoints for 18 in total. That is why the campaigns still
+run end to end. Use `grep -c` on the manifest, not a pass/fail summary, if you
+need to reproduce this split.
+
 On this branch `audit_r14_repository_state.py` exits `1` because R13 coverage
 is incomplete. That exit status is a correct report, not a defect, and it must
 not be forced to zero.

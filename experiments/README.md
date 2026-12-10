@@ -143,11 +143,17 @@ Grouped by role. Counts are from `docs/script_inventory.md` §3.
 block, the `r13_*` block (autograd, BC/IC, distribution calibration, physics
 objectives, random control, residual reconciliation, per-family replications).
 
-**Historical / one-off:** `r12_parameter_sensitivity.py`,
-`r12_solver_validation.py`, `r13_bc_ic_gradient_audit.py`, `r13_cl_das.py`,
-`r13_poisson_replication.py`, `r13_random_control.py`. These have committed
-outputs but no static reference. Absence of a reference is not proof of dead
-code — several are invoked directly from a shell. See
+**Committed output, not on a current entry path:** `r13_cl_das.py` and the
+other R13 pilots, superseded by R14. These are `historical` in §5.1: their
+artefacts are committed and they are not part of any documented current
+sequence.
+
+Absence of a Python import is not evidence of disuse. Several campaign scripts
+are invoked only from a shell or from
+[`publication/reproduction_instructions.md`](../publication/reproduction_instructions.md),
+and the two R12 scripts without a parser are steps in that canonical sequence —
+they are `active` in §5.1 for that reason. Status in §5.1 is decided by
+committed artefacts plus documented invocation, never by the import graph. See
 `docs/script_inventory.md` §4.3.
 
 ## 5. Production runners
@@ -193,8 +199,14 @@ Role codes: `EXP` production experiment runner · `AN` analysis/reporting ·
 `WR` write-capable utility.
 
 Status codes: `active` (confirmed, documented entry point) · `historical`
-(committed output, superseded or one-off) · `uncertain` (no static reference;
-cannot be confirmed either way from source alone).
+(committed output, not on a current entry path) · `uncertain` (no committed
+output found and no documented invocation; cannot be confirmed either way).
+
+`LEG` is retained in the vocabulary but currently has no members: the legacy
+v4.1 modules are still shaped as runnable experiment runners, so they are
+`EXP, WR` + `historical` rather than `LEG`. Use `LEG` only if a module is
+discovered that is genuinely exploratory scaffolding rather than an experiment
+with committed artifacts.
 
 | Script | Role | Status | Why the status |
 | --- | --- | --- | --- |
@@ -228,31 +240,39 @@ cannot be confirmed either way from source alone).
 | `experiments/r12_input_counterfactuals.py` | EXP, CKPT | active | Source of `NoOpHook`/`FullDonorHook` |
 | `experiments/r12_distribution_audit.py` | EXP, WR | historical | R12 evidence committed |
 | `experiments/r12_intervention_path.py` | EXP, WR | historical | R12 evidence committed |
-| `experiments/r12_parameter_sensitivity.py` | AN | uncertain | No static reference; output may be embedded |
-| `experiments/r12_solver_validation.py` | AN | uncertain | No static reference; output may be embedded |
+| `experiments/r12_parameter_sensitivity.py` | AN, WR | active | No parser; writes `metrics/parameter_sensitivity.json`; step 9 of `publication/reproduction_instructions.md` |
+| `experiments/r12_solver_validation.py` | AN, WR | active | No parser; writes `metrics/solver_validation.json`; step 9 of `publication/reproduction_instructions.md` |
 | `experiments/r13_physics_das.py` | EXP, CKPT | active | Source of `_eval` used by R14 |
 | `experiments/r13_autograd_audit.py` | EXP, WR | historical | R13 evidence committed |
 | `experiments/r13_distribution_calibration.py` | EXP, WR | historical | R13 evidence committed |
 | `experiments/r13_{burgers,poisson,allen_cahn}_replication.py` | EXP, WR | historical | R13.5.3.2 evidence committed |
 | `experiments/r13_{derivative,distribution,cl}_das.py` | EXP, WR | historical | R13 pilots, superseded by R14 |
-| `experiments/r13_random_control.py` | EXP | uncertain | No static reference; matched control |
-| `experiments/r13_bc_ic_gradient_audit.py` | EXP | uncertain | No static reference; diagnostic |
+| `experiments/r13_random_control.py` | EXP, WR | historical | Has a parser (`--pde/--arch/--seed`); wrote `objectives/derivative_das/random_control_burgers_fourier_seed7.json` |
+| `experiments/r13_bc_ic_gradient_audit.py` | EXP, WR | historical | Has a parser; wrote `bc_ic_gradient_audit.{json,csv}` under all three `*_replication/` dirs |
 | `experiments/r13_residual_reconciliation.py` | AN | historical | R13.5.0 reconciliation |
 | `scripts/r11_*.py`, `scripts/run_r11_*.sh` | AN, WR / driver | historical | Report-level R11 evidence committed |
 | `scripts/summarize_r13*.py` | AN, WR | historical | Report-level R13 evidence committed |
 | `scripts/distribution_r13_replication.py` | AN, WR | historical | R13.5.3.2 secondary endpoints |
 | `scripts/reeval_r13_bc_ic.py`, `scripts/reconstruct_r13_pilot_coords.py` | AN, WR | historical | Re-evaluation utilities for committed aligners |
 | `scripts/verify_r13_replication_frozen.py` | VER, WR | historical | Frozen-weight evidence for R13.5.3.2 |
-| `scripts/run_r12_fidelity.sh` | driver | historical | R12 block; replaced by documented sequence |
+| `scripts/run_r12_fidelity.sh` | driver | active | R12 block driver; step 9 of `publication/reproduction_instructions.md` |
 | `experiments/run_pipeline.py` | EXP, WR | active | 15-stage orchestrator for stages 1–15 |
 | `experiments/train.py` | EXP, WR | active | v2-core single-config trainer |
 | `scripts/reproduce_main_results.sh` | driver | active | Rebuilds stages 2–15 from committed artifacts |
 | `scripts/run_smoke_test.sh` | driver | active | CPU smoke test |
 | `scripts/generate_tables.sh`, `scripts/generate_figures.sh` | driver | active | Publication rebuild |
 
-`uncertain` is not a synonym for dead. These modules may be invoked directly
-from a shell; only the committed artifact set shows they ran. Per the roadmap,
-they are classified before anything is deleted.
+Status is decided by **committed artefacts and documented invocations**, not by
+Python import graph. CLI tools and shell-invoked scripts leave no static
+reference by design, so "no importer" is not evidence of disuse. The four
+modules first marked `uncertain` here were reclassified once their outputs were
+located under `runs/` and their invocations found in
+`publication/reproduction_instructions.md`. After that pass **no script in this
+table is left as `uncertain`** — every listed script could be placed by its
+committed output. The status remains in the vocabulary because new scripts, or scripts
+whose outputs have not yet been identified, must be recorded as uncertain rather
+than guessed active or dead. Per the roadmap, anything uncertain is classified
+before deletion.
 
 The v4.1 reconciliation modules (`r1_…`–`r9_…`, `architecture_boundary`,
 `operator_*`, `ntk_bridge`, `sota_baselines`, `controller_failure_battery`,
