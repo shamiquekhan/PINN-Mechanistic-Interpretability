@@ -173,12 +173,12 @@ Poisson seed 33. Copied and hash-verified R11 checkpoints (13): the remaining
 Burgers, Poisson and Allen-Cahn seeds.
 
 The R11 checksum manifest also lists 52 R11 `.pt` entries (39 aligners and 13
-pilot/alternate-architecture checkpoints) and 31 R11 logs that are not required
-by R14/R15 and remain local-only. WP1 deliberately did not stage them.
-Consequently, `sha256sum -c runs/r11_causal_alignment/checksums.sha256` is not
-expected to pass in a clean clone; the R11 grounding gate does pass because it
-validates the JSON reports. R15.5.3 must decide whether to distribute those
-files or declare that manifest local-only.
+pilot/alternate-architecture checkpoints) and 31 R11 logs that were not staged
+by WP1. **WP9 (`168cf7f`) resolved this:** all 83 entries were located, verified
+against the frozen manifest (83/83 SHA-256, 52/52 `torch.load`) and committed
+unchanged. R11 now verifies **166/166** in a clean clone, so
+`sha256sum -c runs/r11_causal_alignment/checksums.sha256` passes. R15.5.3 does
+not own an R11 gap.
 
 ### R14 log distribution
 
@@ -234,7 +234,8 @@ sha256sum -c runs/r14_replication/checksums.sha256
       R15 evidence 5/5, all grounding gates and verifier pass, 311 passed /
       1 skipped.
 - [x] R14 log treatment resolved in WP1: distribute unchanged, preserve
-      737/737; R15.5.3 still owns the residual R11 aligner/log gap.
+      737/737. WP9 resolved the residual R11 aligner/log entries; R15.5.3 owns
+      only the documented R13 log gap (152/189, 37 missing, 0 mismatches).
 - [ ] Reviewer sign-off that the R12 and R15.5.0 evidence tiers are kept
       separate in the manuscript.
 
