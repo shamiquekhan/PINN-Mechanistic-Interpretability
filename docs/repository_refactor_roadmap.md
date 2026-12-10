@@ -81,13 +81,18 @@ old code and is adopted incrementally.
 | --- | --- | --- | --- | --- | --- |
 | 0. Audit | Four read-only documents | Baseline `689ca28` | Documents reviewed; findings accepted or amended | Human review | **Complete 2026-12-09** |
 | 1. Evidence completeness | WP1 | Phase 0 accepted | Clean clone: 737/737 R14 checksums, 13/13 checkpoints, R14 gate passes; R15.5.0 controls reproducible | R15.5 owner | **Complete `6bd50b7`** |
-| 2. Safety and documentation | WP2, WP3, WP5 | Phase 0 accepted; Phase 1 green | Check-mode tests pass; registry covers all canonical entry points; R14 runner guides exist; campaign gates run in CI; frozen diff empty | Maintainer | Ready, awaiting approval |
-| 3. Behaviour-preserving consolidation | WP4, WP6 | Phase 2 green; separate refactor approval | Byte-identical generated outputs; 311 passed / 1 skipped; all gates; frozen diff empty | Refactor reviewer | Blocked |
+| 2. Safety and documentation | WP2, WP3, WP5 | Phase 0 accepted; Phase 1 green | Check-mode tests pass; registry covers all canonical entry points; R14 runner guides exist; campaign gates run in CI; frozen diff empty | Maintainer | **Complete** (PR #1, `03001f3`) |
+| 3. Behaviour-preserving consolidation | WP4, WP6 | Phase 2 green; separate refactor approval | Byte-identical generated outputs; 345 passed CPU-only; all gates; frozen diff empty | Refactor reviewer | Ready, awaiting separate refactor approval |
 | 4. Storage, R11 provenance and release hygiene | WP7, WP8, WP9, WP10 | Phase 3 green; R15.5 evidence complete | Provenance index parity; R11 availability decision recorded; archive verified; licences reviewed; no broken links | Release owner | Blocked |
 
 Phases 2-4 do not block the R15.5 scientific work. R15.5.0 needs only WP1.
 R15.5.1 (Poisson power) and R15.5.2-R15.5.5 proceed independently; do not start
 a Poisson expansion before the R15.5.1 protocol is reviewed.
+
+**Phase 2 delivered.** WP2 `269461b` (with integration `ad49720`), WP3
+`7bf0011` and WP5 `d5702a8` are in `main` via PR #1 (`03001f3`). The four CI
+workflows and `scripts/verify_all.sh` are the current acceptance path; the
+roadmap's Phase 2 prerequisite notes are retained as the original plan.
 
 ## 5. Work packages
 
@@ -157,7 +162,11 @@ scripts/docs; keep the local copies. Do not rewrite the frozen manifests.
 
 **Actual effort:** one bounded WP1 work package.
 
-### WP2 — Freeze safety (Phase 2)
+### WP2 — Freeze safety (Phase 2) — **COMPLETE**
+
+**Delivered:** audit and refresh tools are read-only by default with explicit
+output paths (`269461b`), integration verified in `ad49720`; the audit-safety
+contract is 13 tests and runs in `evidence-integrity.yml`.
 
 **Objective:** make it impossible for an audit/check tool to rewrite frozen
 evidence or tracked R14 configuration by accident.
@@ -211,7 +220,11 @@ tests are confined to temporary directories.
 
 **Indicative effort:** 0.5-1 day.
 
-### WP3 — Documentation and registry (Phase 2)
+### WP3 — Documentation and registry (Phase 2) — **COMPLETE**
+
+**Delivered:** campaign registry, R14 runner guides, script inventory and
+current-status corrections (`7bf0011`); the registry is the basis for the
+current README and CI references.
 
 **Objective:** make the repository navigable and the production runners
 reproducible without reading source filenames.
@@ -304,7 +317,13 @@ aliases preserve the old surface. No evidence rollback is needed.
 
 **Indicative effort:** 1-2 days.
 
-### WP5 — CI hardening (Phase 2)
+### WP5 — CI hardening (Phase 2) — **COMPLETE**
+
+**Delivered:** the four-workflow CI (`software-quality.yml`,
+`scientific-regression.yml`, `evidence-integrity.yml`, `publication.yml`), a
+blocking Ruff E9/F ratchet, separate integrity/coverage verdicts and
+`scripts/verify_all.sh` (`d5702a8`); merged in PR #1 (`03001f3`). The original
+workflow file list below is retained as the pre-implementation plan.
 
 **Objective:** make scientific traceability and lint regressions fail CI, while
 keeping pull-request jobs practical.
@@ -636,10 +655,12 @@ frozen v4.3 manuscript files. Those are never moved by this roadmap.
 
 1. Commit the reviewed four audit documents on
    `research/repository-audit`; do not include source-code changes.
-2. Approve Phase 2 and start **WP2 only**: make the four `audit_r14_*` scripts,
-   both refresh scripts and the dependency recorder read-only by default.
-3. Run **WP3** (registry and R14 runner documentation) in parallel if needed,
-   then **WP5** (CI grounding) after WP2’s check-mode tests exist.
+2. ~~Approve Phase 2 and start **WP2 only**: make the four `audit_r14_*` scripts,
+   both refresh scripts and the dependency recorder read-only by default.~~
+   **Done:** WP2 `269461b`; integration `ad49720`.
+3. ~~Run **WP3** (registry and R14 runner documentation) in parallel if needed,
+   then **WP5** (CI grounding) after WP2's check-mode tests exist.~~
+   **Done:** WP3 `7bf0011`; WP5 `d5702a8`; all three merged in PR #1.
 4. ~~Start **WP9** as a read-only inventory of the 83 missing R11 entries; do not
    train or regenerate anything. Decide Option A/B only after the inventory.~~
    **Done** (`168cf7f`): Option A — all 83 recovered, hash-verified, 166/166.

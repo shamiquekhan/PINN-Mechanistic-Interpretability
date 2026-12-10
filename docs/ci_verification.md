@@ -29,13 +29,13 @@ Each test file runs in exactly **one** layer, so the totals still add up:
 | Layer | Tests | Count |
 | --- | --- | ---: |
 | 1 | `tests/unit/test_config.py` | 6 |
-| 2 | all others | 306 |
+| 2 | all others | 326 |
 | 3 | `tests/unit/test_audit_safety.py` | 13 |
-| — | **total** | **325** |
+| — | **total** | **345** |
 
-325 is the full-suite count under `CUDA_VISIBLE_DEVICES=""`. With CUDA
-available, `test_external_review_fixes.py:242` skips and the total is 324
-passed + 1 skipped; CI runs CPU-only, so it sees 325.
+345 is the full-suite count under `CUDA_VISIBLE_DEVICES=""`. With CUDA
+available, `test_external_review_fixes.py:242` skips and the total is 344
+passed + 1 skipped; CI runs CPU-only, so it sees 345.
 
 ## 1. Integrity and coverage are never collapsed
 

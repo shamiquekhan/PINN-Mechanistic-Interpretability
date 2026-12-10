@@ -7,6 +7,11 @@
 **Verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
+> **Repository engineering status (2026-12-11).** `main` is at `03001f3`
+> (PR #1 merged). Phase 1 and Phase 2 are complete; CI is four workflows;
+> 345 tests pass CPU-only. The v4.3.2 verification figures below are the
+> historical release record, not the current tree's test count.
+
 ---
 
 **Last verified:** 2026-10-25 (full CPU validation rerun; current artifact ledger refreshed)
