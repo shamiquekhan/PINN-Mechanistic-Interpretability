@@ -224,7 +224,8 @@ statement and reproduction commands:
 | R11/R12/R13/R14/R15.5.0 integrity | R11 166/166, R12 12/12, R13 152/189 with 0 mismatches, R14 737/737, R15 5/5 |
 | Repository-state hash | unchanged (`0c79910a…`) |
 | Link/path check | all relative links in the changed documents resolve |
-| Full acceptance gate | `scripts/verify_all.sh` PASS from a clean committed tree |
+| Full acceptance gate | `scripts/verify_all.sh` **PASS** from a clean committed tree, using the baseline Ruff 0.12.0 |
+| Repository audit | 32/33; the only failure is the release-time `Branch = main` assertion, excused by `--allow-branch` |
 | Test suite | 345 passed CPU-only (326 scientific + 6 config + 13 audit-safety) |
 
 **Limitations.**
@@ -233,6 +234,11 @@ statement and reproduction commands:
   evaluate every transitive package licence.
 - The secret scan is pattern-based, not entropy-based; binary blobs are not
   decoded.
+- The default conda Ruff is 0.17.7, while the committed lint baseline requires
+  0.12.0. The acceptance gate was therefore run with a temporary
+  `--system-site-packages` environment containing Ruff 0.12.0; the tree is not
+  lint-clean under the newer Ruff either, so the pinned version is required for
+  a comparable ratchet. This is an environment finding, not a new code finding.
 - The R13 log gap remains open.
 - The `ieee/` reference bundle and the v3-lock/R15-environment mismatch need a
   human release decision.
