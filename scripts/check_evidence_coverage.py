@@ -68,9 +68,9 @@ CAMPAIGNS = [
     Campaign(
         "R11",
         "runs/r11_causal_alignment/checksums.sha256",
-        expected_present=83,
+        expected_present=166,
         expected_total=166,
-        note="historical collection partially uncommitted; 0 mismatches",
+        note="complete after WP9 recovery; 0 mismatches",
     ),
     Campaign("R12", "runs/r12_fidelity/checksums.sha256",
              expected_present=12, expected_total=12),

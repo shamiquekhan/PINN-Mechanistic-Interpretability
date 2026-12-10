@@ -1,0 +1,170 @@
+{
+  "stage": "r11_das_pinn_aggregate",
+  "n_reports": 12,
+  "reports": [
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_fourier_seed123/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_fourier_seed42/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_fourier_seed7/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_tanh_seed123/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_tanh_seed42/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/burgers_tanh_seed7/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_fourier_seed123/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_fourier_seed42/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_fourier_seed7/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_tanh_seed123/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_tanh_seed42/report.json",
+    "/home/shamique/projects/Pinn research/pinn_mechanistic_starter/runs/r11_causal_alignment/pinn/poisson_tanh_seed7/report.json"
+  ],
+  "methods": {
+    "das": {
+      "mean": 0.09128130165239175,
+      "ci_lower": 0.0734676572183768,
+      "ci_upper": 0.11037090346217153,
+      "n_runs": 12
+    },
+    "das_no_swap": {
+      "mean": 0.2119818696131309,
+      "ci_lower": 0.15353196725870172,
+      "ci_upper": 0.26502657597884527,
+      "n_runs": 12
+    },
+    "das_shuffled": {
+      "mean": 0.13419494094947973,
+      "ci_lower": 0.11272508443022768,
+      "ci_upper": 0.1541438451192031,
+      "n_runs": 12
+    },
+    "pca": {
+      "mean": 0.21531835633019605,
+      "ci_lower": 0.1573661115486175,
+      "ci_upper": 0.2683743897825479,
+      "n_runs": 12
+    },
+    "probe": {
+      "mean": 0.18441343307495117,
+      "ci_lower": 0.14879047305633625,
+      "ci_upper": 0.2183006550185382,
+      "n_runs": 12
+    },
+    "random": {
+      "mean": 0.21868526128431162,
+      "ci_lower": 0.15623232607419293,
+      "ci_upper": 0.2746224814405044,
+      "n_runs": 12
+    },
+    "sae": {
+      "mean": 0.30039105998973054,
+      "ci_lower": 0.190796673996374,
+      "ci_upper": 0.44506399066497876,
+      "n_runs": 12
+    }
+  },
+  "pooled_comparisons": {
+    "das_vs_random": {
+      "mean_advantage": 0.12740394914160585,
+      "ci_lower": 0.10336257959554333,
+      "ci_upper": 0.15261363760089602,
+      "p_sign_flip": 0.0001999600079984003,
+      "n_pair_observations": 144,
+      "n_seeds": 12,
+      "seed_mean_advantages": [
+        0.03289020356411735,
+        0.0071335289006431895,
+        0.012894326665749153,
+        0.04230493865907192,
+        0.010115412063896656,
+        0.017035838837424915,
+        0.23897821052620807,
+        0.14909328799694777,
+        0.21426469832658768,
+        0.2688514377611379,
+        0.2651063647742073,
+        0.27017914162327844
+      ],
+      "frac_seeds_positive": 1.0,
+      "p_holm": 0.0007998400319936012
+    },
+    "das_vs_pca": {
+      "mean_advantage": 0.1240370527246139,
+      "ci_lower": 0.10115061126060836,
+      "ci_upper": 0.14770445111045974,
+      "p_sign_flip": 0.0001999600079984003,
+      "n_pair_observations": 144,
+      "n_seeds": 12,
+      "seed_mean_advantages": [
+        0.03721092843140165,
+        0.007167981006205082,
+        0.019588374067097902,
+        0.02481755210707585,
+        6.30986566344897e-05,
+        0.05104012042284012,
+        0.22173583103964725,
+        0.15366691381980976,
+        0.21156210079789162,
+        0.26596415710325044,
+        0.2319697734589378,
+        0.263657801784575
+      ],
+      "frac_seeds_positive": 1.0,
+      "p_holm": 0.0007998400319936012
+    },
+    "das_vs_sae": {
+      "mean_advantage": 0.20910976000595838,
+      "ci_lower": 0.16504352457025867,
+      "ci_upper": 0.2589829386302477,
+      "p_sign_flip": 0.0001999600079984003,
+      "n_pair_observations": 144,
+      "n_seeds": 12,
+      "seed_mean_advantages": [
+        0.10864573577418923,
+        0.007425135467201471,
+        0.026439751498401165,
+        0.1803608424961567,
+        0.039394355999926724,
+        0.08025603120525678,
+        0.4297057492658496,
+        0.04431414852539698,
+        0.2114924844354391,
+        0.2718691513873637,
+        0.8849132703617215,
+        0.2245004636545976
+      ],
+      "frac_seeds_positive": 1.0,
+      "p_holm": 0.0007998400319936012
+    },
+    "das_vs_probe": {
+      "mean_advantage": 0.09313212586049405,
+      "ci_lower": 0.07694436739612785,
+      "ci_upper": 0.11067326366901396,
+      "p_sign_flip": 0.0001999600079984003,
+      "n_pair_observations": 144,
+      "n_seeds": 12,
+      "seed_mean_advantages": [
+        0.024025348325570423,
+        0.028376917975644272,
+        0.04506379102046291,
+        0.01622416575749715,
+        0.024312629985312622,
+        0.08145143650472164,
+        0.19568592961877584,
+        0.051648516207933426,
+        0.12910735793411732,
+        0.2277343631722033,
+        0.14186174484590688,
+        0.15209330897778273
+      ],
+      "frac_seeds_positive": 1.0,
+      "p_holm": 0.0007998400319936012
+    }
+  },
+  "stability_ok": false,
+  "control_ok": false,
+  "verdict": {
+    "code": "R11b",
+    "label": "no causal-subspace advantage detected"
+  },
+  "per_run_verdicts": {
+    "R11a": 7,
+    "R11b": 5
+  }
+}

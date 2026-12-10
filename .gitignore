@@ -44,6 +44,14 @@ ENV/
 # Temporary log dumps
 *.log
 
+# R11 evidence must stay trackable: the wildcard ignores above (*.pt, *.log)
+# are what silently dropped 83 R11 artifacts from the historical commit. These
+# negations keep the R11 evidence set addable without re-enabling checkpoints
+# for every other campaign. See docs/r11_availability.md.
+!runs/r11_causal_alignment/pinn/**/*.pt
+!runs/r11_causal_alignment/pilots/**/*.pt
+!runs/r11_causal_alignment/logs/*.log
+
 # Generated figure output (regenerate with scripts/generate_figures.sh)
 figures/generated/
 
