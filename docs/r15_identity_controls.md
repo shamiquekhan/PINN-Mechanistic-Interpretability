@@ -186,15 +186,17 @@ The frozen R14 manifest covers 737 files: 694 tracked files plus 43 `.log`
 files ignored by `*.log`. The 43 logs were restored and force-added unchanged;
 all 43 hashes match `runs/r14_replication/checksums.sha256` (737/737 total).
 
-Five logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
-warnings and one audit-output path. No credentials or secrets were found. The
-same path prefix already appears in 10 tracked files at HEAD, including R11,
-R12 and R13 evidence and `docs/development_environment.md`; redacting only
-these five lines would break the frozen manifest without reducing disclosure.
-The approved treatment is therefore to distribute the logs unchanged and
-record the disclosure. A future public-redaction migration, if required, must
-cover all tracked absolute paths in a separate documented change and must not
-claim the original hashes.
+Five R14 logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
+warnings and one audit-output path. No credentials or secrets were found. At
+the R15.5.0 audit the same path prefix appeared in 10 tracked files; at the
+R15.5.3 audit it appears in **49 tracked files** (45 evidence files and four
+docs), including R11/R12/R13/R14 evidence and
+`docs/development_environment.md`. Redacting only these five lines would break
+the frozen manifest without reducing disclosure. The approved treatment is
+therefore to distribute the logs unchanged and record the disclosure. A future
+public-redaction migration, if required, must cover all tracked absolute paths
+in a separate documented change and must not claim the original hashes. See
+[`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md).
 
 ## Reproduction
 

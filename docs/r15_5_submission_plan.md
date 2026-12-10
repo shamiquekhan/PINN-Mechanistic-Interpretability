@@ -1,10 +1,12 @@
 # R15.5 submission plan
 
-**Baseline:** `689ca28`
-**Branch:** `research/r15-submission`
-**Worktree:** `../pinn-r15-submission`
+**Original baseline:** `689ca28`
+**R15.5.3 baseline:** `03001f3` (public `main`)
+**R15.5.3 branch:** `research/r15-5-3-provenance`
+**R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
-scientific method development.
+scientific method development. R15.5.0-R15.5.2 were completed on earlier
+branches; R15.5.3 is the current licence/provenance audit.
 
 ## Purpose
 
@@ -18,7 +20,7 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 | R15.5.0 | Per-checkpoint no-swap and full-donor controls | 108 R14 primary aligners evaluated; hashes, coordinates, identity errors; failures retained | Complete; committed in WP1 |
 | R15.5.1 | Poisson field-fidelity sample-size update | Checkpoint-level N=6 variance; margin sensitivity 0.0015/0.003/0.006; attrition; decision on expansion | Complete; see [`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md) |
 | R15.5.2 | Numerical and statistical audit | Sampled-residual wording; seed-123 primary/LOO; sign-test interpretation; multiple testing; bounded architecture claim | Complete; 60/60 checks pass; validation-selection paragraph corrected (F1); see [`docs/r15_5_2_statistical_audit.md`](r15_5_2_statistical_audit.md) |
-| R15.5.3 | Licence and provenance audit | Dependency table; checkpoint provenance; secret scan; release terms | Partly complete at R15.4 |
+| R15.5.3 | Licence and provenance audit | Dependency table; checkpoint provenance; secret scan; release terms | Complete as an audit; see [`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md). Two release decisions remain **UNRESOLVED** (`ieee/` reference terms; R15 lock versus environment record) |
 | R15.5.4 | Venue selection and conversion | Current official requirements; comparison; converted submission master | Not started; human action required |
 | R15.5.5 | External review package | Three reviewer briefs; protocol/evidence access; comment log | Not started; human action required |
 | R15.6 | Final release | Regenerated artifacts; full verification; final commit/push | Not started |
@@ -71,6 +73,8 @@ runs/r11_causal_alignment/checksums.sha256` does pass in a clean clone. This is
 evidence completeness, not a re-run. See
 [`docs/r11_availability.md`](r11_availability.md). The earlier assignment of
 this decision to R15.5.3 is superseded; R15.5.3 keeps only the R13 log gap.
+The R13 statement is now [`docs/r13_availability.md`](r13_availability.md):
+**152/189 present, 37 missing logs, 0 mismatches; not complete.**
 
 ### R15.5.0 result
 
@@ -97,16 +101,16 @@ logs, so `check_r14_grounded.py` reported 44 failures. The logs were restored
 from the main worktree, all 43 hashes verified, and they were force-added
 unchanged; R14 grounding now passes with 737/737 entries.
 
-Five logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
+Five R14 logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
 warnings and one audit-output path. No credentials or secrets were found. The
-repository is public, but the same path prefix already appears in 10 tracked
-files at HEAD, including R11/R12/R13 evidence and
-`docs/development_environment.md`. Redacting only these five lines would break
-the frozen manifest without reducing disclosure, so the approved treatment is
-to distribute the logs unchanged and record the disclosure. The frozen
-checksum manifest was not rewritten. A future public-redaction migration, if
-required, must cover all tracked absolute paths in a separate documented
-change and must not claim the original hashes.
+repository is public, but the same path prefix appears in **49 tracked files**
+at the R15.5.3 audit (45 evidence files and four docs), including
+R11/R12/R13/R14 evidence and `docs/development_environment.md`. Redacting only
+these five lines would break the frozen manifest without reducing disclosure,
+so the approved treatment is to distribute the logs unchanged and record the
+disclosure. The frozen checksum manifest was not rewritten. A future
+public-redaction migration, if required, must cover all tracked absolute paths
+in a separate documented change and must not claim the original hashes.
 
 ### Tooling caveat
 
@@ -206,6 +210,46 @@ audit should treat side-effectful audit scripts as a health finding.
   with the audit text and a regression test pinning the replacement.
 - **F2 (minor):** the manuscript omits the protocol's Holm clause for secondary
   endpoints. No secondary $p$-value is reported, so no inference is affected.
+
+## R15.5.3 scope and result
+
+**Scope:** licence/dependency inventory, checkpoint and synthetic-data
+provenance, reproducible secret scan, third-party redistribution register,
+absolute-path treatment and the R13 availability statement. Documentation and
+metadata only; no frozen artifact, evidence, manuscript number, endpoint,
+margin, seed or cohort changed.
+
+**Delivered** ([`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md)):
+
+- Dependency record now covers all direct runtime packages: Python + nine
+  packages (added pydantic and scikit-learn), and
+  `scripts/check_dependency_licences.py --check` reports **10/10** recorded
+  versions. The script is a version recorder, not a full legal audit.
+- Checkpoint provenance: 31 tracked `checkpoint.pt`; 18/18 R14 primary
+  manifest hashes match a tracked file; 108/108 R15.5.0 identity controls pass;
+  no third-party pretrained weights.
+- Synthetic data: `data/manifest.json` 4.3.0, 33 files, 33/33 SHA-256 checks
+  pass; all data generated in-repo.
+- Secret scan: no key/token/private-key pattern in the current tree or the 124
+  audited commits; no key-like tracked filename. Pattern-based, not an entropy
+  proof.
+- Third-party register: [`publication/third_party_assets.md`](../publication/third_party_assets.md).
+  IEEE class/bst and HOWTO are LPPL 1.3; the seven skills are verbatim AAS
+  v21.12.0 (MIT/CC BY 4.0); `ieee754` is BSD-3-Clause.
+- Absolute paths: 49 tracked files (45 evidence, four docs), disclosed and not
+  redacted because the frozen hashes must stand.
+- R13: **152/189, 37 missing logs, 0 mismatches; not complete**
+  ([`docs/r13_availability.md`](r13_availability.md)).
+
+**Open release decisions (not made in R15.5.3):**
+
+1. Remove the unreferenced `ieee/` reference bundle from the public release, or
+   obtain and record IEEE permission for `TAI_template.pdf` and the title-list
+   XLSX. CC BY 4.0 does not cover them.
+2. Keep `ieee/API.html` with its upstream MIT notice or remove it.
+3. Add a verified R15 lock, or declare `publication/dependency_versions.csv`
+   authoritative while `requirements.lock` remains the historical v3 lock.
+4. Recover the 37 R13 logs or leave the gap documented.
 
 ## Guardrails
 

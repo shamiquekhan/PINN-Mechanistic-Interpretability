@@ -1,5 +1,11 @@
 # Data Card — PINN Mechanistic-Interpretability Benchmark (v3)
 
+> **Version note (R15.5.3, 2026-12-11):** this card describes the historical v3
+> benchmark. The current authoritative `data/manifest.json` is version 4.3.0
+> (2026-10-25) and lists 33 aggregate artifacts, all 33 hash-verified. The v3
+> text below is retained as the historical data description; R15.5.3 did not
+> change data or hashes.
+
 ## 1. Dataset summary
 
 Training trajectories of small PINNs across controlled baseline and

@@ -156,7 +156,7 @@ Every destructive test runs on `tmp_path`; no test writes to the real R14 tree.
   `repository_state.json`: exit `2`, unchanged.
 - `refresh_r14_checksums.py --check`: `43 missing, 0 mismatched, 0 extra`.
 - `refresh_r13_checksums.py --check`: `37 missing, 0 mismatched, 0 extra`.
-- `check_dependency_licences.py --check`: `OK dependency versions: 8 recorded
+- `check_dependency_licences.py --check`: `OK dependency versions: 10 recorded
   entries match`.
 - A temporary 56-file WP1 overlay (43 R14 logs + 13 R11 checkpoints) gave
   R14 **737/737**, R11 **83/166 with 0 mismatches**, R14 grounding OK, and all

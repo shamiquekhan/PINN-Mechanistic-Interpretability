@@ -11,6 +11,9 @@ Files:
 - `frozen_commit.txt` — frozen baseline and R11 code commit.
 - `statistical_decisions.md` — preregistered analysis choices.
 - `reproduction_instructions.md` — exact commands.
+- `dependency_licences.md`, `dependency_versions.csv` — runtime dependency
+  and licence provenance.
+- `third_party_assets.md` — third-party redistribution register (R15.5.3).
 
 The frozen v4.3 numbers remain authoritative for the historical campaign.
 R11 is a new registered extension; its results do not silently replace

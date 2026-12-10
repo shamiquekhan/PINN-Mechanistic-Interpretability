@@ -38,7 +38,7 @@ python scripts/generate_r15_supplementary.py  # 6 CSVs
 python scripts/make_r15_figures.py            # 6 figures
 python scripts/check_r15_grounded.py          # PASS
 python scripts/check_results_grounded.py      # PASS
-python scripts/check_dependency_licences.py   # 8 dependency rows
+python scripts/check_dependency_licences.py   # 10 dependency rows (R15.5.3)
 python scripts/check_r11/r12/r13/r14_grounded.py
 python -m pytest tests/ -q                    # 296 passed, 1 skipped
 python scripts/final_repo_audit.py            # 33/33
