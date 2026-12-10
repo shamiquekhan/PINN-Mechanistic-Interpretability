@@ -16,7 +16,7 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 | ID | Item | Evidence required | Status |
 | --- | --- | --- | --- |
 | R15.5.0 | Per-checkpoint no-swap and full-donor controls | 108 R14 primary aligners evaluated; hashes, coordinates, identity errors; failures retained | Complete; committed in WP1 |
-| R15.5.1 | Poisson field-fidelity sample-size update | Checkpoint-level N=6 variance; margin sensitivity 0.0015/0.003/0.006; attrition; decision on expansion | Not started |
+| R15.5.1 | Poisson field-fidelity sample-size update | Checkpoint-level N=6 variance; margin sensitivity 0.0015/0.003/0.006; attrition; decision on expansion | Complete; see [`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md) |
 | R15.5.2 | Numerical and statistical audit | Sampled-residual wording; seed-123 primary/LOO; sign-test interpretation; multiple testing; bounded architecture claim | Not started |
 | R15.5.3 | Licence and provenance audit | Dependency table; checkpoint provenance; secret scan; release terms | Partly complete at R15.4 |
 | R15.5.4 | Venue selection and conversion | Current official requirements; comparison; converted submission master | Not started; human action required |
@@ -26,6 +26,15 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 A larger Poisson cohort is a conditional expansion (Task C), not a numbered
 R15.5 task. It remains deferred until the R15.5.1 power analysis is reviewed;
 the N=6 result stays primary.
+
+**R15.5.1 outcome.** The power analysis is complete
+([`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md)). It recommends
+**no expansion**: at the observed effect the pre-registered 0.003 margin needs
+~140 checkpoints (21 only if the true effect is near zero), the stricter 0.0015
+margin is infeasible at any n because the observed median already exceeds it,
+and H1 cannot be rescued by more checkpoints at all because it fails on
+magnitude rather than width. The N=6 result and the current manuscript language
+stand.
 
 ## R15.5.0 scope
 
@@ -153,6 +162,21 @@ audit should treat side-effectful audit scripts as a health finding.
 - Recalculate PDE-endpoint power separately.
 - Recommend whether a feasible expansion exists; do not train during this
   task.
+
+**Delivered** ([`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md)):
+
+- Variance: within-init SD 0.001480, between-checkpoint SD 0.005441,
+  checkpoint-mean SD 0.005507. Between-checkpoint variance is 97.6% of the
+  total, so inits are reported as nested repeated measures and never counted
+  as independent samples.
+- Required checkpoints at 80% power: infeasible at 0.0015 (the observed median
+  already exceeds it), 140 at 0.003, 11 at 0.006, at the observed effect.
+- Attrition: 140/165/187 trained checkpoints at 100/85/75% acceptance. Not the
+  binding constraint.
+- PDE endpoint: reported separately; the median is on the wrong side of the
+  −0.10 gate, so no cohort size resolves it.
+- Recommendation: **no expansion**. The N=6 result and manuscript language
+  stand.
 
 ## Guardrails
 
