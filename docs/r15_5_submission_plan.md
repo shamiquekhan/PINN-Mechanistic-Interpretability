@@ -4,11 +4,13 @@
 **R15.5.3 baseline:** `03001f3` (public `main`)
 **R15.5.3 branch:** `research/r15-5-3-provenance` (merged at `aa2c62f`, PR #2)
 **R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
-**Post-review branch:** `research/r15-5-4-release` (release identity and
-validation-reporting only)
+**Post-review consolidation:** `research/r15-5-4-release`; reviewed candidate
+`ddf4c28`, final PR head `72a6d91`, merged at `ccd18c01` (PR #3)
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
-scientific method development. R15.5.0-R15.5.3 are complete; the post-review
-release-integrity fixes do not change a claim, endpoint or frozen artifact.
+scientific method development. R15.5.0-R15.5.3 and the post-review
+release-identity consolidation are complete. Formal R15.5.4 venue selection and
+R15.5.5 external review remain not started. The consolidation does not change a
+claim, endpoint or frozen artifact.
 
 ## Purpose
 
@@ -27,9 +29,15 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 | R15.5.5 | External review package | Three reviewer briefs; protocol/evidence access; comment log | Not started; human action required |
 | R15.6 | Final release | Regenerated artifacts; full verification; final commit/push | Not started |
 
+**Numbering note.** The PR #3 branch name and commit messages use
+`r15-5-4-release`, but formal R15.5.4 remains **venue selection and
+conversion**. PR #3 is post-review release-identity consolidation; it does not
+complete R15.5.4.
+
 A larger Poisson cohort is a conditional expansion (Task C), not a numbered
-R15.5 task. It remains deferred until the R15.5.1 power analysis is reviewed;
-the N=6 result stays primary.
+R15.5 task. The R15.5.1 power analysis reviewed it and recommends **no
+expansion**; the N=6 result and seed 123 remain primary, and no expansion is
+pending.
 
 **R15.5.1 outcome.** The power analysis is complete
 ([`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md)). It recommends
@@ -253,11 +261,12 @@ margin, seed or cohort changed.
    authoritative while `requirements.lock` remains the historical v3 lock.
 4. Recover the 37 R13 logs or leave the gap documented.
 
-### Post-review release-integrity fixes
+### Post-review release-identity consolidation (PR #3)
 
 A repository-plus-manuscript review (2026-12-11) identified the paper/repository
 identity mismatch as the top blocking issue. The following documentation-only
-changes address it:
+changes address it and were merged at `ccd18c01` (PR #3) on 2026-12-11; all four
+CI workflows passed on the merge commit. This is not formal R15.5.4:
 
 - Top-level README now has a **Manuscripts and reproduction entry points**
   table separating the R15 fidelity/DAS study from the frozen v4.3 SAE/PCA
@@ -277,7 +286,8 @@ changes address it:
 No claim, endpoint, margin, seed, cohort or frozen artifact changed. The
 review's proposed new experiments (coefficient sweep, coupled-source MMD,
 added checkpoints, 2D family, combined objective) are **not** part of this
-change and require separate approval.
+change and require separate approval. The merge does not close the open release
+decisions recorded above and does not constitute external scientific review.
 
 ## Guardrails
 

@@ -4,11 +4,12 @@
 Interventions in Physics-Informed Neural Networks*
 
 **Status:** R15.4 manuscript and release-readiness package complete (9 pages,
-six figures, nine tables); R15.5.3 provenance audit complete. Venue selection
-(R15.5.4) and external review (R15.5.5) are pending. The experimental
-programme (R11–R14.7) is frozen at commit `7579162`; the current public
-snapshot is `aa2c62f`. This directory is a separate manuscript;
-`paper/main.tex` (the v4.3 SAE/PINN paper) is not modified.
+six figures, nine tables); R15.5.3 provenance audit complete; post-review
+release-identity consolidation merged at `ccd18c01` (PR #3; reviewed candidate
+`ddf4c28`). Formal R15.5.4 venue selection and R15.5.5 external review are not
+started. The experimental programme (R11–R14.7) is frozen at commit `7579162`;
+the public evidence snapshot is `aa2c62f`. This directory is a separate
+manuscript; `paper/main.tex` (the v4.3 SAE/PINN paper) is not modified.
 
 **Repository map:** [`docs/paper_repository_map.md`](../../docs/paper_repository_map.md)
 records the claim-to-artifact chain, frozen commits and exclusions. Release
@@ -25,7 +26,7 @@ identity and verification receipts are in
 - **Not included:** the v4.3 SAE/PCA campaign, a 2D PDE family, architecture
   independence beyond the Poisson/Fourier cohort, a coupled-source MMD ranking,
   or a validated combined derivative+physics objective.
-- **Partial evidence:** R13 is 152/189 files (37 missing logs, 0 mismatches)
+- **Partial evidence:** R13 is 152/189 present (37 missing logs, 0 mismatches)
   and is not described as complete.
 
 ## Build
@@ -83,12 +84,15 @@ supplementary/   per-checkpoint and secondary tables (R15.1)
 
 ## Status of sections
 
-- Methods, formulation and validation: drafted from the frozen protocol.
+- Methods, formulation and validation: drafted from the frozen protocol;
+  validation reports the completed R15.5.0 per-checkpoint identity controls
+  (108/108).
 - Results: verified tables included; prose uses the N=6 and derivative
   numbers.
-- Introduction, related work, discussion, limitations and conclusion:
-  structured drafts to be expanded in R15.2.
-- Abstract: working draft, to be finalized after the statistical audit.
+- Introduction, related work, discussion, limitations and conclusion: drafted
+  and included in the current 9-page manuscript.
+- Abstract: included in the current draft; final wording follows formal R15.5.4
+  venue selection.
 
 ## What this manuscript does not claim
 

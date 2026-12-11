@@ -21,14 +21,16 @@ manuscript sources; neither is the evidence base for the other.
 
 | Manuscript | Status | Source | Evidence map | Verify / regenerate |
 | --- | --- | --- | --- | --- |
-| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 provenance audit complete; venue selection pending | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3, `ccd18c01`); formal R15.5.4 venue selection not started | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
 | **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | Frozen publication campaign | [`paper/main.tex`](paper/main.tex) | [`RESULTS.md`](RESULTS.md), [`docs/experiment_matrix.md`](docs/experiment_matrix.md) | `bash scripts/reproduce_main_results.sh` |
 
 The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
 described below is a separate paper; it is not the evidence base for the R15
 claims and should not be read as one. The full claim-to-artifact mapping,
 frozen commits and known exclusions are in
-[`docs/paper_repository_map.md`](docs/paper_repository_map.md).
+[`docs/paper_repository_map.md`](docs/paper_repository_map.md). Current public
+main is `ccd18c01` (PR #3 merged); the R15 evidence snapshot is `aa2c62f`, and
+the reviewed release-identity candidate was `ddf4c28`.
 
 ---
 
@@ -459,7 +461,9 @@ not pooled and no universal winner is claimed. See
 `docs/r14_4_cross_pde_analysis.md`. R15.4 release-readiness package complete:
 9-page manuscript, six figures, nine generated tables, supplementary data,
 evidence/data maps, review audit, solver/control tables and dependency/licence
-provenance. Draft not yet submitted; venue selection and external review remain.
+provenance. Post-review release-identity consolidation merged at `ccd18c01`
+(PR #3). Draft not yet submitted; formal R15.5.4 venue selection and R15.5.5
+external review remain.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page IEEE
 TAI draft with six generated figures and seven tables; review audit lists

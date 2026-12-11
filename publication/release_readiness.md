@@ -5,12 +5,14 @@ submitted; no target venue selected.
 **Commit at R15.4:** see the final commit for this file.
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
-> **Superseding note (2026-12-11).** The R15.5.3 provenance audit is complete
+> **Superseding note (2026-12-11).** The R15.5.3 provenance audit is complete,
+> post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
 > and the current release identity, environment and verification receipt are in
-> [`release_manifest.md`](release_manifest.md). The R15.4 verification figures
-> below are a historical receipt, not the current tree's test count.
-> Per-checkpoint identity controls are complete (R15.5.0; 108/108); the
-> remaining camera-ready list below is updated accordingly.
+> [`release_manifest.md`](release_manifest.md). Formal R15.5.4 venue selection is
+> still not started. The R15.4 verification figures below are a historical
+> receipt, not the current tree's test count. Per-checkpoint identity controls
+> are complete (R15.5.0; 108/108); the remaining camera-ready list below is
+> updated accordingly.
 
 ## 1. Package inventory
 
@@ -47,9 +49,12 @@ python scripts/check_r15_grounded.py          # PASS
 python scripts/check_results_grounded.py      # PASS
 python scripts/check_dependency_licences.py   # 10 dependency rows (R15.5.3)
 python scripts/check_r11/r12/r13/r14_grounded.py
-python -m pytest tests/ -q                    # 296 passed, 1 skipped
+python -m pytest tests/ -q                    # 345 passed (CPU-only)
 python scripts/final_repo_audit.py            # 33/33
 ```
+
+The R15.4 receipt recorded 296 passed, 1 skipped; that count is historical. The
+current CPU-only suite is 345 tests.
 
 ## 3. Claim traceability
 
@@ -80,7 +85,12 @@ python scripts/final_repo_audit.py            # 33/33
 
 From `docs/r15_reviewer_audit.md`:
 
-1. Consider a larger Poisson checkpoint cohort for the field interval.
+1. ~~Consider a larger Poisson checkpoint cohort for the field interval.~~
+   **Resolved (R15.5.1): no expansion.** At the observed effect the
+   pre-registered 0.003 margin needs ~140 checkpoints (21 only if the true
+   effect were near zero); the stricter 0.0015 margin is infeasible because the
+   observed median already exceeds it, and H1 fails on magnitude, so adding
+   checkpoints cannot rescue it. N=6 and seed 123 remain primary.
 2. Select a target venue and convert the template if required.
 3. ~~Repeat no-swap/full-donor controls for every R14 checkpoint; the paper
    currently reports the R12 validation controls and states that scope.~~
