@@ -7,7 +7,8 @@ submitted; no target venue selected.
 
 > **Superseding note (2026-12-11).** The R15.5.3 provenance audit is complete,
 > post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
-> and the current release identity, environment and verification receipt are in
+> the release-record consistency update is merged at `4cad501` (PR #4), and the
+> current release identity, environment and verification receipt are in
 > [`release_manifest.md`](release_manifest.md). Formal R15.5.4 venue selection is
 > still not started. The R15.4 verification figures below are a historical
 > receipt, not the current tree's test count. Per-checkpoint identity controls
@@ -49,7 +50,7 @@ python scripts/check_r15_grounded.py          # PASS
 python scripts/check_results_grounded.py      # PASS
 python scripts/check_dependency_licences.py   # 10 dependency rows (R15.5.3)
 python scripts/check_r11/r12/r13/r14_grounded.py
-python -m pytest tests/ -q                    # 345 passed (CPU-only)
+CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q   # 345 passed (CPU-only)
 python scripts/final_repo_audit.py            # 33/33
 ```
 

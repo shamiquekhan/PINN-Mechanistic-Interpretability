@@ -1,8 +1,9 @@
 # R15 reproducibility checklist
 
-Baseline: `7579162` (experimental freeze). Current public main: `ccd18c01`
-(PR #3 merged). Manuscript: `paper/r15_fidelity/` (separate from the frozen
-v4.3 paper).
+Baseline: `7579162` (experimental freeze). Last verified public merge:
+`4cad501` (PR #4; the PR #3 merge `ccd18c01` was its base); run
+`git rev-parse origin/main` for the live tip. Manuscript: `paper/r15_fidelity/`
+(separate from the frozen v4.3 paper).
 
 ## Evidence and counts
 - [x] 306 R14 alignment runs derived from raw per-run JSON
@@ -13,7 +14,8 @@ v4.3 paper).
 - [x] R14 checksums: 737 entries verify.
 - [x] R11/R12/R13/R14/results grounding pass.
 - [x] Current CI: 345 CPU-only tests across the four layers
-      (`scripts/verify_all.sh`).
+      (`scripts/verify_all.sh`). With CUDA available, 344 pass and one
+      CUDA-specific test skips. Denominator: `publication/test_denominator.md`.
 - [x] R15.4 receipt: 296 passed, 1 skipped (historical, 2026-12-08).
 - [x] `final_repo_audit`: 33/33 on main.
 

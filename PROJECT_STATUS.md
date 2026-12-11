@@ -7,14 +7,17 @@
 **v4.3.2 historical verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
-> **Repository engineering status (2026-12-11).** Public `main` is at `ccd18c01`
-> (PR #3 merged: post-review release-identity consolidation). PR #2
-> (`research/r15-5-3-provenance`) merged at `aa2c62f` is the prior public base;
-> the reviewed release-identity candidate was `ddf4c28` and the final PR head
-> was `72a6d91`. CI is four workflows; all four passed on the merged commit, and
-> 345 tests pass CPU-only. The v4.3.2 verification figures below are the
-> historical release record, not the current tree's test count. Current release
-> identity and evidence completeness:
+> **Repository engineering status (2026-12-11).** The last verified public merge
+> is `4cad501` (PR #4: release-record consistency); run
+> `git rev-parse origin/main` for the live tip. PR #3, merged at `ccd18c01`,
+> added the post-review release-identity consolidation; PR #2
+> (`research/r15-5-3-provenance`) merged at `aa2c62f` is the prior public base.
+> The reviewed release-identity candidate was `ddf4c28`, the final PR #3 head
+> was `72a6d91`, and PR #4 merged the branch head `cfd9552`. CI is four
+> workflows; all four passed on the `4cad501` merge, and 345 tests pass
+> CPU-only. The v4.3.2 verification figures below are the historical release
+> record, not the current tree's test count. Current release identity and
+> evidence completeness:
 > [`publication/release_manifest.md`](publication/release_manifest.md).
 
 ---
@@ -213,8 +216,9 @@ positive, Poisson trade-off, Allen-Cahn neutral; family-dependent, not pooled.
 See `docs/r14_4_cross_pde_analysis.md`. R15.4 release-readiness package complete:
 9-page manuscript, nine tables, solver/control validation and dependency
 provenance in `publication/release_readiness.md`; post-review release-identity
-consolidation merged at `ccd18c01` (PR #3). Draft not yet submitted; formal
-R15.5.4 venue selection and R15.5.5 external review remain.
+consolidation merged at `ccd18c01` (PR #3) and release-record consistency at
+`4cad501` (PR #4). Draft not yet submitted; formal R15.5.4 venue selection and
+R15.5.5 external review remain.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page
 IEEE TAI draft, six figures, seven tables; camera-ready items listed in
@@ -318,7 +322,7 @@ counterfactual, not a fully faithful physical mechanism.
 ```bash
 git clone https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability
 cd PINN-Mechanistic-Interpretability
-python -m pytest tests/ -q                              # 345 passed (CPU-only)
+CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q      # 345 passed (CPU-only)
 python scripts/check_results_grounded.py                # doc/artifact grounding
 sha256sum -c data/checksums.sha256                      # artifact integrity
 python -m experiments.run_pipeline --stages 5           # re-run any stage

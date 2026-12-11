@@ -1,6 +1,6 @@
 # Release manifest
 
-**Status:** current public snapshot and verification receipt, 2026-12-11.
+**Status:** verified public snapshot and verification receipt, 2026-12-11.
 **Scope:** repository release identity, environment, evidence completeness and
 open decisions. This is not a new scientific release and does not change any
 frozen artifact or manuscript result.
@@ -9,9 +9,11 @@ frozen artifact or manuscript result.
 
 | Item | Value |
 | --- | --- |
-| Current public branch | `main` |
-| Current public commit | `ccd18c01c0558bf8aea94850bea52adc327b0851` |
-| Current public merge | PR #3, `research/r15-5-4-release`, 2026-12-11 |
+| Public branch | `main` |
+| Last verified public commit | `4cad501ea375279441fa4772fe2e9bc2037d8c09` |
+| Last verified public merge | PR #4, `research/post-r15-merge-consistency`, 2026-12-11 |
+| PR #4 base | `ccd18c01c0558bf8aea94850bea52adc327b0851` |
+| PR #4 head | `cfd955237676c9161bf918adf0ae9f9273084203` |
 | Prior public base (PR #3 base) | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
 | PR #2 merge | `research/r15-5-3-provenance` at `aa2c62f` |
 | PR #3 reviewed candidate | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
@@ -21,11 +23,20 @@ frozen artifact or manuscript result.
 | v4.3 campaign | frozen; cited as version 4.3.0 |
 | Release manifest | this file |
 
-The current public commit contains PR #3; its base is the PR #2 merge at
-`aa2c62f`. The release-identity candidate was reviewed at `ddf4c28`; the final
-PR head `72a6d91` adds only documentation corrections, and the merge at
-`ccd18c01` changes no code, evidence, manuscript numbers or builds. The public
-merge advances `main` from `aa2c62f` to `ccd18c01`; no history was rewritten.
+The last verified public commit contains PR #4, which merged the release-record
+consistency update at `cfd9552`; its base is the PR #3 merge at `ccd18c01`.
+PR #3's base was the PR #2 merge at `aa2c62f`; its release-identity candidate
+was reviewed at `ddf4c28`, and its final head `72a6d91` added only
+documentation corrections. The merges at `ccd18c01` and `4cad501` change no
+code, evidence, manuscript numbers or builds. Public history advances `main`
+from `aa2c62f` to `ccd18c01` to `4cad501`; no history was rewritten.
+
+**Receipt scope.** This manifest records the verified public state at
+`4cad501`. The manifest revision itself is documentation-only and is
+re-verified on `research/post-r15-merge-consistency` with
+`scripts/verify_all.sh`. The public tip may advance after this verification;
+the authoritative release identity is the tagged commit and its receipt, not
+this mutable row. A final release must regenerate the receipt on the tag.
 
 ## 2. Canonical manuscripts
 
@@ -97,7 +108,7 @@ test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 
 | Check | Result |
 | --- | --- |
-| Unit/integration tests | 345 passed |
+| Unit/integration tests | 345 passed CPU-only; 344 passed + 1 skipped with CUDA |
 | Code-quality ratchet | pass with pinned Ruff 0.12.0 |
 | R11 checksums | 166/166 |
 | R12 checksums | 12/12 |
@@ -112,17 +123,25 @@ test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
-| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
+| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (6 + 326 + 13), same pinned environment |
 | CI on merged commit `ccd18c01` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+| CI on merged commit `4cad501` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+
+The test denominator is recorded in
+[`test_denominator.md`](test_denominator.md): 345 = 326 scientific + 13
+audit-safety + 6 config, with disjoint scopes and a verified union. CPU-only
+gives 345 passed; with CUDA available, 344 pass and one CUDA-specific test
+skips. The frozen `runs/release_test_receipt.txt` records 171 passed at
+`4df7c0c` (dirty) and is historical, not the current count.
 
 The clean-clone check is a fresh checkout on the same machine, not an
 independent environment or an external replication. The final PR head `72a6d91`
 added documentation-only corrections and was re-verified at the branch tip with
-the same 345-test result; the merge commit `ccd18c01` then passed all four CI
-workflows. CI is software and publication-build evidence, not external
-scientific review. The publication layer builds `paper/main.tex` and
-`paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees are
-not rewritten by verification.
+the same 345-test result; the merge commits `ccd18c01` and `4cad501` then
+passed all four CI workflows. CI is software and publication-build evidence,
+not external scientific review. The publication layer builds `paper/main.tex`
+and `paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees
+are not rewritten by verification.
 
 ## 6. Open release decisions
 

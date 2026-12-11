@@ -21,16 +21,18 @@ manuscript sources; neither is the evidence base for the other.
 
 | Manuscript | Status | Source | Evidence map | Verify / regenerate |
 | --- | --- | --- | --- | --- |
-| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3, `ccd18c01`); formal R15.5.4 venue selection not started | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3, `ccd18c01`), release-record consistency complete (PR #4, `4cad501`); formal R15.5.4 venue selection not started | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
 | **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | Frozen publication campaign | [`paper/main.tex`](paper/main.tex) | [`RESULTS.md`](RESULTS.md), [`docs/experiment_matrix.md`](docs/experiment_matrix.md) | `bash scripts/reproduce_main_results.sh` |
 
 The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
 described below is a separate paper; it is not the evidence base for the R15
 claims and should not be read as one. The full claim-to-artifact mapping,
 frozen commits and known exclusions are in
-[`docs/paper_repository_map.md`](docs/paper_repository_map.md). Current public
-main is `ccd18c01` (PR #3 merged); the R15 evidence snapshot is `aa2c62f`, and
-the reviewed release-identity candidate was `ddf4c28`.
+[`docs/paper_repository_map.md`](docs/paper_repository_map.md). The last
+verified public merge is `4cad501` (PR #4; the PR #3 merge `ccd18c01` was its
+base); run `git rev-parse origin/main` for the live tip. The R15 evidence
+snapshot is `aa2c62f`, and the reviewed release-identity candidate was
+`ddf4c28`.
 
 ---
 
@@ -138,7 +140,7 @@ secondary contributions, not part of the causal chain above.
 5. SAE–PCA causal-strength equivalence is formally unestablished at the current sample size; the observed difference is statistically indistinguishable from zero and changes sign across replication.
 6. The principal causal null survives checkpoint-clustered resampling; the PCA negative-side exclusion does not — reworded per pre-written rule.
 
-**Verification (current checkout):** 345 tests passed · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count.
+**Verification (current checkout):** 345 tests passed CPU-only (344 passed + 1 skipped with CUDA) · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count. The test denominator is in [`publication/test_denominator.md`](publication/test_denominator.md).
 
 ---
 
@@ -207,9 +209,9 @@ pip install -r requirements.txt
 ### 2. Run Test Suite
 
 ```bash
-pytest tests/ -v
+CUDA_VISIBLE_DEVICES="" pytest tests/ -q
 ```
-*(The suite currently contains 196 tests. CUDA determinism warnings may appear on systems without the documented cuBLAS workspace setting.)*
+*(The current suite contains 345 tests CPU-only; with CUDA available, 344 pass and one CUDA-specific test skips. The 196-test figure in older campaign notes is historical. See [publication/test_denominator.md](publication/test_denominator.md).)*
 
 ### 3. Launch End-to-End Master Research Pipeline
 
@@ -320,7 +322,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 │   ├── r4_sae_seed_robustness.py # SAE-seed robustness, Hungarian matching (R4)
 │   ├── r5_burgers_boundary.py # Within-PINN boundary on Burgers (R5)
 │   └── run_pipeline.py       # Master end-to-end research campaign (stages 1–15)
-├── tests/                    # Comprehensive Unit Test Suite (196 tests)
+├── tests/                    # Comprehensive unit-test suite (345 tests)
 │   └── unit/
 ├── docs/
 │   ├── theory_activation_rank.md # Tangent-rank bound + corrected covariance discussion
@@ -462,7 +464,8 @@ not pooled and no universal winner is claimed. See
 9-page manuscript, six figures, nine generated tables, supplementary data,
 evidence/data maps, review audit, solver/control tables and dependency/licence
 provenance. Post-review release-identity consolidation merged at `ccd18c01`
-(PR #3). Draft not yet submitted; formal R15.5.4 venue selection and R15.5.5
+(PR #3); the release-record consistency update merged at `4cad501` (PR #4).
+Draft not yet submitted; formal R15.5.4 venue selection and R15.5.5
 external review remain.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page IEEE

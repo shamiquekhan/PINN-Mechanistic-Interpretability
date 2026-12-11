@@ -5,14 +5,15 @@ infrastructure but have different protocols, evidence tiers and claim ledgers.
 
 | Manuscript | Source | Status | Evidence map |
 | --- | --- | --- | --- |
-| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | [`r15_fidelity/`](r15_fidelity/) | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3); formal R15.5.4 venue selection not started | [`r15_fidelity/evidence_matrix.csv`](r15_fidelity/evidence_matrix.csv) |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | [`r15_fidelity/`](r15_fidelity/) | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3), release-record consistency complete (PR #4); formal R15.5.4 venue selection not started | [`r15_fidelity/evidence_matrix.csv`](r15_fidelity/evidence_matrix.csv) |
 | **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | [`main.tex`](main.tex) | Frozen publication campaign | [`RESULTS.md`](../RESULTS.md) |
 
 The repository-wide claim-to-artifact map, frozen commits and exclusions are in
 [`docs/paper_repository_map.md`](../docs/paper_repository_map.md). The R15
-study is not the evidence base for the v4.3 paper, and vice versa. Current
-public main is `ccd18c01` (PR #3 merged); the R15 evidence snapshot is
-`aa2c62f`.
+study is not the evidence base for the v4.3 paper, and vice versa. The last
+verified public merge is `4cad501` (PR #4; the PR #3 merge `ccd18c01` was its
+base); run `git rev-parse origin/main` for the live tip. The R15 evidence
+snapshot is `aa2c62f`.
 
 ## v4.3 manuscript (`main.tex`)
 
