@@ -2,11 +2,12 @@
 
 **Original baseline:** `689ca28`
 **R15.5.3 baseline:** `03001f3` (public `main`)
-**R15.5.3 branch:** `research/r15-5-3-provenance`
+**R15.5.3 branch:** `research/r15-5-3-provenance` (merged at `aa2c62f`, PR #2)
 **R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
+**Post-review branch:** `research/r15-5-4-release` (release identity only)
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
-scientific method development. R15.5.0-R15.5.2 were completed on earlier
-branches; R15.5.3 is the current licence/provenance audit.
+scientific method development. R15.5.0-R15.5.3 are complete; the post-review
+release-integrity fixes do not change a claim, endpoint or frozen artifact.
 
 ## Purpose
 
@@ -250,6 +251,32 @@ margin, seed or cohort changed.
 3. Add a verified R15 lock, or declare `publication/dependency_versions.csv`
    authoritative while `requirements.lock` remains the historical v3 lock.
 4. Recover the 37 R13 logs or leave the gap documented.
+
+### Post-review release-integrity fixes
+
+A repository-plus-manuscript review (2026-12-11) identified the paper/repository
+identity mismatch as the top blocking issue. The following documentation-only
+changes address it:
+
+- Top-level README now has a **Manuscripts and reproduction entry points**
+  table separating the R15 fidelity/DAS study from the frozen v4.3 SAE/PCA
+  campaign.
+- [`docs/paper_repository_map.md`](paper_repository_map.md) records the R15
+  claim-to-artifact chain, the v4.3 map, frozen commits, version semantics and
+  exclusions.
+- [`publication/release_manifest.md`](../publication/release_manifest.md)
+  records the canonical snapshot, environment, verification receipt and open
+  release decisions.
+- `paper/README.md` and `paper/r15_fidelity/README.md` now state which
+  manuscript is which and how to regenerate each.
+- The manuscript validation paragraph now reports the completed R15.5.0
+  per-checkpoint identity controls (108/108), replacing the stale statement
+  that only the R12 validation cohort was tested.
+
+No claim, endpoint, margin, seed, cohort or frozen artifact changed. The
+review's proposed new experiments (coefficient sweep, coupled-source MMD,
+added checkpoints, 2D family, combined objective) are **not** part of this
+change and require separate approval.
 
 ## Guardrails
 

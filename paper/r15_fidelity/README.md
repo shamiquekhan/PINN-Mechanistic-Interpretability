@@ -3,9 +3,30 @@
 **Working title:** *Physical and Counterfactual Fidelity of Distributed Causal
 Interventions in Physics-Informed Neural Networks*
 
-**Status:** R15.2 full draft, R15.3 review and R15.4 release-readiness package complete (9 pages, six figures, nine tables). The experimental programme (R11–R14.7) is frozen
-at commit `7579162`. This directory is a new manuscript; `paper/main.tex`
-(the v4.3 SAE/PINN paper) is not modified.
+**Status:** R15.4 manuscript and release-readiness package complete (9 pages,
+six figures, nine tables); R15.5.3 provenance audit complete. Venue selection
+(R15.5.4) and external review (R15.5.5) are pending. The experimental
+programme (R11–R14.7) is frozen at commit `7579162`; the current public
+snapshot is `aa2c62f`. This directory is a separate manuscript;
+`paper/main.tex` (the v4.3 SAE/PINN paper) is not modified.
+
+**Repository map:** [`docs/paper_repository_map.md`](../../docs/paper_repository_map.md)
+records the claim-to-artifact chain, frozen commits and exclusions. Release
+identity and verification receipts are in
+[`publication/release_manifest.md`](../../publication/release_manifest.md).
+
+## Scope and evidence tier
+
+- **Included:** R11–R14.7 coupled-source DAS/fidelity experiments; six
+  checkpoints per family; three nested alignment initializations; Burgers,
+  Poisson and Allen–Cahn.
+- **Exploratory/historical:** R13.5.2 detached-source MMD/CL objectives and the
+  R13 coefficient pilot; never pooled with the coupled-source primary results.
+- **Not included:** the v4.3 SAE/PCA campaign, a 2D PDE family, architecture
+  independence beyond the Poisson/Fourier cohort, a coupled-source MMD ranking,
+  or a validated combined derivative+physics objective.
+- **Partial evidence:** R13 is 152/189 logs (37 missing, 0 mismatches) and is
+  not described as complete.
 
 ## Build
 
