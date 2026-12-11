@@ -71,7 +71,7 @@ selection requires validation and multiple initializations.
   residual worsens. **FAIL as a universal claim.**
 - **Initialization stability:** good across three inits. **PASS.**
 
-Overall: derivative-DAS is a real multi-objective trade-off, not a universal
+Overall: derivative-DAS is a multi-objective trade-off, not a universal
 improvement. It should advance to a controlled validation-split comparison,
 not be declared the final method.
 

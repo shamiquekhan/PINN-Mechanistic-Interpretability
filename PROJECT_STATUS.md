@@ -52,7 +52,7 @@ full ledger is [`docs/fresh_pipeline_rerun_2026-10-25.md`](docs/fresh_pipeline_r
 
 ## Historical publication campaign (v4.3)
 
-Each item: what ran → where the output lives.
+Each row records what ran and where the output lives.
 
 | Item | Command | Artifact | Last-run receipt |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Each item: what ran → where the output lives.
   (H14a/H14b at `f6eedf9`), executed, recorded H14b. **Post-external-review
   (v3.4) outcome under matched-deletion controls:** machinery gate PASS;
   2/8 Bonferroni + BH-FDR survivors (was 6/8 under the pre-fix asymmetric
-  controls — see docs/external_review_response.md §2), each at 8/8 batch
+  controls, see docs/external_review_response.md §2), each at 8/8 batch
   consistency; E_T CI [+5.6e-6, +1.6e-5] positive; beats-all 66%.
   Reported as a **suggestive, weakened asymmetry** (2/8 vs 0/8 on PINNs),
   NOT a confirmed boundary. Thread resolved by H16b (6/16 Bonferroni,
@@ -107,27 +107,27 @@ Each item: what ran → where the output lives.
 
 - **Stage 16 — operator causal asymmetry high-n resolution (H16):** see
   RESULTS.md claim 5; preregistered (H16a/H16b at `ae8dafd`), executed,
-  recorded H16b — 6/16 Bonferroni survivors, 0/16 direction-reversal;
+  recorded H16b: 6/16 Bonferroni survivors, 0/16 direction-reversal;
   thread T1 closed; the boundary claim rests on the reconstruction side.
 - **Stage 17 — controller failure battery (H17):** preregistered (v3.5
   section, `docs/preregistration.md` §H17), executed 2026-09-10,
-  recorded **H17a** — the controller wins its home class (boundary
+  recorded **H17a**: the controller wins its home class (boundary
   starvation 0.00012, beats NTK 0.0044) and loses to NTK-adaptive on
   spectral suppression (0.335 vs 0.0036) and RD-2D (1.98 vs 1.67),
   never catastrophically below no-action. Machinery gate PASS. A
   v3.4.2-driver machinery incident (5 defects, incl. fake NTK/GradNorm
   arms and a hard-coded failure_class) was fixed at `fc77850` BEFORE
-  the run and before any verdict was read — recorded in §H17 and
+  the run and before any verdict was read; recorded in §H17 and
   RESULTS.md §5A.9. Full numbers:
   `runs/controller_failure_battery/controller_failure_battery_report.json`.
 - **Stage 18 — architecture boundary probe (H18):** preregistered
   (v3.5 section, `docs/preregistration.md` §H18), executed 2026-09-10,
-  recorded **H18a** — the Fourier-feature PINN (width 64, n_freq=32)
+  recorded **H18a**: the Fourier-feature PINN (width 64, n_freq=32)
   reaches activation PR 4.0–5.6 (above the width-scaling envelope
   1.14–2.51, FNO neighborhood), and there the same TopK SAE that is
   null on tanh PINNs beats k-matched PCA **25–56×** (mean 40.7, 3/3
   seeds). Depth sweep: PR falls monotonically 2.05 → 1.15 (depth does
-  not rescue superposition). Tangent rank = 1 everywhere — covariance
+  not rescue superposition). Tangent rank = 1 everywhere; covariance
   PR, not manifold dimension, is the regime discriminator. Pre-run
   machinery fix: the dead `fourier_embed` wiring in
   `experiments/train.py` was fixed at `f647dca` before the run. Full
@@ -135,9 +135,9 @@ Each item: what ran → where the output lives.
   RESULTS.md §5A.10.
 - **Stage 19 — monitor label provenance audit (H19):** preregistered
   (v3.5 section, `docs/preregistration.md` §H19), executed 2026-09-10,
-  recorded — label provenance traced per-run (the stage-10 RD2D runs
+  recorded: label provenance traced per-run (the stage-10 RD2D runs
   never entered monitor training; 2 artifact-labeled pool runs excluded,
-  57→55; collocation derives no failure step — never tested), and the
+  57→55; collocation derives no failure step, never tested), and the
   loss-trajectory floor (AUROC 0.786 [0.615, 0.898]) closes 78.2% of
   the threshold→conventional gap: the threshold floor was a straw man,
   the conventional arm's marginal value is thin but real. Full numbers:
@@ -180,12 +180,12 @@ physical parameter, and whether DAS recovers it when PCA/SAE do not.
 - R12 fidelity: `docs/r12_results.md`, `docs/r12_completion.md`
 
 Result pattern: all six Poisson runs (two architectures x three seeds) record
-R11a — DAS beats the matched random basis, PCA, SAE and the linear probe,
+R11a: DAS beats the matched random basis, PCA, SAE and the linear probe,
 with stable subspaces and a failing no-swap control. Burgers is mixed: one of
 six runs records R11a and five record R11b, with the no-swap specificity
 control close to DAS and one tanh seed showing unstable alignments. The
 strict overall conjunction is R11b; the cell pattern is the scientific unit.
-The reconstruction diagnostic is the sharpest dissociation: SAE reconstruction
+For the reconstruction diagnostic, SAE reconstruction
 error is about 0.02 to 0.04 and the probe $R^2$ about 0.996 to 0.9998, while
 their counterfactual field errors remain 2x to 8x DAS in Poisson. A
 post-confirmatory Allen-Cahn extension is a null family (all three seeds
@@ -309,7 +309,7 @@ counterfactual, not a fully faithful physical mechanism.
 
 - The pooled 1D-suite mean participation ratio moved 1.34 → 1.78 in the
   fresh rerun. Explanation + drift table:
-  [`docs/fresh_campaign_record.md`](docs/fresh_campaign_record.md) §3 —
+  [`docs/fresh_campaign_record.md`](docs/fresh_campaign_record.md) §3:
   the old value was biased by a degenerate reaction-diffusion baseline
   (exact solution u ≡ 0) that also silently failed to retrain due to a
   stage-1 logging bug. Both bugs are fixed; all artifacts on `main` are

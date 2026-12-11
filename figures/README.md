@@ -1,4 +1,4 @@
-# Figure Generation — Publication Figures from `runs/` Artifacts
+# Figure Generation: Publication Figures from `runs/` Artifacts
 
 Every figure is generated **directly from the authoritative JSON artifacts**
 in `runs/` (see `runs/README.md` and `data/manifest.json`). No numbers are

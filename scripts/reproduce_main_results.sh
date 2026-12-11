@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce the main published results (stages 2-15) from the committed
-# runs/ artifacts — no retraining. Verifies headline numbers against the
+# runs/ artifacts without retraining. Verifies headline numbers against the
 # expectations documented in docs/reproducibility.md §5.
 set -euo pipefail
 
@@ -35,10 +35,10 @@ checks = [
      lambda d: 1.0 < d["summary"]["mean_participation_ratio"] < 2.5),
     ("FNO: SAE beats PCA", "runs/operator_boundary/operator_boundary_report.json",
      lambda d: d["verdict"]["sae_beats_k_matched_pca"] is True),
-    # C1 fix (external review): expectations are RANGE checks derived from
-    # the recorded bootstrap CIs in the artifacts themselves, so they can
-    # never silently contradict a fresh campaign the way the hard-coded
-    # 0.872 (stale v3.0 value) did against the fresh 0.859.
+    # C1 fix (external review): expectations are range checks derived from
+    # the recorded bootstrap CIs in the artifacts, so they cannot contradict
+    # a fresh campaign the way the hard-coded 0.872 (stale v3.0 value) did
+    # against the fresh 0.859.
     ("monitor AUROC within its own recorded CI", "runs/monitor_report.json",
      lambda d: d["conventional_logistic"]["auroc_ci"]["ci_lower"] - 0.01
                <= d["conventional_logistic"]["auroc"]

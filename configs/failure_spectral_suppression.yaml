@@ -10,7 +10,7 @@ run:
 pde:
   name: poisson_1d
   domain: [-1.0, 1.0]
-  source: 50.0           # Very high-frequency source → spectral challenge
+  source: 50.0           # High-frequency source (spectral stress case)
   forcing: 0.0
   diffusion: 0.01
   boundary_values: [0.0, 0.0]
@@ -19,7 +19,7 @@ pde:
 model:
   input_dim: 1
   output_dim: 1
-  hidden_layers: [16, 16, 16, 16, 16]   # Very narrow — insufficient capacity
+  hidden_layers: [16, 16, 16, 16, 16]   # Narrow layers, limited capacity
   activation: tanh
   init: xavier
 

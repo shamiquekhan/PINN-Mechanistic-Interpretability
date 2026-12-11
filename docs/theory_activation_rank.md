@@ -20,10 +20,10 @@ hidden layer `ℓ` on input `x ∈ Ω ⊂ R^d`, and let `N` collocation/probe po
 Two different "rank" objects appear in the literature and in our measurements;
 they must not be conflated:
 
-1. **Local tangent rank** — the rank of the Jacobian `J(x) = ∂h_ℓ/∂x (x) ∈
+1. **Local tangent rank**: the rank of the Jacobian `J(x) = ∂h_ℓ/∂x (x) ∈
    R^{W×d}`, or empirically the rank of the matrix of local differences of
    activations along the input manifold.
-2. **Covariance effective rank** — the participation ratio
+2. **Covariance effective rank**: the participation ratio
    `PR = (Σ λ_i)² / Σ λ_i²` of the empirical covariance
    `C = (A − Ā)ᵀ(A − Ā)/(N−1)`.
 
@@ -57,7 +57,7 @@ with ordered probe coordinates and a least-squares local Jacobian):
 | d=2 | AdvectionDiffusion2D, ReactionDiffusion2D | **2** |
 | d=2 (t,x) | Burgers1D, AllenCahn1D | **2** |
 
-The tangent-rank bound is exactly saturated in every benchmark — no hidden
+The tangent-rank bound is exactly saturated in every benchmark: no hidden
 layer manufactures more input-space directions than the domain has.
 
 ## 3. What cannot be proved: covariance rank
@@ -82,7 +82,7 @@ suite), the network is encoding `~PR` effective features in `W` neurons with
 dense (non-sparse) coefficients. An overcomplete sparse dictionary (the SAE
 inductive bias) is mismatched to this regime: there are no superposed features
 to un-mix, so the SAE's k-sparse reconstruction is strictly dominated by
-PCA's optimal dense rank-k reconstruction — exactly the 12× reconstruction
+PCA's optimal dense rank-k reconstruction, which matches the 12× reconstruction
 gap and the 0/8 causal survivors we measure.
 
 ## 4. NTK connection
@@ -92,8 +92,8 @@ manifold inherits a spectral decay governed by the input dimension: kernel
 eigenvalues decay polynomially with degree `d`-dependent rates (Bietti & Bach
 2021; Geifman et al. 2020 show dimension-dependent spectral decay of NTK/CK
 kernels). A low-rank NTK gram matrix on the collocation set implies gradient
-updates concentrate on a low-dimensional subspace, which is consistent with —
-though not a proof of — the observed low covariance rank of the trained
+updates concentrate on a low-dimensional subspace, which is consistent with,
+though not a proof of, the observed low covariance rank of the trained
 representation. We report this as consistency, not implication.
 
 ## 5. Regime boundary statement (the paper's claim)
@@ -120,7 +120,7 @@ interchange criterion (Stage 9).
 The original sketch ("effective rank ≤ d+1 by Whitney") is retained in the
 repo history as a cautionary note: Whitney's theorem gives an *upper bound on
 the embedding dimension needed to represent the manifold*, i.e., that a
-d-manifold embeds in R^{2d+1} — it says nothing about the affine span of a
+d-manifold embeds in R^{2d+1}; it says nothing about the affine span of a
 sampled point cloud, which is what covariance rank measures. Our final framing
 avoids this overclaim and states only the two defensible results: the exact
 tangent-rank bound (Prop. 1–2) and the empirical regime table (§5).

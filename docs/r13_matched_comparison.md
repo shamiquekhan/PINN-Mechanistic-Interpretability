@@ -49,7 +49,7 @@ not used for selection):
 The distribution endpoints show a small on-manifold/target-distance cost for
 Burgers despite its field/PDE gain, no change for Allen-Cahn, and a mixed
 (slightly better Mahalanobis, slightly worse target distance) result for
-Poisson. This is a genuine trade-off worth reporting, not a hidden win.
+Poisson. This is a trade-off worth reporting.
 
 ## 3. BC/IC gradient classification
 
@@ -97,7 +97,7 @@ The improvement comes entirely from **reweighting the PDE residual already
 present in Standard DAS**. BC/IC terms do not contribute. The accurate name
 for the empirical finding is therefore:
 
-> **PDE-reweighted DAS** — not a general "physics-aware DAS" win.
+> **PDE-reweighted DAS**, not a general "physics-aware DAS" win.
 
 The implementation may still be called physics-aware because it supports
 BC/IC terms, but the empirical claim should be scoped to PDE reweighting.

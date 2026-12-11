@@ -31,8 +31,8 @@ Burgers viscosity across tanh and Fourier architectures. In the Poisson
 family, DAS beats matched random, PCA, SAE and a linear probe on the field
 endpoint on every seed, with stable subspaces. In the Burgers family the reconstruction comparison is
 favourable but the advantage over matched random and the no-swap specificity
-gate is not consistently established. The sharpest result is a dissociation:
-SAE reconstruction error is about 0.02--0.04 and the linear probe reaches
+gate is not consistently established. A dissociation appears: SAE
+reconstruction error is about 0.02--0.04 and the linear probe reaches
 $R^2\approx0.996$--$0.9998$, yet their counterfactual field errors remain
 2--8$\times$ DAS in the Poisson cells. Reconstruction and linear decodability
 are therefore insufficient evidence for a causal physical representation. A
@@ -51,8 +51,8 @@ abstraction, distributed alignment search, sparse autoencoders.
 \section{Introduction}
 PINNs solve forward and inverse problems by minimizing a PDE residual and
 boundary/initial-condition loss through automatic differentiation
-\cite{raissi2019}. Their internal representations are rarely audited. A
-growing literature applies sparse autoencoders (SAEs) to identify
+\cite{raissi2019}. Their internal representations are rarely audited. Recent
+work applies sparse autoencoders (SAEs) to identify
 physically aligned features \cite{physsae2026}, but alignment,
 reconstruction, or spatial concentration does not establish that a feature
 is causally used by the network.
@@ -245,9 +245,8 @@ endpoints must therefore be reported separately.
 On the same activation banks, SAE reconstruction error is 0.018--0.042 and the
 linear probe reaches in-sample $R^2\approx0.996$--$0.9998$. Yet in Poisson the
 probe direction gives field error 0.239 (tanh) and 0.229 (Fourier), and the SAE
-0.526 and 0.332, versus DAS 0.065 and 0.104. This is the central empirical
-point: high reconstruction and decodability do not imply causal
-interchangeability.
+0.526 and 0.332, versus DAS 0.065 and 0.104. High reconstruction and
+decodability therefore do not imply causal interchangeability.
 
 \subsection{Robustness}
 Exploratory sweeps on Poisson tanh show that $k=2$ remains a stable R11a cell,
@@ -313,10 +312,9 @@ A strength sweep from $\alpha=0$ to $\alpha=1$ gives a smooth activation
 path but a rising residual: in Poisson the residual grows from 0.080 to 3.864,
 in Burgers it rises after an initial dip, and in Allen-Cahn it rises mildly
 from 0.029 to 0.052. The intervention is field-faithful along the path but not
-physics-faithful at the Poisson/Burgers endpoints.
-The correct conclusion is therefore narrower than the field result alone
-suggests: DAS recovers a field-level parameter counterfactual, not a fully
-faithful physical mechanism.
+physics-faithful at the Poisson/Burgers endpoints. The conclusion is therefore
+narrower than the field result alone suggests: DAS recovers a field-level
+parameter counterfactual, not a fully faithful physical mechanism.
 
 \subsection{Autograd and derivative audit}
 The R12 residual gap is only interpretable if the intervention's derivative
@@ -348,22 +346,21 @@ distribution audit against a natural-to-natural baseline shows the largest
 excess shift in Poisson, with smaller shifts in Burgers and Allen-Cahn.
 
 \section{Discussion}
-The pattern is cell-dependent, and that is the scientific result. A clean,
-nearly linear physical parameter is recoverable by an intervention-trained
-subspace even when reconstruction-trained bases fail. A nonlinear viscous
-family can favour DAS over reconstruction bases while still failing a strict
-specificity test: the no-swap control is close, and one seed is unstable.
-Reporting only the favourable reconstruction comparison would overstate the
-evidence.
+The pattern is cell-dependent. A clean, nearly linear physical parameter is
+recoverable by an intervention-trained subspace even when reconstruction-trained
+bases fail. A nonlinear viscous family can favour DAS over reconstruction bases
+while still failing a strict specificity test: the no-swap control is close, and
+one seed is unstable. Reporting only the favourable reconstruction comparison
+would overstate the evidence.
 
-The negative thesis is strengthened rather than weakened by this pattern.
-Reconstruction quality and linear decodability are not causal evidence, and a
-null in an unsupervised basis does not establish the absence of a causal
-subspace. At the same time, a DAS win is not proof of the physicist's
-mechanism. The fidelity audit goes further: DAS reproduces the direct input
-counterfactual in field space but not in derivative space, and it moves off
-the natural activation manifold. The defensible claim is a field-level
-parameter counterfactual, not a physical mechanism.
+This pattern strengthens the negative thesis. Reconstruction quality and linear
+decodability are not causal evidence, and a null in an unsupervised basis does
+not establish the absence of a causal subspace. At the same time, a DAS win is
+not proof of the physicist's mechanism. The fidelity audit shows where the
+correspondence ends: DAS reproduces the direct input counterfactual in field
+space but not in derivative space, and the intervened activation moves off the
+natural activation manifold. The defensible claim is a field-level parameter
+counterfactual, not a physical mechanism.
 
 \section{Limitations}
 The confirmatory matrix is pilot-scale: three PINN seeds per cell and twelve
@@ -383,7 +380,7 @@ stable and specific subspaces; in a viscous Burgers family the specificity
 bar is not met. The fidelity audit narrows the claim: DAS reproduces the
 direct parameter counterfactual at field level but not at the derivative
 level, and the intervened activation moves off the natural manifold. The
-robust conclusion is methodological: reconstruction and decodability are
+conclusion is methodological: reconstruction and decodability are
 insufficient evidence for a causal physical representation, and field
 agreement alone is insufficient evidence for a physically faithful causal
 mechanism.

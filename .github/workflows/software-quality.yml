@@ -1,8 +1,8 @@
 name: software-quality
 
 # Layer 1 of 4. Fast, every push and pull request.
-# The tree is not lint-clean; the ratchet fails on *new* findings only.
-# See docs/ci_verification.md for why a plain pass/fail would be dishonest.
+# The tree is not lint-clean; the ratchet fails on new findings only.
+# See docs/ci_verification.md for the reasoning.
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           # Pinned: the lint baseline is version-specific. A different ruff can
-          # report different findings and make the ratchet lie.
+          # report different findings, which changes the ratchet result.
           pip install ruff==0.12.0
 
       - name: Byte-compile all packages
@@ -71,7 +71,7 @@ jobs:
 
       # final_repo_audit.py asserts ``branch == main``. That is a release gate;
       # on a PR the checkout is a feature branch by design. --allow-branch
-      # excuses only that one assertion -- every other check still gates, and a
+      # excuses only that one assertion; every other check still gates, and a
       # dirty tree or a missing required file still fails.
       - name: Repository integrity audit
         run: python scripts/check_repo_audit.py --allow-branch

@@ -1,6 +1,6 @@
 """
 End-to-End Experimental Execution Pipeline for PINN Mechanistic Interpretability
-(v3 — regime-boundary campaign, Sep 2026).
+(v3: regime-boundary campaign, Sep 2026).
 
 Stages:
   1. Train PINNs across configs (baselines + failure modes) with full logging.
@@ -16,21 +16,21 @@ Stages:
      run-level train/test split, AUROC/AUPRC/lead-time with CIs.
   7. Closed-loop controller rescue with rollback + honest reporting
      vs. no-action and static-reweight baselines.
-  8. PCA causal battery — the same 3-control protocol on PCA components,
+  8. PCA causal battery: the same 3-control protocol on PCA components,
      head-to-head vs the SAE battery (Phase 10).
-  9. Causal abstraction — region-level partial interchange interventions,
+  9. Causal abstraction: region-level partial interchange interventions,
      PCA/SAE/random alignment bases (Phase 11).
- 10. Dimensional boundary expansion — 2D advection/reaction-diffusion and
+ 10. Dimensional boundary expansion: 2D advection/reaction-diffusion and
      time-dependent Burgers/Allen-Cahn geometry (Phase 9A/9B).
- 11. Operator regime boundary — FNO on Green's-function regression; the
+ 11. Operator regime boundary: FNO on Green's-function regression; the
      high-rank positive control (Phase 9C).
  12. SOTA optimization baselines (GradNorm, NTK-adaptive, RBA) vs the
      controller (Phase 14).
- 13. Statistical hardening — power analysis, Bayesian AUROC posterior,
+ 13. Statistical hardening: power analysis, Bayesian AUROC posterior,
      threshold sensitivity (Phase 13).
- 14. Operator causal battery — the 3-control causal protocol + interchange
+ 14. Operator causal battery: the 3-control causal protocol + interchange
      on FNO block states, completing the regime-boundary claim (Phase 15).
- 15. NTK conflict↔SAE feature-activity bridge — the preregistered
+ 15. NTK conflict and SAE feature-activity bridge: the preregistered
      correlational bridge (revision Gap 2; H15a/H15b).
 """
 from __future__ import annotations
@@ -123,7 +123,7 @@ def build_multiview_metrics(run_dirs: list, layer_name: str = LAYER):
       - grad_cosine (step-level PDE-vs-BC gradient cosine)
       - high_freq_power (step-level from the diagnostics error spectrum)
       - boundary_dist (per probe-point coordinate distance to domain edge)
-      - data_std (activation spread — RETAINED ONLY as a confound control)
+      - data_std (activation spread, retained only as a confound control)
 
     Returns
     -------
@@ -214,7 +214,7 @@ def build_multiview_metrics(run_dirs: list, layer_name: str = LAYER):
 
 
 # ---------------------------------------------------------------------------
-# Stage 1 — Train PINNs
+# Stage 1: Train PINNs
 # ---------------------------------------------------------------------------
 
 def run_stage_1_train_pinns(steps: int = 2000):
@@ -256,7 +256,7 @@ def run_stage_1_train_pinns(steps: int = 2000):
 
 
 # ---------------------------------------------------------------------------
-# Stage 2 — Failure Atlas
+# Stage 2: Failure Atlas
 # ---------------------------------------------------------------------------
 
 def run_stage_2_failure_atlas():
@@ -296,7 +296,7 @@ def run_stage_2_failure_atlas():
 
 
 # ---------------------------------------------------------------------------
-# Stage 3 — SAE discovery with mandatory baselines (TopK + seed replicas)
+# Stage 3: SAE discovery with mandatory baselines (TopK + seed replicas)
 # ---------------------------------------------------------------------------
 
 def run_stage_3_train_saes(expansion: int = 4, topk: int = 8,
@@ -331,7 +331,7 @@ def run_stage_3_train_saes(expansion: int = 4, topk: int = 8,
     # ---- PCA baselines at two budgets (v2 §1.3) ----
     # (a) full-width PCA (upper bound for linear reconstruction)
     pca_full_err = pca_reconstruction_error(all_acts.to(DEVICE), input_dim)
-    # (b) k-matched PCA — same number of ACTIVE latents as the TopK SAE
+    # (b) k-matched PCA, using the same number of active latents as the TopK SAE
     #     (topk), which is the budget-fair comparison.
     pca_k_err = pca_reconstruction_error(all_acts.to(DEVICE), min(topk, input_dim))
 
@@ -416,7 +416,7 @@ def _eval_recon(sae, loader, device):
 
 
 # ---------------------------------------------------------------------------
-# Stage 4 — Physics-Feature Dictionary (multi-view)
+# Stage 4: Physics-Feature Dictionary (multi-view)
 # ---------------------------------------------------------------------------
 
 def run_stage_4_feature_dictionary(sae_dir: Path):
@@ -502,7 +502,7 @@ def run_stage_4_feature_dictionary(sae_dir: Path):
 
 
 # ---------------------------------------------------------------------------
-# Stage 5 — Causal interventions with 3 controls + CIs
+# Stage 5: Causal interventions with 3 controls + CIs
 # ---------------------------------------------------------------------------
 
 def run_stage_5_causal_interventions(sae_dir: Path):
@@ -583,7 +583,7 @@ def run_stage_5_causal_interventions(sae_dir: Path):
     aggregate = aggregate_causal_benchmarks(all_results)
 
     # Verify direction consistency: fraction of runs where the target effect
-    # exceeds ALL three controls individually (v2 gate, stricter than max()).
+    # exceeds all three controls individually (v2 gate, stricter than max()).
     verified = 0
     for r in all_results:
         cs = r["causal_score"]
@@ -667,7 +667,7 @@ def run_stage_5_causal_interventions(sae_dir: Path):
 
 
 # ---------------------------------------------------------------------------
-# Stage 6 — Monitor suite (loss-only vs conventional vs SAE)
+# Stage 6: Monitor suite (loss-only vs conventional vs SAE)
 # ---------------------------------------------------------------------------
 
 def run_stage_6_monitoring(history_window: int = 10, failure_horizon: int = 5):
@@ -681,7 +681,7 @@ def run_stage_6_monitoring(history_window: int = 10, failure_horizon: int = 5):
         print("No metrics logs found.")
         return
 
-    # Split at the RUN level (not the record level).
+    # Split at the run level (not the record level).
     rng = np.random.default_rng(0)
     rng.shuffle(run_dirs)
     n_train = max(1, int(0.7 * len(run_dirs)))
@@ -738,15 +738,15 @@ def run_stage_6_monitoring(history_window: int = 10, failure_horizon: int = 5):
         return
 
     # H2 fix (external review): the previous call passed failure_step=10**9,
-    # which can never fail — a ceremonial audit.  The REAL invariant the
-    # monitor dataset needs is past-only feature windows: every row's
-    # feature window (the history_window metric records ending just before
-    # the prediction step) must end strictly before the run's failure step,
-    # so no feature is computed from post-failure data.  (leakage_audit's
-    # step rule is example-level and mis-designed for this shape — post-
-    # failure rows legitimately carry y=0 because their future no longer
-    # contains the failure; the builder's labels are correct, and the audit
-    # must check the FEATURE side instead.)
+    # which can never fail, so the audit could not detect leakage.  The
+    # invariant the monitor dataset needs is past-only feature windows: every
+    # row's feature window (the history_window metric records ending just
+    # before the prediction step) must end strictly before the run's failure
+    # step, so no feature is computed from post-failure data.  (leakage_audit's
+    # step rule is example-level and does not fit this shape: post-failure
+    # rows legitimately carry y=0 because their future no longer contains
+    # the failure.  The builder's labels are correct, so the audit checks
+    # the feature side.)
     audit_failures = []
     for d in test_runs:
         metrics = load_jsonl(d / "metrics.jsonl")
@@ -755,9 +755,8 @@ def run_stage_6_monitoring(history_window: int = 10, failure_horizon: int = 5):
             continue
         n = len(metrics)
         # Runs failing from initialization (fs <= the first window's last
-        # step) have no pre-failure segment to leak — the monitor learns on
-        # their full trajectories by design; the audit scope is runs with a
-        # genuine pre-failure region.
+        # step) have no pre-failure segment, so the monitor learns on their
+        # full trajectories; the audit covers runs with a pre-failure region.
         first_pred_idx = history_window
         first_window_last = metrics[first_pred_idx - 1]["step"]
         if fs <= first_window_last:
@@ -816,7 +815,7 @@ def run_stage_6_monitoring(history_window: int = 10, failure_horizon: int = 5):
             sae_scores = sae_monitor.predict_proba(sae_test)
 
     # ---- Run-level bootstrap CIs for AUROC (v2.1 point 6) ----
-    # With n=18 held-out runs, point AUROC estimates are noisy; resample RUNS
+    # With n=18 held-out runs, point AUROC estimates are noisy; resample runs
     # (the independent unit), not examples, to get honest intervals.
     def _run_level_bootstrap_auroc(y, scores, run_slices, n_boot=2000):
         rng = np.random.default_rng(0)
@@ -908,8 +907,8 @@ def _augment_with_gradients(X, run_dirs, history_window, failure_horizon=5):
 
     H1 fix (external review): this was a no-op stub while stage 6 was
     described as a 'losses + rel_l2 + gradients' monitor.  The pde-vs-bc
-    gradient cosine IS logged per step in gradients.jsonl (log_gradients
-    is on by default); join it by step and append three PAST-ONLY
+    gradient cosine is logged per step in gradients.jsonl (log_gradients
+    is on by default); join it by step and append three past-only
     window statistics: mean cosine, std cosine, most-recent cosine.
     """
     cols = []
@@ -928,12 +927,12 @@ def _augment_with_gradients(X, run_dirs, history_window, failure_horizon=5):
                 "gradient_cosines", {}).get("pde_vs_bc")
             if cos is not None:
                 cos_by_step[g["step"]] = float(cos)
-        # Row convention MUST match _build_dataset's build_trajectory_features
+        # Row convention must match _build_dataset's build_trajectory_features
         # call: t ranges over [history_window, n - failure_horizon), one row
         # per prediction step, window = metrics[t-history:t).  (The first
         # version of this fix produced len(metrics)-history_window rows and
-        # silently fell into the zero-fallback for nearly every run — the
-        # very stub-bug class the review flagged. Caught in self-verification.)
+        # silently fell into the zero-fallback for nearly every run, the
+        # same stub-bug class the review flagged. Caught in self-verification.)
         n = len(metrics)
         for t in range(history_window, n - failure_horizon):
             window = metrics[t - history_window: t]
@@ -951,7 +950,7 @@ def _augment_with_sae_features(X, run_dirs, history_window, failure_horizon, sae
     """Append mean SAE latent activation (L1) per window record.
 
     Runs whose hidden width does not match the SAE input dim are skipped
-    (their examples are omitted — this keeps the SAE monitor comparable on
+    (their examples are omitted, which keeps the SAE monitor comparable on
     the matched subset rather than crashing on width mismatch).
     """
     try:
@@ -1006,7 +1005,7 @@ def _augment_with_sae_features(X, run_dirs, history_window, failure_horizon, sae
 
 
 # ---------------------------------------------------------------------------
-# Stage 7 — Controller rescue vs baselines
+# Stage 7: Controller rescue vs baselines
 # ---------------------------------------------------------------------------
 
 def run_stage_7_controller_demonstration(total_steps: int = 2500):
@@ -1030,8 +1029,7 @@ def run_stage_7_controller_demonstration(total_steps: int = 2500):
         controller, identical actions, but the alarm signal comes from SAE
         feature activity vs a matched-dimensionality random-direction
         baseline.  If both underperform the conventional-signal controller
-        equally, the SAE features are inert cargo in the loop — measured,
-        not asserted.
+        equally, the SAE features add nothing measurable in the loop.
         """
         from pinn.reproducibility import set_seed
         set_seed(cfg.run.seed, cfg.run.deterministic)
@@ -1108,12 +1106,12 @@ def run_stage_7_controller_demonstration(total_steps: int = 2500):
         # exercised the documented PINNTrainer integration, and lambda
         # updates landed a step late. The demo now runs through PINNTrainer
         # with three seams:
-        #   get_lambdas  — the controller's decision takes effect next step
-        #   post_step_fn — the controller observes the step's REAL loss and
-        #                  rel_l2 after the optimizer step and decides there
-        #                  (the exact timing of the original loop)
-        #   resample_fn  — H4: consumes the controller's trigger_resample
-        #                  action through the trainer seam
+        #   get_lambdas:  the controller's decision takes effect next step
+        #   post_step_fn: the controller observes the step's real loss and
+        #                 rel_l2 after the optimizer step and decides there
+        #                 (the exact timing of the original loop)
+        #   resample_fn:  H4, consumes the controller's trigger_resample
+        #                 action through the trainer seam
         from pinn.trainer import PINNTrainer
         lambda_state = {"pde": lambda_pde, "bc": lambda_bc}
         pending_resample = {"flag": False}
@@ -1292,7 +1290,7 @@ def main(stages: str = "all"):
         if any(sae_dir.glob("*/sae.pt")):
             run_stage_5_causal_interventions(sae_dir)
             # Positive control (v2.1): planted-feature pipeline sanity check.
-            # Must PASS for the PINN negative result to be attributable to
+            # Must pass for the PINN negative result to be attributable to
             # the activations rather than to the machinery.
             from experiments.positive_control import run_positive_control
             print("\n  Running planted-feature positive control "

@@ -60,7 +60,7 @@ Sign test: 5/5 PDE improvements, `p = 0.0625` (descriptive only).
 ## 6. Secondary endpoints
 
 - Distribution (candidate − Standard): median Δexcess Mahalanobis **+0.0002**,
-  Δconditional target distance **−0.0000** — effectively no change.
+  Δconditional target distance **−0.0000**, effectively no change.
 - BC/IC diagnostics unchanged within numerical noise.
 
 ## 7. Interpretation
@@ -71,9 +71,9 @@ unchanged. This is the expected null test: at `λ=0.01` the Allen-Cahn
 counterfactual residual is already small, so reweighting the same term has
 little to fix.
 
-The result is scientifically useful: it shows that the Burgers improvement is
-not a generic consequence of adding the same normalized PDE term, and that the
-method does not degrade field fidelity where the PDE term has little signal.
+The null shows that the Burgers improvement is not a generic consequence of
+adding the same normalized PDE term, and that the method does not degrade field
+fidelity where the PDE term has little signal.
 
 ## 8. Limitations
 

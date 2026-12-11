@@ -103,7 +103,7 @@ to the reweighted PDE residual, not to the alignment/CL machinery alone.
 Activation distribution (candidate − Standard, median over checkpoints):
 Δexcess Mahalanobis **+0.0007**, Δconditional distance to target **+0.0010**.
 The PDE-reweighted aligner is marginally further from the natural manifold and
-the target distribution — a small distributional cost alongside the field/PDE
+the target distribution: a small distributional cost alongside the field/PDE
 gain.
 
 Validation selection (no run selected at step 0):

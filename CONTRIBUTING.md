@@ -15,23 +15,23 @@ have different standards:
 
 ## Ground rules
 
-* **Reproducibility is load-bearing.** A research-affecting PR must state
+* Reproducibility is required. A research-affecting PR must state
   which stages it touches and re-run them; artifacts must be regenerated
   by the pipeline, never hand-edited.
-* **Preregistration discipline.** If you add a new experiment that tests a
+* Preregistration discipline. If you add a new experiment that tests a
   hypothesis, write the hypothesis + decision rule down *before* running it
   (extend `docs/preregistration.md` in the same PR, and record the outcome
   after).
-* **No hand-entered numbers** in figures/tables/paper: they must read from
+* No hand-entered numbers in figures/tables/paper: they must read from
   `runs/` artifacts (see `figures/_common.py` and
   `scripts/generate_tables.py` for the pattern).
-* **Tests.** New modules need unit tests; the suite must pass:
+* Tests. New modules need unit tests; the suite must pass:
   `CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q` (345 tests CPU-only;
   with CUDA available, 344 pass + 1 skips). CI runs the CPU path on Python
   3.10/3.12.
-* **Claim ladder.** Result summaries must respect the claim-strength
+* Claim ladder. Result summaries must respect the claim-strength
   language in `RESULTS.md` §8 (e.g., "supported with scope",
-  "rejected (hardened negative)") — do not strengthen a claim beyond its
+  "rejected (hardened negative)"); do not strengthen a claim beyond its
   evidence.
 
 ## Workflow
@@ -61,5 +61,4 @@ have different standards:
 
 If you believe a result in RESULTS.md is wrong, open an issue titled
 `Result challenge: <claim>` describing the artifact, the expected value,
-and the reproduction attempt. These are treated as high priority — negative
-results live or die by their rigor.
+and the reproduction attempt. These are treated as high priority.

@@ -2,7 +2,7 @@
 
 **Repo:** `shamiquekhan/PINN-Mechanistic-Interpretability` (v3.2)
 **Scope of review:** `pinn/`, `sae/`, `interventions/`, `monitoring/`, `controller/`, `experiments/run_pipeline.py`, `scripts/reproduce_main_results.sh`, `RESULTS.md`, `README.md` (read in full); other modules reviewed at API-surface level.
-**Verdict up front:** unusually rigorous research engineering (preregistration, positive controls, MC corrections, honest negatives) with a handful of real correctness/documentation defects — none overturn the headline results, but three of them can silently mislead a reader or break CI.
+**Verdict:** the research engineering is unusually rigorous (preregistration, positive controls, MC corrections, honest negatives), with a handful of correctness and documentation defects. None overturn the headline results, but three can silently mislead a reader or break CI.
 
 > **Execution log for this guide lives in `docs/external_review_response.md`**
 > (per-issue status: verified / fixed / re-run / drifted-number tables).
@@ -41,7 +41,7 @@
 
 ## C2 — Burgers / Allen-Cahn validation metric is measuring the wrong thing
 
-Both time-dependent PDEs compute a *final-time-only* spectral reference, then zero-mask everything with `t < tT` — while `validation_grid` spans the full (t,x) product grid and the trainer computes rel L2 over all points. The reported 6.1 / 6.0 numbers are dominated by distance-from-zero at non-final times, not network error; these values feed `derive_failure_step`.
+Both time-dependent PDEs compute a *final-time-only* spectral reference, then zero-mask everything with `t < tT`, while `validation_grid` spans the full (t,x) product grid and the trainer computes rel L2 over all points. The reported 6.1 / 6.0 numbers are dominated by distance-from-zero at non-final times, not network error; these values feed `derive_failure_step`.
 
 **Fix (preferred):** store the full space-time spectral trajectory and bilinearly interpolate `exact()` in (t, x); add a test asserting `exact()` is nonzero at intermediate t on a mid-domain x.
 
@@ -49,7 +49,7 @@ Both time-dependent PDEs compute a *final-time-only* spectral reference, then ze
 
 (a) `unrelated_control` usually zeroes an already-inactive latent → literal no-op. (b) `random_direction` *adds* noise while the target *ablates* → arms not matched in kind.
 
-**Fix:** sample the unrelated control from *active* features only (retry loop); make `random_direction` a *matched deletion* (ablate a random active non-target feature). Emit a per-evaluation `control_was_noop` diagnostic. **Re-run stage 5** — control distributions change, so E_T / specificity / survivors must be regenerated, not patched. The null will very likely survive; record drift per the project's own discipline.
+**Fix:** sample the unrelated control from *active* features only (retry loop); make `random_direction` a *matched deletion* (ablate a random active non-target feature). Emit a per-evaluation `control_was_noop` diagnostic. **Re-run stage 5.** Control distributions change, so E_T / specificity / survivors must be regenerated, not patched. The null will very likely survive; record drift per the project's own discipline.
 
 ## C4 — Documentation drift
 
@@ -61,7 +61,7 @@ Both time-dependent PDEs compute a *final-time-only* spectral reference, then ze
 
 ## H1 — Stage 6 dead code
 
-`_build_dataset` defined twice (first shadowed); `_augment_with_gradients` is a no-op stub yet the monitor is described as using gradients. Implement the gradient-cosine join (the data is already logged in `gradients.jsonl`) and re-run stage 6, or rename the arm honestly.
+`_build_dataset` defined twice (first shadowed); `_augment_with_gradients` is a no-op stub yet the monitor is described as using gradients. Implement the gradient-cosine join (the data is already logged in `gradients.jsonl`) and re-run stage 6, or rename the arm.
 
 ## H2 — Vacuous leakage audit
 
@@ -73,7 +73,7 @@ Both time-dependent PDEs compute a *final-time-only* spectral reference, then ze
 
 ## H4 — Controller actions that do nothing
 
-`trigger_resample` / `trigger_fourier_features` return unchanged lambdas and nothing consumes the event — indistinguishable from `no_action`. Wire them through the intervention seam (resample collocation on trigger; document Fourier as a warm-restart) or raise `NotImplementedError` — honest scaffolding beats silent no-ops.
+`trigger_resample` / `trigger_fourier_features` return unchanged lambdas and nothing consumes the event, indistinguishable from `no_action`. Wire them through the intervention seam (resample collocation on trigger; document Fourier as a warm-restart) or raise `NotImplementedError`; an explicit error is better than a silent no-op.
 
 ## H5 — `make_pde` field overloading
 
@@ -111,15 +111,15 @@ Guard `math.exp` overflow for stiff configs (`r·max|x| > 350` → return None �
 
 ## Verification checklist
 
-1. `pytest tests/` — all tests pass; new tests for C2 (exact nonzero at mid t), C3 (noop diagnostic), H2 (audit fails on leaked window).
-2. `bash scripts/run_smoke_test.sh` — CPU sanity.
-3. `bash scripts/reproduce_main_results.sh` — all headline checks pass against committed artifacts.
+1. `pytest tests/`: all tests pass; new tests for C2 (exact nonzero at mid t), C3 (noop diagnostic), H2 (audit fails on leaked window).
+2. `bash scripts/run_smoke_test.sh`: CPU sanity.
+3. `bash scripts/reproduce_main_results.sh`: all headline checks pass against committed artifacts.
 4. Re-run stages 5/6 (+8/10/13/14 where the fixed code is used) and confirm qualitative verdicts unchanged; add drift-table entries per the project's own discipline.
 5. Grep sweep for stale markers.
 
 ## What to keep (do not "fix" these)
 
-- Preregistration + positive-control + MC-correction discipline — the strongest part of the repo.
-- The honest-negative framing (controller not SOTA; SAE features inert cargo; H14b recorded with the design lesson) — verbatim.
-- The `check_results_grounded.py` CI gate and checksum manifest — extend expectations there.
-- Run-level splits and run-level bootstrap CIs in stage 6 — methodologically correct.
+- Preregistration, positive controls and MC-correction discipline: the strongest part of the repo.
+- The honest-negative framing (controller not SOTA; SAE features inert cargo; H14b recorded with the design lesson), kept verbatim.
+- The `check_results_grounded.py` CI gate and checksum manifest; extend expectations there.
+- Run-level splits and run-level bootstrap CIs in stage 6 are methodologically correct.

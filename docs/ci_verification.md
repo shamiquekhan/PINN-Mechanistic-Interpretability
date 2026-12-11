@@ -43,8 +43,7 @@ The files under `runs/release_*` are historical v3.5 receipts at `4df7c0c`
 
 ## 1. Integrity and coverage are never collapsed
 
-This is the central design decision of layer 3, and it is the reason the layer
-has three jobs instead of one.
+Layer 3 keeps integrity and coverage separate, which is why it has three jobs.
 
 | Verdict | Meaning | Failure class |
 | --- | --- | --- |
@@ -81,9 +80,9 @@ Verified as a negative test on a throwaway clone:
 
 This is why the coverage tool records `expected_total` per campaign and
 cross-checks `runs/r14_replication/manifest.json`'s `n_files` against the
-checksums list length. Truncation is reported as its own verdict — a third
-failure class, distinct from a gap and from a mismatch — because the files that
-remain are genuinely intact.
+checksums list length. Truncation gets its own verdict, a third failure class
+distinct from a gap and from a mismatch, because the files that remain are
+intact.
 
 Recorded state on this baseline:
 
@@ -98,7 +97,7 @@ Recorded state on this baseline:
 
 R11 was 83/166 until WP9 recovered the missing artifacts; it is now complete
 (see [`docs/r11_availability.md`](r11_availability.md)). R13 still has a known
-coverage gap — **0 checksum mismatches**, 37 absent logs. The `coverage` job
+coverage gap: **0 checksum mismatches**, 37 absent logs. The `coverage` job
 emits a `::notice` for each gap rather than a silent pass, and the floor is a
 recorded historical fact. Raising a floor requires recovering an artifact;
 lowering one to make CI green is explicitly forbidden.
@@ -115,8 +114,8 @@ Two dishonest options were rejected:
 - hard-fail on any finding: permanently red, so people stop reading it.
 
 Instead `scripts/check_lint_ratchet.py` compares against
-`docs/lint_baseline.json` — a set of fingerprints (`code path row:col`) —
-and fails only on findings **not** in the baseline:
+`docs/lint_baseline.json`, a set of fingerprints (`code path row:col`), and
+fails only on findings **not** in the baseline:
 
 ```text
 baseline findings : 223
@@ -171,7 +170,7 @@ mismatch, a rewritten manifest, or a spurious training run.
 - no training and no alignment performed
 - the merge touched no R11/R12/R13 path
 
-Any deviation fails. This converts a known limitation into an enforced contract.
+The check enforces that shape; any deviation fails.
 
 ## 5. Nothing writes into evidence
 
@@ -206,10 +205,10 @@ recorded format limits; it does not mean the manuscript was submitted.
 
 ## 6. What this CI does not claim
 
-- It does not prove R11 is fully reproducible — the evidence inventory is now
+- It does not prove R11 is fully reproducible; the evidence inventory is now
   complete (166/166 after WP9), but no R11 experiment was re-run to demonstrate
   end-to-end reproducibility from scratch.
-- It does not prove R13 log coverage is complete — 37 logs are absent.
+- It does not prove R13 log coverage is complete; 37 logs are absent.
 - It does not run CUDA paths; committed evidence is a CPU run.
 - It does not run training or alignment; a green build is not a new scientific
   result.

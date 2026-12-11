@@ -118,7 +118,7 @@ The guard refuses existing files under these frozen roots:
 - `data/`
 - `paper/main.tex`, `paper/sections/`, `paper/references.bib`
 
-It additionally protects every historical R14 audit JSON, both R13/R14
+It also protects every historical R14 audit JSON, both R13/R14
 checksum and manifest files, the two Allen-Cahn seed 11/22 training configs, and
 `publication/dependency_versions.csv`.
 

@@ -61,9 +61,7 @@ raw mean squared residual is about 0.89 and the RMS is about 0.94. The
 global L2 numerator/denominator is about 85/64. The per-example relative mean
 is large because the denominator is small at some evaluation points. This is a
 real property of the Poisson residual, not a units error, and it is why the
-per-example normalisation must be stated explicitly. This is a real property of the Poisson
-residual, not a units error, and it is why the per-example normalisation must
-be stated explicitly.
+per-example normalisation must be stated explicitly.
 
 The full JSON includes the component decomposition (`uxx`, `forcing`, total),
 full-donor and no-swap checks, and per-init results.

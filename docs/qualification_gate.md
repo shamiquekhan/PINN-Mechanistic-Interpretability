@@ -6,7 +6,7 @@
 # Qualification Gate Results (Week 8)
 
 ## Summary
-Successfully ran seed matrix (3 seeds × 5 configurations) and identified reproducible success and failure regimes.
+Ran the seed matrix (3 seeds × 5 configurations) and identified reproducible success and failure regimes.
 
 ## Results Table
 

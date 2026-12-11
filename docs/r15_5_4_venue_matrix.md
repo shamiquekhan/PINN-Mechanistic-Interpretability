@@ -24,12 +24,12 @@ be checked with `git ls-remote origin main`.
 Select the venue for the R15 manuscript, then convert the manuscript to that
 venue's anonymized submission format. The choice is between:
 
-1. **IEEE Transactions on Artificial Intelligence (TAI)** — the current
+1. **IEEE Transactions on Artificial Intelligence (TAI)**: the current
    template; broad AI audience; fastest conversion.
-2. **IEEE Transactions on Neural Networks and Learning Systems (TNNLS)** — the
+2. **IEEE Transactions on Neural Networks and Learning Systems (TNNLS)**: the
    strongest IEEE transactions brand in neural networks; higher significance
    bar.
-3. **Transactions on Machine Learning Research (TMLR)** — the best fit for a
+3. **Transactions on Machine Learning Research (TMLR)**: the best fit for a
    rigorous trade-off/negative-result study; no fees; submissions reopen
    2027-01-04 after the December break.
 
@@ -116,7 +116,7 @@ submission cannot happen before then.
 
 ## 6. Fit evidence
 
-The scores in §7 are grounded in the venues' own wording, not just reputation.
+The scores in §7 rest on the venues' own wording.
 
 **IEEE TAI.** The scope is "a multidisciplinary journal publishing papers on
 theories and methodologies of Artificial Intelligence. Applications of
@@ -164,8 +164,7 @@ priorities: fit and review culture first, then prestige, time and cost.
 at about 40% of the total and fit at 10%, TNNLS ties TMLR at 4.30; above that,
 TNNLS overtakes it. TAI never leads under these scores because its fit and
 review-culture scores are lower, but it is the fastest and lowest-conversion
-option. In short: **TMLR is the best fit; TNNLS is the prestige choice; TAI is
-the speed/conversion choice.**
+option.
 
 ## 8. Venue narratives
 

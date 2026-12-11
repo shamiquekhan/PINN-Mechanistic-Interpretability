@@ -66,7 +66,7 @@ pip install -r requirements.txt
 **Known nondeterminism** (documented, not eliminated):
 
 1. CUDA floating-point reduction order can differ across GPU
-   architectures/driver versions — small (~1e-6) trajectory deviations on
+   architectures/driver versions: small (~1e-6) trajectory deviations on
    different hardware. Set `CUBLAS_WORKSPACE_CONFIG=:4096:8` to silence
    cuBLAS determinism warnings; PyTorch's deterministic-algorithms mode is
    NOT globally enabled because it slows the SAE sweeps and changes some
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 2. Matplotlib rendering (PNG byte-level output) can differ across
    versions; figure *data* is identical.
 3. Logistic-regression probe/monitor training (scikit-learn) uses an LBFGS
-   solver with its own internal tolerance — AUROC values are stable to
+   solver with its own internal tolerance: AUROC values are stable to
    ~1e-3 across library versions.
 
 ## 4. Exact reproduction commands
@@ -109,7 +109,7 @@ Or stage-by-stage (each stage reads its predecessors' artifacts from
 | 15 | `--stages 15` | `runs/ntk_bridge/ntk_bridge_report.json` | ~3 min (11 runs × 8 features × 1000 perms) |
 
 Total compute budget of the published campaign: **≈ 6 GPU-hours**
-(RTX-class 4 GB; estimate, not metered — no CO2 estimate is reported
+(RTX-class 4 GB; estimate, not metered; no CO2 estimate is reported
 because runtimes were spread across interactive sessions).
 
 Helper wrappers (deterministic ordering + artifact verification):

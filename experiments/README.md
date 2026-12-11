@@ -151,8 +151,8 @@ sequence.
 Absence of a Python import is not evidence of disuse. Several campaign scripts
 are invoked only from a shell or from
 [`publication/reproduction_instructions.md`](../publication/reproduction_instructions.md),
-and the two R12 scripts without a parser are steps in that canonical sequence —
-they are `active` in §5.1 for that reason. Status in §5.1 is decided by
+and the two R12 scripts without a parser are steps in that canonical sequence,
+so they are `active` in §5.1 for that reason. Status in §5.1 is decided by
 committed artefacts plus documented invocation, never by the import graph. See
 `docs/script_inventory.md` §4.3.
 
@@ -191,7 +191,7 @@ The WP2 contracts for the audit/checksum/dependency utilities are binding:
 ### 5.1 Classification of the campaign layer
 
 Every campaign script carries two independent labels: **role** (why it exists)
-and **status** (whether it is a live entry point). Roles are not exclusive — a
+and **status** (whether it is a live entry point). Roles are not exclusive: a
 reporting script can also be write-capable.
 
 Role codes: `EXP` production experiment runner · `AN` analysis/reporting ·
@@ -268,7 +268,7 @@ reference by design, so "no importer" is not evidence of disuse. The four
 modules first marked `uncertain` here were reclassified once their outputs were
 located under `runs/` and their invocations found in
 `publication/reproduction_instructions.md`. After that pass **no script in this
-table is left as `uncertain`** — every listed script could be placed by its
+table is left as `uncertain`**: every listed script could be placed by its
 committed output. The status remains in the vocabulary because new scripts, or scripts
 whose outputs have not yet been identified, must be recorded as uncertain rather
 than guessed active or dead. Per the roadmap, anything uncertain is classified
@@ -394,13 +394,13 @@ Rules:
 1. Do not run class C against `runs/` unless you intend to produce new
    evidence in a scratch copy. `runs/r11_causal_alignment/` and
    `runs/r14_replication/` are protected by the WP2 guard, but the guard is
-   only wired into the audit/checksum utilities — the analysis scripts write
+   only wired into the audit/checksum utilities. The analysis scripts write
    directly and bypass it.
 2. Seven scripts have no argument parser and write on import-free `main()`
    execution: `analyze_r14_burgers.py`, `analyze_r14_6.py`, `analyze_r14_7.py`,
    `distribution_r14.py`, `inventory_r15_runs.py`, `generate_r15_tables.py`,
-   `generate_r15_supplementary.py`, `make_r15_figures.py`. Running any of them
-   — even with `--help` — executes the work. Verify with a dry run in a copy.
+   `generate_r15_supplementary.py`, `make_r15_figures.py`. Running any of them,
+   even with `--help`, executes the work. Verify with a dry run in a copy.
 3. Do not present a class C command as a verification command. The grounding
    gates exist for that purpose.
 4. Verification of a manifest is `sha256sum -c <manifest>`, not a refresh.
