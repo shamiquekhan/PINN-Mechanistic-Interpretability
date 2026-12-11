@@ -16,7 +16,7 @@ Reconstruction quality is not causal evidence. A physical variable can be
 linearly decodable, sparse, or high-variance without being implemented in a
 causally interchangeable subspace. In parameter-conditioned PINNs, an
 intervention-trained alignment can recover such a subspace when PCA and SAE
-cannot — and if it cannot, the negative result is about the tested
+cannot. If it cannot, the negative result is about the tested
 abstraction, not about all possible physical representations.
 
 ## 2. Claim hierarchy

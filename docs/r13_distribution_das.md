@@ -53,7 +53,7 @@ PDE residual; larger CL weights destroy the field.
 The distribution metrics improve, but the model-faithful derivative fidelity
 collapses in Burgers and Allen-Cahn (`u_xx` 0.73–0.745 versus 0.23 and 0.07).
 The conditional distance to the source even worsens in those two cells
-(0.188 vs 0.156; 0.132 vs 0.098). This is a real fidelity trade-off, not a
+(0.188 vs 0.156; 0.132 vs 0.098). This is a fidelity trade-off, not a
 successful distribution-aware causal alignment.
 
 ## Gate assessment

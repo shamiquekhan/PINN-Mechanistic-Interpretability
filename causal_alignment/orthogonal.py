@@ -40,8 +40,8 @@ class OrthogonalAlignment(nn.Module):
     QR parameterisation was numerically fragile at the learning rates used
     for alignment training: the QR backward pass can produce NaNs when the
     raw matrix becomes ill-conditioned.  The matrix exponential is more
-    expensive (O(d^3)) but the alignment is trained once on a frozen network,
-    so stability is the right trade.
+    expensive (O(d^3)), but the alignment is trained once on a frozen network,
+    so the cost is paid once.
 
     Parameters
     ----------

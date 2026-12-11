@@ -4,7 +4,7 @@
 Physics-informed neural networks (PINNs) solve forward and inverse problems by
 embedding a governing differential equation in the training objective
 \cite{raissi2019,karniadakis2021}. A PINN trained over a family of physical
-parameters does more than fit one field: it encodes a parameter-conditioned
+parameters fits a family of fields and encodes a parameter-conditioned
 computation. Mechanistic interpretability asks whether that computation is
 represented in a way that can be isolated, transferred and tested.
 
@@ -44,9 +44,8 @@ checkpoint-level inference. We compare Standard DAS with PDE-reweighted DAS,
 a PDE-off ablation, a derivative-aware objective, an alternative architecture
 and two intervention layers.
 
-The central finding is not a universally superior intervention. PDE
-reweighting is family-dependent: it is a fidelity-preserving improvement for
-Burgers, a reproducible physical/field trade-off for Poisson, and a
+PDE reweighting is family-dependent: it is a fidelity-preserving improvement
+for Burgers, a reproducible physical/field trade-off for Poisson, and a
 practically neutral response for Allen--Cahn. A derivative-aware objective
 strongly improves differential and physical metrics while failing the field
 criterion. The paper therefore argues for separate reporting of physical

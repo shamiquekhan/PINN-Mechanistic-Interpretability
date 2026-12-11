@@ -26,7 +26,7 @@ pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 
 ## Submission checklist (arXiv)
 
-1. **Verify the bib details** — `references.bib` was assembled from
+1. **Verify the bib details**: `references.bib` was assembled from
    memory/secondary sources; confirm every entry (venue, year, pages)
    against the original papers before submitting. Entries to double-check:
    the 2025–2026 SAE-skepticism preprints (dois/venue may have changed
@@ -46,20 +46,20 @@ pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 Every number in the prose was transcribed from committed JSON artifacts
 under `runs/` (see `scripts/check_results_grounded.py` for the
 machine-checked registry). If any number fails to match an artifact,
-CI fails before the docs land — regenerating tables/figures from
+CI fails before the docs land; regenerating tables/figures from
 `runs/` reproduces every value in this paper.
 
 ## Claims discipline (important)
 
 - The operator causal battery (Section 6.2 / table_operator_causal) is
   reported as a **suggestive asymmetry, NOT a confirmed causal
-  boundary** — the preregistered conjunctive rule fired H14b, and H16b
+  boundary**: the preregistered conjunctive rule fired H14b, and H16b
   closed the causal-asymmetry thread (6/16 Bonferroni, 0/16
   direction-reversal).
 - The H18 within-PINN boundary is a **compression** boundary: the same
   TopK SAE beats k-matched PCA 25–56× (1D Poisson) and 31–38× (Burgers,
   R5a) in the high-rank regime, stable across SAE seeds (R4). The
-  causal battery is null in every regime (stages 5/8; H16b; R2b —
+  causal battery is null in every regime (stages 5/8; H16b; R2b:
   E_T −15.9 with 0/45 crossover in the Fourier regime itself).
   **Superposition is necessary but not sufficient.** Do not conflate
   the reconstruction advantage with interpretability.

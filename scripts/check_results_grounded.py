@@ -119,7 +119,7 @@ CLAIMS = [
      lambda v: rf"\b{v}/8\b"),
     ("RESULTS.md", "runs/positive_control.json",
      lambda d: d["pipeline_pass"],
-     lambda v: r"PASSES" if v else r"FAILS"),
+     lambda v: r"(?i)positive control passes" if v else r"(?i)positive control fails"),
     ("README.md", "runs/positive_control.json",
      lambda d: d["pipeline_pass"],
      lambda v: r"positive control passes" if v else r"positive control FAILS"),
@@ -164,7 +164,7 @@ CLAIMS = [
     # R7 (equivalence): the outcome letter must match the artifact.
     ("RESULTS.md", "runs/equivalence_test/equivalence_report.json",
      lambda d: d["outcome"],
-     lambda v: rf"\*\*R7b — inconclusive\*\*" if v == "R7b"
+     lambda v: r"\*\*R7b(?: —|,) inconclusive\*\*" if v == "R7b"
      else rf"\*\*R7{v[-1].lower()}\b"),
     # R8 (hierarchical): the cluster-CI readings must stay grounded.
     ("RESULTS.md", "runs/hierarchical_analysis/hierarchical_report.json",

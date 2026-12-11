@@ -1,7 +1,7 @@
 \section{Distributional Fidelity}
 \label{sec:distribution}
 
-Field agreement can hide a large shift in the activation distribution. We
+A field can match while the activation distribution shifts. We
 calibrate a natural-to-natural baseline by splitting the training activations,
 estimating a regularized covariance, and measuring the Mahalanobis distance of
 held-out natural activations. The intervened activation is then scored against
@@ -15,9 +15,8 @@ target-distance change is $+0.0009$. Poisson shows a larger change in the
 excess Mahalanobis ($-0.0462$) with a small positive target distance
 ($+0.0029$). Allen--Cahn is essentially unchanged. These values are medians
 over six checkpoints and three alignment initializations; the per-checkpoint
-values are in the supplement. These are secondary endpoints and are
-not used for the H1/H2 decision, but they prevent a field-only summary from
-hiding a manifold shift.
+values are in the supplement. These are secondary endpoints, not part of the
+H1/H2 decision. They show whether a field-only summary misses a manifold shift.
 
 \paragraph{Historical distribution objectives.}
 CL-inspired centroid regularization and conditional MMD were explored in

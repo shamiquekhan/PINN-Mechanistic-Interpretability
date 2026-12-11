@@ -48,7 +48,7 @@ Mean over inits (`distribution_secondary.json`, not used for selection):
 excess Mahalanobis 4.413 (standard) vs 4.277 (PDE λ=0.01); conditional
 distance to target 0.2565 vs 0.2654. The reweighted aligner is marginally
 closer to the natural activation manifold but marginally farther from the
-target distribution — another mixed trade-off, not a clean win.
+target distribution, another mixed trade-off.
 
 ## 4. Interpretation
 

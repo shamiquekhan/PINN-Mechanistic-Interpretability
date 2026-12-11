@@ -78,7 +78,7 @@ hypotheses and decision rules see `docs/preregistration.md`.
   PDEs, or DeepONets is not tested and not claimed.
 - The causal batteries at 11–20 runs/feature can detect ≥85.7%
   sign-agreement effects at 80% power. Subtler effects would require
-  more checkpoints (stated as honest limitation, not hidden).
+  more checkpoints (stated as a limitation).
 - Covariance participation ratio is an empirical diagnostic, not a
   theorem. The provable statement is the local tangent-rank bound.
 - The full 163-checkpoint R7+ power extension is preregistered as

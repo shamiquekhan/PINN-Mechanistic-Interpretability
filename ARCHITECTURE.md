@@ -1,6 +1,6 @@
 # System Architecture & Design Specifications
 
-This document outlines the detailed system architecture, module boundaries, state-machine transitions, and design constraints of the **PINN Mechanistic Interpretability** framework.
+This document describes the system architecture, module boundaries, controller state transitions and design constraints of the **PINN Mechanistic Interpretability** framework.
 
 ---
 
@@ -63,7 +63,7 @@ All stochastic ops (collocation sampling, weight initializations, SAE training s
 
 ## 3. Closed-Loop Controller State Transitions
 
-The closed-loop adaptive PINN controller implements a 4-state deterministic state machine (`IDLE → WARNING → CONFIRMED → COOLDOWN → IDLE`; the bounded action fires **on entry into CONFIRMED**, when the confirmation count reaches `confirmation_steps` — there is no separate ACTING state):
+The closed-loop adaptive PINN controller implements a 4-state deterministic state machine (`IDLE → WARNING → CONFIRMED → COOLDOWN → IDLE`; the bounded action fires **on entry into CONFIRMED**, when the confirmation count reaches `confirmation_steps`, and there is no separate ACTING state):
 
 ```
        ┌───────────┐
@@ -88,7 +88,7 @@ The closed-loop adaptive PINN controller implements a 4-state deterministic stat
 ```
 
 ### Bounded Corrective Actions (per failure class)
-1. **`increase_lambda_bc`** (boundary starvation, and — via the same bounded rebalance — spectral suppression since the v3.5 preregistration): multiplies $\lambda_{\text{bc}}$ by `bc_rebalance_factor` (4.0, capped at `max_lambda_bc`).
+1. **`increase_lambda_bc`** (boundary starvation, and via the same bounded rebalance spectral suppression since the v3.5 preregistration): multiplies $\lambda_{\text{bc}}$ by `bc_rebalance_factor` (4.0, capped at `max_lambda_bc`).
 2. **`gradnorm_rebalance`** (gradient conflict): equalizes the two loss weights toward half their sum.
-3. **`trigger_resample`** (collocation starvation): a TRIGGER event consumed by the training loop through the `PINNTrainer.train(resample_fn=...)` seam (the H3/H4 wiring — not a silent no-op).
-4. **`trigger_fourier_features`**: REMOVED from the action space by the v3.5 preregistration (R2b pre-decision) — a half-wired input-dim-changing warm restart is not carried into generalization tests; implementing it is registered future work.
+3. **`trigger_resample`** (collocation starvation): a TRIGGER event consumed by the training loop through the `PINNTrainer.train(resample_fn=...)` seam (the H3/H4 wiring, not a silent no-op).
+4. **`trigger_fourier_features`**: REMOVED from the action space by the v3.5 preregistration (R2b pre-decision); a half-wired input-dim-changing warm restart is not carried into generalization tests; implementing it is registered future work.

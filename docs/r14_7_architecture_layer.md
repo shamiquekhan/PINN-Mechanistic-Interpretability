@@ -33,8 +33,8 @@ because 2/3 checkpoints fail the Burgers field gate (0.1377, 0.1671).
 **Reading:** Poisson/Fourier reproduces the Poisson/tanh trade-off
 (primary tanh N=6: −7.74%, field +0.0018, H2 fail). The effect is smaller in
 the alternative architecture and H2 passes in this 3-checkpoint subset, but the
-qualitative pattern — consistent PDE improvement, small field cost, no 10%
-effect — is architecture-robust. It is not a new success claim.
+qualitative pattern (consistent PDE improvement, small field cost, no 10%
+effect) is architecture-robust. It is not a new success claim.
 
 ## 2. Intervention-layer study — Burgers/Fourier
 

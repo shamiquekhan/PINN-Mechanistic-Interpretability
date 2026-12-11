@@ -47,8 +47,8 @@ pdflatex main
 compiles independently. This directory remains the source/review draft. The
 anonymized IEEE TAI submission master is
 [`paper/r15_tai_submission/`](../r15_tai_submission/); it preserves every
-scientific file byte-for-byte and changes only anonymity, accessibility and
-bibliography prose.
+scientific file byte-for-byte. Its prose is anonymized, rewritten for
+accessibility and humanized; claims, numbers and evidence are unchanged.
 
 ## Evidence rule
 

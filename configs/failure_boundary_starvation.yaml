@@ -31,7 +31,7 @@ training:
   boundary_points: 2
   log_every: 50
   checkpoint_every: 500
-  lambda_pde: 100.0    # Very high PDE weight — starves BC
+  lambda_pde: 100.0    # Very high PDE weight starves the BC loss
   lambda_bc: 0.01      # Effectively ignores boundary condition
   resample_every: 0
 

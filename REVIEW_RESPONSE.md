@@ -1,34 +1,36 @@
-# REVIEW RESPONSE — External Code Review of v3.2 (29 issues)
+# Review Response: External Code Review of v3.2 (29 issues)
 
 **Status:** fully executed 2026-09-08 (campaign commit `b3d2940`, v3.4.0)
-**The full issue-by-issue disposition record, including self-verification
-notes and the drift table:**
-[`docs/external_review_response.md`](docs/external_review_response.md)
-*(append-only — every subsequent review response extends that file).*
-**The original review snapshot:** [`GUIDE.md`](GUIDE.md)
 
-This page is the reviewer-facing summary: what was reviewed, what changed,
-which numbers moved, and where each verification lives.
+The full issue-by-issue disposition record, including self-verification
+notes and the drift table, is in
+[`docs/external_review_response.md`](docs/external_review_response.md)
+(append-only; every subsequent review response extends that file).
+The original review snapshot is [`GUIDE.md`](GUIDE.md).
+
+This page summarizes what was reviewed, what changed, which numbers moved,
+and where each verification lives.
 
 ---
 
-## Why this document exists
+## The review and the response
 
 An external review of the v3.2 codebase found 29 issues: 4 critical, 5
-high, 7 medium, plus process/licensing notes. The repo's response followed
-one rule throughout — **verify in source, patch the machinery, add a
-regression test, re-run the affected stage, record the drift** — so the
-review itself became evidence for the paper's methodology claims. The
-reproducibility statement of the manuscript cites this campaign.
+high, 7 medium, plus process and licensing notes. The response followed
+one rule throughout: verify in source, patch the machinery, add a
+regression test, re-run the affected stage, and record the drift. The
+review record also serves as evidence for the paper's methodology
+claims, and the manuscript's reproducibility statement cites this
+campaign.
 
 ## What the reviewer concluded, and what survived
 
 The reviewer's own verdict: *"unusually honest research repo … none
 [of the defects] overturn the headline results, but three of them can
 silently mislead a reader or break CI."* After the campaign: all three
-critical issues are fixed with re-runs; every headline verdict **survives
-in kind** (the PINN causal null holds under harder controls), and three
-numbers moved materially — all recorded in the
+critical issues are fixed with re-runs; every headline verdict survives
+in kind (the PINN causal null holds under harder controls), and three
+numbers moved materially, all recorded in the
 [errata](#errata-numbers-that-moved-in-v34) below.
 
 ## The three critical fixes
@@ -53,22 +55,22 @@ numbers moved materially — all recorded in the
 - **M6 (re-license to MIT for code):** the repository owner elected to retain
   **CC BY 4.0** for the repository, including the code. The reviewer's
   OSI-license rationale is recorded in the disposition file so the next
-  reviewer sees the decision was deliberate, not missed.
+  reviewer can see the decision was deliberate.
 
-## Self-verification (recorded, not hidden)
+## Self-verification
 
-Three first-pass fixes by the responder had bugs that their **own regression
-tests caught before any verdict was read**: the H1 row-alignment bug, the
+Three first-pass fixes by the responder had bugs that their own regression
+tests caught before any verdict was read: the H1 row-alignment bug, the
 C2 grid-map error (endpoint=False compression + wrong pad policy for the
 aperiodic Allen-Cahn IC), and the H2 audit-semantics confusion (the shipped
-`leakage_audit` rule cannot pass on honest data of this shape — which is
+`leakage_audit` rule cannot pass on honest data of this shape, which is
 why the original author passed `10**9`). Details in
 `docs/external_review_response.md` §4.
 
 ## Verification receipts (v3.4.0)
 
-- **171 tests** pass (16 new regression tests pinning the review fixes)
-- `scripts/check_results_grounded.py` exit 0 — every registered claim is
+- 171 tests pass (16 new regression tests pinning the review fixes)
+- `scripts/check_results_grounded.py` exit 0. Every registered claim is
   grounded in a committed artifact; the stale-marker guard now also enforces
   that v3.4 moved numbers appear only inside marked historical contexts
 - Checksums 18/18 (`data/checksums.sha256`, manifest v3.4.0)
@@ -99,6 +101,6 @@ the corrections. Full context in the linked sections.
 | SOTA comparison | "NTK-adaptive beats controller" | **controller beats NTK-adaptive on the config-faithful protocol**; both readings recorded | the old reading was measured under the config-violating loop | RESULTS §5A.5 |
 | P(SAE monitor better) | 0.53 | **0.51** | re-run | RESULTS §5A.6 |
 
-**Nothing on this page patches a verdict.** Every row above is a machinery
+Nothing on this page patches a verdict. Every row above is a machinery
 fix followed by a re-run; the drift table in
 `docs/external_review_response.md` §2 is the authoritative record.

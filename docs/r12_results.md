@@ -25,9 +25,9 @@ The field-level result is close to the direct input swap:
 - Burgers: DAS is 0.015 better than direct on the reference field; paired
   `p = 0.132`. The difference is not significant.
 
-**The derivative-level result is not close.** In Poisson the DAS field has a
-counterfactual PDE residual of 3.864 versus 0.042 for the direct input swap —
-about 92x worse. In Burgers the DAS residual is 0.889 versus 0.244 — about
+The derivative-level result is not close. In Poisson the DAS field has a
+counterfactual PDE residual of 3.864 versus 0.042 for the direct input swap,
+about 92x worse. In Burgers the DAS residual is 0.889 versus 0.244, about
 3.6x worse. Allen-Cahn is the counterexample: DAS residual 0.052 versus
 0.045 for direct (about 1.15x worse), with no field advantage over random. A
 field can match the reference at sampled points while failing the governing
@@ -49,7 +49,7 @@ Controls behave as implementation checks:
 | Burgers Fourier | 3.67 | 4.21 | 1.01 | 1.37 | 0.407 |
 | Allen-Cahn Fourier | 3.68 | 3.93 | 0.95 | 1.13 | 0.414 |
 
-The distance diagnostics show a real shift:
+The distance diagnostics show a shift:
 
 - Poisson DAS activations are substantially farther from the training
   activation distribution than natural activations (Mahalanobis 6.56 vs
@@ -58,9 +58,9 @@ The distance diagnostics show a real shift:
 Allen-Cahn is mild (3.93 vs 3.68; 1.13 vs 0.95).
 
 The natural-vs-intervened classifier is uninformative here (AUC below 0.5 in
-all three families), which is why the distance diagnostics, not the
-classifier alone, carry the interpretation. The classifier result does
-**not** establish on-manifold fidelity.
+all three families), so the interpretation rests on the distance
+diagnostics. The classifier result does **not** establish on-manifold
+fidelity.
 
 The relative norm change is small (0.038 Poisson, 0.024 Burgers), so a norm
 check alone would have missed the shift.
@@ -105,7 +105,7 @@ The R11 interpretation must be revised. The three-family pattern is:
   residual only 1.15x worse) but also the clearest null (no random/PCA
   advantage). Fidelity and causal specificity are separate axes.
 
-This is a genuine falsification pressure on the R11 narrative. The strongest
+This puts falsification pressure on the R11 narrative. The strongest
 defensible R11/R12 claim is:
 
 > Reconstruction-trained bases do not recover the parameter subspace, and an
@@ -114,7 +114,7 @@ defensible R11/R12 claim is:
 > faithful. Field agreement alone is insufficient evidence for a causal
 > physical mechanism.
 
-The next step is not more PDEs. It is either (a) a distribution-aware DAS
+The next step is either (a) a distribution-aware DAS
 objective that reduces the residual and activation shift, or (b) a narrower
 paper that reports the field-level dissociation and explicitly withholds the
 physical-mechanism claim.

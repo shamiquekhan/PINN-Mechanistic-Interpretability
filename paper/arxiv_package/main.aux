@@ -55,12 +55,12 @@
 \newlabel{tab:causal}{{2}{6}{The causal batteries: SAE and PCA bases both fail MC correction on PINNs}{table.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}SAE reconstruction fails where PCA wins}{6}{subsection.5.3}\protected@file@percent }
 \newlabel{sec:results-sae}{{5.3}{6}{SAE reconstruction fails where PCA wins}{subsection.5.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The basis-independent causal null}{6}{subsection.5.4}\protected@file@percent }
-\newlabel{sec:results-causal}{{5.4}{6}{The basis-independent causal null}{subsection.5.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The basis-independent failure of the causal criterion}{6}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:results-causal}{{5.4}{6}{The basis-independent failure of the causal criterion}{subsection.5.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Causal abstraction: no alignment beats random}{6}{subsection.5.5}\protected@file@percent }
 \newlabel{sec:abstraction}{{5.5}{6}{Causal abstraction: no alignment beats random}{subsection.5.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {The causal null, both bases.} Targeted vs.\ control interventions for SAE features (left) and PCA components (right): 0/8 survive MC correction on either basis; the planted-feature gate passes.}}{7}{figure.4}\protected@file@percent }
-\newlabel{fig:causal}{{4}{7}{\textbf {The causal null, both bases.} Targeted vs.\ control interventions for SAE features (left) and PCA components (right): 0/8 survive MC correction on either basis; the planted-feature gate passes}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {The causal-criterion null, both bases.} Targeted vs.\ control interventions for SAE features (left) and PCA components (right): 0/8 survive MC correction on either basis; the planted-feature gate passes.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:causal}{{4}{7}{\textbf {The causal-criterion null, both bases.} Targeted vs.\ control interventions for SAE features (left) and PCA components (right): 0/8 survive MC correction on either basis; the planted-feature gate passes}{figure.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Causal abstraction null.} Interchange movement for PCA/ SAE-aligned subspaces vs.\ random bases: statistically indistinguishable.}}{7}{figure.5}\protected@file@percent }
 \newlabel{fig:abstraction}{{5}{7}{\textbf {Causal abstraction null.} Interchange movement for PCA/ SAE-aligned subspaces vs.\ random bases: statistically indistinguishable}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {6}The Regime Boundary}{7}{section.6}\protected@file@percent }
@@ -74,20 +74,20 @@
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The regime boundary: FNO function-space representations are high-rank and SAEs beat PCA there.}}{8}{table.3}\protected@file@percent }
 \newlabel{tab:regime}{{3}{8}{The regime boundary: FNO function-space representations are high-rank and SAEs beat PCA there}{table.3}{}}
 \citation{tancik2020fourier}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \textbf  {The operator causal battery.} Left: per-feature sign-test $p$-values across the three batteries --- the survivor asymmetry (0/8, 0/8, 2/8 under the same Bonferroni threshold, matched-deletion controls). Right: target-beats-all-controls rate.}}{9}{figure.7}\protected@file@percent }
-\newlabel{fig:operator-causal}{{7}{9}{\textbf {The operator causal battery.} Left: per-feature sign-test $p$-values across the three batteries --- the survivor asymmetry (0/8, 0/8, 2/8 under the same Bonferroni threshold, matched-deletion controls). Right: target-beats-all-controls rate}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \textbf  {The operator causal battery.} Left: per-feature sign-test $p$-values across the three batteries; the survivor asymmetry (0/8, 0/8, 2/8 under the same Bonferroni threshold, matched-deletion controls). Right: target-beats-all-controls rate.}}{9}{figure.7}\protected@file@percent }
+\newlabel{fig:operator-causal}{{7}{9}{\textbf {The operator causal battery.} Left: per-feature sign-test $p$-values across the three batteries; the survivor asymmetry (0/8, 0/8, 2/8 under the same Bonferroni threshold, matched-deletion controls). Right: target-beats-all-controls rate}{figure.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}The operator causal battery at high n: closing the asymmetry thread (H16)}{9}{subsection.6.3}\protected@file@percent }
 \newlabel{sec:operator-causal-highn}{{6.3}{9}{The operator causal battery at high n: closing the asymmetry thread (H16)}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}The architecture boundary: superposition arrives \emph  {within PINNs} (H18)}{9}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:architecture-boundary}{{6.4}{9}{The architecture boundary: superposition arrives \emph {within PINNs} (H18)}{subsection.6.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Operator causal battery (stage 14): the survivor asymmetry (2/8 vs 0/8 vs 0/8, matched-deletion controls).}}{10}{table.4}\protected@file@percent }
 \newlabel{tab:operator-causal}{{4}{10}{Operator causal battery (stage 14): the survivor asymmetry (2/8 vs 0/8 vs 0/8, matched-deletion controls)}{table.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces \textbf  {The within-PINN architecture boundary (H18).} (A) Activation participation ratio by architecture: the tanh depth sweep stays inside the width-scaling envelope and \emph  {falls} with depth (2.05 $\to $ 1.15); the Fourier-feature PINN rises to 4.0--5.6, the FNO neighborhood. (B) The same TopK SAE across the three regimes: PCA wins on tanh PINNs ($\sim $50$\times $), the SAE wins on the Fourier PINN (25--56$\times $) and the FNO (4.7$\times $). (C) The phase diagram: SAE advantage over $k$-matched PCA vs.\ $\rho = \mathrm  {PR}/W$ (log--log), with the preregistered move-bar.}}{10}{figure.8}\protected@file@percent }
 \newlabel{fig:architecture-boundary}{{8}{10}{\textbf {The within-PINN architecture boundary (H18).} (A) Activation participation ratio by architecture: the tanh depth sweep stays inside the width-scaling envelope and \emph {falls} with depth (2.05 $\to $ 1.15); the Fourier-feature PINN rises to 4.0--5.6, the FNO neighborhood. (B) The same TopK SAE across the three regimes: PCA wins on tanh PINNs ($\sim $50$\times $), the SAE wins on the Fourier PINN (25--56$\times $) and the FNO (4.7$\times $). (C) The phase diagram: SAE advantage over $k$-matched PCA vs.\ $\rho = \mathrm {PR}/W$ (log--log), with the preregistered move-bar}{figure.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}The architecture boundary: superposition arrives \emph  {within PINNs} (H18)}{10}{subsection.6.4}\protected@file@percent }
-\newlabel{sec:architecture-boundary}{{6.4}{10}{The architecture boundary: superposition arrives \emph {within PINNs} (H18)}{subsection.6.4}{}}
 \@writefile{toc}{\contentsline {paragraph}{Result: H18a, in its strongest form.}{10}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Geometry dissociation.}{10}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The dose-response and the external replication (R3, R5).}{10}{section*.7}\protected@file@percent }
 \citation{patil2026physSAE}
-\@writefile{toc}{\contentsline {paragraph}{The dose-response and the external replication (R3, R5).}{11}{section*.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Scope.}{11}{section*.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{The causal arrow does not close (R2, preregistered and run).}{11}{section*.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Concurrent work: PhysSAE, reconciled}{11}{subsection.6.5}\protected@file@percent }
@@ -98,18 +98,18 @@
 \@writefile{toc}{\contentsline {section}{\numberline {7}What To Do Instead}{12}{section.7}\protected@file@percent }
 \newlabel{sec:alternative}{{7}{12}{What To Do Instead}{section.7}{}}
 \@writefile{toc}{\contentsline {paragraph}{Monitors.}{12}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Controller.}{12}{section*.12}\protected@file@percent }
 \citation{wang2021learning}
 \citation{chen2018gradnorm}
 \citation{anagnostopoulos2024residual}
-\@writefile{toc}{\contentsline {paragraph}{Controller.}{13}{section*.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces \textbf  {Controller rescue + SOTA comparison.} The controller rescues boundary starvation; NTK-adaptive is the stronger specialized alternative for this known misweighting; GradNorm/RBA harm.}}{13}{figure.10}\protected@file@percent }
+\newlabel{fig:controller}{{10}{13}{\textbf {Controller rescue + SOTA comparison.} The controller rescues boundary starvation; NTK-adaptive is the stronger specialized alternative for this known misweighting; GradNorm/RBA harm}{figure.10}{}}
 \newlabel{sec:sota}{{7}{13}{SOTA baselines}{section*.13}{}}
 \@writefile{toc}{\contentsline {paragraph}{SOTA baselines.}{13}{section*.13}\protected@file@percent }
 \newlabel{sec:controller-battery}{{7}{13}{Generalization: the three-failure battery (H17)}{section*.14}{}}
 \@writefile{toc}{\contentsline {paragraph}{Generalization: the three-failure battery (H17).}{13}{section*.14}\protected@file@percent }
 \newlabel{sec:monitor-floor}{{7}{13}{The monitor floor, corrected (H19)}{section*.15}{}}
 \@writefile{toc}{\contentsline {paragraph}{The monitor floor, corrected (H19).}{13}{section*.15}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces \textbf  {Controller rescue + SOTA comparison.} The controller rescues boundary starvation; NTK-adaptive is the stronger specialized alternative for this known misweighting; GradNorm/RBA harm.}}{14}{figure.10}\protected@file@percent }
-\newlabel{fig:controller}{{10}{14}{\textbf {Controller rescue + SOTA comparison.} The controller rescues boundary starvation; NTK-adaptive is the stronger specialized alternative for this known misweighting; GradNorm/RBA harm}{figure.10}{}}
 \@writefile{toc}{\contentsline {paragraph}{The precheck.}{14}{section*.16}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {8}Discussion and Limitations}{14}{section.8}\protected@file@percent }
 \newlabel{sec:discussion}{{8}{14}{Discussion and Limitations}{section.8}{}}
@@ -117,10 +117,10 @@
 \bibstyle{unsrtnat}
 \bibdata{references}
 \bibcite{raissi2019physics}{{1}{2019}{{Raissi et~al.}}{{Raissi, Perdikaris, and Karniadakis}}}
+\bibcite{wang2020understanding}{{2}{2021}{{Wang et~al.}}{{Wang, Teng, and Perdikaris}}}
 \@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{15}{section.9}\protected@file@percent }
 \newlabel{sec:conclusion}{{9}{15}{Conclusion}{section.9}{}}
 \@writefile{toc}{\contentsline {paragraph}{Reproducibility statement.}{15}{section*.17}\protected@file@percent }
-\bibcite{wang2020understanding}{{2}{2021}{{Wang et~al.}}{{Wang, Teng, and Perdikaris}}}
 \bibcite{krishnapriyan2021characterizing}{{3}{2021}{{Krishnapriyan et~al.}}{{Krishnapriyan, Gholami, Zewi, Mahoney, and Willcox}}}
 \bibcite{elbage2022toy}{{4}{2022}{{Elhage et~al.}}{{Elhage, Hume, Olsson, Nanda, et~al.}}}
 \bibcite{cunningham2023sparse}{{5}{2023}{{Cunningham et~al.}}{{Cunningham, Ewart, Riggs, et~al.}}}

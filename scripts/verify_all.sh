@@ -53,8 +53,7 @@ software() {
     "$PY" -c "import pinn, analysis, controller, experiments, interventions, monitoring, operators, pinn_logging, sae, causal_alignment"
   # The tree is not lint-clean (see docs/lint_baseline.json). A plain pass/fail
   # on E9/F would either be permanently red or be neutered with --exit-zero.
-  # The ratchet fails on *new* findings and never demands a clean tree, which is
-  # the only contract that is both true today and enforceable.
+  # The ratchet fails on new findings and does not require a clean tree.
   run "ruff E9/F ratchet (blocking on new findings)" \
     "$PY" scripts/check_lint_ratchet.py
   printf '\n>>> ruff full-tree report (advisory, not gating)\n'
@@ -98,7 +97,7 @@ evidence() {
     "$PY" scripts/check_r15_identity_controls.py
   run "R14 checkpoint inventory" \
     "$PY" scripts/audit_r14_checkpoints.py
-  # The audit exits 1 because of the known R13 gap. Asserting the *shape* of
+  # The audit exits 1 because of the known R13 gap. Asserting the shape of
   # that failure is stronger than accepting any non-zero exit. See the script.
   run "R14 repository-state contract (37 missing, 0 mismatched)" \
     "$PY" scripts/check_state_contract.py

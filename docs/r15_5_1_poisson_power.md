@@ -7,9 +7,9 @@
 
 ## 1. The question
 
-Poisson fails the co-primary gate. The N=6 result cannot be changed, but a
-reader is entitled to ask: *is this just too few checkpoints, or is the effect
-itself on the wrong side of the bar?* R15.5.1 answers that, and only that.
+Poisson fails the co-primary gate. The N=6 result cannot be changed, but the
+question remains whether the cohort is too small or the effect itself is on the
+wrong side of the bar. R15.5.1 answers that question.
 
 The pre-registered gate (`docs/r14_protocol.md` §5) is a **conjunction**:
 
@@ -30,7 +30,7 @@ Source `runs/r14_replication/poisson/analysis_n6/summary.json`
 | 90% CI upper | +0.007646 | ≤ +0.0060 | **fails** |
 | median PDE Δ | −0.0774 | ≤ −0.10 | **fails** |
 
-**This is the crux: Poisson's two failures are different in kind.**
+Poisson's two failures differ in kind.
 
 H2 fails *only on interval width*. The point estimate is already inside the
 margin; the upper CI is 0.0016 beyond the guard. That is the one kind of failure
@@ -59,8 +59,8 @@ reduce the sampling SD by only **1.03%**. Initializations are repeated measures
 nested in a checkpoint; they are never independent samples, and they are nearly
 useless as a way to buy precision. The expansion lever is checkpoints.
 
-For power, the SD used is the **checkpoint-mean SD (0.005507)** — a future
-cohort is measured the same way this one was. Using the init-corrected
+For power, the SD used is the **checkpoint-mean SD (0.005507)**, because a
+future cohort would be measured the same way this one was. Using the init-corrected
 `0.005441` would understate the required cohort by ~2%.
 
 ## 4. Required cohort per margin
@@ -74,8 +74,6 @@ true effect: the observed median (+0.001841) and a field-neutral intervention
 | 0.0015 | **infeasible** | 84 | observed effect already exceeds the margin |
 | 0.0030 (pre-registered) | **140** | 21 | feasible only if the true effect is near zero |
 | 0.0060 | 11 | 6 | the gross-harm guard is easy; the point margin is not |
-
-Two results deserve emphasis.
 
 **The stricter 0.0015 margin is unreachable at any n.** The observed median
 0.001841 is already above 0.0015, so no cohort size produces a non-inferiority
@@ -99,11 +97,10 @@ required cohort scales with `sd²`. A 90% chi-square interval for that SD is
 
 A single number would overstate precision. The recommendation below does not
 depend on which value in the range is true: even the low end (~64) is an order
-of magnitude beyond a campaign that trained six, and the high end (~610) is a
-further argument against expanding. This is the honest reading — the analysis
-bounds the *cost*, and every plausible cost is prohibitive. This is the honest bound: expansion is
-worth ~21–140 checkpoints depending on an effect the current data cannot pin
-down.
+of magnitude beyond a campaign that trained six, and the high end (~610) argues
+further against expanding. The cost is bounded and prohibitive at every
+plausible value: expansion is worth ~21–140 checkpoints depending on an effect
+the current data cannot pin down.
 
 ## 5. Attrition
 
@@ -126,8 +123,8 @@ size, not the failure rate.
 **Do not expand the Poisson cohort for H2, and do not expand it for H1.**
 
 - H2: the point estimate is inside the margin but the CI is wide. Closing that
-  width honestly needs ~140 checkpoints at the observed effect — an order of
-  magnitude beyond the campaign's seed budget — and only ~21 if the true effect
+  width honestly needs ~140 checkpoints at the observed effect (an order of
+  magnitude beyond the campaign's seed budget) and only ~21 if the true effect
   is near zero, which the data cannot establish.
 - H1: not an expansion question at all. The median is on the wrong side of the
   gate; more checkpoints converge to the same conclusion.
@@ -136,8 +133,7 @@ size, not the failure rate.
   section already says the field-non-inferiority interval is wide.
 
 Expanding and then reporting whichever happens to clear the bar would be
-outcome-contingent sampling — the exact practice the pre-registration forbids.
-The honest position is the one already in the paper.
+outcome-contingent sampling: the exact practice the pre-registration forbids.
 
 ## 7. A corrected mislabel
 
@@ -168,7 +164,7 @@ writes only the artifact path given on the command line.
 
 - It is not a re-analysis of the Poisson result. The N=6 primary is unchanged.
 - It does not prove the true effect is zero, or 0.0018, or anything else. The
-  range across the two assumptions is the point.
+  two assumptions bracket the range.
 - It does not authorise training. Any Poisson expansion remains a separately
   approved task.
 - The normal-approximation power calculation is an estimate; the between-

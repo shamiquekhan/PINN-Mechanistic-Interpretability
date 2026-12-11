@@ -9,7 +9,7 @@
 [![Evidence integrity](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml)
 [![Publication](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml)
 
-A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
+A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control, plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
 
 ---
 
@@ -39,8 +39,8 @@ snapshot is `aa2c62f`, and the reviewed release-identity candidate was
 ## Key Features
 
 - **GPU-Native Core Architecture (`pinn/`)**: Reusable `PINNTrainer`, named layer activations, parameter count utilities, Xavier/Kaiming initializations, and Random Fourier Feature Embeddings ($x \mapsto [\sin(Bx), \cos(Bx)]$).
-- **Unified PDE Specification Engine (`pinn/pdes.py`)**: **Poisson 1D**, **Advection 1D**, **Reaction-Diffusion 1D**, **Poisson 2D**, **Advection-Diffusion 2D**, **Reaction-Diffusion 2D**, **viscous Burgers (t,x)**, and **Allen-Cahn (t,x)** — with manufactured solutions, stable integrating-factor reference solvers, enforced initial conditions, and boundary residual computations.
-- **Neural Operator Module (`operators/`)**: Dependency-free **FNO1d** (spectral convolutions, named block states) and a parametric **Green's-function regression** dataset — the high-rank positive control for the regime-boundary experiment.
+- **Unified PDE Specification Engine (`pinn/pdes.py`)**: **Poisson 1D**, **Advection 1D**, **Reaction-Diffusion 1D**, **Poisson 2D**, **Advection-Diffusion 2D**, **Reaction-Diffusion 2D**, **viscous Burgers (t,x)**, and **Allen-Cahn (t,x)**, with manufactured solutions, stable integrating-factor reference solvers, enforced initial conditions, and boundary residual computations.
+- **Neural Operator Module (`operators/`)**: Dependency-free **FNO1d** (spectral convolutions, named block states) and a parametric **Green's-function regression** dataset, the high-rank positive control for the regime-boundary experiment.
 - **Sparse Autoencoder Feature Discovery (`sae/`)**: TopK and legacy ReLU+L1 SAEs with activation normalization, decoder unit-norm enforcement, dead-feature tracking, run-level splits, PCA/random baselines, and cross-seed feature matching.
 - **Leakage-Free Causal Interventions (`interventions/`)**: Forward-hook intervention engine with targeted, reconstruction-only, activity-matched, matched-deletion, random-direction, and supervised probe controls; explicit projection/intervention/total loss decomposition; quantitative Causal Strength ($E_T$) and Specificity ($S_{\text{spec}}$) metrics; **PCA causal battery** (`pca_battery.py`) mirroring the SAE protocol component-for-component; and **partial interchange interventions** (`interchange.py`) implementing the causal-abstraction criterion of Geiger et al. 2021/2022.
 - **Early-Warning Failure Monitoring (`monitoring/`)**: Past-only sliding window trajectory feature extractors with strict `leakage_audit` verification, threshold degradation alarms, and logistic early-warning classifiers.
@@ -80,22 +80,22 @@ publication campaign.
 
 ## Published Evidence (v4.3 frozen campaign)
 
-The thesis: **when** sparse feature representations support mechanistic interpretation is a measurable function of representational geometry — and the boundary runs *inside* the PINN family, not between PINNs and operators. All numbers are read from committed artifacts (regenerate with `scripts/reproduce_main_results.sh`; machine-checked by `scripts/check_results_grounded.py` in CI):
+The claim is that **when** sparse feature representations support mechanistic interpretation is a measurable function of representational geometry, and that the boundary runs *inside* the PINN family, not between PINNs and operators. All numbers are read from committed artifacts (regenerate with `scripts/reproduce_main_results.sh`; machine-checked by `scripts/check_results_grounded.py` in CI):
 
-1. **SAE causal criterion null (stage 5, honest controls):** no tested feature satisfied the preregistered direction-specific causal criterion — $E_T$ = −0.0173, 95% CI [−0.0329, −0.0037] — ablating a candidate feature moves the loss *less* than ablating another active latent (matched-deletion controls); 0/8 features survive Bonferroni or BH-FDR; planted-feature positive control passes (cosine 0.989, 9.2× its matched control).
-2. **PCA causal criterion null (stage 8):** the identical battery on PCA components — 0/8 survive, paired PCA−SAE difference spans zero. No feature basis, linear or sparse, satisfies the direction-specific causal criterion in the low-rank regime.
+1. **SAE causal criterion null (stage 5, honest controls):** no tested feature satisfied the preregistered direction-specific causal criterion: $E_T$ = −0.0173, 95% CI [−0.0329, −0.0037]; ablating a candidate feature moves the loss *less* than ablating another active latent (matched-deletion controls); 0/8 features survive Bonferroni or BH-FDR; planted-feature positive control passes (cosine 0.989, 9.2× its matched control).
+2. **PCA causal criterion null (stage 8):** the identical battery on PCA components: 0/8 survive, paired PCA−SAE difference spans zero. No feature basis, linear or sparse, satisfies the direction-specific causal criterion in the low-rank regime.
 3. **Causal abstraction null (stage 9):** neither PCA nor SAE alignments beat a random basis in partial interchange interventions for region identity.
-4. **Geometry (stages 3/10 + H18):** local tangent rank exactly equals input dimension across all eight PDE families and widths 16–512 (the provable bound, saturated); covariance PR 1.14–2.51 — and **depth lowers it further** (2.05 → 1.15, depths 2–6). PINN activations are not in superposition.
-5. **The boundary is WITHIN PINNs (stage 18, H18a — the centerpiece):** a Fourier-feature PINN (width 64, n_freq=32) on the same 1D Poisson task reaches activation PR 4.0–5.6 (FNO neighborhood: 6.8) and there **the same TopK SAE beats k-matched PCA 25–56×** (3/3 seeds). Tangent rank stays 1 everywhere — covariance rank is the regime discriminator, dissociated from manifold dimension. The preregistered rank diagnostic predicted which runs would flip.
-6. **Operator regime (stages 11/14/16):** FNO PR 6.8, SAE beats k-matched PCA 4.7× (reconstruction); the operator causal-asymmetry thread is closed at H16b (6/16 Bonferroni, 0/16 direction-reversal) — the boundary's causal side rests on R2.
-7. **PhysSAE reconciliation (v4.1, R1 — R1b):** on matched-architecture checkpoints (5×128, their training spec, 3 seeds), PhysSAE-style evidence replicates but is *generic*: concept alignment appears for every basis including random directions (max |r| 0.85–0.96); SAE ablation footprints are 2.0–2.5× more concentrated than PCA/ICA — *and equally more concentrated than random directions*; no basis satisfied our preregistered direction-specific causal criterion (random at the 0/8 chance floor on all 6 runs, so the battery is calibrated). The causal criteria dissociate; both programs independently discovered the rank-collapse-with-convergence regularity. The side-by-side basis × criteria matrix is `runs/r1_physSAE/reconciliation_table.json` (regenerate with `python scripts/r1_reconciliation_table.py`). See `docs/physSAE_reconciliation.md`.
-8. **Dose-response null (v4.2, R6):** across the full intervention grid α ∈ {−2…2} with dose-matched closest-activity controls, **no feature in any high-rank regime shows a signed causal channel** (Fourier SAE/PCA 0/24; FNO 0/8): the response is dose-symmetric — the reconstructive signature — and the controls match it; the planted-feature gate (whose own quadratic-channel correction is part of the record) separates at 67× where real features reach 1.5–3.6×. The two-point criteria's null is confirmed at curve level and the reason the crossover test returned null is now measured: the curve has no signed shape to detect.
-9. **Statistical closure (v4.3, R7/R8/R7+):** preregistered TOST equivalence testing records the SAE−PCA difference as **inconclusive at δ=0.01** (point estimate inside the margin, CI straddling — equivalence formally *not* established; never conflated with "no difference detected"); hierarchical analysis answers the pseudoreplication objection with measurement — ICC 0.19, effective n 37.6/88, SE inflation 1.46×; **the core nulls are cluster-robust, one row-level reading (PCA's negative-side CI) does not survive clustering and is reworded everywhere**. The power-upgraded replication (R7+, 20 new seeds through the identical batteries, 31 combined checkpoints) stays inconclusive at 0.38 achieved power — **and shows the difference's sign is not stable across replication** (both readings sub-margin). Formal equivalence remains unestablished at this n — the R7+ full-power extension (163 checkpoints) is a registered statistical follow-up, not required for the core experimental conclusions.
-10. **Three-family external validity (v4.3, R9 + R5):** the within-PINN boundary replicates on reaction–diffusion (Fourier PR 4.3–6.0 vs tanh twin ~1.8; SAE beats PCA 28.5–32.8× every seed) as it did on Burgers and Poisson — steady-linear, time-dependent-nonlinear, and steady-stiff families all show the same geometry→compression boundary.
-11. **Geometry gates but does not continuously predict (v4.3, R10):** every rank statistic correlates with the SAE-over-PCA advantage (Spearman 0.66–0.83, cluster CIs exclude zero) but none predicts its magnitude continuously (leave-one-arm-out CV R² all negative) — **the PR family is a validated gate, not a continuous predictor**; the residual is embedding structure beyond the covariance spectrum.
-12. **Engineering, honestly bounded (stages 6/7/12 + H17/H19):** conventional monitor AUROC 0.875 — but the honest loss-trajectory floor reaches 0.786 (H19: much of the apparent margin was the rule, not the features); controller rescues boundary starvation to oracle level, **wins its home class** (0.00012 vs NTK 0.0044), never degrades catastrophically across the three-failure battery, and loses to NTK-adaptive elsewhere (H17: robustness, not per-failure SOTA). SAE features are inert cargo throughout.
+4. **Geometry (stages 3/10 + H18):** local tangent rank exactly equals input dimension across all eight PDE families and widths 16–512 (the provable bound, saturated); covariance PR 1.14–2.51, and **depth lowers it further** (2.05 → 1.15, depths 2–6). PINN activations are not in superposition.
+5. **The boundary is WITHIN PINNs (stage 18, H18a):** a Fourier-feature PINN (width 64, n_freq=32) on the same 1D Poisson task reaches activation PR 4.0–5.6 (FNO neighborhood: 6.8) and there **the same TopK SAE beats k-matched PCA 25–56×** (3/3 seeds). Tangent rank stays 1 everywhere; covariance rank is the regime discriminator, dissociated from manifold dimension. The preregistered rank diagnostic predicted which runs would flip.
+6. **Operator regime (stages 11/14/16):** FNO PR 6.8, SAE beats k-matched PCA 4.7× (reconstruction); the operator causal-asymmetry thread is closed at H16b (6/16 Bonferroni, 0/16 direction-reversal); the boundary's causal side rests on R2.
+7. **PhysSAE reconciliation (v4.1, R1 — R1b):** on matched-architecture checkpoints (5×128, their training spec, 3 seeds), PhysSAE-style evidence replicates but is *generic*: concept alignment appears for every basis including random directions (max |r| 0.85–0.96); SAE ablation footprints are 2.0–2.5× more concentrated than PCA/ICA, and equally more concentrated than random directions; no basis satisfied our preregistered direction-specific causal criterion (random at the 0/8 chance floor on all 6 runs, so the battery is calibrated). The causal criteria dissociate; both programs independently discovered the rank-collapse-with-convergence regularity. The side-by-side basis × criteria matrix is `runs/r1_physSAE/reconciliation_table.json` (regenerate with `python scripts/r1_reconciliation_table.py`). See `docs/physSAE_reconciliation.md`.
+8. **Dose-response null (v4.2, R6):** across the full intervention grid α ∈ {−2…2} with dose-matched closest-activity controls, **no feature in any high-rank regime shows a signed causal channel** (Fourier SAE/PCA 0/24; FNO 0/8): the response is dose-symmetric (the reconstructive signature) and the controls match it; the planted-feature gate (whose own quadratic-channel correction is part of the record) separates at 67× where real features reach 1.5–3.6×. The two-point criteria's null is confirmed at curve level and the reason the crossover test returned null is now measured: the curve has no signed shape to detect.
+9. **Statistical closure (v4.3, R7/R8/R7+):** preregistered TOST equivalence testing records the SAE−PCA difference as **inconclusive at δ=0.01** (point estimate inside the margin, CI straddling; equivalence formally *not* established; never conflated with "no difference detected"); hierarchical analysis answers the pseudoreplication objection with measurement: ICC 0.19, effective n 37.6/88, SE inflation 1.46×; **the core nulls are cluster-robust, one row-level reading (PCA's negative-side CI) does not survive clustering and is reworded everywhere**. The power-upgraded replication (R7+, 20 new seeds through the identical batteries, 31 combined checkpoints) stays inconclusive at 0.38 achieved power, **and shows the difference's sign is not stable across replication** (both readings sub-margin). Formal equivalence remains unestablished at this n; the R7+ full-power extension (163 checkpoints) is a registered statistical follow-up, not required for the core experimental conclusions.
+10. **Three-family external validity (v4.3, R9 + R5):** the within-PINN boundary replicates on reaction–diffusion (Fourier PR 4.3–6.0 vs tanh twin ~1.8; SAE beats PCA 28.5–32.8× every seed) as it did on Burgers and Poisson: steady-linear, time-dependent-nonlinear, and steady-stiff families all show the same geometry→compression boundary.
+11. **Geometry gates but does not continuously predict (v4.3, R10):** every rank statistic correlates with the SAE-over-PCA advantage (Spearman 0.66–0.83, cluster CIs exclude zero) but none predicts its magnitude continuously (leave-one-arm-out CV R² all negative); **the PR family is a validated gate, not a continuous predictor**; the residual is embedding structure beyond the covariance spectrum.
+12. **Engineering results (stages 6/7/12 + H17/H19):** conventional monitor AUROC 0.875, but the honest loss-trajectory floor reaches 0.786 (H19: much of the apparent margin was the rule, not the features); controller rescues boundary starvation to oracle level, **wins its home class** (0.00012 vs NTK 0.0044), never degrades catastrophically across the three-failure battery, and loses to NTK-adaptive elsewhere (H17: robustness, not per-failure SOTA). SAE features are inert cargo throughout.
 
-See [RESULTS.md](RESULTS.md) for the complete evidence, preregistered hypotheses (`docs/preregistration.md`), and limitations. For what is *verified end-to-end right now* versus in-flight, see [PROJECT_STATUS.md](PROJECT_STATUS.md). For the executed 29-issue external review — every fix, re-run, and the errata for numbers that moved — see [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md).
+See [RESULTS.md](RESULTS.md) for the complete evidence, preregistered hypotheses (`docs/preregistration.md`), and limitations. For what is verified end-to-end right now versus in-flight, see [PROJECT_STATUS.md](PROJECT_STATUS.md). For the executed 29-issue external review (every fix, re-run, and the errata for numbers that moved), see [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md).
 
 ### The whole project in two minutes
 
@@ -122,10 +122,10 @@ preregistered criteria. "When sparse features become mechanistic"
 remains an open boundary — mapped on both sides, closed nowhere.
 ```
 
-The supporting cast (H17 controller robustness, H19 monitoring floor)
-demonstrates the engineering payoff of failure-aware control while
-keeping the SAE-feature claims structurally separate — they are
-secondary contributions, not part of the causal chain above.
+The supporting results (H17 controller robustness, H19 monitoring floor)
+show the engineering payoff of failure-aware control. The SAE-feature
+claims stay separate; they are secondary contributions and not part of
+the causal chain above.
 
 ---
 
@@ -138,7 +138,7 @@ secondary contributions, not part of the causal chain above.
 3. Rank statistics identify the compression regime but do not continuously predict compression advantage (validated gate, not a continuous predictor).
 4. No tested feature satisfied the preregistered direction-specific causal criterion in any evaluated regime.
 5. SAE–PCA causal-strength equivalence is formally unestablished at the current sample size; the observed difference is statistically indistinguishable from zero and changes sign across replication.
-6. The principal causal null survives checkpoint-clustered resampling; the PCA negative-side exclusion does not — reworded per pre-written rule.
+6. The principal causal null survives checkpoint-clustered resampling; the PCA negative-side exclusion does not; reworded per pre-written rule.
 
 **Verification (current checkout):** 345 tests passed CPU-only (344 passed + 1 skipped with CUDA) · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count. The test denominator is in [`publication/test_denominator.md`](publication/test_denominator.md).
 
@@ -242,19 +242,19 @@ This automatically executes:
 11. **Operator regime boundary** — FNO on Green's-function regression (`runs/operator_boundary/`).
 12. **SOTA baselines** — GradNorm / NTK-adaptive / RBA vs controller (`runs/sota_baselines/`).
 13. **Statistical hardening** — power, Bayesian posterior, threshold sensitivity (`runs/statistical_hardening/`).
-14. **Operator causal battery** — the 3-control causal protocol + interchange on FNO block states, completing the regime-boundary claim at reconstruction level (`runs/operator_causal/`). **Stage 16 (H16)** closes the causal-asymmetry thread: high-n battery (n=20, direction-reversal criterion) fires H16b — 6/16 Bonferroni survivors, 0/16 direction-reversal survivors (`runs/operator_highn/`).
+14. **Operator causal battery** — the 3-control causal protocol + interchange on FNO block states, completing the regime-boundary claim at reconstruction level (`runs/operator_causal/`). **Stage 16 (H16)** closes the causal-asymmetry thread: high-n battery (n=20, direction-reversal criterion) fires H16b: 6/16 Bonferroni survivors, 0/16 direction-reversal survivors (`runs/operator_highn/`).
 15. **NTK conflict↔SAE bridge** — the preregistered correlational bridge between Wang-et-al. gradient conflict and feature-specific SAE activity (revision Gap 2; recorded null) (`runs/ntk_bridge/`).
 16. **Operator causal asymmetry, high n** — the direction-reversal battery on FNO block states; H16b closed thread T1 (`runs/operator_highn/`).
 17. **Controller failure battery** — H17a: robustness across three failure classes, not per-failure SOTA (`runs/controller_failure_battery/`).
-18. **Architecture boundary** — H18a: Fourier PINN PR 4.0–5.6, SAE beats PCA 25–56× — superposition *within PINNs* (`runs/architecture_boundary/`).
+18. **Architecture boundary** — H18a: Fourier PINN PR 4.0–5.6, SAE beats PCA 25–56×, superposition *within PINNs* (`runs/architecture_boundary/`).
 19. **Monitor label provenance audit** — H19: honest trajectory floor 0.786; threshold floor was a straw man (`runs/monitor_audit/`).
-20. **R1 — PhysSAE head-to-head** — preregistered reconciliation on matched checkpoints: their evidence is generic (R1b) (`runs/r1_physSAE/`).
-21. **R2 — causal battery on the Fourier PINN** — the third arrow does not close; superposition necessary but not sufficient (R2b) (`runs/r2_fourier_causal/`).
-22. **R3 — frequency sweep** — the dose-response curve: rank saturates, compression keeps climbing (`runs/r3_frequency_sweep/`).
-23. **R4 — SAE-seed robustness** — dictionaries non-unique (cosine 0.41), verdicts stable 18/18 (`runs/r4_sae_seed_robustness/`).
-24. **R5 — Burgers boundary** — R5a: the boundary replicates on a time-dependent family (`runs/r5_burgers_boundary/`).
-25. **R6 — intervention dose-response** — the causal criteria at curve level: no signed channel in any regime; dose-symmetric reconstructive signature, controls matched (`runs/r6_dose_response/`).
-26. **R7 — equivalence test** — preregistered TOST on the SAE−PCA head-to-head: inconclusive at δ=0.01 (point estimate inside the margin, CI straddling; equivalence formally *not* established at this n — recorded so "no difference detected" is never conflated with "equivalence shown") (`runs/equivalence_test/`).
+20. **R1 — PhysSAE head-to-head**: preregistered reconciliation on matched checkpoints; their evidence is generic (R1b) (`runs/r1_physSAE/`).
+21. **R2 — causal battery on the Fourier PINN**: the third arrow does not close; superposition necessary but not sufficient (R2b) (`runs/r2_fourier_causal/`).
+22. **R3 — frequency sweep**: the dose-response curve; rank saturates, compression keeps climbing (`runs/r3_frequency_sweep/`).
+23. **R4 — SAE-seed robustness**: dictionaries non-unique (cosine 0.41), verdicts stable 18/18 (`runs/r4_sae_seed_robustness/`).
+24. **R5 — Burgers boundary**: R5a, the boundary replicates on a time-dependent family (`runs/r5_burgers_boundary/`).
+25. **R6 — intervention dose-response**: the causal criteria at curve level, no signed channel in any regime; dose-symmetric reconstructive signature, controls matched (`runs/r6_dose_response/`).
+26. **R7 — equivalence test**: preregistered TOST on the SAE−PCA head-to-head, inconclusive at δ=0.01 (point estimate inside the margin, CI straddling; equivalence formally *not* established at this n; recorded so "no difference detected" is never conflated with "equivalence shown") (`runs/equivalence_test/`).
 
 Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1–R5 have dedicated preregistered drivers (see the experiments tree below).
 
@@ -322,7 +322,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 │   ├── r4_sae_seed_robustness.py # SAE-seed robustness, Hungarian matching (R4)
 │   ├── r5_burgers_boundary.py # Within-PINN boundary on Burgers (R5)
 │   └── run_pipeline.py       # Master end-to-end research campaign (stages 1–15)
-├── tests/                    # Comprehensive unit-test suite (345 tests)
+├── tests/                    # Unit-test suite (345 tests)
 │   └── unit/
 ├── docs/
 │   ├── theory_activation_rank.md # Tangent-rank bound + corrected covariance discussion
@@ -356,7 +356,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 ├── ROADMAP.md                # Completed / Planned / Future
 ├── CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md
 ├── ARCHITECTURE.md           # In-depth architectural design specifications
-├── DOCUMENTATION.md          # Comprehensive API & pipeline documentation
+├── DOCUMENTATION.md          # API & pipeline documentation
 ├── requirements.txt          # Minimum Python dependencies
 └── requirements.lock         # Fully pinned reference environment
 ```
@@ -383,7 +383,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 
 ## License
 
-This project is licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)** — see the [LICENSE](LICENSE) file for details. Citation metadata: [CITATION.cff](CITATION.cff).
+This project is licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**. See the [LICENSE](LICENSE) file for details. Citation metadata: [CITATION.cff](CITATION.cff).
 
 ---
 
@@ -421,8 +421,8 @@ over the matched random basis and the no-swap specificity gate is not
 consistently established, and one tanh seed shows high alignment instability.
 The strict overall conjunction therefore records R11b; the scientific unit is
 the cell, and the full table is in `runs/r11_causal_alignment/RESULTS.md`.
-The reconstruction diagnostic is the sharpest single result: SAE
-reconstruction error is about 0.02 to 0.04 and the linear probe reaches
+For the reconstruction diagnostic, SAE reconstruction error is about
+0.02 to 0.04 and the linear probe reaches
 $R^2$ about 0.996 to 0.9998, yet their counterfactual field errors remain
 2x to 8x DAS in the Poisson cells.
 

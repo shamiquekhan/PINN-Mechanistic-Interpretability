@@ -58,17 +58,17 @@ Derivative-aware Burgers (reference): Δu_xx −43.19%, ΔPDE −21.18%,
 
 ## 4. Recommended figures
 
-1. **Protocol and evidence hierarchy** — frozen PINN → alignment inits →
+1. **Protocol and evidence hierarchy**: frozen PINN → alignment inits →
    methods → checkpoint-level inference.
-2. **Burgers fidelity panel** — per-checkpoint ΔPDE/Δu_xx/Δfield with
+2. **Burgers fidelity panel**: per-checkpoint ΔPDE/Δu_xx/Δfield with
    checkpoint-level medians and CIs.
-3. **Poisson trade-off** — paired ΔPDE vs Δfield per checkpoint; highlight the
+3. **Poisson trade-off**: paired ΔPDE vs Δfield per checkpoint; highlight the
    seed-123 tail.
-4. **Allen-Cahn null and family interaction** — three-family pattern, not a
+4. **Allen-Cahn null and family interaction**: three-family pattern, not a
    pooled average.
-5. **Objective comparison** — Standard vs PDE-reweighted vs derivative-aware
+5. **Objective comparison**: Standard vs PDE-reweighted vs derivative-aware
    on field/PDE/`u_xx` (Burgers).
-6. **Robustness** — layer 0/1/2 and architecture variant; field-margin
+6. **Robustness**: layer 0/1/2 and architecture variant; field-margin
    sensitivity.
 
 Use only experiment-generated plots. Regenerate from the committed JSONs.

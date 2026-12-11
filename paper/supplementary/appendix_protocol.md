@@ -16,7 +16,7 @@ Bonferroni or BH-FDR), because the low-rank manifold carries no
 direction-specific causal signal in ANY basis.
 
 **Hypothesis H8b (linear-alternative).** PCA components beat all three
-controls with MC-corrected survivors — linear coordinates of the manifold
+controls with MC-corrected survivors: linear coordinates of the manifold
 are the causal features; SAEs merely fragmented them.
 
 **Design.** Same checkpoints (all boundary-starvation runs), same protocol
@@ -33,7 +33,7 @@ beyond SAEs to all feature-basis causal interpretability in this benchmark.
 
 **Outcome (recorded after running):** H8a **confirmed**. E_T = −0.0203
 [−0.0331, −0.0085] (fresh-campaign values; v3.0 pool had −0.0186
-[−0.0301, −0.0092] — same sign, same CI exclusion, verdict unchanged);
+[−0.0301, −0.0092], same sign, same CI exclusion, verdict unchanged);
 0/8 survive; all 88 target deltas positive (representational signature);
 probe beats target in 45% of evaluations.
 
@@ -76,11 +76,11 @@ steady 2D.
 
 **Hypothesis H4a.** FNO block-state representations on a function-space
 regression task have PR/W ≳ 0.05 (≥ 3× the PINN level), and the TopK SAE
-*beats* k-matched PCA on reconstruction there — the superposition-regime
+*beats* k-matched PCA on reconstruction there, the superposition-regime
 positive control.
 
 **Hypothesis H4b.** FNO representations remain low-rank (PR/W < 0.05) and
-the SAE still loses to PCA — the negative result extends to operator
+the SAE still loses to PCA, so the negative result extends to operator
 learning.
 
 **Design.** FNO1d (width 64, 4 spectral layers) on parametric Green's-function
@@ -94,7 +94,7 @@ sign of the SAE-vs-PCA reconstruction gap.
 
 **Outcome:** H4a **confirmed**. PR = 6.8 of 64 (ρ = 0.106, ≈3.8× the PINN pooled mean of 1.78);
 PCA needs 19 components for 95% energy (vs 2 for PINNs); TopK SAE
-reconstruction 0.00070 vs k-matched PCA 0.00334 — **SAE wins 4.7×**.
+reconstruction 0.00070 vs k-matched PCA 0.00334, so the **SAE wins 4.7×**.
 The regime boundary is measured on both sides.
 
 ## H5 — SOTA baselines (Stage 12)
@@ -107,7 +107,7 @@ do not rescue it.
 
 **Outcome:** Confirmed in structure. NTK-adaptive final rel L2 0.0064
 (beats controller 0.0166 and oracle 0.0119); GradNorm 2.01 and RBA 2.19
-(fail; worse than no-action 0.2953 — active harm). The controller is
+(fail; worse than no-action 0.2953, i.e. active harm). The controller is
 positioned as *intermediate*: stronger than no-action, weaker than the
 best specialized reweighting, with the monitor-source ablation intact.
 
@@ -117,11 +117,11 @@ best specialized reweighting, with the monitor-source ablation intact.
 batteries; posterior probability of SAE monitor advantage; failure-label
 threshold sensitivity 0.02–0.20.
 
-**Outcome:** MDE = 85.7% sign-agreement at 80% power (11 runs/feature) —
+**Outcome:** MDE = 85.7% sign-agreement at 80% power (11 runs/feature):
 the batteries can only detect near-deterministic causal features, and none
 approach the threshold. P(SAE monitor better) = 0.53 (no advantage). Label
 ordering is stable for boundary/spectral regimes; the `success` regime's
-label fraction is threshold-sensitive (0.3 → 0.0 over 0.02–0.20) — already
+label fraction is threshold-sensitive (0.3 → 0.0 over 0.02–0.20), already
 reflected in its "unlabeled" exclusion from failure-class claims.
 
 ---
@@ -131,8 +131,8 @@ reflected in its "unlabeled" exclusion from failure-class claims.
 **Background.** Stage 11 (H4a) established the reconstruction-level regime
 boundary: FNO block states have PR 6.8/64 (ρ = 0.106) and the same TopK
 SAE that loses to k-matched PCA by 12× on PINNs *wins* by 4.7× there. The
-remaining question — the difference between "SAEs are appropriate in the
-high-rank regime" and "SAEs merely reconstruct better there" — is causal.
+remaining question (the difference between "SAEs are appropriate in the
+high-rank regime" and "SAEs merely reconstruct better there") is causal.
 
 **Setup (fixed before running).**
 * Operator: FNO1d (W=64, 4 spectral layers, 12 modes) on the stage-11
@@ -153,7 +153,7 @@ high-rank regime" and "SAEs merely reconstruct better there" — is causal.
   replication).
 * Machinery gate: planted-feature positive control through the exact
   operator hook + battery (one-sided relu readout; must show targeted
-  ablation beating all three controls) — if it fails, no verdict is read.
+  ablation beating all three controls); if it fails, no verdict is read.
 * Interchange: partial interchange of the SAE-aligned subspace between
   donor/source functions (stage-9 criterion), against a random
   orthonormal basis.
@@ -167,12 +167,12 @@ high-rank regime" and "SAEs merely reconstruct better there" — is causal.
   and (iii) the sign diagnostic is mixed (genuine direction-specific
   ablation effects rather than the all-positive representational
   signature). Interpretation: the regime boundary is causal on both
-  sides — SAE causal validity tracks measured representation rank.
+  sides; SAE causal validity tracks measured representation rank.
 
 - **H14b (broader null).** SAE features are not causally specific even in
   the high-rank regime (0/8 survive; or CI spans zero; or all-positive
   sign diagnostic). Interpretation: reconstruction advantage does not
-  imply causal validity — the null extends beyond low-rank PINNs, and
+  imply causal validity: the null extends beyond low-rank PINNs, and
   "check superposition" is necessary but not sufficient for SAE causal
   claims.
 
@@ -183,20 +183,20 @@ and documented (the gate failing means the *battery* is broken, not that
 the hypothesis was tested).
 
 **Outcome (recorded after running):** The preregistered conjunctive rule
-fires **H14b** — condition (iii) failed (all 64 target deltas positive),
-so H14a is not confirmed. Conditions (i) and (ii) were met, however, and
-the nuance is recorded rather than hidden:
+fires **H14b**: condition (iii) failed (all 64 target deltas positive),
+so H14a is not confirmed. Conditions (i) and (ii) were met, and the nuance
+is recorded with that qualification:
 
 - **Machinery gate:** PASS (targeted 0.0229 vs random control 0.0125;
   decoder cosine 0.413 at gate scale).
 - **Condition (i) MET:** 6/8 candidates survive Bonferroni (each at 8/8
   batch consistency, p = 0.0039); 6/8 survive BH-FDR. This is the exact
   criterion the PINN batteries failed (0/8 there).
-- **Condition (ii) MET:** E_T bootstrap CI = [7.1e-6, +1.6e-5] — excludes
+- **Condition (ii) MET:** E_T bootstrap CI = [7.1e-6, +1.6e-5], which excludes
   zero on the positive side (PINN batteries: CI spans zero).
 - **Condition (iii) NOT MET:** sign diagnostic 64/64 positive.
 - **Comparative context:** target beats all three controls in 48/64
-  evaluations (75%), median target/control ratio 1.2× — versus 12/88
+  evaluations (75%), median target/control ratio 1.2×, versus 12/88
   (14%) at ratio 1.00× for the SAE-on-PINN battery and 28/88 (32%) at
   0.98× for the PCA-on-PINN battery. The operator features show
   *substantially more* control-beating specificity than any PINN basis.
@@ -204,24 +204,24 @@ the nuance is recorded rather than hidden:
   near-zero baseline regression loss); the specificity ratio against the
   spectral non-target readout is 0.002 and is cross-unit (MSE vs Fourier
   magnitude), so it is not directly interpretable; and the partial
-  interchange does NOT beat a random basis (SAE −1.257 vs random −1.226).
+  interchange does not beat a random basis (SAE −1.257 vs random −1.226).
 
 **Post-hoc design observation (flagged as such, not used to overturn the
 preregistered verdict):** condition (iii) was motivated by the PINN
 batteries, where all-positive deltas accompanied E_T ≈ 0 (generic decode
 damage). For an ablation battery on a reconstruction readout, all-positive
 target deltas are the *expected* signature whether or not the feature is
-causal — information removal always increases the loss — so (iii) is not
+causal (information removal always increases the loss), so (iii) is not
 diagnostic in this setting; the discriminative statistic is target vs
 matched controls, which is what E_T and the sign tests measure. A future
 preregistration should replace (iii) with a direction-reversal condition
 (e.g., amplify-vs-ablate asymmetry) or drop it.
 
-**Recorded conclusion:** By the preregistered rule: **H14b** — the
-strictly-conjunctive boundary claim is not confirmed. By the same
-statistical standard the PINN nulls used (MC-corrected survivors + E_T
-CI), the operator features ARE causally specific (6/8 survive where PINNs
-had 0/8) — a weaker, hedged form of the regime-boundary claim that we
+**Recorded conclusion:** By the preregistered rule, the outcome is
+**H14b**. The strictly-conjunctive boundary claim is not confirmed. By the
+same statistical standard the PINN nulls used (MC-corrected survivors +
+E_T CI), the operator features ARE causally specific (6/8 survive where
+PINNs had 0/8), a weaker, hedged form of the regime-boundary claim that we
 report as a *suggestive asymmetry*: reconstruction advantage in the
 high-rank regime is accompanied by weak-but-consistent causal specificity
 that the low-rank regime entirely lacks. Full numbers:
@@ -235,7 +235,7 @@ that the low-rank regime entirely lacks. Full numbers:
   not weaken it and were reported exactly as measured, including the
   4/88→31/88 raw beats-all counts that fail MC correction.
 - Stage 11's positive control (H4a) is the paper's regime boundary; its
-  SAE-advantage claim was reconstruction-level only when first registered —
+  SAE-advantage claim was reconstruction-level only when first registered;
   stage 14 (H7) was registered and run to complete the causal side; see
   RESULTS.md §5A.7 for the outcome.
 - All artifacts referenced above are the JSON files in `runs/` produced by
@@ -248,8 +248,8 @@ Gap 2: the NTK↔SAE bridge must be constructed, not asserted).*
 
 **Hypothesis H15a (bridge exists).** SAE feature activity on the fixed
 probe grid is *feature-specifically* elevated during high-conflict
-training steps — steps where the pde-vs-bc gradient cosine is negative,
-Wang et al. (2021/2022)'s gradient-pathology criterion — beyond what a
+training steps (steps where the pde-vs-bc gradient cosine is negative,
+Wang et al. (2021/2022)'s gradient-pathology criterion), beyond what a
 random dictionary of the same geometry exhibits.
 
 **Hypothesis H15b (no specific bridge).** Any apparent feature↔conflict
@@ -257,8 +257,8 @@ association is either (i) not feature-specific (driven by global activity
 surges that correlate with loss magnitude) or (ii) matched by random
 dictionary directions.
 
-**Construction (Option A of the revision guide — the correlational
-bridge, defined precisely).** For each logged training step t with both
+**Construction (Option A of the revision guide, the correlational
+bridge).** For each logged training step t with both
 a gradient record and probe-grid activations:
 
 - conflict(t) = 1[cos(∇θℒ_pde, ∇θℒ_bc)(t) < 0]  (Wang et al. criterion;
@@ -291,15 +291,15 @@ gate failure voids the run and the stage is fixed and re-run before any
 hypothesis is tested.
 
 **Interpretation scope (pre-committed).** This is a *correlational*
-first pass by design (guide Option A). Confirming H15a would justify —
-not constitute — the causal follow-up (amplify/ablate at high-conflict
-steps), and Option B (training the SAE on NTK-eigenmode-projected
+first pass by design (guide Option A). Confirming H15a would justify the
+causal follow-up (amplify/ablate at high-conflict steps) without
+constituting it, and Option B (training the SAE on NTK-eigenmode-projected
 activations) stays registered as future work either way. A null here
-does NOT weaken any existing claim (stages 5/8/9 stand on their own);
+does not weaken any existing claim (stages 5/8/9 stand on their own);
 it closes the last unconstructed bridge the revision review identified.
 
 **Outcome (recorded after running).** The preregistered conjunctive rule
-fires **H15b** — condition (i) failed: no candidate survives Bonferroni
+fires **H15b**, because condition (i) failed: no candidate survives Bonferroni
 (best max |rho| = 0.578, permutation p = 0.070 uncorrected; Bonferroni
 p = 0.56 across 8 features); the best feature only marginally exceeds
 the random-direction 95th percentile (0.578 vs 0.494), nowhere near a
@@ -309,15 +309,15 @@ consistent bridge.
 a verdict):** the first implementation joined the activation logs'
 duplicated step records, which (a) inflated n past the exact permutation
 floor and (b) let runs with only 1–2 non-conflict steps produce
-degenerate rho = ±1 single-point artifacts — condition (i) initially
+degenerate rho = ±1 single-point artifacts; condition (i) initially
 fired with rho = 1.000 "survivors". The fix (step deduplication +
 a >=3-steps-in-both-classes balance guard, with skipped runs and reasons
 recorded in the artifact) preceded reading any verdict. Post-fix numbers
 above are the recorded ones.
 
-**Design observation (honest limitation of this bridge test):** 9 of 11
+**Design observation (limitation of this bridge test):** 9 of 11
 boundary-starvation runs were skipped by the balance guard because the
-pde-vs-bc cosine is negative in 75–100% of logged steps — gradient
+pde-vs-bc cosine is negative in 75–100% of logged steps; gradient
 conflict in this regime is *chronic*, so a binary conflict label has
 almost no within-run variation to correlate against, precisely in the
 regime where features were hypothesized causal. The bridge as specified
@@ -325,9 +325,9 @@ regime where features were hypothesized causal. The bridge as specified
 failure mode. A higher-powered redesign would use the continuous
 conflict *magnitude* (or cosine *value*) rather than the binary label,
 and/or sample runs across regimes (failure + recovery) where the label
-actually varies — registered as future work, NOT run post-hoc.
+actually varies; registered as future work, not run post-hoc.
 
-**Recorded conclusion:** H15b — no feature-specific conflict↔activity
+**Recorded conclusion:** H15b holds: no feature-specific conflict↔activity
 bridge at the preregistered bar. This does not weaken stages 5/8/9
 (which never asserted a bridge); it closes revision Gap 2 with a null
 plus a documented redesign path. Full numbers:
@@ -350,15 +350,15 @@ a real boundary effect from two lucky features. This stage resolves T1.
 
 **Design.**
 - **H16a (n-raise):** re-run the stage-14 battery with **n ≥ 20 held-out
-  function batches per feature** (MDE at 80% power ≈ 72% sign agreement —
-  a real effect must be large to survive; a marginal one honestly does
-  not), on the **top-16** SAE candidates by activation (MC-corrected
+  function batches per feature** (MDE at 80% power ≈ 72% sign agreement:
+  a real effect must be large to survive; a marginal one would not), on
+  the **top-16** SAE candidates by activation (MC-corrected
   across 16 tests), with the matched-deletion controls unchanged.
 - **H16b (direction-reversal):** replace the retired mixed-sign condition
   with the **crossover criterion** already named in the H7 record: a
-  causal feature must show a consistent *amplify-vs-ablate asymmetry* —
-  amplification (α = 1.5) moves the target readout oppositely to
-  ablation (α = 0), with the crossover direction consistent across
+  causal feature must show a consistent *amplify-vs-ablate asymmetry*,
+  with amplification (α = 1.5) moving the target readout oppositely to
+  ablation (α = 0) and the crossover direction consistent across
   ≥ 15/20 batches (exact binomial p < 0.05, two-sided).
 
 **Decision rule (pre-written).**
@@ -376,8 +376,8 @@ run.
 
 ## H17 — Controller generalization: the failure battery (Stage 17)
 
-**Motivation.** v3.4's "controller beats NTK-adaptive" rests on ONE
-failure (boundary starvation), one protocol — exactly the fragility H3
+**Motivation.** v3.4's "controller beats NTK-adaptive" rests on one
+failure (boundary starvation) and one protocol, exactly the fragility H3
 exposed. This stage resolves T2.
 
 **Design.** Preregistered evaluation across the reproducible failure
@@ -396,12 +396,12 @@ no-action} × 3 seeds per class.
   unknown failures, not per-failure SOTA."*
 - H17b: the controller wins/ties everywhere tested → positioning:
   *"matches or beats specialized baselines across the reproducible
-  failure set"* — still scoped to exactly the classes tested.
+  failure set"*, still scoped to exactly the classes tested.
 - The paper's SOTA paragraph is rewritten to match whichever pattern
   emerges; **no claim beyond the tested set.**
 
 **`trigger_fourier_features` (R2b, pre-decided):** the action is REMOVED
-from the controller's action space before this stage runs — a half-wired
+from the controller's action space before this stage runs; a half-wired
 action is not carried into a generalization test. (Implementing the
 input-dim-changing warm restart is registered as explicit future work,
 not a hidden stub.)
@@ -414,7 +414,7 @@ side of the boundary; within-PINN architectural variation is missing.
 
 **Design.** Fixed 1D Poisson task (the width-scaling control), width 64:
 - (a) **Fourier-feature PINN** (the model config already carries
-  `fourier_embed: true`, n_freq=32 — known to change the NTK/activation
+  `fourier_embed: true`, n_freq=32, known to change the NTK/activation
   geometry substantially), 3 seeds;
 - (b) **depth sweep** 2→6 hidden layers, 3 seeds each;
 - the rank diagnostic (PR/W, tangent rank, PCA-95% components) is
@@ -429,7 +429,7 @@ side of the boundary; within-PINN architectural variation is missing.
   as *predictor*.
 - H18b: PR stays ~2 and the SAE stays null under the geometry-changing
   trick → the null is robust to architectural perturbation that *should*
-  have moved the geometry; scope is honestly drawn at
+  have moved the geometry; scope is drawn at
   operator/function-space representations.
 
 ## H19 — Monitor label provenance audit (Stage 19)
@@ -443,7 +443,7 @@ side of the boundary; within-PINN architectural variation is missing.
 - (b) A loss-only **trajectory** monitor (logistic on past-loss windows,
   same splits/CIs) replaces the single-threshold straw man as the floor
   baseline; if it closes much of the 0.468→0.875 gap, the monitor section
-  says so and repositions the conventional arm's value honestly.
+  says so and repositions the conventional arm's value.
 
 **Acceptance:** the monitor section states its label provenance
 explicitly and the floor baseline is no longer a threshold rule alone.

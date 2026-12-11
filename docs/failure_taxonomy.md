@@ -2,7 +2,7 @@
 
 Operational definitions of the PINN failure modes in the failure atlas
 (`analysis/failure_atlas.py`, stage 2). "Operational" means every label is
-assigned by a measurable trigger on the logged trajectory — no labels are
+assigned by a measurable trigger on the logged trajectory; no labels are
 hand-assigned. Reproducibility across seeds is a *property of the regime*
 and is reported separately (10-seed statistics in
 `runs/failure_atlas/seed_matrix_stats.json`).

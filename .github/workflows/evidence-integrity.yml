@@ -2,7 +2,7 @@ name: evidence-integrity
 
 # Layer 3 of 4.
 #
-# Integrity and coverage are reported as TWO SEPARATE VERDICTS. A missing
+# Integrity and coverage are reported as two separate verdicts. A missing
 # historical artifact is a coverage gap, not a checksum mismatch, and never a
 # successful complete verification.
 #

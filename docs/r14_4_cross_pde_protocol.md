@@ -20,9 +20,9 @@ Two family-specific replications of the R14.2 paired comparison:
 
 Methods (unchanged):
 
-1. `standard_raw` coupled — exact raw R11 objective, `λ_PDE = 1e-3`.
-2. `pde_norm` coupled — normalized `λ_PDE = 0.01`, `L_PDE / s_u`.
-3. `pde_off` coupled — secondary ablation, no PDE term.
+1. `standard_raw` coupled: exact raw R11 objective, `λ_PDE = 1e-3`.
+2. `pde_norm` coupled: normalized `λ_PDE = 0.01`, `L_PDE / s_u`.
+3. `pde_off` coupled: secondary ablation, no PDE term.
 
 No BC/IC, derivative, CL, MMD or combined objective. No coefficient sweep.
 

@@ -11,8 +11,8 @@ papers below.
 
 ## Executive conclusion
 
-The closest novelty risk is not “SAEs applied to PINNs”: PhysSAE already makes
-that contribution. The defensible unresolved question is narrower:
+PhysSAE already applies SAEs to PINNs, so that is not the novelty gap. The
+defensible unresolved question is narrower:
 
 > **When does physical alignment of a PINN representation predict causal
 > specificity under a prespecified intervention, and how does that relationship
@@ -71,7 +71,7 @@ Primary external references:
 
 ## 2. What the full PhysSAE methods establish
 
-The methods comparison is more specific than an abstract-level summary:
+The methods comparison covers:
 
 - PINNs use five hidden layers of width 128 with `tanh`, Xavier initialization,
   Adam for 8,000 iterations, and up to 300 L-BFGS function evaluations. The

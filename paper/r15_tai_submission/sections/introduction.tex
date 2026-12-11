@@ -4,13 +4,11 @@
 Suppose a neural network is trained to solve a physics problem. It can produce
 a field that looks correct while representing the underlying computation in a
 way that would not transfer to a new parameter regime or respond correctly to a
-change in the physical inputs. This distinction matters whenever a network is
-used as a scientific model: a plausible output is not evidence that the model
-has learned the mechanism that generated it. The same problem appears in
-mechanistic interpretability, where the goal is to identify the internal
+change in the physical inputs. A plausible output therefore does not show that
+the model has learned the mechanism that generated it. The same problem appears
+in mechanistic interpretability, where the goal is to identify the internal
 structures that implement a computation. This paper asks how to test whether an
-intervention on those structures preserves the physics, rather than merely
-reproducing the output.
+intervention on those structures preserves the physics behind the output.
 
 Physics-informed neural networks (PINNs) solve forward and inverse problems by
 embedding a governing differential equation in the training objective
@@ -32,8 +30,7 @@ A counterfactual can look correct while failing to preserve the computation.
 Field agreement does not guarantee accurate derivatives, a natural activation
 distribution, or satisfaction of the governing equation. Conversely, lowering
 a PDE residual does not guarantee that the intervened network reproduces the
-direct source-parameter field. These properties are often treated as
-interchangeable proxies; this paper treats them as separate evaluation
+direct source-parameter field. We treat these properties as separate evaluation
 dimensions:
 \begin{itemize}
 \item \emph{counterfactual field fidelity}: agreement with the direct
@@ -55,29 +52,27 @@ checkpoint-level inference. We compare Standard DAS with PDE-reweighted DAS,
 a PDE-off ablation, a derivative-aware objective, an alternative architecture
 and two intervention layers.
 
-The central finding is not a universally superior intervention. PDE
-reweighting is family-dependent: it is a fidelity-preserving improvement for
-Burgers, a reproducible physical/field trade-off for Poisson, and a
-practically neutral response for Allen--Cahn. A derivative-aware objective
-strongly improves differential and physical metrics while failing the field
-criterion. The paper therefore argues for separate reporting of physical
-consistency and counterfactual fidelity in scientific-machine-learning
-interventions.
+No intervention is universally superior. PDE reweighting is family-dependent:
+it is a fidelity-preserving improvement for Burgers, a reproducible
+physical/field trade-off for Poisson, and a practically neutral response for
+Allen--Cahn. A derivative-aware objective strongly improves differential and
+physical metrics while failing the field criterion. The results therefore
+support separate reporting of physical consistency and counterfactual fidelity
+in scientific-machine-learning interventions.
 
 \paragraph{Contributions.}
-This paper makes four contributions. First, it defines a four-dimensional
-fidelity evaluation for distributed causal interventions in PINNs and shows
-that the dimensions are not interchangeable. Second, it provides a
-pre-registered, matched independent-checkpoint replication across three PDE
-families (``$N=6$'' checkpoints per family), with checkpoint-level confidence
-intervals and a PDE-off causal ablation. Third, it shows that the treatment
-effect is family-dependent: a fidelity-preserving improvement for Burgers, a
-reproducible physical/field trade-off for Poisson, and a practically neutral
-response for Allen--Cahn. Fourth, it reports a derivative-aware
-counterexample: a large differential and physical improvement that fails the
-field-preservation criterion, which rules out a combined objective on the
-current evidence. All protocols, per-run artifacts and claim-to-artifact
-mappings are released.
+We make four contributions. First, we define a four-dimensional fidelity
+evaluation for distributed causal interventions in PINNs and show that the
+dimensions are not interchangeable. Second, we provide a pre-registered,
+matched independent-checkpoint replication across three PDE families
+(``$N=6$'' checkpoints per family), with checkpoint-level confidence intervals
+and a PDE-off causal ablation. Third, we show that the treatment effect is
+family-dependent: a fidelity-preserving improvement for Burgers, a reproducible
+physical/field trade-off for Poisson, and a practically neutral response for
+Allen--Cahn. Fourth, we report a derivative-aware counterexample: a large
+differential and physical improvement that fails the field-preservation
+criterion, which rules out a combined objective on the current evidence. All
+protocols, per-run artifacts and claim-to-artifact mappings are released.
 
 \paragraph{Evidence tiers.}
 We distinguish verified software properties (autograd gates, exact baseline

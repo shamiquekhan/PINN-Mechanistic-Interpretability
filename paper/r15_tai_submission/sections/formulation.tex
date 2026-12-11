@@ -26,8 +26,8 @@ reference is
 u_{\mathrm{src}}(z) = f_\theta\big(z(\mu_{\mathrm{src}})\big).
 \end{equation}
 The intervened counterfactual $\hat{u}_{\mathrm{cf}}$ is obtained by replacing
-a hidden activation at layer $\ell$ with a source-derived activation, as
-defined next.
+a hidden activation at layer $\ell$ with a source-derived activation, defined
+below.
 
 \paragraph{Distributed alignment and interchange.}
 Let $h=f_\theta^{\ell}(z)$ be the hidden activation at layer $\ell$ and let
@@ -60,5 +60,5 @@ D &= \text{excess Mahalanobis and conditional distance} \notag\\
 \end{align}
 All errors are oriented so that lower is better. Interchange agreement is the
 scaled field error against the direct source output. The PDE metric is the
-canonical global relative $L_2$ residual; the per-example relative variant is
-ill-conditioned for Poisson and is reported only as secondary.
+canonical global relative $L_2$ residual. The per-example relative variant is
+ill-conditioned for Poisson, so we report it only as a secondary metric.

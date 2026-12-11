@@ -1,13 +1,13 @@
 % IEEE TAI submission impact statement (anonymized; 100--150 words).
 Computer simulations increasingly rely on neural networks that learn the
 equations of physics. Before we trust an explanation of how such a network
-works, we need to know whether the explanation preserves the actual physical
-computation, not just whether it reproduces a plausible output. This work
-provides a practical evaluation framework that separates four things: the
-output field, its derivatives, the network's internal activation patterns, and
-the governing equation. Applying it to three physics problems, we find that
-improving one of these properties can damage another. The lesson for
-practitioners is simple: report these dimensions separately, because a single
-metric can hide a failure. The study's protocols, checkpoints and
-artifact-to-claim mappings are prepared for release so that the evaluation can
-be reused for other scientific machine-learning systems.
+works, we need to know whether it preserves the actual physical computation; a
+plausible output does not settle that question. This work provides a practical
+evaluation framework that separates four things: the output field, its
+derivatives, the network's internal activation patterns, and the governing
+equation. Applying it to three physics problems, we find that improving one of
+these properties can damage another. Practitioners should report these
+dimensions separately, because a single metric can hide a failure. The study's
+protocols, checkpoints and artifact-to-claim mappings are prepared for release
+so that the evaluation can be reused for other scientific machine-learning
+systems.

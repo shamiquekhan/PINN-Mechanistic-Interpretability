@@ -42,28 +42,28 @@ ratio 1.14--2.51 across eight PDE families, widths 16--512, and depths
 2--6), and no tested SAE feature satisfies the preregistered
 direction-specific causal criterion under matched-deletion
 controls ($\ET=-0.0173$, 95\% CI $[-0.0329,-0.0037]$; 0/8 features survive
-Bonferroni \emph{or} BH-FDR) --- a null that is \emph{basis-independent}
-(the identical battery on PCA components: 0/8; no candidate alignment
-satisfies the causal-abstraction interchange criterion). The explanation is
+Bonferroni \emph{or} BH-FDR). The null is \emph{basis-independent}:
+the identical battery on PCA components gives 0/8, and no candidate alignment
+satisfies the causal-abstraction interchange criterion. The explanation is
 representational geometry: local tangent rank exactly equals input dimension
 everywhere, and depth \emph{lowers} covariance rank further (2.05 $\to$ 1.15,
 depths 2--6). The failure is not intrinsic to PINNs: a Fourier-feature PINN
 on the same 1D Poisson task crosses into a higher covariance-rank regime
 (PR 4.0--5.6, in the neighborhood of a Fourier neural operator's 6.8), and
 there the \emph{same} TopK SAE that is null on tanh PINNs beats $k$-matched
-PCA by 25--56$\times$ in reconstruction (3/3 seeds) --- superposition
-demonstrated within PINNs, predicted in advance by a preregistered
+PCA by 25--56$\times$ in reconstruction (3/3 seeds); superposition
+is thus demonstrated within PINNs, predicted in advance by a preregistered
 participation-ratio diagnostic that dissociates covariance rank from
 manifold dimension (tangent rank stays 1 everywhere). Concurrently with this
 work, PhysSAE reports physically aligned, spatially concentrated SAE
 features in PINNs; we reconcile the findings: the studies ask different
 causal questions (spatial concentration of an exactly-linear ablation
 footprint vs.\ effect-magnitude specificity against matched-deletion
-controls), on different layers and dictionaries --- and a preregistered
+controls), on different layers and dictionaries, and a preregistered
 head-to-head on matched checkpoints shows their evidence replicates but
-is achieved equally by random bases, while the causal-specificity
-no tested feature satisfied the preregistered direction-specific
-causal criterion in any evaluated regime --- including the high-rank
+is achieved equally by random bases; no tested feature satisfied the
+preregistered direction-specific causal criterion in any evaluated regime,
+including the high-rank
 Fourier PINN itself: entering the higher-effective-rank regime was
 necessary for the observed SAE-over-PCA reconstruction advantage, but
 that advantage was not sufficient for direction-specific causal
@@ -73,7 +73,7 @@ honest loss-trajectory floor reaches 0.786, so the gradient channels'
 margin is thin but real) and a closed-loop controller that rescues
 boundary
 starvation to oracle level and never degrades catastrophically across a
-three-failure battery --- with SAE features measured as inert cargo
+three-failure battery; SAE features are measured as inert cargo
 throughout. We recommend a participation-ratio precheck before applying
 SAEs to any scientific model.
 \end{abstract}
@@ -86,25 +86,23 @@ residual in the loss \cite{raissi2019physics}, but they fail in
 well-characterized, configuration-determined ways: gradient pathologies
 \cite{wang2020understanding,krishnapriyan2021characterizing}, spectral bias,
 and boundary starvation. A natural hope is that the recent toolkit of
-mechanistic interpretability --- superposition theory
+mechanistic interpretability (superposition theory
 \cite{elbage2022toy}, sparse autoencoders
 \cite{cunningham2023sparse,bricken2023towards,gao2025scaling}, causal feature
-validation \cite{marks2025sparse,geiger2022inducing} --- would diagnose these
+validation \cite{marks2025sparse,geiger2022inducing}) would diagnose these
 failures the way it promises to diagnose deception or sycophancy in language
 models, and early applications to scientific networks are appearing
 \cite{qi2026mechanistic}.
 
-This paper asks the question that literature skips, in the form that our
-results force:
-\emph{when} does superposition --- and with it, useful sparse
-feature analysis --- exist in the model class we are applying SAEs to,
-and when does it collapse into generic geometry? The answer, measured on
+This paper asks when superposition, and with it useful sparse feature
+analysis, exists in the model class we are applying SAEs to, and when it
+collapses into generic geometry. The answer, measured on
 both sides of a boundary that runs \emph{inside the PINN family itself},
 is a function of representational geometry, not of the model class.
 
 We built the full mechanistic-interpretability pipeline for PINN failure
-diagnosis --- every stage with preregistered decision rules, mandatory
-controls, and multiple-comparison corrections --- and obtained a hardened,
+diagnosis, with preregistered decision rules, mandatory controls, and
+multiple-comparison corrections at every stage, and obtained a hardened,
 positive-control-validated, \emph{explained} negative result:
 \begin{enumerate}
   \item \textbf{A complete, preregistered pipeline} for PINN
@@ -127,7 +125,7 @@ positive-control-validated, \emph{explained} negative result:
         PCA components: 0/8 survive, same all-positive representational
         signature. The causal-abstraction interchange test is
         statistically indistinguishable from a random basis for both PCA
-        and SAE alignments. \emph{No feature basis --- linear or sparse ---
+        and SAE alignments. \emph{No feature basis, linear or sparse,
         carries direction-specific causal information in these
         activations.}
   \item \textbf{A representational-geometry explanation, and its
@@ -136,12 +134,12 @@ positive-control-validated, \emph{explained} negative result:
         bound, saturated); covariance participation ratio stays in
         1.14--2.51 of 64 dimensions, and \emph{depth lowers it further}
         (2.05 $\to$ 1.15, depths 2--6, preregistered H18). The
-        activation manifold is a low-dimensional curve --- there is no
-        superposition for a sparse dictionary to un-mix. Crucially, the
-        converse holds too: a Fourier-feature PINN on the \emph{same
+        activation manifold is a low-dimensional curve, so there is no
+        superposition for a sparse dictionary to un-mix. The converse
+        also holds: a Fourier-feature PINN on the \emph{same
         task} crosses into the higher-rank regime (PR 4.0--5.6,
         FNO-neighborhood) where the same TopK SAE beats $k$-matched PCA
-        by 25--56$\times$ (3/3 seeds) --- the boundary is measured
+        by 25--56$\times$ (3/3 seeds); the boundary is measured
         \emph{within} PINNs, and a preregistered rank diagnostic
         predicted exactly which runs would flip. Fourier features raise
         covariance rank while tangent rank stays 1: the two geometry
@@ -150,20 +148,20 @@ positive-control-validated, \emph{explained} negative result:
   \item \textbf{A measured regime boundary, both sides.} A Fourier neural
         operator \cite{li2021fourier} on function-space regression has
         participation ratio 6.8 of 64, and there the same TopK SAE beats
-        $k$-matched PCA by $4.7\times$ in reconstruction --- the
+        $k$-matched PCA by $4.7\times$ in reconstruction, a
         superposition signature absent from every PINN layer. A
         preregistered causal battery on the operator side fires the
         null-hypothesis rule on its conjunction condition but shows
-        2/8 MC-corrected survivors where every PINN basis had 0/8 --- a
+        2/8 MC-corrected survivors where every PINN basis had 0/8, a
         suggestive, weakened causal asymmetry we report with its caveats
         (matched-deletion controls throughout).
   \item \textbf{An engineering alternative that works, honestly bounded
         (H17, H19).} Conventional signals (trajectory losses, residual
-        statistics, gradient cosines) drive a monitor with AUROC 0.875
-        --- though an honest loss-trajectory floor reaches 0.786,
-        showing much of the apparent conventional-monitor margin was the
-        rule, not the features (H19) --- and a bounded closed-loop
-        controller that rescues boundary starvation to oracle level,
+        statistics, gradient cosines) drive a monitor with AUROC 0.875;
+        an honest loss-trajectory floor reaches 0.786, so much of the
+        apparent conventional-monitor margin was the
+        rule, not the features (H19). A bounded closed-loop
+        controller rescues boundary starvation to oracle level,
         wins its home failure class (0.00012, beating NTK-adaptive
         0.0044), never degrades catastrophically across the three-failure
         battery, but loses to specialized methods elsewhere (H17):
@@ -180,8 +178,8 @@ subsumes and reconciles both: the \emph{mechanistic explanation}
 (geometry), the \emph{basis-independence} (PCA battery), the
 \emph{measured boundary} (within-PINN, not PINN-vs-operator), and the
 \emph{level ladder} separating alignment from effect-magnitude
-specificity --- on which the two literatures' claims live on different
-rungs. The practical takeaway is a one-line
+specificity, on which the two literatures' claims live on different
+rungs. The practical recommendation is a one-line
 precheck: estimate the participation ratio $\PRW = \mathrm{PR}/W$ of the
 activation covariance before training any SAE on a scientific model.
 
@@ -192,7 +190,7 @@ activation covariance before training any SAE on a scientific model.
 gradient imbalance between PDE residual and boundary terms
 \cite{wang2020understanding,krishnapriyan2021characterizing}, spectral bias
 toward low frequencies (the Frequency Principle
-\cite{xu2019frequency,rahaman2019spectral} — the cheap Fourier/NTK baseline
+\cite{xu2019frequency,rahaman2019spectral}: the cheap Fourier/NTK baseline
 any SAE diagnostic must be benchmarked against; our probe controls and
 Fourier readouts implement exactly this comparison), and collocation
 starvation. Adaptive remedies include GradNorm \cite{chen2018gradnorm},
@@ -206,14 +204,14 @@ reweighting baselines against our controller on the same failure
 SAE-vs-PCA gap claim differentiates from.
 
 \paragraph{Superposition and SAEs.} The superposition hypothesis
-\cite{elbage2022toy,chen2023toy} — derived from sparse, overcomplete,
-unequal-importance feature structure — holds that networks store more
+\cite{elbage2022toy,chen2023toy}, derived from sparse, overcomplete,
+unequal-importance feature structure, holds that networks store more
 features than neurons by encoding them in non-orthogonal directions; SAEs
 \cite{cunningham2023sparse,bricken2023towards,gao2025scaling} are the
 standard tool to un-mix them, and causal validation via targeted
 interventions is the accepted standard of evidence
 \cite{marks2025sparse,wu2025axbench}. All of this was developed and validated
-on LLM residual streams --- wide, high-rank, superposed representations.
+on LLM residual streams, which are wide, high-rank, and superposed.
 
 \paragraph{Causal abstraction.} Geiger et al.'s framework
 \cite{geiger2021causal,geiger2022inducing} formalizes interpretability as an
@@ -226,13 +224,13 @@ import this criterion directly (\S\ref{sec:abstraction}).
 \cite{li2021fourier} parameterize maps between function spaces via spectral
 convolutions; DeepONet-style architectures \cite{lu2021learning} are the
 branch-trunk alternative. Operator representations live in
-resolution-invariant function spaces --- precisely where we find the
+resolution-invariant function spaces, which is where we find the
 high-rank geometry that PINNs lack.
 
 \section{Theory: What Bounds Activation Rank?}
 \label{sec:theory}
 
-Full development in \texttt{docs/theory\_activation\_rank.md}; the load-bearing
+Full development in \texttt{docs/theory\_activation\_rank.md}; the main
 statements:
 
 \begin{itemize}
@@ -241,8 +239,8 @@ statements:
         the local tangent rank of any hidden layer's Jacobian is $\le d$:
         the input dimension bounds the rank of the \emph{tangent} map.
   \item \textbf{C$^1$ chains preserve manifold dimension.} $d{=}1$ inputs
-        trace activation \emph{curves}; $d{=}2$ inputs trace \emph{surfaces}
-        --- regardless of width or depth.
+        trace activation \emph{curves}; $d{=}2$ inputs trace \emph{surfaces},
+        regardless of width or depth.
   \item \textbf{Explicitly corrected non-theorem.} Covariance rank is
         \emph{not} bounded by $d+1$: the moment curve
         $h(x) = (x, x^2, \dots)$ has full covariance rank on generic data.
@@ -258,7 +256,7 @@ statements:
 \end{itemize}
 
 Empirical saturation: measured tangent rank equals $d$ \emph{exactly} across
-all eight PDE families and every width tested --- a law-like regularity, not
+all eight PDE families and every width tested, a law-like regularity rather than
 an artifact of one configuration.
 
 \begin{table}[t]\centering\small
@@ -280,8 +278,7 @@ The pipeline (all code in the released repository; 14 stages driven by
   \item \textbf{Failure atlas:} label reproducibility per regime; only
         regimes with 10/10 reproducible labels enter class-level claims
         (boundary starvation and spectral suppression qualify;
-        gradient-conflict and collocation-starvation are excluded
-        honestly).
+        gradient-conflict and collocation-starvation are excluded).
   \item \textbf{SAE discovery} with mandatory baselines: TopK ReLU SAE
         vs.\ $k$-matched PCA vs.\ random dictionaries, decoder-norm and
         dead-feature diagnostics, cross-seed stability.
@@ -289,10 +286,10 @@ The pipeline (all code in the released repository; 14 stages driven by
         controls across 7 metric views (association is measured, then
         re-attributed to geometry).
   \item \textbf{Causal battery} (the core evidence): for each of 8
-        candidate features, targeted ablation vs.\ \emph{three} controls
-        --- (a) ablation of an unrelated-but-active latent, (b) median of
+        candidate features, targeted ablation vs.\ \emph{three} controls:
+        (a) ablation of an unrelated-but-active latent, (b) median of
         5 random-direction perturbations matched in norm, (c) a
-        ridge-probe direction matched to the same readout --- across 11
+        ridge-probe direction matched to the same readout; across 11
         training checkpoints, with exact paired sign tests, Bonferroni
         \emph{and} BH-FDR correction, and run-level bootstrap CIs over
         $\ET$ = (targeted $-$ best control).
@@ -310,7 +307,7 @@ The pipeline (all code in the released repository; 14 stages driven by
 
 Preregistration discipline: hypotheses, decision rules, and the gate were
 committed to the repository \emph{before} each stage ran, and outcomes are
-recorded exactly as the rules fired --- including when they fired against the
+recorded exactly as the rules fired, including when they fired against the
 interesting direction (\S\ref{sec:operator-causal}).
 
 \section{Empirical Results: PINNs}
@@ -345,7 +342,7 @@ effectively 1--2 dimensional manifold: PCA reaches 95\% of energy with
 $\approx 2.2$ components on average (46 runs), participation ratio spans
 1.14--2.51 (mean 1.78), and the 3D PCA visualization of
 Figure~\ref{fig:geometry} is a one-dimensional arc parameterized by
-boundary distance --- physics quantities correlate with latents \emph{along
+boundary distance. Physics quantities correlate with latents \emph{along
 the curve}, which is why associations exist ($r$ up to 0.75) without causal
 specificity.
 
@@ -364,7 +361,7 @@ specificity.
 
 On width-64 PINN activations, $k$-matched PCA beats the TopK SAE by
 $\approx 12\times$ in reconstruction MSE; the SAE has 51--70\% dead latents
-and 1/256 cross-seed feature stability --- the dictionary does not converge
+and 1/256 cross-seed feature stability; the dictionary does not converge
 to a shared basis (Figure~\ref{fig:saepca}). This is Proposition 4's
 prediction (i) and (ii).
 
@@ -383,21 +380,21 @@ prediction (i) and (ii).
 \label{sec:results-causal}
 
 The core evidence (Figure~\ref{fig:causal}; Table~\ref{tab:causal}): for
-SAE features, $\ET = -0.0173$ with CI $[-0.0329, -0.0037]$ --- excludes
-zero on the \emph{negative} side: ablating the target moves the loss less
+SAE features, $\ET = -0.0173$ with CI $[-0.0329, -0.0037]$, which excludes
+zero on the \emph{negative} side; ablating the target moves the loss less
 than ablating another \emph{active} latent (the controls are
-matched-deletion, never no-ops --- the $\text{control\_was\_noop}$
-diagnostic fires on 0/88 evaluations); 0/8 features survive Bonferroni
-\emph{or} BH-FDR; all 88 target deltas are positive. The identical battery
+matched-deletion, never no-ops; the $\text{control\_was\_noop}$
+diagnostic fires on 0/88 evaluations). 0/8 features survive Bonferroni
+\emph{or} BH-FDR, and all 88 target deltas are positive. The identical battery
 on PCA components: $\ET = -0.0131$, CI $[-0.0268, -0.0006]$, 0/8 survive;
 the paired PCA$-$SAE difference spans zero ($+0.0042$, CI
 $[-0.0139, +0.0232]$). The planted-feature positive control \emph{passes}
 (targeted effect $9.2\times$ its matched control, decoder cosine 0.989 to
 the planted direction), so the machinery detects causal structure when it
-exists --- the null is the activations', not the pipeline's.
+exists; the null is the activations', not the pipeline's.
 
 Statistical hardening: the power analysis gives a minimum detectable effect
-of 85.7\% sign-agreement at 80\% power for the 11-run battery --- the null
+of 85.7\% sign-agreement at 80\% power for the 11-run battery, so the null
 is not an underpowered accident for the effect sizes the design can detect;
 observed agreement sits at chance ($\approx$50\%). A Bayesian posterior on
 the monitor comparison gives P(SAE better)$\,=0.53$.
@@ -424,8 +421,8 @@ SAE-aligned subspace moves the swap loss by a mean fraction 7.45 vs.\ 7.54
 for a random basis (11 runs each; PCA: 7.57 vs.\ 7.54 random);
 neither candidate alignment beats random in even a majority of runs, let
 alone every run (Figure~\ref{fig:abstraction}). Under the interchange
-criterion of causal abstraction, no candidate alignment --- linear or
-sparse --- abstracts the PINN.
+criterion of causal abstraction, no candidate alignment, linear or
+sparse, abstracts the PINN.
 
 \begin{figure}[t]
   \centering
@@ -443,10 +440,10 @@ sparse --- abstracts the PINN.
 \label{sec:fno}
 
 The same TopK SAE methodology, applied to FNO block states (width 64) on
-function-space regression, finds a different world: participation ratio
+function-space regression, finds a different geometry: participation ratio
 6.80 of 64 ($\PRW = 0.106$ vs.\ 0.028 for PINNs), 19 PCA components for
 95\% energy, mean $L_0 \approx 8$ of 64 active latents with a 79\% dead
-fraction that \emph{decreases} as training proceeds --- and the SAE beats
+fraction that \emph{decreases} as training proceeds, and the SAE beats
 $k$-matched PCA by $4.7\times$ in held-out reconstruction MSE
 (0.00070 vs.\ 0.00334). Every signature is inverted relative to the PINN
 regime (Figure~\ref{fig:boundary}, Table~\ref{tab:regime}).
@@ -468,14 +465,14 @@ regime (Figure~\ref{fig:boundary}, Table~\ref{tab:regime}).
 \subsection{The operator causal battery: a suggestive asymmetry}
 \label{sec:operator-causal}
 
-The FNO reconstruction advantage would be hollow if it were not accompanied
-by causal specificity, so we preregistered (committed before the run, in
-\texttt{docs/preregistration.md} \S H7) a conjunctive decision rule: H14a
+We preregistered (committed before the run, in
+\texttt{docs/preregistration.md} \S H7) a conjunctive decision rule to test
+whether the FNO reconstruction advantage comes with causal specificity: H14a
 (the operator features satisfy the causal criterion) requires (i) $\ge$1
 Bonferroni survivor, (ii) $\ET$ CI excluding zero on the positive side,
-(iii) a \emph{mixed} sign diagnostic. The battery --- 8 candidate features,
+(iii) a \emph{mixed} sign diagnostic. The battery (8 candidate features,
 8 held-out function batches, the same three controls as the PINN battery,
-with a planted-feature machinery gate in the operator setting --- fired as
+and a planted-feature machinery gate in the operator setting) fired as
 follows:
 
 \begin{itemize}
@@ -487,10 +484,10 @@ follows:
         was measured against an injection-style control unmatched in kind
         to the ablation target; matched-deletion controls are the honest
         arm and give 2/8.)
-  \item Condition (ii) MET: $\ET$ CI $[+5.6\times10^{-6}, +1.6\times10^{-5}]$
-        --- excludes zero, positive; the first battery in this campaign to
+  \item Condition (ii) MET: $\ET$ CI $[+5.6\times10^{-6}, +1.6\times10^{-5}]$,
+        which excludes zero and is positive; the first battery in this campaign to
         do so (PINN post-fix: $[-0.0329, -0.0037]$ SAE, $[-0.0268, -0.0006]$
-        PCA --- both \emph{negative}).
+        PCA, both \emph{negative}).
   \item Condition (iii) NOT met: 64/64 target deltas positive.
 \end{itemize}
 
@@ -507,7 +504,7 @@ three recorded reasons: (a) absolute effect sizes are tiny ($\sim$10$^{-5}$
 on a near-zero baseline regression loss); (b) the partial interchange does
 not beat a random basis in the operator setting either ($-1.257$ vs.\
 $-1.226$); and (c) the mixed-sign condition, designed on PINN intuition,
-is itself non-diagnostic for ablation batteries --- removing an active
+is itself non-diagnostic for ablation batteries: removing an active
 feature from a well-fit regression model always increases the loss, so
 condition (iii) conflates load-bearing structure with generic decode
 damage; the discriminative statistic is target-vs-controls, which is what
@@ -518,16 +515,16 @@ retroactively.
 \subsection{The operator causal battery at high n: closing the asymmetry thread (H16)}
 \label{sec:operator-causal-highn}
 
-The FNO reconstruction advantage would be hollow if it were not
-accompanied by causal specificity, so we preregistered (committed before
+We preregistered (committed before
 the run, in \texttt{docs/preregistration.md} \S H16) a conjunctive
-decision rule for a high-n battery on the same FNO: H16a (the operator
+decision rule for a high-n battery on the same FNO, testing whether the
+FNO reconstruction advantage comes with causal specificity: H16a (the operator
 features satisfy the causal criterion at high n) requires (i) $\ge$1 Bonferroni
 survivor, (ii) $E_T$ CI excluding zero on the positive side, (iii) a
-consistent \emph{amplify-vs-ablate crossover} direction. The battery ---
-16 candidate features, 20 held-out function batches, the same three
-controls as the PINN battery, with a planted-feature machinery gate in
-the operator setting --- fired as follows:
+consistent \emph{amplify-vs-ablate crossover} direction. The battery (16
+candidate features, 20 held-out function batches, the same three
+controls as the PINN battery, and a planted-feature machinery gate in
+the operator setting) fired as follows:
 
 \begin{itemize}
   \item Machinery gate: PASS (targeted effect 0.0229 vs.\ random control
@@ -535,8 +532,8 @@ the operator setting --- fired as follows:
   \item Condition (i) MET: 6/16 features survive Bonferroni \emph{and}
         BH-FDR, each at 20/20 batch consistency ($p = 0.0039$, the exact
         sign test's floor at $n{=}20$).
-  \item Condition (ii) MET: $\ET$ CI $[+5.6\times10^{-6}, +1.6\times10^{-5}]$
-        --- excludes zero, positive.
+  \item Condition (ii) MET: $\ET$ CI $[+5.6\times10^{-6}, +1.6\times10^{-5}]$,
+        which excludes zero and is positive.
   \item Condition (iii) NOT met: 320/320 target deltas positive; \emph{no
         feature} satisfies the amplify-vs-ablate crossover criterion
         (0/16 crossover survivors).
@@ -552,8 +549,8 @@ for PCA-on-PINN; the median target/control ratio is 1.21$\times$
 We report this as a \emph{suggestive, weakened causal asymmetry} across
 the regime boundary, deliberately not as a confirmed causal boundary, for
 the same three recorded reasons as the stage-14 battery, with the
-additional nuance that the direction-reversal criterion --- designed to
-distinguish load-bearing structure from generic decode damage --- found no
+additional nuance that the direction-reversal criterion, designed to
+distinguish load-bearing structure from generic decode damage, found no
 consistent amplify-vs-ablate signature in any of the 16 candidate
 features. The operator causal asymmetry thread T1 is closed; the regime
 boundary's reconstruction side remains strong (PR 6.8, SAE-beats-PCA
@@ -565,7 +562,7 @@ boundary's reconstruction side remains strong (PR 6.8, SAE-beats-PCA
   \centering
   \includegraphics[width=0.85\linewidth]{figures/figure_09_operator_causal.png}
   \caption{\textbf{The operator causal battery.} Left: per-feature
-  sign-test $p$-values across the three batteries --- the survivor
+  sign-test $p$-values across the three batteries; the survivor
   asymmetry (0/8, 0/8, 2/8 under the same Bonferroni threshold,
   matched-deletion controls). Right: target-beats-all-controls rate.}
   \label{fig:operator-causal}
@@ -579,12 +576,12 @@ boundary's reconstruction side remains strong (PR 6.8, SAE-beats-PCA
 \subsection{The architecture boundary: superposition arrives \emph{within PINNs} (H18)}
 \label{sec:architecture-boundary}
 
-The strongest reviewer attack on the low-rank null is architectural:
+The main architectural objection to the low-rank null is:
 ``width-16--512 tanh MLPs --- of course no superposition.'' The FNO
 demonstrates the positive side of the boundary, but it changes the model
 class, the training signal, and the representation site simultaneously.
 H18 (preregistered, \texttt{docs/preregistration.md} \S H18) isolates the
-representation effect on a fixed task --- 1D Poisson, width 64 --- with two
+representation effect on a fixed task (1D Poisson, width 64) with two
 within-PINN perturbations: (a) a Fourier-feature embedding
 \cite{tancik2020fourier} ($n_{\mathrm{freq}}{=}32$), known to restructure the NTK
 and activation geometry, and (b) a depth sweep 2--6 hidden layers; three
@@ -609,25 +606,25 @@ envelope 1.14--2.51).
 \end{figure}
 
 \paragraph{Result: H18a, in its strongest form.} The Fourier-feature
-PINN's activation PR rises to 4.00--5.63 (mean 4.81, $\rho = 0.075$) ---
-above the width-scaling envelope and in the FNO's neighborhood (6.8) ---
+PINN's activation PR rises to 4.00--5.63 (mean 4.81, $\rho = 0.075$),
+above the width-scaling envelope and in the FNO's neighborhood (6.8),
 and wherever PR moved, the \emph{same} TopK SAE that is null on tanh
 PINNs beat $k$-matched PCA by 25--56$\times$ (mean PCA/SAE 40.7; 3/3
 seeds; SAE test MSE $1.0$--$3.5\times10^{-4}$ vs.\ PCA
 $5.8$--$8.6\times10^{-3}$). The superposition regime exists
-\emph{within PINNs}, on the same task, code, and protocol as the null ---
+\emph{within PINNs}, on the same task, code, and protocol as the null,
 and the preregistered rank diagnostic predicted exactly which runs would
-flip. The depth arm inverts the attack: PR falls monotonically with
+flip. The depth arm inverts the objection: PR falls monotonically with
 depth (2.05 at depth 2 $\to$ 1.15 at depth 6; 9 runs), so adding
 parameters makes the representations \emph{more} degenerate on this
-task. ``Too simple'' was never the explanation; the input embedding's
-spectral structure is.
+task. The explanation is the input embedding's
+spectral structure, not model simplicity.
 
 \paragraph{Geometry dissociation.} Tangent rank is 1 in \emph{every}
 run, including Fourier: the input curve remains a 1D manifold. What
-Fourier features change is the \emph{covariance} rank --- energy spreads
+Fourier features change is the \emph{covariance} rank: energy spreads
 across frequency channels rather than concentrating on a low-dimensional
-curve --- so the two geometry measures dissociate exactly as the theory
+curve, so the two geometry measures dissociate exactly as the theory
 note distinguishes them. Covariance participation ratio, not manifold
 dimension, is the regime discriminator, and we use the term
 \emph{effective covariance dimensionality} throughout rather than
@@ -638,14 +635,14 @@ The preregistered frequency sweep ($n_{\mathrm{freq}} \in
 \{2,4,8,16,32,64\}$, 3 seeds) converts the binary contrast into a
 curve with two regimes: PR rises 2.05 $\to$ 4.04 (nf 2 $\to$ 8) then
 \emph{saturates} at $\approx$4.8 ($\rho \approx 0.075$) for
-$n_{\mathrm{freq}} \ge 16$ --- covariance rank caps at what the
-width-64 layer can express --- while the SAE/PCA ratio \emph{keeps
+$n_{\mathrm{freq}} \ge 16$ (covariance rank caps at what the
+width-64 layer can express), while the SAE/PCA ratio \emph{keeps
 climbing past the plateau} (TopK 6$\times$ $\to$ 21$\times$ $\to$
 41$\times$; ReLU+L1 24$\times$ $\to$ 63$\times$ $\to$ 125$\times$
-$\to$ 137$\times$): geometry gates the regime, embedding richness
+$\to$ 137$\times$): geometry gates the regime and embedding richness
 drives the compression advantage (Spearman $\rho$-vs-ratio $+0.87$;
-tangent rank 1 at every frequency). On Burgers --- a time-dependent
-family with a localized shock concept --- the boundary replicates and
+tangent rank 1 at every frequency). On Burgers, a time-dependent
+family with a localized shock concept, the boundary replicates and
 strengthens (R5a): the Fourier $(t,x)$ PINN reaches PR 14.0--15.8
 ($\rho$ 0.25, \emph{above} the FNO's 6.8) with the SAE beating PCA
 31--38$\times$ on every seed, while its tanh twin stays at PR
@@ -655,8 +652,8 @@ contrast is architectural. A preregistered seed-robustness check (R4:
 identity from regime conclusions: cross-SAE-seed Hungarian cosine is
 $\approx$0.41 (dictionaries genuinely non-unique, independently
 replicating PhysSAE's \S4.7) while the SAE-beats-PCA verdict is
-stable in 18/18 seed combinations --- the unit of scientific claim is
-the regime, not the dictionary.
+stable in 18/18 seed combinations, so the scientific claim is about
+the regime rather than the dictionary.
 
 \paragraph{Scope.} The dose-response is one task/embedding family;
 PR $> 3$ is this protocol's preregistered operational bar, not a
@@ -665,15 +662,15 @@ R3's curve and R5's replication are measured on the compression axis.
 
 \paragraph{The causal arrow does not close (R2, preregistered and
 run).} The H18 chain measures rank $\to$ reconstruction advantage; the
-third arrow --- reconstruction advantage $\to$ causal specificity ---
+third arrow, reconstruction advantage $\to$ causal specificity,
 was tested by running the high-n causal battery (the H16 protocol:
 top-16 candidates, $n{=}20$ held-out batches, matched-deletion +
 probe controls, one-sided amplify-vs-ablate crossover at
 $\ge$15/20) on the same Fourier checkpoints, with the tanh depth-3
 twin as the low-rank control. Machinery gate: PASS (the planted world
 through the same hook; cosine 0.989, 20/20 batches). Verdict
-\textbf{R2b on both arms}: in the Fourier regime --- despite PR
-4.0--5.6 and the 25--56$\times$ reconstruction advantage ---
+\textbf{R2b on both arms}: in the Fourier regime, despite PR
+4.0--5.6 and the 25--56$\times$ reconstruction advantage,
 $\ET = -15.89$ [$-17.46, -14.27$]: target ablations move the residual
 \emph{less} than matched-deletion controls (4/45 Bonferroni survivors,
 all negative-side), and \emph{no} feature (0/45) shows the
@@ -681,7 +678,7 @@ amplify-vs-ablate direction reversal. The tanh control shows the
 identical null at smaller scale. \textbf{In the tested models,
 entering the higher-effective-rank regime was necessary for the observed
 SAE-over-PCA reconstruction advantage, but that advantage was not
-sufficient for direction-specific causal interpretability:} crossing
+sufficient for direction-specific causal interpretability.} Crossing
 into the high-rank regime transfers the compression advantage, yet no
 tested feature satisfied the preregistered direction-specific causal
 criterion. The chain now reads: rank $\to$ reconstruction advantage
@@ -703,11 +700,11 @@ positives do not numerically contradict: the studies differ in
 middle hidden layer), \emph{dictionary} (ReLU+L1, $D{=}512$, L0
 $\approx$ 150 vs.\ TopK, $k{=}8$), \emph{PDE regime} (time-dependent
 1+1D with L-BFGS polish and $w_{\mathrm{BC}}{=}100$ vs.\ our steady and
-short-schedule families), and --- most importantly --- the
+short-schedule families), and the
 \emph{causal criterion}. Their intervention at the penultimate layer
 obeys $\Delta u = \alpha\, z_k\, (W_{\mathrm{out}} d_k)$ exactly: the
 causal-effect field is proportional to the atom's own activation field,
-so ESF$_{80}$ of the intervention is ESF$_{80}$ of the code --- an
+so ESF$_{80}$ of the intervention is ESF$_{80}$ of the code, an
 activation-geometry statistic.
 
 \paragraph{The head-to-head (R1, preregistered and run).} We retrained
@@ -720,16 +717,16 @@ dictionaries: their ReLU+L1 SAE (3 SAE seeds), our TopK SAE, PCA, ICA,
 and random unit directions. Three findings (full artifact:
 \texttt{runs/r1\_physSAE/r1\_report.json}):
 \begin{enumerate}
-  \item \textbf{Alignment replicates --- and is generic.} Every
+  \item \textbf{Alignment replicates and is generic.} Every
         dictionary aligns with the physical-concept panel: max $|r|$
-        0.77--0.99, permutation $Z > 16$ on all runs ---
+        0.77--0.99, permutation $Z > 16$ on all runs,
         \emph{including random directions} (0.85--0.96). Concept
         fields live in the activation row space; alignment is a
         property of the geometry, not of discovered features.
-  \item \textbf{Spatial concentration replicates --- and is generic.}
+  \item \textbf{Spatial concentration replicates and is generic.}
         SAE ablation footprints are 2.0--2.5$\times$ more
         ESF$_{80}$-concentrated than PCA/ICA interventions,
-        replicating their headline pattern --- but equally more
+        replicating their headline pattern, but equally more
         concentrated than \emph{random} unit directions
         (SAE/random 2.0--2.3$\times$). The between-basis random
         control, which their battery does not run, removes the
@@ -744,20 +741,20 @@ and random unit directions. Three findings (full artifact:
 The preregistered verdict is \textbf{R1b}: the two causal criteria
 dissociate. PhysSAE-style evidence (alignment; concentration vs.\
 PCA/ICA) replicates on matched checkpoints but is achieved equally by
-random bases --- it lives on the geometry rungs of the ladder --- while
+random bases; it lives on the geometry rungs of the ladder, while
 our effect-magnitude criterion is null for every basis including SAEs.
 Registered caveats: our matched Burgers converged (0.010--0.016) where
 theirs plateaued (0.207); our Allen--Cahn family is milder
 ($\varepsilon{=}0.05$ vs.\ their $10^{-4}$). Two findings reconcile
 the programs independently: their \S4.8 replicates our
 rank-collapse-with-convergence regularity from the failure side
-(failed PINNs higher-rank, well-trained lower-rank --- the same law we
-measured, discovered from two directions), and our level ladder ---
-association $\to$ predictivity $\to$ effect-magnitude specificity $\to$
-spatial localization --- assigns the two studies' evidence to different
+(failed PINNs higher-rank, well-trained lower-rank, the same law we
+measured, discovered from two directions), and our level ladder
+(association $\to$ predictivity $\to$ effect-magnitude specificity $\to$
+spatial localization) assigns the two studies' evidence to different
 rungs, which is a reconciliation, not a dispute. R2 has since run
 (\S\ref{sec:architecture-boundary}): even in the high-rank Fourier
-regime, the specificity criterion is null --- the PhysSAE evidence
+regime, the specificity criterion is null, so the PhysSAE evidence
 lives below the specificity bar in every regime we have measured.
 R3--R5 remain preregistered.
 
@@ -768,7 +765,7 @@ R3--R5 remain preregistered.
 and per-window gradient-cosine statistics) drive an early-warning monitor
 with AUROC 0.875 [0.814, 0.960] on a run-level held-out split under the
 real feature-window leakage invariant; adding SAE features moves it to
-0.877 with P(SAE better) $= 0.51$ --- no established advantage. The
+0.877 with P(SAE better) $= 0.51$, so there is no established advantage. The
 loss-only threshold is near chance (0.468) (Figure~\ref{fig:monitor}).
 
 \begin{figure}[t]
@@ -784,9 +781,9 @@ loss-only threshold is near chance (0.468) (Figure~\ref{fig:monitor}).
 CONFIRMED entry) executes bounded reweighting actions with rollback
 through the trainer's per-step lambda seam: on the config-faithful
 protocol it rescues boundary starvation from 0.421 to 0.0002, matching
-the oracle reweighting (0.00023). The monitor-source ablation is the
-punchline: an SAE-feature monitor and a matched \emph{random}-feature
-monitor drive bit-identical rescue trajectories (0.000129 both) --- the
+the oracle reweighting (0.00023). In the monitor-source ablation, an
+SAE-feature monitor and a matched \emph{random}-feature
+monitor drive bit-identical rescue trajectories (0.000129 both), so the
 SAE features are inert cargo in the closed loop.
 
 \paragraph{SOTA baselines.}
@@ -804,13 +801,13 @@ separate from the engineering claims (Figure~\ref{fig:controller}).
 
 \paragraph{Generalization: the three-failure battery (H17).}
 \label{sec:controller-battery}
-Because a single-failure rescue is exactly the fragility an earlier
-review exposed, H17 (preregistered) ran the controller, no-action,
+An earlier review identified the single-failure rescue as a fragility,
+so H17 (preregistered) ran the controller, no-action,
 oracle, NTK-adaptive, and GradNorm across the three reproducible failure
-classes --- boundary starvation, spectral suppression, and a 2D
-reaction-diffusion pilot --- at three seeds each, behind a machinery gate
+classes (boundary starvation, spectral suppression, and a 2D
+reaction-diffusion pilot) at three seeds each, behind a machinery gate
 (the controller must reproduce the v3.4 rescue on the reference seed
-before any other cell is read; it did --- 0.421 $\to$ 0.000162). The
+before any other cell is read; it did: 0.421 $\to$ 0.000162). The
 verdict, exactly as preregistered, is \textbf{H17a}: the controller
 \emph{wins its home class} (boundary starvation 0.000119, beating
 NTK-adaptive's 0.0044) and \emph{loses to the specialized method
@@ -821,21 +818,21 @@ vs.\ controller 1.98). It never degrades catastrophically below
 no-action on any class (worst mean $\Delta$ +0.019), and GradNorm
 actively harms on starvation (3.82 vs.\ 0.221). One class requires an
 explicit caveat: on the RD-2D pilot \emph{every} arm, including the
-oracle reweighting, ends near 1.96 relative error --- the task is
+oracle reweighting, ends near 1.96 relative error; the task is
 unlearned at 2500 steps in this regime, so that row measures that no
-method rescues it, not that any method wins it. The registered reading:
-the controller's value is never-catastrophic robustness plus home-class
-dominance --- not per-failure SOTA. NTK-adaptive is the best generalist
+method rescues it, not that any method wins it. The registered reading is
+that the controller's value is never-catastrophic robustness plus home-class
+dominance, not per-failure SOTA. NTK-adaptive is the best generalist
 across the tested set.
 
 \paragraph{The monitor floor, corrected (H19).}
 \label{sec:monitor-floor}
-The monitor section's published floor --- a single-threshold loss rule at
-AUROC 0.468 --- made the conventional arm look stronger than it is. A
+The monitor section's published floor, a single-threshold loss rule at
+AUROC 0.468, made the conventional arm look stronger than it is. A
 preregistered audit (H19) replaced it with an honest baseline: a
 logistic on past-only loss channels (loss, $\mathcal{L}_{\mathrm{pde}}$,
 $\mathcal{L}_{\mathrm{bc}}$; no validation-grid $\mathrm{rel}\,L_2$, no
-gradients) reaches \textbf{0.786} [0.615, 0.898] --- closing 78.2\% of
+gradients) reaches \textbf{0.786} [0.615, 0.898], closing 78.2\% of
 the threshold$\to$conventional gap. Most of the conventional arm's
 apparent advantage was the \emph{rule} (threshold vs.\ trajectory), not
 the \emph{features} (gradients add 0.786 $\to$ 0.875 with overlapping
@@ -844,7 +841,7 @@ the stage-10 RD-2D runs never entered monitor training (a structural
 exclusion, not a mislabeling), two pool runs carrying init-transient
 artifact labels were excluded per the registered rule, and
 collocation-starvation runs derive no failure step under the operational
-labeler --- the monitor never tested that class. The no-SA-advantage
+labeler, so the monitor never tested that class. The no-SA-advantage
 conclusion (P = 0.51) is unchanged.
 
 \begin{figure}[t]
@@ -862,10 +859,10 @@ conclusion (P = 0.51) is unchanged.
 activations: one covariance eigendecomposition of a hidden-layer sample
 gives $\PRW = \mathrm{PR}/W$. If $\PRW \ll 0.1$: use linear diagnostics
 (PCA loadings, supervised probes) for description and gradient/residual
-signals for prediction and control --- and do not expect
+signals for prediction and control, and do not expect
 direction-specific causal effects from \emph{any} basis, sparse or
 otherwise. If $\PRW \gtrsim 0.1$ (operator/function-space regimes): SAE
-methodology is appropriate --- demonstrated positively on the FNO.
+methodology is appropriate, as demonstrated on the FNO.
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
@@ -874,7 +871,7 @@ methodology is appropriate --- demonstrated positively on the FNO.
   \item \textbf{Scope.} The negative result is measured for width-16--512
         PINNs across eight PDE families and every layer; it does not rule
         out wider architectures, ensembles, or higher-dimensional
-        parameterizations, which we state as the honest boundary of the
+        parameterizations, which is the boundary of the
         claim.
   \item \textbf{Corrected measurements.} An external review found that the
         time-dependent validation compared the network to a final-time-only
@@ -895,7 +892,7 @@ methodology is appropriate --- demonstrated positively on the FNO.
   \item \textbf{Power.} The causal batteries can detect $\ge$85.7\%
         sign-agreement effects at 80\% power; subtler effects would
         require $\approx$4$\times$ the checkpoints. We report this as a
-        design limitation, not a hidden weakness.
+        design limitation.
   \item \textbf{NTK bridge.} The correlational gradient-conflict
         $\leftrightarrow$ feature-activity bridge (preregistered H15a/H15b)
         fired the null: 0/8 features survive Bonferroni and the best
@@ -910,7 +907,7 @@ methodology is appropriate --- demonstrated positively on the FNO.
         the verdict was read.
   \item \textbf{Controller.} Not optimization SOTA (NTK-adaptive wins on
         its target failure); its value is failure-agnosticism, bounded
-        actions, and rollback --- and H17 generalizes this honestly:
+        actions, and rollback. H17 generalizes this result:
         home-class dominance (0.00012, beating NTK 0.0044) and
         never-catastrophic behavior across the battery, but losses to
         NTK-adaptive on spectral suppression (0.335 vs.\ 0.0036, with
@@ -935,8 +932,8 @@ methodology is appropriate --- demonstrated positively on the FNO.
   \item \textbf{Theory.} The tangent-rank bound is exact; predicting the
         covariance participation ratio from task and optimizer remains
         open. The time-dependent PINN PR (1.3--1.9, \emph{below} the
-        steady 2D value) is an intriguing anomaly --- the training
-        explored an effectively one-parameter family of states --- worth
+        steady 2D value) is an anomaly (the training
+        explored an effectively one-parameter family of states) worth
         a dedicated study.
   \item \textbf{External validity.} All experiments are 1--10 seeds per
         configuration on a single-GPU campaign; the preregistration is
@@ -946,27 +943,26 @@ methodology is appropriate --- demonstrated positively on the FNO.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Sparse-feature mechanistic interpretability is not uniformly appropriate
-across scientific neural networks --- and, symmetrically, not uniformly
-\emph{inappropriate} either. Its usefulness tracks a measurable property
-of the representation. In conventional low-rank tanh PINNs, sparse and
+Sparse-feature mechanistic interpretability is appropriate for some
+scientific neural networks and not for others. Its usefulness tracks a
+measurable property of the representation. In conventional low-rank tanh PINNs, sparse and
 linear feature bases alike show no direction-specific causal information
 (local tangent rank = input dimension everywhere; covariance PR
 1.14--2.51; depth lowers it further). The failure is not intrinsic to
 PINNs: a Fourier-feature PINN on the same task crosses into the
 higher-rank regime, and the \emph{same} TopK SAE that was null there
-before beats matched PCA by 25--56$\times$ --- a within-PINN boundary,
-predicted in advance by the rank diagnostic, and dissociating
+before beats matched PCA by 25--56$\times$; this is a within-PINN boundary,
+predicted in advance by the rank diagnostic, and it dissociates
 covariance rank from manifold dimension. Concurrent PhysSAE
 \cite{patil2026physSAE} reports positive alignment and spatial
 concentration in a different layer/dictionary regime; the reconciliation
---- a level ladder from association to effect-magnitude specificity, a
+(a level ladder from association to effect-magnitude specificity, a
 convergent rank-collapse regularity discovered from both sides, and a
-preregistered head-to-head on matched checkpoints --- is itself a
+preregistered head-to-head on matched checkpoints) is itself a
 contribution. Separately, failure-aware control rescues some PINN
 optimization failures (home-class dominance, never-catastrophic
 robustness; not per-failure SOTA), and SAE features are not responsible
-for that rescue. \textbf{Check the geometry before you sparse-code:}
+for that rescue. \textbf{Check the geometry before applying sparse coding:}
 one covariance eigendecomposition tells you which regime you are in.
 
 \paragraph{Reproducibility statement.} All numbers in this paper are
