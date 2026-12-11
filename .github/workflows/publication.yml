@@ -15,6 +15,7 @@ on:
       - "publication/**"
       - "figures/**"
       - "scripts/generate_*"
+      - "scripts/check_bibliography.py"
       - "scripts/make_r15_figures.py"
       - "scripts/inventory_r15_runs.py"
       - ".github/workflows/publication.yml"
@@ -53,6 +54,9 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra texlive-science
+
+      - name: Bibliography integrity (no placeholders, current .bbl)
+        run: python scripts/check_bibliography.py
 
       - name: R15 run inventory (306 alignment runs, no problems)
         run: |

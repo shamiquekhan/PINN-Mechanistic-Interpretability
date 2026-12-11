@@ -27,6 +27,7 @@ Baseline: `7579162` (experimental freeze). Last verified public merge:
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
 - [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
+- [x] Bibliography gate: no placeholder entries; committed `.bbl` files match a fresh BibTeX run (`scripts/check_bibliography.py`).
 - [x] Six main figures and nine tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
 - [x] Reference-solver resolution table generated from R12 solver validation.

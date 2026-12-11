@@ -122,6 +122,8 @@ PY
 # --- Layer 4: publication -----------------------------------------------------
 publication() {
   layer "4/4 publication build and grounding"
+  run "bibliography integrity (no placeholders, current .bbl)" \
+    "$PY" scripts/check_bibliography.py
   run "R15 run inventory (306 alignment runs)" \
     "$PY" - <<'PY'
 import json, sys

@@ -29,7 +29,7 @@ this directory is the frozen v4.3 artifact.
 | File | Purpose |
 | --- | --- |
 | `main.tex` | Full manuscript (all sections in prose; tables `\input`) |
-| `references.bib` | Citation backbone (verify bibliographic details before submission) |
+| `references.bib` | Citation backbone (placeholder entries resolved 2026-12-11; verify remaining bibliographic details before submission) |
 | `main.pdf` | Reference build (17 pages) |
 | `tables/*.tex` | **Generated** by `scripts/generate_tables.py` from `runs/` JSONs — do not hand-edit |
 | `figures/` | Copies of `figures/generated/*.png` (refreshed by `scripts/generate_figures.sh`) |

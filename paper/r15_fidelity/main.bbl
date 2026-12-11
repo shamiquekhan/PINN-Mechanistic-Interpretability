@@ -39,9 +39,9 @@ A.~Geiger, Z.~Wu, H.~Lu, J.~Rozner, E.~Kreiss, T.~Icard, N.~Goodman, and
   2022.
 
 \bibitem{physsae2026}
-{PhysSAE authors}, ``Mechanistic interpretability of physics-informed neural
-  networks with sparse autoencoders,'' \emph{arXiv preprint arXiv:2609.07061},
-  2026.
+N.~N. Patil, {Eshwar R. A.}, and G.~V. Honnavar, ``{PhysSAE}: Mechanistic
+  interpretability of {PINNs} with sparse autoencoders,'' \emph{arXiv preprint
+  arXiv:2609.07061}, 2026.
 
 \bibitem{geiger2021}
 A.~Geiger, H.~Lu, T.~Icard, and C.~Potts, ``Causal abstractions of neural
