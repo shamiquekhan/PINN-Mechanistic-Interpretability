@@ -45,7 +45,7 @@ jobs:
           pip install -r requirements.txt
           # Pinned: the lint baseline is version-specific. A different ruff can
           # report different findings and make the ratchet lie.
-          pip install ruff==0.12.0
+          pip install ruff==0.12.0 wheel
 
       - name: Byte-compile all packages
         run: |
@@ -57,6 +57,9 @@ jobs:
           CUDA_VISIBLE_DEVICES: ""
         run: |
           python -c "import pinn, analysis, controller, experiments, interventions, monitoring, operators, pinn_logging, sae, causal_alignment"
+
+      - name: Wheel contents and installed imports
+        run: python scripts/check_wheel.py
 
       - name: Ruff E9/F ratchet (blocking on new findings)
         run: python scripts/check_lint_ratchet.py

@@ -33,6 +33,7 @@ Repository = "https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability"
 where = ["."]
 include = [
 	"analysis*",
+	"causal_alignment*",
 	"controller*",
 	"experiments*",
 	"figures*",

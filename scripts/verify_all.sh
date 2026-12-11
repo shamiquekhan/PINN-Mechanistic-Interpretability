@@ -51,6 +51,8 @@ software() {
       monitoring operators pinn pinn_logging sae causal_alignment scripts tests
   run "import smoke" \
     "$PY" -c "import pinn, analysis, controller, experiments, interventions, monitoring, operators, pinn_logging, sae, causal_alignment"
+  run "wheel contents and installed imports" \
+    "$PY" scripts/check_wheel.py
   # The tree is not lint-clean (see docs/lint_baseline.json). A plain pass/fail
   # on E9/F would either be permanently red or be neutered with --exit-zero.
   # The ratchet fails on *new* findings and never demands a clean tree, which is

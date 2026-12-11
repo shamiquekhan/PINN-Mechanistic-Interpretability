@@ -50,6 +50,8 @@ Baseline: `7579162` (experimental freeze). Last verified public merge:
 - [x] BC/IC weak-gradient classification and exclusion documented.
 
 ## Before public release
+- [x] Wheel builds and all 11 top-level packages import from an isolated
+      install (`scripts/check_wheel.py`).
 - [x] Verify licences for code, data and third-party dependencies
       (`publication/dependency_licences.md`).
 - [x] Check repository for secrets/local configuration/personal information.

@@ -19,7 +19,7 @@ no step trains a model, runs an alignment campaign, or rewrites a manifest.
 
 | Layer | Workflow | Purpose |
 | --- | --- | --- |
-| 1 | `software-quality.yml` | compilation, imports, lint ratchet, config tests, repository audit |
+| 1 | `software-quality.yml` | compilation, imports, wheel build/import, lint ratchet, config tests, repository audit |
 | 2 | `scientific-regression.yml` | PDE, autograd/derivative, graph, residual, loss, R14/R15 protocol tests |
 | 3 | `evidence-integrity.yml` | integrity **and** coverage as separate verdicts, grounding gates, identity verifier |
 | 4 | `publication.yml` | run inventory, bibliography integrity, R15 grounding, both manuscripts in a temporary copy |
@@ -173,7 +173,16 @@ mismatch, a rewritten manifest, or a spurious training run.
 
 Any deviation fails. This converts a known limitation into an enforced contract.
 
-## 5. Bibliography integrity is checked against a fresh BibTeX run
+## 5. The wheel is built and imported from an isolated install
+
+`pyproject.toml` is the installable package surface. The v3.0.0 wheel was
+missing `causal_alignment` because the setuptools include list did not name it;
+`scripts/check_wheel.py` now builds a wheel from a temporary copy of every
+top-level package, rejects evidence/tests/caches/generated output, installs the
+wheel with `--no-deps` into a temporary target, and imports every package from
+outside the repository. The check runs in layer 1 on both Python versions.
+
+## 6. Bibliography integrity is checked against a fresh BibTeX run
 
 Every `references.bib` under `paper/` with a sibling `main.tex` is an active
 manuscript: the frozen v4.3 paper, the R15 draft, the R11 focused draft and the
@@ -186,7 +195,7 @@ its bibliography is still regenerated and checked. The four tracked reference
 PDFs were rebuilt with these edits; the gate checks the `.bbl` files, not PDF
 bytes.
 
-## 6. Nothing writes into evidence
+## 7. Nothing writes into evidence
 
 Every layer asserts that verification did not modify tracked evidence:
 
@@ -201,7 +210,7 @@ trains, never rewrites a table. The publication job builds each PDF inside
 All audit and check tools run in their default read-only mode. `--write` paths
 exist on the checksum refreshers but are never invoked in CI.
 
-## 7. What this CI does not claim
+## 8. What this CI does not claim
 
 - It does not prove R11 is fully reproducible — the evidence inventory is now
   complete (166/166 after WP9), but no R11 experiment was re-run to demonstrate
@@ -214,7 +223,7 @@ exist on the checksum refreshers but are never invoked in CI.
 - A passing `publication` job means the PDFs build, not that the manuscript is
   accepted.
 
-## 8. Removed workflows
+## 9. Removed workflows
 
 | Removed | Replaced by | Reason |
 | --- | --- | --- |
