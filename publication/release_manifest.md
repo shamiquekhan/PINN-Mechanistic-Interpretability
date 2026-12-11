@@ -9,21 +9,23 @@ frozen artifact or manuscript result.
 
 | Item | Value |
 | --- | --- |
-| Public branch | `main` |
-| Public base commit | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
-| Public merge | PR #2, `research/r15-5-3-provenance` |
-| Release candidate branch | `research/r15-5-4-release` |
-| Reviewed candidate commit | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
+| Current public branch | `main` |
+| Current public commit | `ccd18c01c0558bf8aea94850bea52adc327b0851` |
+| Current public merge | PR #3, `research/r15-5-4-release`, 2026-12-11 |
+| Prior public base (PR #3 base) | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
+| PR #2 merge | `research/r15-5-3-provenance` at `aa2c62f` |
+| PR #3 reviewed candidate | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
+| PR #3 final head | `72a6d9139080d916771032c2aa5b56d15aa3d269` |
 | R15 experimental freeze | `7579162` |
-| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + R15.5.4 validation-reporting update |
+| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + post-review validation-reporting update |
 | v4.3 campaign | frozen; cited as version 4.3.0 |
 | Release manifest | this file |
 
-The public base contains the R15.5.3 audit merge. The R15.5.4 release
-candidate is based on this public base; the reviewed scientific tip is
-`ddf4c28`, followed only by documentation commits that change no code, evidence,
-manuscript results or builds. Local `main` was fast-forwarded to the public
-base; no history was rewritten.
+The current public commit contains PR #3; its base is the PR #2 merge at
+`aa2c62f`. The release-identity candidate was reviewed at `ddf4c28`; the final
+PR head `72a6d91` adds only documentation corrections, and the merge at
+`ccd18c01` changes no code, evidence, manuscript numbers or builds. The public
+merge advances `main` from `aa2c62f` to `ccd18c01`; no history was rewritten.
 
 ## 2. Canonical manuscripts
 
@@ -87,10 +89,11 @@ Acceptance sequence:
 bash scripts/verify_all.sh
 ```
 
-Result at the R15.5.4 release-readiness acceptance run on reviewed candidate
+Result at the post-review release-identity acceptance run on reviewed candidate
 `ddf4c283cb5904e2a5b65ae5388f495fcc53e875`: **OVERALL: PASS**, with all four
-layers (software, scientific, evidence, publication) passing. The test run used
-CPU-only execution and the pinned Ruff 0.12.0 environment.
+layers (software, scientific, evidence, publication) passing. The same full gate
+passed again at final PR head `72a6d9139080d916771032c2aa5b56d15aa3d269`. The
+test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 
 | Check | Result |
 | --- | --- |
@@ -110,18 +113,24 @@ CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
 | Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
+| CI on merged commit `ccd18c01` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 
 The clean-clone check is a fresh checkout on the same machine, not an
-independent environment or an external replication. A documentation-only
-follow-up commit was re-verified at the branch tip with the same 345-test
-result; it changes no code, evidence, manuscript numbers or builds. The
-publication layer also builds `paper/main.tex` and
+independent environment or an external replication. The final PR head `72a6d91`
+added documentation-only corrections and was re-verified at the branch tip with
+the same 345-test result; the merge commit `ccd18c01` then passed all four CI
+workflows. CI is software and publication-build evidence, not external
+scientific review. The publication layer builds `paper/main.tex` and
 `paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees are
 not rewritten by verification.
 
 ## 6. Open release decisions
 
 These are recorded, not silently waived:
+
+PR #3 was merged on 2026-12-11 with these decisions still open; the merge does
+not close them. No human scientific review was recorded on PR #3; the passing CI
+is not external peer review.
 
 1. **IEEE reference assets.** `ieee/TAI_template.pdf` and
    `ieee/IEEE-Title-List-August-2026-Hybrid.xlsx` have unresolved
@@ -139,8 +148,10 @@ These are recorded, not silently waived:
    complete.
 6. **Citation metadata.** `CITATION.cff` cites the v4.3 paper. Add an R15
    citation entry or a separate citation file before an R15 release.
-7. **Venue and external review.** R15.5.4 (venue conversion) and R15.5.5
-   (external review package) require human decisions; no reviewer was contacted.
+7. **Venue and external review.** Formal R15.5.4 (venue selection and
+   conversion) and R15.5.5 (external review package) require human decisions; no
+   reviewer was contacted. PR #3 addressed release identity only; it does not
+   complete R15.5.4.
 
 Closed since the R15.4 package: per-checkpoint identity controls are complete
 (R15.5.0, 108/108). See `docs/r15_identity_controls.md`.

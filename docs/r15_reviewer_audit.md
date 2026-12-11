@@ -21,7 +21,7 @@ manuscript. This is a self-audit, not an external peer review.
 | # | Concern | Severity | Evidence / resolution | Status |
 | --- | --- | --- | --- | --- |
 | B1 | Source/target semantics can be ambiguous | High | Base=target, source=donor is defined explicitly; counterfactual target is the direct source field | Resolved |
-| B2 | No-swap/full-donor controls are not repeated for every R14 run | Medium | R12 identity/damage controls are now tabulated for all three families; full-donor vs direct and no-swap vs target are both 0.0000. The paper states this is a validation-cohort result; R14 per-run repetition remains a limitation | Mitigated |
+| B2 | No-swap/full-donor controls are not repeated for every R14 run | Medium | R12 identity/damage controls are tabulated for all three families; full-donor vs direct and no-swap vs target are both 0.0000. R15.5.0 later evaluated all 108 primary aligners (108/108 pass), but the manuscript control table remains deliberately R12-scoped seed-7 evidence. | Mitigated |
 | B3 | DAS subspace size is fixed at $k=1$ | Medium | Stated limitation; no claim about larger subspaces | Open (limitation) |
 | B4 | Historical MMD used a detached source path | High | Explicitly labelled exploratory; no head-to-head ranking claimed | Resolved |
 | B5 | Distribution metrics could be interpreted as causal | Medium | Reported as secondary; natural-to-natural calibration and excess distance used | Mitigated |
@@ -44,9 +44,13 @@ manuscript. This is a self-audit, not an external peer review.
 
 ## Residual risks for the camera-ready
 
-1. Repeat the no-swap/full-donor controls for every R14 checkpoint; the
-   current table is the R12 validation cohort.
-2. Consider a larger checkpoint cohort for the Poisson field interval.
+1. ~~Repeat the no-swap/full-donor controls for every R14 checkpoint; the
+   current table is the R12 validation cohort.~~ **Resolved (R15.5.0):** all
+   108 primary aligners passed no-swap, full-donor and DAS-mediated no-swap
+   controls; the manuscript validation paragraph reports this tier.
+2. ~~Consider a larger checkpoint cohort for the Poisson field interval.~~
+   **Resolved (R15.5.1): no expansion.** See
+   `docs/r15_5_1_poisson_power.md`.
 3. Confirm IEEE template redistribution terms before a public release
    announcement.
 4. Expand the related-work comparison with the final PhysSAE reference and any

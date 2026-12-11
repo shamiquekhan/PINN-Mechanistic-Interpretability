@@ -1,7 +1,8 @@
 # R15 reproducibility checklist
 
-Baseline: `7579162`. Manuscript: `paper/r15_fidelity/` (separate from the
-frozen v4.3 paper).
+Baseline: `7579162` (experimental freeze). Current public main: `ccd18c01`
+(PR #3 merged). Manuscript: `paper/r15_fidelity/` (separate from the frozen
+v4.3 paper).
 
 ## Evidence and counts
 - [x] 306 R14 alignment runs derived from raw per-run JSON
@@ -11,7 +12,9 @@ frozen v4.3 paper).
 - [x] All runs coupled-source, frozen-PINN, finite, with manifest coordinates.
 - [x] R14 checksums: 737 entries verify.
 - [x] R11/R12/R13/R14/results grounding pass.
-- [x] Tests: 296 passed, 1 skipped.
+- [x] Current CI: 345 CPU-only tests across the four layers
+      (`scripts/verify_all.sh`).
+- [x] R15.4 receipt: 296 passed, 1 skipped (historical, 2026-12-08).
 - [x] `final_repo_audit`: 33/33 on main.
 
 ## Manuscript traceability
@@ -25,8 +28,10 @@ frozen v4.3 paper).
 - [x] Six main figures and nine tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
 - [x] Reference-solver resolution table generated from R12 solver validation.
-- [x] R12 identity/damage controls tabulated; per-run R14 repetition remains a
-      stated limitation.
+- [x] R12 identity/damage controls tabulated. R15.5.0 evaluated all 108 primary
+      aligners with no-swap, full-donor and DAS-mediated no-swap controls:
+      108/108 pass. The R12 table remains a deliberately scoped validation
+      control in the manuscript.
 
 ## Integrity disclosures
 - [x] Detached vs coupled source path documented; historical detached runs not
@@ -36,6 +41,8 @@ frozen v4.3 paper).
 - [x] Burgers/tanh architecture cohort excluded by the quality gate and
       reported as a limitation.
 - [x] Poisson seed 123 retained; leave-one-out sensitivity reported.
+- [x] R13 availability: 152/189 present, 37 missing logs, 0 mismatches; not
+      complete.
 - [x] Fixed-budget sample counts stated (Burgers N=5; Poisson/Allen-Cahn N=6).
 - [x] BC/IC weak-gradient classification and exclusion documented.
 
@@ -46,6 +53,6 @@ frozen v4.3 paper).
 - [x] Confirm checkpoint-release permissions: checkpoints are repository-generated
       and covered by CC BY 4.0.
 - [ ] Confirm IEEE template redistribution terms.
-- [ ] Select target venue and convert template if required.
+- [ ] Formal R15.5.4: select target venue and convert template if required.
 - [x] R15.2 full draft and R15.3 structured review completed.
-- [ ] External peer review before submission.
+- [ ] R15.5.5: external peer review before submission.
