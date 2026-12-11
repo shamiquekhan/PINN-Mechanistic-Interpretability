@@ -10,10 +10,13 @@ frozen artifact or manuscript result.
 | Item | Value |
 | --- | --- |
 | Public branch | `main` |
-| Last verified public commit | `d286f1a224494fffb7183f22185acd927376d936` |
-| Last verified public merge | PR #6, `research/r15-5-4-venue`, 2026-12-12 |
+| Last verified public commit | `57bf10b25c4c2329ef93795eed8886fb40aaff5b` |
+| Last verified public merge | PR #8, `research/r15-humanize`, 2026-12-12 |
+| PR #8 base | `03c70f6ee32b03d7baef22e24747984858c085a8` |
+| PR #8 head | `907cc68f2ea72de812d6d799929ac094820f8d3b` |
+| PR #7 merge | `03c70f6ee32b03d7baef22e24747984858c085a8`; head `bd720d8c588f7d0f11f1179f4da826f8f8a428bc` |
+| PR #6 merge | `d286f1a224494fffb7183f22185acd927376d936`; head `efb36662acefa5dffdf06ffe861a3e0e18253daa` |
 | PR #6 base | `83ff04c69ec2cf922d5b8dc0c5a3ed0651b738e8` |
-| PR #6 head | `efb36662acefa5dffdf06ffe861a3e0e18253daa` |
 | PR #5 merge | `83ff04c69ec2cf922d5b8dc0c5a3ed0651b738e8`; head `ea87e2af45b13ada94c5117a05c4e8a6a7baa53a` |
 | PR #4 merge | `4cad501ea375279441fa4772fe2e9bc2037d8c09`; head `cfd955237676c9161bf918adf0ae9f9273084203` |
 | PR #4 base | `ccd18c01c0558bf8aea94850bea52adc327b0851` |
@@ -22,31 +25,38 @@ frozen artifact or manuscript result.
 | PR #3 reviewed candidate | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
 | PR #3 final head | `72a6d9139080d916771032c2aa5b56d15aa3d269` |
 | R15 experimental freeze | `7579162` |
-| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + R15.5.4 IEEE TAI conversion master |
+| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + R15.5.4 IEEE TAI conversion master + repo-wide prose humanization |
 | v4.3 campaign | frozen; cited as version 4.3.0 |
 | Release manifest | this file |
 
-The last verified public commit contains PR #6, which merged the R15.5.4
-IEEE TAI selection and the anonymized submission master from head `efb3666`;
-its base is the PR #5 merge at `83ff04c`. PR #5 head `ea87e2a` was merged at
-`83ff04c` and reconciled the post-PR-#4 release record; its base was the PR #4
-merge at `4cad501`. PR #4 contained the release-record consistency update at
-`cfd9552`; its base was the PR #3 merge at `ccd18c01`. PR #3's base was the
-PR #2 merge at `aa2c62f`; its release-identity candidate was reviewed at
-`ddf4c28`, and its final head `72a6d91` added only documentation corrections.
+The last verified public commit contains PR #8, which merged the repo-wide
+prose humanization pass from head `907cc68`; its base is the PR #7 merge at
+`03c70f6`. PR #7 head `bd720d8` was merged at `03c70f6` and refreshed the
+release record after R15.5.4; its base was the PR #6 merge at `d286f1a`.
+PR #6 head `efb3666` was merged at `d286f1a` and added the R15.5.4 IEEE TAI
+selection and anonymized submission master; its base was the PR #5 merge at
+`83ff04c`. PR #5 head `ea87e2a` was merged at `83ff04c` and reconciled the
+post-PR-#4 release record; its base was the PR #4 merge at `4cad501`. PR #4
+contained the release-record consistency update at `cfd9552`; its base was
+the PR #3 merge at `ccd18c01`. PR #3's base was the PR #2 merge at
+`aa2c62f`; its release-identity candidate was reviewed at `ddf4c28`, and its
+final head `72a6d91` added only documentation corrections.
 
-PR #4 and PR #5 were documentation-only. PR #6 adds the anonymized IEEE TAI
-submission master and its verification checker; it does not change any R15
-scientific claim, endpoint, seed, cohort, table, figure, evidence artifact,
+PR #4, PR #5 and PR #7 were documentation-only. PR #6 added the anonymized
+IEEE TAI submission master and its verification checker. PR #8 humanized
+first-party prose and comments, rebuilt the affected PDFs, and did not change
+any scientific claim, number, citation, table, figure, evidence artifact,
 `runs/` or `data/` file. Public history advances `main` from `aa2c62f` to
-`ccd18c01` to `4cad501` to `83ff04c` to `d286f1a`; no history was rewritten.
+`ccd18c01` to `4cad501` to `83ff04c` to `d286f1a` to `03c70f6` to `57bf10b`;
+no history was rewritten.
 
 **Receipt scope.** This manifest records the verified public state at
-`d286f1a`. The manifest revision itself is documentation-only and is
-re-verified on `research/post-r15-5-4-record` with `scripts/verify_all.sh`
-before merge. The public tip may advance after this verification; the
-authoritative release identity is the tagged commit and its receipt, not this
-mutable row. A final release must regenerate the receipt on the tag.
+`57bf10b`. The manifest revision itself is documentation-only and is
+re-verified on `research/post-r15-humanize-record` with
+`scripts/verify_all.sh` before merge. The public tip may advance after this
+verification; the authoritative release identity is the tagged commit and its
+receipt, not this mutable row. A final release must regenerate the receipt on
+the tag.
 
 ## 2. Canonical manuscripts
 
@@ -63,6 +73,10 @@ figures, supplementary CSVs, evidence matrix and run inventory are
 byte-identical to `paper/r15_fidelity/`. Its prose was anonymized, rewritten
 for accessibility and humanized for style; numeric tokens are unchanged and
 every source citation remains. R15.5.5 external review is not started.
+
+A repo-wide prose humanization pass merged at `57bf10b` (PR #8) changed
+first-party prose and comments and rebuilt the affected PDFs. All evidence
+files remain byte-identical.
 
 ## 3. Version semantics
 
@@ -130,6 +144,11 @@ private-path token; the software-quality and publication workflows passed at
 that head, and all four workflows passed at merge commit
 `d286f1a224494fffb7183f22185acd927376d936`.
 
+The full gate passed again at repo-wide humanization commit
+`907cc68f2ea72de812d6d799929ac094820f8d3b`: **OVERALL: PASS**, 345 tests,
+with the TAI check and all three LaTeX builds. All four workflows passed at
+merge commit `57bf10b25c4c2329ef93795eed8886fb40aaff5b`.
+
 | Check | Result |
 | --- | --- |
 | Unit/integration tests | 345 passed CPU-only; 344 passed + 1 skipped with CUDA |
@@ -153,6 +172,8 @@ that head, and all four workflows passed at merge commit
 | CI on merged commit `4cad501` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 | CI on merged commit `83ff04c` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 | CI on merged commit `d286f1a` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+| CI on merged commit `03c70f6` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+| CI on merged commit `57bf10b` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 
 The test denominator is recorded in
 [`test_denominator.md`](test_denominator.md): 345 = 326 scientific + 13
@@ -164,10 +185,10 @@ skips. The frozen `runs/release_test_receipt.txt` records 171 passed at
 The clean-clone check is a fresh checkout on the same machine, not an
 independent environment or an external replication. The final PR head `72a6d91`
 added documentation-only corrections and was re-verified at the branch tip with
-the same 345-test result; the merge commits `ccd18c01`, `4cad501`, `83ff04c`
-and `d286f1a` then passed all four CI workflows. CI is software and
-publication-build evidence, not external scientific review. The publication
-layer builds `paper/main.tex`, `paper/r15_fidelity/main.tex` and
+the same 345-test result; the merge commits `ccd18c01`, `4cad501`, `83ff04c`,
+`d286f1a`, `03c70f6` and `57bf10b` then passed all four CI workflows. CI is
+software and publication-build evidence, not external scientific review. The
+publication layer builds `paper/main.tex`, `paper/r15_fidelity/main.tex` and
 `paper/r15_tai_submission/main.tex` from a temporary copy, and runs
 `scripts/check_r15_tai_submission.py`, so the frozen trees are not rewritten by
 verification.
@@ -176,7 +197,7 @@ verification.
 
 These are recorded, not silently waived:
 
-PR #3, #4, #5 and #6 were merged with these decisions still open; the merges do
+PR #3 through #8 were merged with these decisions still open; the merges do
 not close them. No human scientific review was recorded on any of them; passing
 CI is not external peer review.
 
