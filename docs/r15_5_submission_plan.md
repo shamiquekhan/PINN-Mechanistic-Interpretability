@@ -9,9 +9,11 @@
 release-record consistency merged at `4cad501` (PR #4).
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
 scientific method development. R15.5.0-R15.5.3 and the post-review
-release-identity consolidation are complete. Formal R15.5.4 venue selection and
-R15.5.5 external review remain not started. The consolidation does not change a
-claim, endpoint or frozen artifact.
+release-identity consolidation are complete. Formal R15.5.4 venue selection is
+in progress: a decision matrix is drafted at
+[`docs/r15_5_4_venue_matrix.md`](r15_5_4_venue_matrix.md), but no venue has been
+selected. R15.5.5 external review remains not started. The consolidation does
+not change a claim, endpoint or frozen artifact.
 
 ## Purpose
 
@@ -26,7 +28,7 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 | R15.5.1 | Poisson field-fidelity sample-size update | Checkpoint-level N=6 variance; margin sensitivity 0.0015/0.003/0.006; attrition; decision on expansion | Complete; see [`docs/r15_5_1_poisson_power.md`](r15_5_1_poisson_power.md) |
 | R15.5.2 | Numerical and statistical audit | Sampled-residual wording; seed-123 primary/LOO; sign-test interpretation; multiple testing; bounded architecture claim | Complete; 60/60 checks pass; validation-selection paragraph corrected (F1); see [`docs/r15_5_2_statistical_audit.md`](r15_5_2_statistical_audit.md) |
 | R15.5.3 | Licence and provenance audit | Dependency table; checkpoint provenance; secret scan; release terms | Complete as an audit; see [`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md). Two release decisions remain **UNRESOLVED** (`ieee/` reference terms; R15 lock versus environment record) |
-| R15.5.4 | Venue selection and conversion | Current official requirements; comparison; converted submission master | Not started; human action required |
+| R15.5.4 | Venue selection and conversion | Current official requirements; comparison; converted submission master | In progress: draft decision matrix at [`docs/r15_5_4_venue_matrix.md`](r15_5_4_venue_matrix.md); venue selection and conversion pending |
 | R15.5.5 | External review package | Three reviewer briefs; protocol/evidence access; comment log | Not started; human action required |
 | R15.6 | Final release | Regenerated artifacts; full verification; final commit/push | Not started |
 
