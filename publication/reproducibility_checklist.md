@@ -1,8 +1,8 @@
 # R15 reproducibility checklist
 
-Baseline: `7579162` (experimental freeze). Current public main: `ccd18c01`
-(PR #3 merged). Manuscript: `paper/r15_fidelity/` (separate from the frozen
-v4.3 paper).
+Baseline: `7579162` (experimental freeze). Current public main: `4cad501`
+(PR #4 merged; the PR #3 merge `ccd18c01` was its base). Manuscript:
+`paper/r15_fidelity/` (separate from the frozen v4.3 paper).
 
 ## Evidence and counts
 - [x] 306 R14 alignment runs derived from raw per-run JSON

@@ -1,10 +1,11 @@
 # Paper-to-repository map
 
 **Status:** release-readiness documentation, 2026-12-11.
-**Current public main:** `ccd18c01c0558bf8aea94850bea52adc327b0851` (PR #3
+**Current public main:** `4cad501ea375279441fa4772fe2e9bc2037d8c09` (PR #4
 merged).
 **Provenance chain:** PR #2 base `aa2c62f`; PR #3 reviewed candidate `ddf4c28`;
-PR #3 final head `72a6d91`; merge `ccd18c01`.
+PR #3 final head `72a6d91`; PR #3 merge `ccd18c01`; PR #4 head `cfd9552`;
+PR #4 merge `4cad501`.
 **Purpose:** identify which manuscript a reader is looking at, which
 artifacts support its claims, and which material is explicitly out of scope.
 
@@ -18,7 +19,7 @@ is claimed.
 | --- | --- | --- |
 | **Title** | *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* |
 | **Source** | [`paper/r15_fidelity/`](../paper/r15_fidelity/) | [`paper/main.tex`](../paper/main.tex) |
-| **Status** | Current journal draft (R15.4); R15.5.3 audit complete and post-review release-identity consolidation merged at `ccd18c01` (PR #3); formal R15.5.4 venue selection not started; not submitted | Frozen publication campaign (v4.3) |
+| **Status** | Current journal draft (R15.4); R15.5.3 audit complete; post-review release-identity consolidation merged at `ccd18c01` (PR #3) and release-record consistency merged at `4cad501` (PR #4); formal R15.5.4 venue selection not started; not submitted | Frozen publication campaign (v4.3) |
 | **Evidence tier** | R11–R14.7 coupled-source DAS/fidelity experiments | v4.3 SAE/PCA campaign (H1–H19, R1–R10) |
 | **Claim ledger** | [`evidence_matrix.csv`](../paper/r15_fidelity/evidence_matrix.csv) (20 claims) | [`RESULTS.md`](../RESULTS.md) §8 claim ladder |
 | **Run inventory** | [`run_inventory.json`](../paper/r15_fidelity/run_inventory.json) (306 alignment runs) | `runs/` campaign artifacts |
@@ -42,6 +43,8 @@ as evidence for the other.
 - **Post-review release-identity consolidation:** reviewed candidate `ddf4c28`,
   final PR head `72a6d91`, merged at `ccd18c01` (PR #3). This changes release
   identity and validation reporting only; it is not formal R15.5.4.
+- **Release-record consistency follow-up:** branch head `cfd9552`, merged at
+  `4cad501` (PR #4); documentation only.
 - **Formal R15.5.4:** venue selection and conversion; not started.
 - **Protocol:** `docs/r14_protocol.md`; preregistered H1/H2 margins and the
   checkpoint-level inferential unit.
@@ -149,8 +152,9 @@ The repository currently exposes three different kinds of version:
 The R15 manuscript has no assigned semantic version. Its public evidence
 snapshot is `aa2c62f`; the post-review release-identity consolidation,
 including the R15.5.0 validation-reporting update, was reviewed at `ddf4c28`,
-merged from `72a6d91` as `ccd18c01` (PR #3). Formal R15.5.4 venue selection is
-not started. These identifiers are not interchangeable. A single release
+merged from `72a6d91` as `ccd18c01` (PR #3), and the release-record
+consistency update merged as `4cad501` (PR #4). Formal R15.5.4 venue selection
+is not started. These identifiers are not interchangeable. A single release
 version has not been assigned; do not infer that `3.0.0`, `4.3.0` and `v4.3.2`
 describe the same artifact.
 

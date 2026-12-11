@@ -5,7 +5,8 @@
 **R15.5.3 branch:** `research/r15-5-3-provenance` (merged at `aa2c62f`, PR #2)
 **R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
 **Post-review consolidation:** `research/r15-5-4-release`; reviewed candidate
-`ddf4c28`, final PR head `72a6d91`, merged at `ccd18c01` (PR #3)
+`ddf4c28`, final PR head `72a6d91`, merged at `ccd18c01` (PR #3). Follow-up
+release-record consistency merged at `4cad501` (PR #4).
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
 scientific method development. R15.5.0-R15.5.3 and the post-review
 release-identity consolidation are complete. Formal R15.5.4 venue selection and
@@ -266,7 +267,10 @@ margin, seed or cohort changed.
 A repository-plus-manuscript review (2026-12-11) identified the paper/repository
 identity mismatch as the top blocking issue. The following documentation-only
 changes address it and were merged at `ccd18c01` (PR #3) on 2026-12-11; all four
-CI workflows passed on the merge commit. This is not formal R15.5.4:
+CI workflows passed on the merge commit. A follow-up documentation branch,
+`research/post-r15-merge-consistency`, merged at `4cad501` (PR #4) and
+reconciled the test denominator and post-merge release record. Neither is
+formal R15.5.4:
 
 - Top-level README now has a **Manuscripts and reproduction entry points**
   table separating the R15 fidelity/DAS study from the frozen v4.3 SAE/PCA
