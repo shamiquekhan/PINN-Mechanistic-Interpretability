@@ -175,8 +175,8 @@ The impact statement already exists and is 118 words.
 
 **Risks.** TAI's editors explicitly evaluate the impact statement and
 broad-readership accessibility. The current abstract is dense with PDE,
-derivative-error, non-inferiority and sign-test language; the introduction and
-conclusion would need an accessibility pass. The double-anonymous conversion is
+derivative-error, non-inferiority and sign-test language; the abstract, impact
+statement, introduction and conclusion would need an accessibility pass. The double-anonymous conversion is
 mandatory and the public GitHub link must be removed. An optional OA APC of
 US$2,995 applies only if OA is chosen.
 
@@ -278,8 +278,8 @@ manuscript.
 - [ ] Keep `IEEEtai.cls`.
 - [ ] Check title 12/15 words, abstract 171/250 words, impact 118/150 words,
       keywords 6/6, pages 9/10.
-- [ ] Rewrite the abstract, introduction and conclusion for broad AI
-      accessibility without changing claims or numbers.
+- [ ] Rewrite the abstract, impact statement, introduction and conclusion for
+      broad AI accessibility without changing claims or numbers.
 - [ ] Keep the similarity index under 20%; TAI applies a straight-reject
       threshold above 20%.
 - [ ] Choose traditional or OA; if OA, budget US$2,995 (2027) and check
