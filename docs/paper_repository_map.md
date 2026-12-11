@@ -1,8 +1,8 @@
 # Paper-to-repository map
 
 **Status:** release-readiness documentation, 2026-12-11.
-**Current public main:** `4cad501ea375279441fa4772fe2e9bc2037d8c09` (PR #4
-merged).
+**Last verified public merge:** `4cad501ea375279441fa4772fe2e9bc2037d8c09`
+(PR #4); run `git rev-parse origin/main` for the live tip.
 **Provenance chain:** PR #2 base `aa2c62f`; PR #3 reviewed candidate `ddf4c28`;
 PR #3 final head `72a6d91`; PR #3 merge `ccd18c01`; PR #4 head `cfd9552`;
 PR #4 merge `4cad501`.

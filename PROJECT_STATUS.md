@@ -7,8 +7,9 @@
 **v4.3.2 historical verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
-> **Repository engineering status (2026-12-11).** Public `main` is at `4cad501`
-> (PR #4 merged: release-record consistency). PR #3, merged at `ccd18c01`,
+> **Repository engineering status (2026-12-11).** The last verified public merge
+> is `4cad501` (PR #4: release-record consistency); run
+> `git rev-parse origin/main` for the live tip. PR #3, merged at `ccd18c01`,
 > added the post-review release-identity consolidation; PR #2
 > (`research/r15-5-3-provenance`) merged at `aa2c62f` is the prior public base.
 > The reviewed release-identity candidate was `ddf4c28`, the final PR #3 head

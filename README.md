@@ -28,10 +28,11 @@ The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
 described below is a separate paper; it is not the evidence base for the R15
 claims and should not be read as one. The full claim-to-artifact mapping,
 frozen commits and known exclusions are in
-[`docs/paper_repository_map.md`](docs/paper_repository_map.md). Current public
-main is `4cad501` (PR #4 merged; the PR #3 merge `ccd18c01` was its base); the
-R15 evidence snapshot is `aa2c62f`, and the reviewed release-identity candidate
-was `ddf4c28`.
+[`docs/paper_repository_map.md`](docs/paper_repository_map.md). The last
+verified public merge is `4cad501` (PR #4; the PR #3 merge `ccd18c01` was its
+base); run `git rev-parse origin/main` for the live tip. The R15 evidence
+snapshot is `aa2c62f`, and the reviewed release-identity candidate was
+`ddf4c28`.
 
 ---
 

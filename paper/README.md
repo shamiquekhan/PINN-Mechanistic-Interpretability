@@ -10,9 +10,10 @@ infrastructure but have different protocols, evidence tiers and claim ledgers.
 
 The repository-wide claim-to-artifact map, frozen commits and exclusions are in
 [`docs/paper_repository_map.md`](../docs/paper_repository_map.md). The R15
-study is not the evidence base for the v4.3 paper, and vice versa. Current
-public main is `4cad501` (PR #4 merged; the PR #3 merge `ccd18c01` was its
-base); the R15 evidence snapshot is `aa2c62f`.
+study is not the evidence base for the v4.3 paper, and vice versa. The last
+verified public merge is `4cad501` (PR #4; the PR #3 merge `ccd18c01` was its
+base); run `git rev-parse origin/main` for the live tip. The R15 evidence
+snapshot is `aa2c62f`.
 
 ## v4.3 manuscript (`main.tex`)
 
