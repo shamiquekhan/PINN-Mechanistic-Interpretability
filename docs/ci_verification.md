@@ -197,7 +197,8 @@ checked by `scripts/check_r15_tai_submission.py`. It enforces:
   3–6 keywords and a PDF of at most 10 pages;
 - tables, figures, supplementary CSVs, `evidence_matrix.csv` and
   `run_inventory.json` are byte-identical to `paper/r15_fidelity/`;
-- only the five expected prose files differ from the source manuscript.
+- prose sections may differ after the humanization pass, while numeric tokens
+  and source citation coverage remains invariant.
 
 The master's PDF is also built in `mktemp -d`, so the check cannot modify
 `paper/`. Passing this check means the master is anonymized and within the

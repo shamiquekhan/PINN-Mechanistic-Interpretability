@@ -60,8 +60,9 @@ These are separate studies. The paper-to-repository map is
 
 The IEEE TAI master is a conversion of the R15 source manuscript. Its tables,
 figures, supplementary CSVs, evidence matrix and run inventory are
-byte-identical to `paper/r15_fidelity/`; only anonymity, accessibility and
-related-work prose differ. R15.5.5 external review is not started.
+byte-identical to `paper/r15_fidelity/`. Its prose was anonymized, rewritten
+for accessibility and humanized for style; numeric tokens are unchanged and
+every source citation remains. R15.5.5 external review is not started.
 
 ## 3. Version semantics
 
@@ -146,7 +147,7 @@ that head, and all four workflows passed at merge commit
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
-| R15 TAI submission check | 9 pages; title 12/15, abstract 236/250, impact 127/150, keywords 6/6; anonymized sources and PDF; evidence files byte-identical to `paper/r15_fidelity/` |
+| R15 TAI submission check | 9 pages; title 12/15, abstract 209/250, impact 122/150, keywords 6/6; anonymized sources and PDF; evidence files byte-identical to `paper/r15_fidelity/`; numeric tokens and source citations preserved |
 | Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (6 + 326 + 13), same pinned environment |
 | CI on merged commit `ccd18c01` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 | CI on merged commit `4cad501` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |

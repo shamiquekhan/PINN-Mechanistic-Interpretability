@@ -398,9 +398,12 @@ count from `main.bbl`; bibliography-entry count from `references.bib`. The
 source abstract is **183** words, not 171: an earlier count stripped the rest of
 a line at `\%`, which is an escaped percent sign, not a LaTeX comment. The
 converted master was checked on 2026-12-12 with
-`scripts/check_r15_tai_submission.py`: 9 pages, 12/15 title, 236/250 abstract,
-127/150 impact, 6/6 keywords, anonymized sources and PDF, and byte-identical
-tables, figures, supplementary files, evidence matrix and run inventory.
+`scripts/check_r15_tai_submission.py`: 9 pages, 12/15 title, 209/250 abstract,
+122/150 impact, 6/6 keywords, anonymized sources and PDF, byte-identical
+tables, figures, supplementary files, evidence matrix and run inventory, and
+unchanged numeric tokens and source citations. A prose humanization pass on
+2026-12-12 removed AI-style staging and inflated phrasing; it did not change
+claims, numbers or citations.
 
 ## 14. What this document does not do
 

@@ -1,9 +1,9 @@
 \section{PDE-Reweighted DAS}
 \label{sec:pde}
 
-The R11 objective already contains one counterfactual PDE term. R13.5.3 asked
-what happens when that existing term is reweighted, rather than adding a second
-physics constraint. The normalized objective is
+The R11 objective already contains one counterfactual PDE term. R13.5.3
+reweighted that term instead of adding a second physics constraint. The
+normalized objective is
 \begin{equation}
 \mathcal{L} = \mathcal{L}_{\mathrm{field}}
 + \lambda_{\mathrm{PDE}}\frac{\mathcal{L}_{\mathrm{PDE}}}{s_u}
@@ -13,8 +13,7 @@ where $\mathcal{L}_{\mathrm{PDE}}$ is the mean-squared counterfactual residual
 under the source operator, $s_u$ is the direct-source field mean square and
 $\lambda_{\mathrm{PDE}}=0.01$. The raw coefficient that is exactly equivalent
 to the R11 value is $10^{-3}s_u$; using it reproduces Standard DAS to numerical
-precision. This establishes that the treatment is a reweighting of the same
-term, not a duplicate penalty.
+precision. The treatment therefore reweights the same term.
 
 BC and IC terms are available in the implementation but are excluded from the
 empirical treatment. A gradient audit at three alignment initializations found

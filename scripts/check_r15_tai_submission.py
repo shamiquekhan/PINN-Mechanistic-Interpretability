@@ -14,7 +14,8 @@ The contract enforced here is deliberately narrow:
   author instructions;
 * the PDF is at most 10 pages, the normal (no over-length charge) limit;
 * every evidence-bearing file is byte-identical to the source manuscript;
-* only the five expected prose files differ from the source manuscript.
+* prose sections may differ after the humanization pass, but numeric tokens
+  and source citation coverage remains invariant.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,12 +35,25 @@ SUB = ROOT / "paper" / "r15_tai_submission"
 PRIVATE_HOME_PREFIX = "/" + "home" + "/"
 FORBIDDEN_TOKENS = ("Shamique", "shamiquekhan", "github.com", PRIVATE_HOME_PREFIX)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# All prose sections are in scope for the humanization pass. Evidence-bearing
+# files are checked separately and must stay byte-identical.
 ALLOWED_PROSE_DIFFS = {
     "abstract.tex",
+    "architecture_layers.tex",
     "conclusion.tex",
+    "derivative.tex",
+    "discussion.tex",
+    "distribution.tex",
+    "field_differential.tex",
+    "formulation.tex",
     "impact.tex",
+    "independent_replication.tex",
     "introduction.tex",
+    "limitations.tex",
+    "methodology.tex",
+    "pde_reweighting.tex",
     "related_work.tex",
+    "validation.tex",
 }
 EVIDENCE_DIRS = ("tables", "figures", "supplementary")
 EVIDENCE_FILES = ("evidence_matrix.csv", "run_inventory.json")
@@ -165,6 +180,40 @@ def check_evidence_invariance() -> None:
             fail(f"evidence file {name} is not byte-identical to the source")
 
 
+def check_numeric_and_citation_invariance() -> None:
+    """Keep numbers and source citations fixed across the prose rewrite."""
+    for src_path in sorted((SRC / "sections").glob("*.tex")):
+        sub_path = SUB / "sections" / src_path.name
+        src = strip_tex_comments(src_path.read_text(encoding="utf-8"))
+        sub = strip_tex_comments(sub_path.read_text(encoding="utf-8"))
+
+        src_without_cites = re.sub(r"\\cite\{[^}]*\}", "", src)
+        sub_without_cites = re.sub(r"\\cite\{[^}]*\}", "", sub)
+        src_numbers = Counter(re.findall(r"\d+(?:\.\d+)?", src_without_cites))
+        sub_numbers = Counter(re.findall(r"\d+(?:\.\d+)?", sub_without_cites))
+        if src_numbers != sub_numbers:
+            removed = src_numbers - sub_numbers
+            added = sub_numbers - src_numbers
+            fail(
+                f"numeric tokens changed in {src_path.name}: "
+                f"removed={dict(removed)} added={dict(added)}"
+            )
+
+        src_cites = Counter(
+            key.strip()
+            for match in re.findall(r"\\cite\{([^}]*)\}", src)
+            for key in match.split(",")
+        )
+        sub_cites = Counter(
+            key.strip()
+            for match in re.findall(r"\\cite\{([^}]*)\}", sub)
+            for key in match.split(",")
+        )
+        missing = src_cites - sub_cites
+        if missing:
+            fail(f"source citations dropped in {src_path.name}: {dict(missing)}")
+
+
 def check_prose_scope() -> None:
     src_sections = {p.name for p in (SRC / "sections").glob("*.tex")}
     sub_sections = {p.name for p in (SUB / "sections").glob("*.tex")}
@@ -194,6 +243,7 @@ def main() -> None:
     title_words, abstract_words, impact_words, keyword_count = check_limits()
     pages = check_pdf()
     check_evidence_invariance()
+    check_numeric_and_citation_invariance()
     check_prose_scope()
 
     print(
@@ -206,6 +256,7 @@ def main() -> None:
         "PASS  anonymized sources and PDF; evidence files byte-identical to "
         "paper/r15_fidelity"
     )
+    print("PASS  numeric tokens and source citations preserved across prose edits")
 
 
 if __name__ == "__main__":

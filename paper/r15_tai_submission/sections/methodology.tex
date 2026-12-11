@@ -43,7 +43,7 @@ $\lambda_{\mathrm{PDE}}=0.01$.
 \item \emph{Derivative-aware}: Standard objective plus the R13.5.1 derivative
 loss with unit weights and $\lambda_D=1.0$.
 \end{itemize}
-No BC/IC, CL, MMD or combined objective is included in the primary comparison.
+The primary comparison excludes BC/IC, CL, MMD and combined objectives.
 The BC/IC gradient audit found weak gradients and no material effect; those
 terms are diagnostics, not treatment components.
 
@@ -51,9 +51,8 @@ terms are diagnostics, not treatment components.
 Every run records the checkpoint hash, the coordinate hashes, the objective
 configuration, the field scale and the effective raw coefficient. The R14
 checksum set covers 737 artifacts, and a grounding gate verifies that each
-run is coupled-source, frozen-PINN, coordinate-consistent and finite. Tables
-and figures in this paper are generated from the committed JSON by scripts;
-no result number is typed by hand.
+run is coupled-source, frozen-PINN, coordinate-consistent and finite. Scripts
+generate every table and figure from the committed JSON.
 
 \paragraph{Statistical analysis.}
 The independent unit is the PINN checkpoint, not the alignment initialization.
