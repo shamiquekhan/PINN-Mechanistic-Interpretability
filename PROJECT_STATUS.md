@@ -4,7 +4,7 @@
 **Experimental campaign:** frozen (no new experiments)
 **R7+ intermediate replication:** complete, R7+b inconclusive
 **Full-power R7+ target (163 checkpoints):** registered extension, not part of the core frozen claim set
-**Verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
+**v4.3.2 historical verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
 > **Repository engineering status (2026-12-11).** `main` is at `aa2c62f`
