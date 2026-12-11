@@ -1,7 +1,7 @@
 # R15 reproducibility checklist
 
 Baseline: `7579162` (experimental freeze). Last verified public merge:
-`d286f1a` (PR #6; the PR #5 merge `83ff04c` was its base); run
+`57bf10b` (PR #8; the R15.5.4 merge `d286f1a` was its base); run
 `git rev-parse origin/main` for the live tip. Manuscript: `paper/r15_fidelity/`;
 the anonymized IEEE TAI master is `paper/r15_tai_submission/` (separate from the
 frozen v4.3 paper).

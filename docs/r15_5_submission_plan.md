@@ -8,7 +8,8 @@
 `ddf4c28`, final PR head `72a6d91`, merged at `ccd18c01` (PR #3). Follow-up
 release-record consistency merged at `4cad501` (PR #4); the post-PR-#4
 test-denominator reconciliation merged at `83ff04c` (PR #5); the R15.5.4 IEEE
-TAI master merged at `d286f1a` (PR #6).
+TAI master merged at `d286f1a` (PR #6); the record refresh merged at `03c70f6`
+(PR #7); the repo-wide prose humanization merged at `57bf10b` (PR #8).
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
 scientific method development. R15.5.0-R15.5.3 and the post-review
 release-identity consolidation are complete. **R15.5.4 is complete:** IEEE TAI
