@@ -1,0 +1,35 @@
+\section{Counterfactual and Differential Fidelity}
+\label{sec:field}
+
+The first result is a gap between field and derivative fidelity. Standard DAS
+substantially reduces the field counterfactual error relative to matched
+random, PCA and SAE baselines in the tested Poisson cells, and the
+interchange agreement follows the same ordering. In the Burgers cells the
+reconstruction comparison is favourable but the specificity margin over a
+matched random basis is not consistently established. We therefore present
+the field result as evidence that a parameter-dependent direction can be
+recovered in the tested configurations, not as a universal claim about DAS.
+
+Derivative errors are consistently larger than field errors. A counterfactual
+that is close in $L_2$ can still have a substantially different gradient and
+second derivative, and those are the quantities that enter the governing
+equation. The direct-source model is used as the derivative reference at the
+same coordinates, so the comparison isolates the effect of the intervention
+from the effect of the PDE family or coordinate sample.
+
+This motivates the four-dimensional evaluation. A low field error is necessary
+for a useful counterfactual, but it is not sufficient for physical or
+differential fidelity. The independent-checkpoint experiments in
+Section~\ref{sec:replication} and the derivative-aware comparison in
+Section~\ref{sec:derivative} test whether the gap persists under matched
+objectives.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/field_counterfactuals.pdf}
+\caption{Representative field counterfactuals for Poisson, Burgers and
+Allen--Cahn (seed 7, PDE-reweighted alignment). Top: source (direct), target
+(base) and intervened fields; bottom: intervention error against the direct
+source.}
+\label{fig:fields}
+\end{figure*}

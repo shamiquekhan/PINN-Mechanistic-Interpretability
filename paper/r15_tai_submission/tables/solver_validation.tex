@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Reference-solver resolution check. Relative $L_2$ difference between successive Chebyshev resolutions; lower is better. Poisson uses its closed-form solution.}
+\label{tab:solver}
+\begin{tabular}{lcc}
+\toprule
+Family & Coarse vs medium & Medium vs fine \\
+\midrule
+Burgers ($\nu=0.03$) & $8.13\times10^{-2}$ & $2.08\times10^{-3}$ \\
+Allen--Cahn ($\varepsilon=0.05$) & $2.21\times10^{-2}$ & $7.29\times10^{-4}$ \\
+Poisson ($a=1.0$) & exact & exact \\
+\bottomrule
+\end{tabular}
+\end{table}

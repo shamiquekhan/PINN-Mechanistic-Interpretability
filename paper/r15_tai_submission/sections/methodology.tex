@@ -1,0 +1,78 @@
+\section{Experimental Methodology}
+\label{sec:method}
+
+\paragraph{PINN checkpoints.}
+All PINNs are MLPs with hidden layers $[64,64,64]$ and $\tanh$ activations.
+Burgers and Allen--Cahn use Fourier input features (16 frequencies, scale
+0.25); Poisson uses raw coordinates. Checkpoints were trained with 4000 steps,
+batch 256, learning rate $10^{-3}$, boundary weight 1.0 and gradient clipping
+10. Parameter ranges are $a\in[0.5,1.5]$, $\nu\in[0.01,0.05]$ and
+$\varepsilon\in[0.03,0.08]$. Each family uses six independently trained
+checkpoints: seeds 7, 11, 22, 33, 42 and 123. The seed-33 checkpoints and the
+two missing Allen--Cahn checkpoints were trained with the frozen seed-7 recipe;
+all pass a pre-registered direct-source quality gate.
+
+\input{tables/configurations}
+
+\paragraph{Alignment optimization.}
+For each checkpoint we train three alignments with initialization seeds
+$\text{pinn\_seed}+101k$, $k\in\{0,1,2\}$. The primary layer is $\ell=1$,
+$k=1$, fixed-k DAS. Training uses 2000 steps, Adam with learning rate
+$3\times10^{-3}$, a cosine schedule and gradient clipping 1.0. The PINN weights
+are frozen; only alignment parameters receive gradients. Validation selects
+the step with the lowest method-specific validation objective; the test set is
+locked and never used for selection.
+
+\paragraph{Coordinates and normalization.}
+For each checkpoint we draw disjoint training (2048), validation (512) and
+test (96) coordinates with a device-independent CPU generator and a fixed seed
+$(\text{pinn\_seed}+600)$. The same coordinates are used for every method on a
+checkpoint. The PDE residual endpoint is evaluated on these 96 locked test
+coordinates; it is a sample-based estimator of the residual norm, not a
+continuum norm. The PDE normalization scale $s_u$ is the mean square of the
+direct-source field, estimated from training parameters only. The normalized
+coefficient is $\lambda_{\mathrm{PDE}}=0.01$, so the effective raw coefficient
+is $0.01/s_u$ and is logged per checkpoint.
+
+\paragraph{Compared objectives.}
+\begin{itemize}
+\item \emph{Standard DAS}: exact R11 objective, raw $\lambda_{\mathrm{PDE}}=10^{-3}$.
+\item \emph{PDE-reweighted DAS}: identical objective with normalized
+$\lambda_{\mathrm{PDE}}=0.01$.
+\item \emph{PDE-off}: ablation without the PDE term.
+\item \emph{Derivative-aware}: Standard objective plus the R13.5.1 derivative
+loss with unit weights and $\lambda_D=1.0$.
+\end{itemize}
+No BC/IC, CL, MMD or combined objective is included in the primary comparison.
+The BC/IC gradient audit found weak gradients and no material effect; those
+terms are diagnostics, not treatment components.
+
+\paragraph{Reproducibility.}
+Every run records the checkpoint hash, the coordinate hashes, the objective
+configuration, the field scale and the effective raw coefficient. The R14
+checksum set covers 737 artifacts, and a grounding gate verifies that each
+run is coupled-source, frozen-PINN, coordinate-consistent and finite. Tables
+and figures in this paper are generated from the committed JSON by scripts;
+no result number is typed by hand.
+
+\paragraph{Statistical analysis.}
+The independent unit is the PINN checkpoint, not the alignment initialization.
+For each checkpoint we average the three paired effects and report the median,
+minimum, maximum, 90\% bootstrap confidence interval (10,000 resamples over
+checkpoints) and the proportion of checkpoints improving. The exact two-sided
+sign test is descriptive. The PDE-reweighting hypotheses were pre-registered:
+H1 requires a median relative PDE reduction of at least 10\% with at least
+five of six checkpoints improving; H2 requires a median field change at most
+$+0.003$ with a 90\% CI upper bound at most $+0.006$; H3 (secondary) requires
+the median $u_{xx}$ change to be non-positive. Family success is H1 and H2;
+the three families are not pooled.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture_overview.pdf}
+\caption{Intervention and evaluation framework. A frozen PINN produces a
+target field, a direct source field and a hidden activation. DAS learns an
+alignment, the interchange produces the counterfactual, and the four fidelity
+dimensions are evaluated.}
+\label{fig:framework}
+\end{figure*}

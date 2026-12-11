@@ -1,13 +1,16 @@
 # R15.5.4 venue decision matrix
 
-**Status:** draft for human decision. No venue has been selected and no
-manuscript has been submitted.
-**Prepared:** 2026-12-11.
+**Status:** decision recorded. **IEEE TAI selected 2026-12-12.** The anonymized
+conversion master is [`paper/r15_tai_submission/`](../paper/r15_tai_submission/).
+No manuscript has been submitted.
+**Prepared:** 2026-12-11; updated 2026-12-12.
 **Public base:** `83ff04c` (PR #5 merge, verified 2026-12-11).
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
-> R15.5.4 is complete only when a venue is selected and a converted submission
-> master exists. This file is decision support, not the completion record.
+> R15.5.4 venue selection and conversion are complete for IEEE TAI. This file
+> records the comparison and the decision; the submission master is
+> [`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Submission,
+> external review and the post-PR-#5 release-record refresh remain separate.
 > The unmerged `research/phase2-bibliography` branch is a separate
 > bibliography/wheel workstream; it does not change anything here.
 
@@ -31,7 +34,8 @@ venue's anonymized submission format. The choice is between:
    rigorous trade-off/negative-result study; no fees; submissions reopen
    2027-01-04 after the December break.
 
-The recommendation is in §9. It is a recommendation, not a selection.
+IEEE TAI was selected on 2026-12-12. §9 preserves the original TMLR
+recommendation and records why TAI was chosen as the speed/conversion route.
 
 ## 2. Manuscript profile
 
@@ -40,7 +44,7 @@ The recommendation is in §9. It is a recommendation, not a selection.
 | Title | Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks | `main.tex` |
 | Title length | 12 words | word count |
 | Length | 9 pages | `pdfinfo` |
-| Abstract | 171 words | `abstract.tex` |
+| Abstract | 183 words | `abstract.tex` (comments stripped; `\%` not treated as a comment) |
 | Impact statement | 118 words | `impact.tex` |
 | Keywords | 6 | `main.tex` |
 | Figures | 6 | `figures/*.pdf` |
@@ -105,7 +109,7 @@ voluntary except for mandatory over-length pages.
 | ORCID / profiles | ORCID required | ORCID required | Active OpenReview profiles for all authors |
 | Preprint policy | IEEE policy; check at submission | IEEE policy; check at submission | arXiv explicitly acceptable; submission must remain anonymized and must not link the named version |
 | AI-text disclosure | Required in acknowledgements | Required in acknowledgements | LLM use allowed with author responsibility; no authorship |
-| Current-manuscript compliance | 9/10 pages; 171/250 abstract; 12/15 title; 6/6 keywords; 118/150 impact | 9/10 pages; keywords need trimming from 6 to 5 | Length unconstrained; needs style conversion and anonymization |
+| Current-manuscript compliance | 9/10 pages; 183/250 abstract; 12/15 title; 6/6 keywords; 118/150 impact | 9/10 pages; keywords need trimming from 6 to 5 | Length unconstrained; needs style conversion and anonymization |
 
 **TMLR calendar constraint.** The official TMLR home page states that TMLR is on
 its annual December break and submissions reopen on **2027-01-04**. A TMLR
@@ -222,9 +226,16 @@ public, which may matter if the author later submits elsewhere.
 **When to choose it.** The author wants the best fit for a rigorous trade-off
 result, values open review and zero cost, and can wait until January 2027.
 
-## 9. Recommendation
+## 9. Recommendation and decision
 
-**Primary: TMLR.** It is the only shortlisted venue whose official acceptance
+**Decision (2026-12-12): IEEE TAI.** The author selected TAI, the
+speed/conversion option, to use the existing class and a rolling submission
+instead of waiting for TMLR's 2027-01-04 reopening. The anonymized master is at
+[`paper/r15_tai_submission/`](../paper/r15_tai_submission/). The TMLR
+recommendation below is retained as the scientific-fit record; it was not
+overridden on the merits.
+
+**Primary recommendation (2026-12-11): TMLR.** It is the only shortlisted venue whose official acceptance
 criteria explicitly say that modest significance should not be a rejection
 reason. The paper's value is the dissociation between physical consistency and
 counterfactual fidelity, not a new state of the art; TMLR is built to evaluate
@@ -252,33 +263,43 @@ manuscript.
 
 ## 10. Conversion checklist
 
+**Conversion status (2026-12-12).** The IEEE TAI master is at
+[`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Completed:
+scientific freeze, anonymization, accessibility rewrite, related-work expansion
+to 14 cited references, class and limit checks, bibliography metadata
+correction, and the evidence-invariance check. Open: anonymous artifact route,
+AI-text disclosure, external similarity check, ORCID, business model, portal
+upload and the IEEE sample-manuscript question.
+
 ### Common to all venues
 
-- [ ] Freeze scientific content: no claim, endpoint, margin, seed, cohort,
+- [x] Freeze scientific content: no claim, endpoint, margin, seed, cohort,
       table, figure or evidence change.
-- [ ] Anonymize the PDF: remove the author name, thanks, affiliation and the
+- [x] Anonymize the PDF: remove the author name, thanks, affiliation and the
       public GitHub URL; use third-person self-citations; remove identifying
       metadata from figures and supplementary files.
 - [ ] Provide an anonymized artifact route (for example an anonymous mirror) or
       state that code/artifacts will be released upon acceptance. Do not link
       the named repository in the anonymized submission.
-- [ ] Expand the related work from 9 cited references (14 bib entries) to a
-      journal-appropriate set. This is manuscript refinement, not a claim
-      change.
+- [x] Expand the related work from 9 cited references to 14 cited references
+      (all 14 bibliography entries are now cited). This is manuscript
+      refinement, not a claim change.
 - [ ] Confirm the AI-text disclosure position and add the required statement if
       applicable.
 - [ ] Run a similarity check against the public repository, the v4.3 manuscript
       and any preprint.
-- [ ] Re-run the R15 build and grounding checks after conversion.
+- [x] Re-run the R15 build and grounding checks after conversion.
 - [ ] Keep the R15-specific environment lock on the R15.6 checklist; it is not
       a venue-selection blocker.
 
 ### IEEE TAI
 
-- [ ] Keep `IEEEtai.cls`.
-- [ ] Check title 12/15 words, abstract 171/250 words, impact 118/150 words,
-      keywords 6/6, pages 9/10.
-- [ ] Rewrite the abstract, impact statement, introduction and conclusion for
+- [x] Keep `IEEEtai.cls`.
+- [x] Check the source manuscript at 12/15 title, 183/250 abstract, 118/150
+      impact, 6/6 keywords and 9/10 pages; check the converted master at
+      12/15 title, 236/250 abstract, 127/150 impact, 6/6 keywords and 9/10
+      pages.
+- [x] Rewrite the abstract, impact statement, introduction and conclusion for
       broad AI accessibility without changing claims or numbers.
 - [ ] Keep the similarity index under 20%; TAI applies a straight-reject
       threshold above 20%.
@@ -326,29 +347,30 @@ average to first decision.
 
 If the priority is a decision in the first half of 2027, TAI is the safest
 schedule. If the priority is the best scientific home, TMLR is worth the extra
-three weeks before submission and the less predictable review.
+three weeks before submission and the less predictable review. The 2026-12-12
+decision selects the TAI row.
 
 ## 12. Open decisions
 
-1. **Primary venue.** TMLR (recommended), TAI (fallback/speed), or TNNLS
-   (prestige/stretch).
-2. **Submission timing.** Before 2026-12-31 (TAI only) or on/after 2027-01-04
-   (TMLR).
-3. **IEEE business model.** Traditional (no APC, voluntary page charges) or OA
-   (US$2,995 in 2027; check institutional discounts).
-4. **Preprint strategy.** The R15 paper is not currently on arXiv. All three
-   venues permit preprint overlap in principle, but the anonymized submission
-   must not link a named version. Decide whether to post before or after the
-   first decision.
-5. **Related-work expansion.** 9 cited references is thin for a journal. This
-   is a manuscript-refinement task and must not change claims or results.
-6. **IEEE TAI asset question.** The sample-manuscript redistribution issue from
-   R15.5.3 remains unresolved; resolve it before a public release announcement,
-   not necessarily before submission.
-7. **R15 environment lock.** The R15-specific lock from R15.5.3 remains open;
-   close it before R15.5.5 external review and R15.6.
-8. **External review.** R15.5.5 follows venue selection in the plan; decide
-   whether to run a mock review before or after conversion.
+1. **Primary venue — resolved 2026-12-12: IEEE TAI.** TMLR and TNNLS remain
+   fallback alternatives only if TAI is rejected before submission.
+2. **Submission timing — open.** TAI is rolling. Choose a target date; the TMLR
+   2027-01-04 reopening is no longer a gating constraint.
+3. **IEEE business model — open.** Traditional (no APC, voluntary page charges)
+   or OA (US$2,995 in 2027; check institutional discounts).
+4. **Preprint strategy — open.** The R15 paper is not currently on arXiv. All
+   three venues permit preprint overlap in principle, but the anonymized
+   submission must not link a named version. Decide whether to post before or
+   after the first decision.
+5. **Related-work expansion — resolved for the master.** 14 cited references;
+   further expansion is optional and must not change claims or results.
+6. **IEEE TAI asset question — open.** The sample-manuscript redistribution
+   issue from R15.5.3 remains unresolved; resolve it before a public release
+   announcement, not necessarily before submission.
+7. **R15 environment lock — open.** The R15-specific lock from R15.5.3 remains
+   open; close it before R15.5.5 external review and R15.6.
+8. **External review — next.** R15.5.5 follows the conversion in the plan;
+   decide whether to run a mock review before portal upload.
 
 ## 13. Verification log
 
@@ -373,13 +395,20 @@ therefore listed as unverified backups/screen-outs, not scored.
 
 Local counts: title/abstract/impact word counts and section word counts were
 computed from the `83ff04c` tree; page count from `pdfinfo`; cited-reference
-count from `main.bbl`; bibliography-entry count from `references.bib`.
+count from `main.bbl`; bibliography-entry count from `references.bib`. The
+source abstract is **183** words, not 171: an earlier count stripped the rest of
+a line at `\%`, which is an escaped percent sign, not a LaTeX comment. The
+converted master was checked on 2026-12-12 with
+`scripts/check_r15_tai_submission.py`: 9 pages, 12/15 title, 236/250 abstract,
+127/150 impact, 6/6 keywords, anonymized sources and PDF, and byte-identical
+tables, figures, supplementary files, evidence matrix and run inventory.
 
 ## 14. What this document does not do
 
 - It does not submit, create an author account, or pay a fee.
 - It does not change `paper/r15_fidelity/` prose, claims, tables, figures or
   evidence.
-- It does not mark R15.5.4 complete or select a venue.
+- It records the 2026-12-12 IEEE TAI selection and the conversion master; it
+  does not claim that the manuscript was submitted, reviewed or accepted.
 - It does not change the frozen v4.3 manuscript, the Phase 2 branch, or any
   `runs/` or `data/` artifact.
