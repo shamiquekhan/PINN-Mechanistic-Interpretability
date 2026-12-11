@@ -208,7 +208,7 @@ CHANGELOG research sections).
 
 ### R4: SAE-seed robustness, the dissociation measured
 - Cross-SAE-seed Hungarian cosine 0.41 (both families): dictionaries
-  genuinely non-unique, independently replicating PhysSAE 4.7's ~0.35
+  non-unique, independently replicating PhysSAE 4.7's ~0.35
   on our substrates
 - 18/18 seed-combinations stable SAE>PCA verdicts (TopK 29-47x,
   ReLU+L1 79-167x): the regime, not the dictionary, is the unit of
@@ -262,7 +262,7 @@ stage-5 planted world through the same path: cosine 0.989, 20/20).
   crosses 0/20 in both arms.
 
 Also: README evidence section updated to the v4.1 state (within-PINN
-boundary thesis, R1b, honest engineering claims); test-count
+boundary thesis, R1b, engineering claims); test-count
 receipts 155 -> 171; RESULTS.md 5A.13; checksums 23/23.
 
 ## [4.1.0] — 2026-09-11 — "R1 Head-to-Head Run: R1b (Criteria Dissociate) + v4.0 Paper Rebuild"
@@ -614,7 +614,7 @@ statuses audited against artifacts (docs/revision_gap_audit.md).
 - Design observation: 9/11 runs fail the label-balance guard;
   gradient conflict is chronic in boundary starvation (75–100% of
   steps), so the binary label has near-zero within-run variation
-  exactly where features were hypothesized causal. Continuous-magnitude
+  where features were hypothesized causal. Continuous-magnitude
   redesign registered as future work, not run post-hoc.
 
 ## [3.2.1] — 2026-09-07 — "Submission Packaging"
