@@ -6,7 +6,9 @@
 **R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
 **Post-review consolidation:** `research/r15-5-4-release`; reviewed candidate
 `ddf4c28`, final PR head `72a6d91`, merged at `ccd18c01` (PR #3). Follow-up
-release-record consistency merged at `4cad501` (PR #4).
+release-record consistency merged at `4cad501` (PR #4); the post-PR-#4
+test-denominator reconciliation merged at `83ff04c` (PR #5); the R15.5.4 IEEE
+TAI master merged at `d286f1a` (PR #6).
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
 scientific method development. R15.5.0-R15.5.3 and the post-review
 release-identity consolidation are complete. **R15.5.4 is complete:** IEEE TAI
@@ -35,9 +37,9 @@ the pre-registered R14 analysis or the frozen v4.3 manuscript.
 
 **Numbering note.** The PR #3 branch name and commit messages use
 `r15-5-4-release`, but formal R15.5.4 is **venue selection and
-conversion**. PR #3 and PR #4 are post-review release-identity consolidation;
-they did not complete R15.5.4. The IEEE TAI conversion master completed it on
-2026-12-12.
+conversion**. PR #3, #4 and #5 are post-review release-identity and record
+consolidation; they did not complete R15.5.4. The IEEE TAI conversion master
+completed it on 2026-12-12 (PR #6, `d286f1a`).
 
 A larger Poisson cohort is a conditional expansion (Task C), not a numbered
 R15.5 task. The R15.5.1 power analysis reviewed it and recommends **no
@@ -273,8 +275,8 @@ identity mismatch as the top blocking issue. The following documentation-only
 changes address it and were merged at `ccd18c01` (PR #3) on 2026-12-11; all four
 CI workflows passed on the merge commit. A follow-up documentation branch,
 `research/post-r15-merge-consistency`, merged at `4cad501` (PR #4) and
-reconciled the test denominator and post-merge release record. Neither is
-formal R15.5.4:
+reconciled the test denominator and post-merge release record; the post-PR-#4
+record merged at `83ff04c` (PR #5). None of these is formal R15.5.4:
 
 - Top-level README now has a **Manuscripts and reproduction entry points**
   table separating the R15 fidelity/DAS study from the frozen v4.3 SAE/PCA

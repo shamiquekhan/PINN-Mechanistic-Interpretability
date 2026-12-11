@@ -9,8 +9,9 @@ submission master is `paper/r15_tai_submission/main.pdf` (9 pages, anonymized).
 
 > **Superseding note (2026-12-12).** The R15.5.3 provenance audit is complete,
 > post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
-> the release-record consistency update is merged at `4cad501` (PR #4), and the
-> current release identity, environment and verification receipt are in
+> the release-record consistency updates are merged at `4cad501` (PR #4) and
+> `83ff04c` (PR #5), the R15.5.4 IEEE TAI master is merged at `d286f1a` (PR #6),
+> and the current release identity, environment and verification receipt are in
 > [`release_manifest.md`](release_manifest.md). **R15.5.4 is complete:** IEEE
 > TAI was selected on 2026-12-12 and the anonymized master is
 > `paper/r15_tai_submission/`; the comparison is in
