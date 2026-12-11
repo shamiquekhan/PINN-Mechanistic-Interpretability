@@ -13,6 +13,25 @@ A GPU-accelerated research framework for analyzing, monitoring, and intervening 
 
 ---
 
+## Manuscripts and reproduction entry points
+
+This repository supports two separate studies. They share code and
+infrastructure, but they have different protocols, evidence tiers and
+manuscript sources; neither is the evidence base for the other.
+
+| Manuscript | Status | Source | Evidence map | Verify / regenerate |
+| --- | --- | --- | --- | --- |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 provenance audit complete; venue selection pending | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
+| **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | Frozen publication campaign | [`paper/main.tex`](paper/main.tex) | [`RESULTS.md`](RESULTS.md), [`docs/experiment_matrix.md`](docs/experiment_matrix.md) | `bash scripts/reproduce_main_results.sh` |
+
+The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
+described below is a separate paper; it is not the evidence base for the R15
+claims and should not be read as one. The full claim-to-artifact mapping,
+frozen commits and known exclusions are in
+[`docs/paper_repository_map.md`](docs/paper_repository_map.md).
+
+---
+
 ## Key Features
 
 - **GPU-Native Core Architecture (`pinn/`)**: Reusable `PINNTrainer`, named layer activations, parameter count utilities, Xavier/Kaiming initializations, and Random Fourier Feature Embeddings ($x \mapsto [\sin(Bx), \cos(Bx)]$).
@@ -51,8 +70,8 @@ publication campaign.
   sign-exchangeable null (5.4% rejection). See
   [`docs/preregistration_statistical_audit_2026-10-25.md`](docs/preregistration_statistical_audit_2026-10-25.md)
   and the separate report under `runs/statistical_calibration/`.
-- Verification: the rerun receipt records **201 tests passed**; the current
-  checkout has **208 tests passing**, with results grounding still passing and
+- Verification: the rerun receipt records **201 tests passed**; the checkout at
+  that rerun had **208 tests passing**, with results grounding still passing and
   the frozen manifest/checksum metadata unchanged.
 
 ## Published Evidence (v4.3 frozen campaign)
@@ -117,7 +136,7 @@ secondary contributions, not part of the causal chain above.
 5. SAE–PCA causal-strength equivalence is formally unestablished at the current sample size; the observed difference is statistically indistinguishable from zero and changes sign across replication.
 6. The principal causal null survives checkpoint-clustered resampling; the PCA negative-side exclusion does not — reworded per pre-written rule.
 
-**Verification:** 201 tests passed · 33/33 checksums · grounding check passed
+**Verification (current checkout):** 345 tests passed · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count.
 
 ---
 

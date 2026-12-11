@@ -33,9 +33,16 @@ reproduces the target exactly (both 0.0000), so the implementation does not
 manufacture a counterfactual when the interchange is trivial. Random and
 shuffled interchanges degrade field fidelity in Poisson; in Burgers and
 Allen--Cahn the random control is already close to the direct baseline, so
-those families are less discriminative at the field level. These controls
-were run at the R12 validation checkpoint; the R14 campaign inherits the same
-hook and code but does not repeat the identity controls for every checkpoint.
+those families are less discriminative at the field level. An evaluation-only
+extension repeated the two hook controls and added a DAS-mediated no-swap check
+on all 18 R14 primary checkpoints and 108 saved primary aligners; all 108
+passed (both hook controls exactly 0.0; worst DAS no-swap mean
+$7.75\times10^{-6}$, maximum $1.94\times10^{-5}$, at the learned-rotation
+orthogonality floor). Checkpoint, aligner and coordinate hashes were verified
+for every record, and no checkpoint or aligner bytes changed
+(\texttt{runs/r15\_submission/identity\_controls/}). This per-checkpoint run
+establishes implementation identity, not a new damage result; the R12 table
+remains the R12-scoped damage/control evidence.
 
 \input{tables/controls}
 

@@ -4,13 +4,15 @@
 **Experimental campaign:** frozen (no new experiments)
 **R7+ intermediate replication:** complete, R7+b inconclusive
 **Full-power R7+ target (163 checkpoints):** registered extension, not part of the core frozen claim set
-**Verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
+**v4.3.2 historical verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
-> **Repository engineering status (2026-12-11).** `main` is at `03001f3`
-> (PR #1 merged). Phase 1 and Phase 2 are complete; CI is four workflows;
-> 345 tests pass CPU-only. The v4.3.2 verification figures below are the
-> historical release record, not the current tree's test count.
+> **Repository engineering status (2026-12-11).** `main` is at `aa2c62f`
+> (PR #2 merged: R15.5.3 provenance audit). Phase 1 and Phase 2 are complete;
+> CI is four workflows; 345 tests pass CPU-only. The v4.3.2 verification
+> figures below are the historical release record, not the current tree's test
+> count. Current release identity and evidence completeness:
+> [`publication/release_manifest.md`](publication/release_manifest.md).
 
 ---
 
@@ -39,7 +41,7 @@ full ledger is [`docs/fresh_pipeline_rerun_2026-10-25.md`](docs/fresh_pipeline_r
 | R6 dose response | High-rank SAE/PCA/FNO arms 0 R6a; tanh-PCA retains 2 scoped shape-only R6a findings. |
 | R7 equivalence | R7b at the current 8-pair checkpoint-matched test. |
 | R7+ replication | R7+c; 21 combined checkpoints; cluster 90% CI [−0.03235, −0.01374]. |
-| Verification | Rerun receipt: 201 tests; current checkout: 208 tests; grounding check and 33/33 frozen checksums pass. |
+| Verification | Rerun receipt: 201 tests; checkout at that rerun: 208 tests; grounding check and 33/33 frozen checksums pass. |
 | Prospective statistical/control audit | Separate synthetic calibration report; frozen campaign artifacts unchanged. Max-control sign test: 0.0% rejection under the exchangeable target-vs-three-controls null; sign-flip randomization: 5.4% under the sign-exchangeable null. |
 
 ## Historical publication campaign (v4.3)
