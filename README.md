@@ -21,7 +21,7 @@ manuscript sources; neither is the evidence base for the other.
 
 | Manuscript | Status | Source | Evidence map | Verify / regenerate |
 | --- | --- | --- | --- | --- |
-| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit and post-review release-identity consolidation complete (PR #3, `ccd18c01`), release-record consistency complete (PR #4, `4cad501`); formal R15.5.4 venue selection not started | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit complete; **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](paper/r15_tai_submission/) (PR #6, `d286f1a`); R15.5.5 external review not started; not submitted | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
 | **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | Frozen publication campaign | [`paper/main.tex`](paper/main.tex) | [`RESULTS.md`](RESULTS.md), [`docs/experiment_matrix.md`](docs/experiment_matrix.md) | `bash scripts/reproduce_main_results.sh` |
 
 The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
@@ -29,7 +29,7 @@ described below is a separate paper; it is not the evidence base for the R15
 claims and should not be read as one. The full claim-to-artifact mapping,
 frozen commits and known exclusions are in
 [`docs/paper_repository_map.md`](docs/paper_repository_map.md). The last
-verified public merge is `4cad501` (PR #4; the PR #3 merge `ccd18c01` was its
+verified public merge is `d286f1a` (PR #6; the PR #5 merge `83ff04c` was its
 base); run `git rev-parse origin/main` for the live tip. The R15 evidence
 snapshot is `aa2c62f`, and the reviewed release-identity candidate was
 `ddf4c28`.
@@ -464,9 +464,11 @@ not pooled and no universal winner is claimed. See
 9-page manuscript, six figures, nine generated tables, supplementary data,
 evidence/data maps, review audit, solver/control tables and dependency/licence
 provenance. Post-review release-identity consolidation merged at `ccd18c01`
-(PR #3); the release-record consistency update merged at `4cad501` (PR #4).
-Draft not yet submitted; formal R15.5.4 venue selection and R15.5.5
-external review remain.
+(PR #3); the release-record consistency update merged at `4cad501` (PR #4);
+the post-PR-#4 record merged at `83ff04c` (PR #5); R15.5.4 selected IEEE TAI
+and added the anonymized master at
+[`paper/r15_tai_submission/`](paper/r15_tai_submission/) (PR #6, `d286f1a`).
+Draft not yet submitted; R15.5.5 external review remains.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page IEEE
 TAI draft with six generated figures and seven tables; review audit lists

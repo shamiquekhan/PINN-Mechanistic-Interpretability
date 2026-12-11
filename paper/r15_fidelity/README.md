@@ -6,14 +6,14 @@ Interventions in Physics-Informed Neural Networks*
 **Status:** R15.4 manuscript and release-readiness package complete (9 pages,
 six figures, nine tables); R15.5.3 provenance audit complete; post-review
 release-identity consolidation merged at `ccd18c01` (PR #3; reviewed candidate
-`ddf4c28`), and the release-record consistency update merged at `4cad501`
-(PR #4). **R15.5.4 venue selection is complete:** IEEE TAI was selected on
-2026-12-12 and the anonymized submission master is
-[`paper/r15_tai_submission/`](../r15_tai_submission/). R15.5.5 external review
-is not started. The experimental programme (R11–R14.7) is frozen at commit
-`7579162`; the public evidence snapshot is `aa2c62f`. This directory is a
-separate manuscript; `paper/main.tex` (the v4.3 SAE/PINN paper) is not
-modified.
+`ddf4c28`), and the release-record consistency updates merged at `4cad501`
+(PR #4) and `83ff04c` (PR #5). **R15.5.4 venue selection is complete:** IEEE
+TAI was selected on 2026-12-12 and the anonymized submission master is
+[`paper/r15_tai_submission/`](../r15_tai_submission/), merged at `d286f1a`
+(PR #6). R15.5.5 external review is not started. The experimental programme
+(R11–R14.7) is frozen at commit `7579162`; the public evidence snapshot is
+`aa2c62f`. This directory is a separate manuscript; `paper/main.tex` (the v4.3
+SAE/PINN paper) is not modified.
 
 **Repository map:** [`docs/paper_repository_map.md`](../../docs/paper_repository_map.md)
 records the claim-to-artifact chain, frozen commits and exclusions. Release

@@ -4,21 +4,20 @@
 conversion master is [`paper/r15_tai_submission/`](../paper/r15_tai_submission/).
 No manuscript has been submitted.
 **Prepared:** 2026-12-11; updated 2026-12-12.
-**Public base:** `83ff04c` (PR #5 merge, verified 2026-12-11).
+**Public base:** `83ff04c` (PR #5 merge); the venue branch merged at `d286f1a`
+(PR #6, 2026-12-12).
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
 > R15.5.4 venue selection and conversion are complete for IEEE TAI. This file
 > records the comparison and the decision; the submission master is
 > [`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Submission,
-> external review and the post-PR-#5 release-record refresh remain separate.
+> external review remain separate.
 > The unmerged `research/phase2-bibliography` branch is a separate
 > bibliography/wheel workstream; it does not change anything here.
 
-**Record note.** `publication/release_manifest.md` still records `4cad501` as
-the last verified public commit. The live public tip is `83ff04c` (PR #5); the
-post-PR-#5 release-record refresh is a separate pending task. This document uses
-`83ff04c` and the live tip can always be checked with `git ls-remote origin
-main`.
+**Record note.** `publication/release_manifest.md` records `d286f1a` (PR #6,
+the R15.5.4 merge) as the last verified public merge. The live tip can always
+be checked with `git ls-remote origin main`.
 
 ## 1. Decision to make
 

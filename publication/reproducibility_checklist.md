@@ -1,9 +1,10 @@
 # R15 reproducibility checklist
 
 Baseline: `7579162` (experimental freeze). Last verified public merge:
-`4cad501` (PR #4; the PR #3 merge `ccd18c01` was its base); run
-`git rev-parse origin/main` for the live tip. Manuscript: `paper/r15_fidelity/`
-(separate from the frozen v4.3 paper).
+`d286f1a` (PR #6; the PR #5 merge `83ff04c` was its base); run
+`git rev-parse origin/main` for the live tip. Manuscript: `paper/r15_fidelity/`;
+the anonymized IEEE TAI master is `paper/r15_tai_submission/` (separate from the
+frozen v4.3 paper).
 
 ## Evidence and counts
 - [x] 306 R14 alignment runs derived from raw per-run JSON
@@ -27,6 +28,10 @@ Baseline: `7579162` (experimental freeze). Last verified public merge:
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
 - [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
+- [x] Anonymized IEEE TAI master at `paper/r15_tai_submission/`: 9 pages,
+      title 12/15, abstract 236/250, impact 127/150, keywords 6/6; tables,
+      figures, supplementary CSVs, evidence matrix and run inventory
+      byte-identical to `paper/r15_fidelity/`.
 - [x] Six main figures and nine tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
 - [x] Reference-solver resolution table generated from R12 solver validation.
@@ -55,6 +60,7 @@ Baseline: `7579162` (experimental freeze). Last verified public merge:
 - [x] Confirm checkpoint-release permissions: checkpoints are repository-generated
       and covered by CC BY 4.0.
 - [ ] Confirm IEEE template redistribution terms.
-- [ ] Formal R15.5.4: select target venue and convert template if required.
+- [x] Formal R15.5.4 (2026-12-12): IEEE TAI selected; anonymized master at
+      `paper/r15_tai_submission/` (PR #6, `d286f1a`); no submission.
 - [x] R15.2 full draft and R15.3 structured review completed.
 - [ ] R15.5.5: external peer review before submission.

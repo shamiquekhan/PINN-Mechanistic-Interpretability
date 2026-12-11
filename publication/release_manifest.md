@@ -1,6 +1,6 @@
 # Release manifest
 
-**Status:** verified public snapshot and verification receipt, 2026-12-11.
+**Status:** verified public snapshot and verification receipt, 2026-12-12.
 **Scope:** repository release identity, environment, evidence completeness and
 open decisions. This is not a new scientific release and does not change any
 frozen artifact or manuscript result.
@@ -10,43 +10,58 @@ frozen artifact or manuscript result.
 | Item | Value |
 | --- | --- |
 | Public branch | `main` |
-| Last verified public commit | `4cad501ea375279441fa4772fe2e9bc2037d8c09` |
-| Last verified public merge | PR #4, `research/post-r15-merge-consistency`, 2026-12-11 |
+| Last verified public commit | `d286f1a224494fffb7183f22185acd927376d936` |
+| Last verified public merge | PR #6, `research/r15-5-4-venue`, 2026-12-12 |
+| PR #6 base | `83ff04c69ec2cf922d5b8dc0c5a3ed0651b738e8` |
+| PR #6 head | `efb36662acefa5dffdf06ffe861a3e0e18253daa` |
+| PR #5 merge | `83ff04c69ec2cf922d5b8dc0c5a3ed0651b738e8`; head `ea87e2af45b13ada94c5117a05c4e8a6a7baa53a` |
+| PR #4 merge | `4cad501ea375279441fa4772fe2e9bc2037d8c09`; head `cfd955237676c9161bf918adf0ae9f9273084203` |
 | PR #4 base | `ccd18c01c0558bf8aea94850bea52adc327b0851` |
-| PR #4 head | `cfd955237676c9161bf918adf0ae9f9273084203` |
 | Prior public base (PR #3 base) | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
 | PR #2 merge | `research/r15-5-3-provenance` at `aa2c62f` |
 | PR #3 reviewed candidate | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
 | PR #3 final head | `72a6d9139080d916771032c2aa5b56d15aa3d269` |
 | R15 experimental freeze | `7579162` |
-| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + post-review validation-reporting update |
+| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + R15.5.4 IEEE TAI conversion master |
 | v4.3 campaign | frozen; cited as version 4.3.0 |
 | Release manifest | this file |
 
-The last verified public commit contains PR #4, which merged the release-record
-consistency update at `cfd9552`; its base is the PR #3 merge at `ccd18c01`.
-PR #3's base was the PR #2 merge at `aa2c62f`; its release-identity candidate
-was reviewed at `ddf4c28`, and its final head `72a6d91` added only
-documentation corrections. The merges at `ccd18c01` and `4cad501` change no
-code, evidence, manuscript numbers or builds. Public history advances `main`
-from `aa2c62f` to `ccd18c01` to `4cad501`; no history was rewritten.
+The last verified public commit contains PR #6, which merged the R15.5.4
+IEEE TAI selection and the anonymized submission master from head `efb3666`;
+its base is the PR #5 merge at `83ff04c`. PR #5 head `ea87e2a` was merged at
+`83ff04c` and reconciled the post-PR-#4 release record; its base was the PR #4
+merge at `4cad501`. PR #4 contained the release-record consistency update at
+`cfd9552`; its base was the PR #3 merge at `ccd18c01`. PR #3's base was the
+PR #2 merge at `aa2c62f`; its release-identity candidate was reviewed at
+`ddf4c28`, and its final head `72a6d91` added only documentation corrections.
+
+PR #4 and PR #5 were documentation-only. PR #6 adds the anonymized IEEE TAI
+submission master and its verification checker; it does not change any R15
+scientific claim, endpoint, seed, cohort, table, figure, evidence artifact,
+`runs/` or `data/` file. Public history advances `main` from `aa2c62f` to
+`ccd18c01` to `4cad501` to `83ff04c` to `d286f1a`; no history was rewritten.
 
 **Receipt scope.** This manifest records the verified public state at
-`4cad501`. The manifest revision itself is documentation-only and is
-re-verified on `research/post-r15-merge-consistency` with
-`scripts/verify_all.sh`. The public tip may advance after this verification;
-the authoritative release identity is the tagged commit and its receipt, not
-this mutable row. A final release must regenerate the receipt on the tag.
+`d286f1a`. The manifest revision itself is documentation-only and is
+re-verified on `research/post-r15-5-4-record` with `scripts/verify_all.sh`
+before merge. The public tip may advance after this verification; the
+authoritative release identity is the tagged commit and its receipt, not this
+mutable row. A final release must regenerate the receipt on the tag.
 
 ## 2. Canonical manuscripts
 
 | Manuscript | Source | Status | Evidence entry point |
 | --- | --- | --- | --- |
-| **R15 fidelity/DAS** | `paper/r15_fidelity/` | Current journal draft; not submitted | `paper/r15_fidelity/evidence_matrix.csv`; `runs/r14_replication/`; `runs/r15_submission/identity_controls/` |
+| **R15 fidelity/DAS** | `paper/r15_fidelity/` | IEEE TAI selected 2026-12-12; anonymized master at `paper/r15_tai_submission/`; not submitted | `paper/r15_fidelity/evidence_matrix.csv`; `runs/r14_replication/`; `runs/r15_submission/identity_controls/` |
 | **v4.3 SAE/PCA** | `paper/main.tex` | Frozen publication campaign | `RESULTS.md`; `runs/`; `data/manifest.json` |
 
 These are separate studies. The paper-to-repository map is
 [`docs/paper_repository_map.md`](../docs/paper_repository_map.md).
+
+The IEEE TAI master is a conversion of the R15 source manuscript. Its tables,
+figures, supplementary CSVs, evidence matrix and run inventory are
+byte-identical to `paper/r15_fidelity/`; only anonymity, accessibility and
+related-work prose differ. R15.5.5 external review is not started.
 
 ## 3. Version semantics
 
@@ -106,6 +121,14 @@ layers (software, scientific, evidence, publication) passing. The same full gate
 passed again at final PR head `72a6d9139080d916771032c2aa5b56d15aa3d269`. The
 test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 
+The full gate passed again at R15.5.4 conversion commit
+`eaea223a4d6e2f1289d869931f160e4d98fd5c28`: **OVERALL: PASS**, 345 tests, with
+the TAI submission check and build included. The follow-up
+`efb36662acefa5dffdf06ffe861a3e0e18253daa` changed only the checker's
+private-path token; the software-quality and publication workflows passed at
+that head, and all four workflows passed at merge commit
+`d286f1a224494fffb7183f22185acd927376d936`.
+
 | Check | Result |
 | --- | --- |
 | Unit/integration tests | 345 passed CPU-only; 344 passed + 1 skipped with CUDA |
@@ -123,9 +146,12 @@ test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
+| R15 TAI submission check | 9 pages; title 12/15, abstract 236/250, impact 127/150, keywords 6/6; anonymized sources and PDF; evidence files byte-identical to `paper/r15_fidelity/` |
 | Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (6 + 326 + 13), same pinned environment |
 | CI on merged commit `ccd18c01` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 | CI on merged commit `4cad501` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+| CI on merged commit `83ff04c` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+| CI on merged commit `d286f1a` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
 
 The test denominator is recorded in
 [`test_denominator.md`](test_denominator.md): 345 = 326 scientific + 13
@@ -137,19 +163,21 @@ skips. The frozen `runs/release_test_receipt.txt` records 171 passed at
 The clean-clone check is a fresh checkout on the same machine, not an
 independent environment or an external replication. The final PR head `72a6d91`
 added documentation-only corrections and was re-verified at the branch tip with
-the same 345-test result; the merge commits `ccd18c01` and `4cad501` then
-passed all four CI workflows. CI is software and publication-build evidence,
-not external scientific review. The publication layer builds `paper/main.tex`
-and `paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees
-are not rewritten by verification.
+the same 345-test result; the merge commits `ccd18c01`, `4cad501`, `83ff04c`
+and `d286f1a` then passed all four CI workflows. CI is software and
+publication-build evidence, not external scientific review. The publication
+layer builds `paper/main.tex`, `paper/r15_fidelity/main.tex` and
+`paper/r15_tai_submission/main.tex` from a temporary copy, and runs
+`scripts/check_r15_tai_submission.py`, so the frozen trees are not rewritten by
+verification.
 
 ## 6. Open release decisions
 
 These are recorded, not silently waived:
 
-PR #3 was merged on 2026-12-11 with these decisions still open; the merge does
-not close them. No human scientific review was recorded on PR #3; the passing CI
-is not external peer review.
+PR #3, #4, #5 and #6 were merged with these decisions still open; the merges do
+not close them. No human scientific review was recorded on any of them; passing
+CI is not external peer review.
 
 1. **IEEE reference assets.** `ieee/TAI_template.pdf` and
    `ieee/IEEE-Title-List-August-2026-Hybrid.xlsx` have unresolved
@@ -167,13 +195,18 @@ is not external peer review.
    complete.
 6. **Citation metadata.** `CITATION.cff` cites the v4.3 paper. Add an R15
    citation entry or a separate citation file before an R15 release.
-7. **Venue and external review.** Formal R15.5.4 (venue selection and
-   conversion) and R15.5.5 (external review package) require human decisions; no
-   reviewer was contacted. PR #3 addressed release identity only; it does not
-   complete R15.5.4.
+7. **Venue and external review.** R15.5.4 is complete: IEEE TAI was selected on
+   2026-12-12 and the anonymized master is `paper/r15_tai_submission/`.
+   R15.5.5 external review is not started; no reviewer was contacted. Portal
+   submission remains open (ORCID, similarity check, open-access choice,
+   AI-text disclosure and an anonymous artifact route).
+8. **Submission status.** The R15 TAI master has not been submitted. Do not
+   describe it as submitted, reviewed or accepted.
 
 Closed since the R15.4 package: per-checkpoint identity controls are complete
-(R15.5.0, 108/108). See `docs/r15_identity_controls.md`.
+(R15.5.0, 108/108), and formal R15.5.4 venue selection/conversion is complete
+for IEEE TAI (2026-12-12). See `docs/r15_identity_controls.md` and
+`docs/r15_5_4_venue_matrix.md`.
 
 ## 7. What a passing test proves
 

@@ -1,11 +1,12 @@
 # Paper-to-repository map
 
-**Status:** release-readiness documentation, 2026-12-11.
-**Last verified public merge:** `4cad501ea375279441fa4772fe2e9bc2037d8c09`
-(PR #4); run `git rev-parse origin/main` for the live tip.
+**Status:** release-readiness documentation, 2026-12-12.
+**Last verified public merge:** `d286f1a224494fffb7183f22185acd927376d936`
+(PR #6); run `git rev-parse origin/main` for the live tip.
 **Provenance chain:** PR #2 base `aa2c62f`; PR #3 reviewed candidate `ddf4c28`;
 PR #3 final head `72a6d91`; PR #3 merge `ccd18c01`; PR #4 head `cfd9552`;
-PR #4 merge `4cad501`.
+PR #4 merge `4cad501`; PR #5 head `ea87e2a`, merge `83ff04c`; PR #6 head
+`efb3666`, merge `d286f1a`.
 **Purpose:** identify which manuscript a reader is looking at, which
 artifacts support its claims, and which material is explicitly out of scope.
 
@@ -19,7 +20,7 @@ is claimed.
 | --- | --- | --- |
 | **Title** | *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* |
 | **Source** | [`paper/r15_fidelity/`](../paper/r15_fidelity/) | [`paper/main.tex`](../paper/main.tex) |
-| **Status** | Current journal draft (R15.4); R15.5.3 audit complete; post-review release-identity consolidation merged at `ccd18c01` (PR #3) and release-record consistency merged at `4cad501` (PR #4); formal R15.5.4 venue selection not started; not submitted | Frozen publication campaign (v4.3) |
+| **Status** | Current journal draft (R15.4); R15.5.3 audit complete; post-review release-identity consolidation merged at `ccd18c01` (PR #3), release-record consistency merged at `4cad501` (PR #4) and `83ff04c` (PR #5), and **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](../paper/r15_tai_submission/) (PR #6, `d286f1a`); R15.5.5 external review not started; not submitted | Frozen publication campaign (v4.3) |
 | **Evidence tier** | R11–R14.7 coupled-source DAS/fidelity experiments | v4.3 SAE/PCA campaign (H1–H19, R1–R10) |
 | **Claim ledger** | [`evidence_matrix.csv`](../paper/r15_fidelity/evidence_matrix.csv) (20 claims) | [`RESULTS.md`](../RESULTS.md) §8 claim ladder |
 | **Run inventory** | [`run_inventory.json`](../paper/r15_fidelity/run_inventory.json) (306 alignment runs) | `runs/` campaign artifacts |
@@ -44,8 +45,11 @@ as evidence for the other.
   final PR head `72a6d91`, merged at `ccd18c01` (PR #3). This changes release
   identity and validation reporting only; it is not formal R15.5.4.
 - **Release-record consistency follow-up:** branch head `cfd9552`, merged at
-  `4cad501` (PR #4); documentation only.
-- **Formal R15.5.4:** venue selection and conversion; not started.
+  `4cad501` (PR #4); the post-PR-#4 test-denominator reconciliation merged at
+  `83ff04c` (PR #5, head `ea87e2a`). Documentation only.
+- **Formal R15.5.4:** complete. IEEE TAI was selected on 2026-12-12; the
+  anonymized master is `paper/r15_tai_submission/`, merged at `d286f1a`
+  (PR #6, head `efb3666`). No manuscript has been submitted.
 - **Protocol:** `docs/r14_protocol.md`; preregistered H1/H2 margins and the
   checkpoint-level inferential unit.
 - **Primary cohort:** 18 checkpoints (six per family), 108 saved primary
@@ -153,8 +157,9 @@ The R15 manuscript has no assigned semantic version. Its public evidence
 snapshot is `aa2c62f`; the post-review release-identity consolidation,
 including the R15.5.0 validation-reporting update, was reviewed at `ddf4c28`,
 merged from `72a6d91` as `ccd18c01` (PR #3), and the release-record
-consistency update merged as `4cad501` (PR #4). Formal R15.5.4 venue selection
-is not started. These identifiers are not interchangeable. A single release
+consistency updates merged as `4cad501` (PR #4) and `83ff04c` (PR #5). The
+R15.5.4 IEEE TAI master merged as `d286f1a` (PR #6); it is not submitted.
+These identifiers are not interchangeable. A single release
 version has not been assigned; do not infer that `3.0.0`, `4.3.0` and `v4.3.2`
 describe the same artifact.
 
@@ -173,9 +178,10 @@ Open decisions are recorded, not waived:
    and unredacted because frozen hashes must stand; a future redaction requires
    a separately versioned migration.
 5. R13 has 37 missing historical logs; the campaign is not complete.
-6. Formal R15.5.4 venue selection and R15.5.5 external review require human
-   decisions. PR #3 was post-review release-identity consolidation, not
-   R15.5.4.
+6. R15.5.5 external review and IEEE TAI portal submission require human
+   decisions: ORCIDs, similarity check, traditional vs. open access, AI-text
+   disclosure and an anonymous artifact route. R15.5.4 conversion is complete;
+   no manuscript has been submitted.
 
 See [`publication/release_manifest.md`](../publication/release_manifest.md) and
 [`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md) for the full
