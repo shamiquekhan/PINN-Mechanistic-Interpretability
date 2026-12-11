@@ -264,9 +264,9 @@ the stage-7 hand-rolled loop violating `resample_every: 0` (fresh
 collocation every step), which handicapped the controller's reference arms.
 On the config-faithful protocol the controller (0.0002) beats all three
 SOTA reweighting baselines on this failure, landing at oracle level. The
-controller's claims remain narrower than optimization SOTA: failure-agnostic
-machinery with rollback, a measured monitor-source ablation, and no
-requirement to know the correct reweighting in advance. GradNorm and RBA
+controller's distinct claims remain: failure-agnostic machinery with
+rollback, a measured monitor-source ablation, and no requirement to know
+the correct reweighting in advance. GradNorm and RBA
 actively harm in this regime: equalization and residual-attention do not
 address starvation of a boundary term. A single-failure comparison is not
 optimization-SOTA evidence in either direction; both protocol readings are

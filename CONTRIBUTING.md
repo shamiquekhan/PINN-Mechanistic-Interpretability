@@ -4,7 +4,7 @@ Thank you for considering contributions to this research framework.
 
 ## Project context
 
-This is a **scientific research repository**: the code exists to produce
+This is a scientific research repository: the code exists to produce
 and validate the claims in [RESULTS.md](RESULTS.md). Two kinds of change
 have different standards:
 

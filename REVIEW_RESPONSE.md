@@ -1,4 +1,4 @@
-# REVIEW RESPONSE: External Code Review of v3.2 (29 issues)
+# Review Response: External Code Review of v3.2 (29 issues)
 
 **Status:** fully executed 2026-09-08 (campaign commit `b3d2940`, v3.4.0)
 
@@ -13,13 +13,15 @@ and where each verification lives.
 
 ---
 
-## Why this document exists
+## The review and the response
 
 An external review of the v3.2 codebase found 29 issues: 4 critical, 5
 high, 7 medium, plus process and licensing notes. The response followed
 one rule throughout: verify in source, patch the machinery, add a
 regression test, re-run the affected stage, and record the drift. The
-manuscript's reproducibility statement cites this campaign.
+review record also serves as evidence for the paper's methodology
+claims, and the manuscript's reproducibility statement cites this
+campaign.
 
 ## What the reviewer concluded, and what survived
 

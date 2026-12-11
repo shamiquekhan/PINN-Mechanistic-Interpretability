@@ -369,8 +369,8 @@ answered.
 - **(b) Loss-trajectory floor:** logistic on past-only loss channels
   (rel_l2 and gradients excluded), same split/CIs: AUROC **0.786
   [0.615, 0.898]** vs threshold floor 0.468 and conventional 0.875,
-  closing **78.2%** of the gap. The single-threshold floor was a straw
-  man; most of the conventional arm's apparent value was the rule,
+  closing **78.2%** of the gap. The single-threshold floor was a weak
+  baseline; most of the conventional arm's apparent value was the rule,
   not the features. No-SAE-advantage conclusion unchanged (P=0.51).
 
 Acceptance met: label provenance stated explicitly (per-run trace in
@@ -519,13 +519,13 @@ re-run and its drift recorded; no verdict was patched.
   (scripts/generate_expected_headlines.py -> runs/expected_headlines.json;
   CI-derived ranges instead of hard-coded points; the stale 0.872 check
   is structurally impossible now).
-- C2: Burgers/AllenCahn exact() now interpolate the FULL space-time
+- C2: Burgers/AllenCahn exact() now interpolate the full space-time
   spectral trajectory (padded cell map, per-PDE pad policy: periodic for
   Burgers' continuous IC, edge-clamp for AllenCahn's aperiodic x³).
   Stage-10 rel L2 was 6.1/6.0 distance-from-zero artifacts -> genuine
   0.111/0.550.
 - C3: causal controls are matched-deletion (unrelated control samples
-  only ACTIVE features -> 0/88 no-ops with the control_was_noop
+  only active features -> 0/88 no-ops with the control_was_noop
   diagnostic; random control ablates instead of injecting), applied to
   the SAE, PCA, and operator batteries.
 - C4: doc drift swept (ACTING state removed; action fires on CONFIRMED
@@ -560,8 +560,8 @@ re-run and its drift recorded; no verdict was patched.
 ### Research drift (recorded, verdicts unchanged in kind)
 
 - SAE E_T +0.0020 -> -0.0173 (negative side = representational signature
-  against honest controls); PCA -0.0203 -> -0.0131; paired diff now spans
-  zero. Nulls HOLD: 0/8 survivors everywhere on PINNs.
+  against matched controls); PCA -0.0203 -> -0.0131; paired diff now spans
+  zero. Nulls hold: 0/8 survivors everywhere on PINNs.
 - Stage-14 survivors 6/8 -> 2/8 under matched deletion; the suggestive
   operator asymmetry weakens (2/8 vs PINN 0/8) and is re-reported at
   this strength everywhere.
