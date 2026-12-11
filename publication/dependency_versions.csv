@@ -7,3 +7,5 @@ matplotlib,3.10.6,PSF-based (BSD-compatible),figures
 pandas,2.3.3,BSD-3-Clause,result tables and CSV handling
 pytest,9.0.3,MIT,test suite
 PyYAML,6.0.3,MIT,configuration files
+pydantic,2.13.4,MIT,configuration schema validation
+scikit-learn,1.7.2,BSD-3-Clause,calibration and baseline metrics

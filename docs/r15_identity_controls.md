@@ -173,12 +173,12 @@ Poisson seed 33. Copied and hash-verified R11 checkpoints (13): the remaining
 Burgers, Poisson and Allen-Cahn seeds.
 
 The R11 checksum manifest also lists 52 R11 `.pt` entries (39 aligners and 13
-pilot/alternate-architecture checkpoints) and 31 R11 logs that are not required
-by R14/R15 and remain local-only. WP1 deliberately did not stage them.
-Consequently, `sha256sum -c runs/r11_causal_alignment/checksums.sha256` is not
-expected to pass in a clean clone; the R11 grounding gate does pass because it
-validates the JSON reports. R15.5.3 must decide whether to distribute those
-files or declare that manifest local-only.
+pilot/alternate-architecture checkpoints) and 31 R11 logs that were not staged
+by WP1. **WP9 (`168cf7f`) resolved this:** all 83 entries were located, verified
+against the frozen manifest (83/83 SHA-256, 52/52 `torch.load`) and committed
+unchanged. R11 now verifies **166/166** in a clean clone, so
+`sha256sum -c runs/r11_causal_alignment/checksums.sha256` passes. R15.5.3 does
+not own an R11 gap.
 
 ### R14 log distribution
 
@@ -186,15 +186,17 @@ The frozen R14 manifest covers 737 files: 694 tracked files plus 43 `.log`
 files ignored by `*.log`. The 43 logs were restored and force-added unchanged;
 all 43 hashes match `runs/r14_replication/checksums.sha256` (737/737 total).
 
-Five logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
-warnings and one audit-output path. No credentials or secrets were found. The
-same path prefix already appears in 10 tracked files at HEAD, including R11,
-R12 and R13 evidence and `docs/development_environment.md`; redacting only
-these five lines would break the frozen manifest without reducing disclosure.
-The approved treatment is therefore to distribute the logs unchanged and
-record the disclosure. A future public-redaction migration, if required, must
-cover all tracked absolute paths in a separate documented change and must not
-claim the original hashes.
+Five R14 logs contain absolute `/home/shamique/...` paths: four PyTorch CUDA
+warnings and one audit-output path. No credentials or secrets were found. At
+the R15.5.0 audit the same path prefix appeared in 10 tracked files; at the
+R15.5.3 audit it appears in **49 tracked files** (45 evidence files and four
+docs), including R11/R12/R13/R14 evidence and
+`docs/development_environment.md`. Redacting only these five lines would break
+the frozen manifest without reducing disclosure. The approved treatment is
+therefore to distribute the logs unchanged and record the disclosure. A future
+public-redaction migration, if required, must cover all tracked absolute paths
+in a separate documented change and must not claim the original hashes. See
+[`docs/r15_5_3_provenance_audit.md`](r15_5_3_provenance_audit.md).
 
 ## Reproduction
 
@@ -232,7 +234,8 @@ sha256sum -c runs/r14_replication/checksums.sha256
       R15 evidence 5/5, all grounding gates and verifier pass, 311 passed /
       1 skipped.
 - [x] R14 log treatment resolved in WP1: distribute unchanged, preserve
-      737/737; R15.5.3 still owns the residual R11 aligner/log gap.
+      737/737. WP9 resolved the residual R11 aligner/log entries; R15.5.3 owns
+      only the documented R13 log gap (152/189, 37 missing, 0 mismatches).
 - [ ] Reviewer sign-off that the R12 and R15.5.0 evidence tiers are kept
       separate in the manuscript.
 

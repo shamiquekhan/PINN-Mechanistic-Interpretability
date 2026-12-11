@@ -215,8 +215,8 @@ with committed artifacts.
 | `scripts/run_r15_identity_controls.py` | EXP (evaluation), WR | active | Produced the 108 controls; fully documented |
 | `scripts/check_r15_identity_controls.py` | VER | active | Read-only gate; runs in the acceptance sequence |
 | `scripts/check_r{11,12,13,14,15}_grounded.py` | VER | active | All five pass on this baseline |
-| `scripts/check_results_grounded.py` | VER | active | CI `results_check.yml` entry point |
-| `scripts/final_repo_audit.py` | VER | active | CI `repository-check.yml` entry point |
+| `scripts/check_results_grounded.py` | VER | active | CI `evidence-integrity.yml` entry point |
+| `scripts/final_repo_audit.py` | VER | active | CI `software-quality.yml` entry point |
 | `scripts/refresh_r14_checksums.py` | VER, WR | active | `--check` is the manifest gate; `--write` is opt-in |
 | `scripts/refresh_r13_checksums.py` | VER, WR | active | Same contract; reports the 37-missing gap |
 | `scripts/audit_r14_checkpoints.py` | VER, CKPT | active | Checkpoint inventory, read-only |

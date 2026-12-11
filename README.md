@@ -3,8 +3,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 296/297 Passed](https://img.shields.io/badge/Tests-296%2F297%20Passed-brightgreen.svg)](tests/)
-[![CI](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/tests.yml)
+[![Tests: 345 passed](https://img.shields.io/badge/Tests-345%20passed-brightgreen.svg)](tests/)
+[![Software quality](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/software-quality.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/software-quality.yml)
+[![Scientific regression](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/scientific-regression.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/scientific-regression.yml)
+[![Evidence integrity](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml)
+[![Publication](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control — plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
 
@@ -322,7 +325,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 │   ├── figures/, supplementary/
 ├── data/
 │   ├── README.md, manifest.json, checksums.sha256   # artifact provenance + SHA256
-├── .github/workflows/        # CI: tests.yml (CPU 3.10/3.12 + smoke), lint.yml
+├── .github/workflows/        # CI: software-quality, scientific-regression, evidence-integrity, publication
 ├── Dockerfile                # Pinned reproducible environment
 ├── LICENSE                   # CC BY 4.0
 ├── CITATION.cff              # Machine-readable citation metadata

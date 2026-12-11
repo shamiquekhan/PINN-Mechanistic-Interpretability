@@ -29,6 +29,8 @@ PACKAGES = [
     ("pandas", "BSD-3-Clause", "result tables and CSV handling"),
     ("pytest", "MIT", "test suite"),
     ("PyYAML", "MIT", "configuration files"),
+    ("pydantic", "MIT", "configuration schema validation"),
+    ("scikit-learn", "BSD-3-Clause", "calibration and baseline metrics"),
 ]
 
 
