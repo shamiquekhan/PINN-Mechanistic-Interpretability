@@ -7,10 +7,13 @@ Interventions in Physics-Informed Neural Networks*
 six figures, nine tables); R15.5.3 provenance audit complete; post-review
 release-identity consolidation merged at `ccd18c01` (PR #3; reviewed candidate
 `ddf4c28`), and the release-record consistency update merged at `4cad501`
-(PR #4). Formal R15.5.4 venue selection and R15.5.5 external review are not
-started. The experimental programme (R11–R14.7) is frozen at commit `7579162`;
-the public evidence snapshot is `aa2c62f`. This directory is a separate
-manuscript; `paper/main.tex` (the v4.3 SAE/PINN paper) is not modified.
+(PR #4). **R15.5.4 venue selection is complete:** IEEE TAI was selected on
+2026-12-12 and the anonymized submission master is
+[`paper/r15_tai_submission/`](../r15_tai_submission/). R15.5.5 external review
+is not started. The experimental programme (R11–R14.7) is frozen at commit
+`7579162`; the public evidence snapshot is `aa2c62f`. This directory is a
+separate manuscript; `paper/main.tex` (the v4.3 SAE/PINN paper) is not
+modified.
 
 **Repository map:** [`docs/paper_repository_map.md`](../../docs/paper_repository_map.md)
 records the claim-to-artifact chain, frozen commits and exclusions. Release
@@ -41,8 +44,11 @@ pdflatex main
 ```
 
 `IEEEtai.cls` (IEEE TAI) and `IEEEtran.bst` are included so the manuscript
-compiles independently. No journal template beyond the provided TAI class is
-selected; venue-specific conversion is deferred.
+compiles independently. This directory remains the source/review draft. The
+anonymized IEEE TAI submission master is
+[`paper/r15_tai_submission/`](../r15_tai_submission/); it preserves every
+scientific file byte-for-byte and changes only anonymity, accessibility and
+bibliography prose.
 
 ## Evidence rule
 
@@ -92,8 +98,9 @@ supplementary/   per-checkpoint and secondary tables (R15.1)
   numbers.
 - Introduction, related work, discussion, limitations and conclusion: drafted
   and included in the current 9-page manuscript.
-- Abstract: included in the current draft; final wording follows formal R15.5.4
-  venue selection.
+- Abstract: this directory keeps the pre-conversion 183-word abstract. The
+  anonymized TAI master uses a 236-word accessibility rewrite with the same
+  claims and numbers.
 
 ## What this manuscript does not claim
 

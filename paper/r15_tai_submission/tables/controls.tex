@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\caption{Intervention controls at the R12 validation checkpoint (seed 7; 12 pairs per family). $^\dagger$ Scaled field error against the reference (lower is better). $^\ddagger$ Identity agreement: no-swap against the target, full donor against the direct output; both are exact by construction.}
+\label{tab:controls}
+\begin{tabular}{lcccccc}
+\toprule
+PDE & Direct$^\dagger$ & DAS$^\dagger$ & No-swap$^\ddagger$ & Full donor$^\ddagger$ & Random$^\dagger$ & Shuffled$^\dagger$ \\
+\midrule
+Poisson & 0.0526 & 0.0567 & 0.0000 & 0.0000 & 0.3246 & 0.2683 \\
+Burgers & 0.0633 & 0.0481 & 0.0000 & 0.0000 & 0.0615 & 0.0629 \\
+Allen--Cahn & 0.0316 & 0.0317 & 0.0000 & 0.0000 & 0.0324 & 0.0318 \\
+\bottomrule
+\end{tabular}
+\end{table}

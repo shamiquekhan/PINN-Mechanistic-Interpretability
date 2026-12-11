@@ -1,0 +1,31 @@
+\section{Derivative-Aware Objective Comparison}
+\label{sec:derivative}
+
+\input{tables/derivative_results}
+
+The derivative-aware objective adds the R13.5.1 loss,
+$\mathcal{L}_D=\sum_{\partial\in\{u,u_x,u_t,u_{xx}\}}\mathrm{MSE}
+(\partial\hat{u}_{\mathrm{cf}},\partial u_{\mathrm{src}})/s_{\partial}$,
+to the Standard objective with unit weights and $\lambda_D=1.0$. On six
+Burgers checkpoints it produces the largest differential improvement in the
+programme: median $u_{xx}$ change $-43.19\%$ (CI $[-51.02,-35.49]\%$, 6/6
+improve) and median PDE change $-21.18\%$ (CI $[-38.19,-17.79]\%$). It also
+violates field non-inferiority: median field change $+0.0047$, CI
+$[-0.0019,+0.0218]$, driven by seeds 33 and 7.
+
+Figure~\ref{fig:derivative} summarizes the comparison. This is not a failed experiment; it is a fidelity counterexample. A method can
+substantially improve derivative and physical metrics while producing an
+unacceptable field-counterfactual change. Under the pre-registered rule D2
+fails, so a combined derivative-plus-physics objective is not justified by
+these data. The result supports the paper's central claim that differential,
+physical and counterfactual fidelity are distinct and cannot be substituted
+for one another.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/derivative_fidelity.pdf}
+\caption{Differential fidelity. Left: median absolute $u_{xx}$ error for
+Standard and PDE-reweighted DAS by family. Right: median relative $u_{xx}$
+change for the derivative-aware objective on Burgers.}
+\label{fig:derivative}
+\end{figure}

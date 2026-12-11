@@ -139,6 +139,10 @@ PY
     bash -c 'd=$(mktemp -d); cp -r paper "$d"/paper; cd "$d/paper" && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null && echo "built $(ls -l main.pdf | awk "{print \$5}") bytes"'
   run "laTeX build: paper/r15_fidelity/main.tex" \
     bash -c 'd=$(mktemp -d); cp -r paper "$d"/paper; cd "$d/paper/r15_fidelity" && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null && echo "built $(ls -l main.pdf | awk "{print \$5}") bytes"'
+  run "R15 TAI submission (anonymized, within limits, evidence unchanged)" \
+    "$PY" scripts/check_r15_tai_submission.py
+  run "laTeX build: paper/r15_tai_submission/main.tex" \
+    bash -c 'd=$(mktemp -d); cp -r paper "$d"/paper; cd "$d/paper/r15_tai_submission" && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null && echo "built $(ls -l main.pdf | awk "{print \$5}") bytes"'
 }
 
 case "$LAYER" in

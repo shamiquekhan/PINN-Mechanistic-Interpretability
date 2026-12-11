@@ -22,7 +22,7 @@ no step trains a model, runs an alignment campaign, or rewrites a manifest.
 | 1 | `software-quality.yml` | compilation, imports, lint ratchet, config tests, repository audit |
 | 2 | `scientific-regression.yml` | PDE, autograd/derivative, graph, residual, loss, R14/R15 protocol tests |
 | 3 | `evidence-integrity.yml` | integrity **and** coverage as separate verdicts, grounding gates, identity verifier |
-| 4 | `publication.yml` | run inventory, R15 grounding, both manuscripts in a temporary copy |
+| 4 | `publication.yml` | run inventory, R15 grounding, both source manuscripts and the anonymized TAI submission master in a temporary copy |
 
 Each test file runs in exactly **one** layer, so the totals still add up:
 
@@ -188,6 +188,21 @@ trains, never rewrites a table. The publication job builds each PDF inside
 All audit and check tools run in their default read-only mode. `--write` paths
 exist on the checksum refreshers but are never invoked in CI.
 
+The anonymized IEEE TAI submission master at `paper/r15_tai_submission/` is
+checked by `scripts/check_r15_tai_submission.py`. It enforces:
+
+- no author name, email, public repository URL or absolute path in the
+  submission sources or the built PDF;
+- title ≤15 words, abstract ≤250 words, impact statement 100–150 words,
+  3–6 keywords and a PDF of at most 10 pages;
+- tables, figures, supplementary CSVs, `evidence_matrix.csv` and
+  `run_inventory.json` are byte-identical to `paper/r15_fidelity/`;
+- only the five expected prose files differ from the source manuscript.
+
+The master's PDF is also built in `mktemp -d`, so the check cannot modify
+`paper/`. Passing this check means the master is anonymized and within the
+recorded format limits; it does not mean the manuscript was submitted.
+
 ## 6. What this CI does not claim
 
 - It does not prove R11 is fully reproducible — the evidence inventory is now
@@ -200,6 +215,8 @@ exist on the checksum refreshers but are never invoked in CI.
 - It does not make the tree lint-clean; it prevents lint from getting worse.
 - A passing `publication` job means the PDFs build, not that the manuscript is
   accepted.
+- The TAI submission check verifies anonymity and format limits, not external
+  similarity, ORCID linkage, fee payment or portal acceptance.
 
 ## 7. Removed workflows
 

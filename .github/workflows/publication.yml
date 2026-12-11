@@ -1,10 +1,10 @@
 name: publication
 
-# Layer 4 of 4. The two manuscripts, their generated tables/figures, and the
-# run inventory that backs them.
+# Layer 4 of 4. The source manuscripts, the anonymized IEEE TAI submission
+# master, their generated tables/figures, and the run inventory that backs them.
 #
-# Neither PDF is committed by CI; each build happens in a temporary copy so a
-# build can never write into paper/ or publication/.
+# No PDF is committed by CI; each build happens in a temporary copy so a build
+# can never write into paper/ or publication/.
 
 on:
   push:
@@ -17,6 +17,7 @@ on:
       - "scripts/generate_*"
       - "scripts/make_r15_figures.py"
       - "scripts/inventory_r15_runs.py"
+      - "scripts/check_r15_tai_submission.py"
       - ".github/workflows/publication.yml"
 
 concurrency:
@@ -52,7 +53,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-fonts-extra texlive-science
+            texlive-fonts-recommended texlive-fonts-extra texlive-science \
+            poppler-utils
 
       - name: R15 run inventory (306 alignment runs, no problems)
         run: |
@@ -92,6 +94,19 @@ jobs:
           cp main.pdf "$GITHUB_WORKSPACE/r15_fidelity.pdf"
           echo "r15_fidelity.pdf: $(stat -c%s main.pdf) bytes"
 
+      - name: Verify anonymized IEEE TAI submission master
+        run: python scripts/check_r15_tai_submission.py
+
+      - name: Build paper/r15_tai_submission/main.tex in a temporary copy
+        run: |
+          tmp=$(mktemp -d)
+          cp -r paper "$tmp/paper"
+          cd "$tmp/paper/r15_tai_submission"
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex > build.log 2>&1 \
+            || { tail -40 build.log; exit 1; }
+          cp main.pdf "$GITHUB_WORKSPACE/r15_tai_submission.pdf"
+          echo "r15_tai_submission.pdf: $(stat -c%s main.pdf) bytes"
+
       - name: Assert no manuscript or generated table was rewritten
         run: |
           changed=$(git status --porcelain -- paper publication figures || true)
@@ -110,5 +125,6 @@ jobs:
           path: |
             main.pdf
             r15_fidelity.pdf
+            r15_tai_submission.pdf
           if-no-files-found: warn
           retention-days: 14

@@ -1,25 +1,31 @@
 # R15.4 release readiness
 
-**Status:** release-ready research package and journal draft. Not yet
-submitted; no target venue selected.
+**Status:** release-ready research package and journal draft. Not submitted.
+**IEEE TAI selected 2026-12-12;** the anonymized conversion master is
+`paper/r15_tai_submission/`.
 **Commit at R15.4:** see the final commit for this file.
-**Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
+**Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class); the
+submission master is `paper/r15_tai_submission/main.pdf` (9 pages, anonymized).
 
-> **Superseding note (2026-12-11).** The R15.5.3 provenance audit is complete,
+> **Superseding note (2026-12-12).** The R15.5.3 provenance audit is complete,
 > post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
 > the release-record consistency update is merged at `4cad501` (PR #4), and the
 > current release identity, environment and verification receipt are in
-> [`release_manifest.md`](release_manifest.md). Formal R15.5.4 venue selection is
-> still not started. The R15.4 verification figures below are a historical
-> receipt, not the current tree's test count. Per-checkpoint identity controls
-> are complete (R15.5.0; 108/108); the remaining camera-ready list below is
-> updated accordingly.
+> [`release_manifest.md`](release_manifest.md). **R15.5.4 is complete:** IEEE
+> TAI was selected on 2026-12-12 and the anonymized master is
+> `paper/r15_tai_submission/`; the comparison is in
+> [`docs/r15_5_4_venue_matrix.md`](../docs/r15_5_4_venue_matrix.md). No
+> manuscript has been submitted; R15.5.5 external review is next. The R15.4
+> verification figures below are a historical receipt, not the current tree's
+> test count. Per-checkpoint identity controls are complete (R15.5.0; 108/108);
+> the remaining camera-ready list below is updated accordingly.
 
 ## 1. Package inventory
 
 | Item | Location |
 | --- | --- |
 | Manuscript source | `paper/r15_fidelity/main.tex` + `sections/` |
+| Anonymized TAI master | `paper/r15_tai_submission/` |
 | Class and bibliography style | `paper/r15_fidelity/IEEEtai.cls`, `IEEEtran.bst` |
 | Bibliography | `paper/r15_fidelity/references.bib` |
 | Main figures (6) | `paper/r15_fidelity/figures/*.pdf` |
@@ -92,7 +98,10 @@ From `docs/r15_reviewer_audit.md`:
    effect were near zero); the stricter 0.0015 margin is infeasible because the
    observed median already exceeds it, and H1 fails on magnitude, so adding
    checkpoints cannot rescue it. N=6 and seed 123 remain primary.
-2. Select a target venue and convert the template if required.
+2. ~~Select a target venue and convert the template if required.~~
+   **Complete (R15.5.4, 2026-12-12):** IEEE TAI selected; anonymized master at
+   `paper/r15_tai_submission/`. Remaining portal items are ORCID, the external
+   similarity check, the traditional/OA choice and the upload itself.
 3. ~~Repeat no-swap/full-donor controls for every R14 checkpoint; the paper
    currently reports the R12 validation controls and states that scope.~~
    **Complete (R15.5.0):** all 108 primary aligners passed no-swap, full-donor
