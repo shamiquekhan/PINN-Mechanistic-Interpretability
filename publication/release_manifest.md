@@ -20,10 +20,10 @@ frozen artifact or manuscript result.
 | Release manifest | this file |
 
 The public base contains the R15.5.3 audit merge. The R15.5.4 release
-candidate is four commits ahead at `ddf4c28`; that is the commit reviewed for
-this release-readiness pass. Later documentation-only commits do not change
-code, evidence or manuscript results. Local `main` was fast-forwarded to the
-public base; no history was rewritten.
+candidate is based on this public base; the reviewed scientific tip is
+`ddf4c28`, followed only by documentation commits that change no code, evidence,
+manuscript results or builds. Local `main` was fast-forwarded to the public
+base; no history was rewritten.
 
 ## 2. Canonical manuscripts
 
