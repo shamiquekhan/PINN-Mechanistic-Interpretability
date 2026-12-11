@@ -103,10 +103,12 @@ CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
+| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone of this branch: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
 
-The publication layer also builds `paper/main.tex` and
-`paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees are
-not rewritten by verification.
+The clean-clone check is a fresh checkout on the same machine, not an
+independent environment or an external replication. The publication layer also
+builds `paper/main.tex` and `paper/r15_fidelity/main.tex` from a temporary
+copy, so the frozen trees are not rewritten by verification.
 
 ## 6. Open release decisions
 
