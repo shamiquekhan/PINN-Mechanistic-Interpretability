@@ -44,12 +44,20 @@ commit and the `v3.5-research-freeze-13-g4df7c0c-dirty` describe string. Those
 files are frozen evidence: they are preserved unchanged and are **not** the
 current test count.
 
+| Count | Date / context | Status |
+| ---: | --- | --- |
+| 171 passed, 1 skipped | v3.5 release receipt at `4df7c0c` (dirty) | frozen historical receipt |
+| 196 | v4.2/v4.3 documentation | historical manuscript/package count |
+| 201 passed | 2026-10-25 validation rerun | historical rerun record |
+| 296 passed, 1 skipped | R15.4 receipt, 2026-12-08 | historical release receipt |
+| **345 passed** | **current CPU-only suite** | **current denominator** |
+
 Older campaign documents (`RESULTS.md`, `CHANGELOG.md`, `REVIEW_RESPONSE.md`,
 `docs/guide_v3.md` and the frozen v4.3 supplementary appendix
-`paper/supplementary/appendix_reproducibility.md`) also record 171 or 195/196
-tests at earlier stages. Those are historical counts tied to the v4.3 freeze;
-they are not updated because doing so would change the frozen manuscript
-package. The current repository suite is 345 tests.
+`paper/supplementary/appendix_reproducibility.md`) also record 171, 195/196 or
+201 tests at earlier stages. Those are historical counts tied to the v4.3
+freeze; they are not updated because doing so would change the frozen
+manuscript package. The current repository suite is 345 tests.
 
 ## 4. Reproduce the denominator
 
