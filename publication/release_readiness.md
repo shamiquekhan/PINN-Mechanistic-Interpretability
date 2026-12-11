@@ -5,6 +5,13 @@ submitted; no target venue selected.
 **Commit at R15.4:** see the final commit for this file.
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
+> **Superseding note (2026-12-11).** The R15.5.3 provenance audit is complete
+> and the current release identity, environment and verification receipt are in
+> [`release_manifest.md`](release_manifest.md). The R15.4 verification figures
+> below are a historical receipt, not the current tree's test count.
+> Per-checkpoint identity controls are complete (R15.5.0; 108/108); the
+> remaining camera-ready list below is updated accordingly.
+
 ## 1. Package inventory
 
 | Item | Location |
@@ -75,8 +82,11 @@ From `docs/r15_reviewer_audit.md`:
 
 1. Consider a larger Poisson checkpoint cohort for the field interval.
 2. Select a target venue and convert the template if required.
-3. Repeat no-swap/full-donor controls for every R14 checkpoint; the paper
-   currently reports the R12 validation controls and states that scope.
+3. ~~Repeat no-swap/full-donor controls for every R14 checkpoint; the paper
+   currently reports the R12 validation controls and states that scope.~~
+   **Complete (R15.5.0):** all 108 primary aligners passed no-swap, full-donor
+   and DAS-mediated no-swap controls; see `docs/r15_identity_controls.md`. The
+   manuscript validation paragraph now reports this per-checkpoint tier.
 4. Confirm IEEE template redistribution terms before a public release
    announcement.
 5. Obtain external peer review before submission.
