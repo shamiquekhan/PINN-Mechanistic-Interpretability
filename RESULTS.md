@@ -279,7 +279,7 @@ From `analysis/statistical_hardening.py` (artifact `runs/statistical_hardening/a
 
 ### 5A.7 Operator causal battery (Stage 14) — the causal side of the regime boundary
 
-Hypotheses H14a/H14b were preregistered and committed (`f6eedf9`) **before** the run; decision rules and the outcome nuance are in [`docs/preregistration.md` §H7](preregistration.md). The battery ran the identical 3-control protocol (unrelated latent / median-of-5 random directions / ridge probe on dominant Fourier-mode magnitude) on FNO block states, replicated across 8 held-out function batches, Bonferroni + BH-FDR across 8 candidates (`experiments/operator_causal.py`, artifact `runs/operator_causal/operator_causal_report.json`):
+Hypotheses H14a/H14b were preregistered and committed (`f6eedf9`) **before** the run; decision rules and the outcome nuance are in [`docs/preregistration.md` §H7](docs/preregistration.md). The battery ran the identical 3-control protocol (unrelated latent / median-of-5 random directions / ridge probe on dominant Fourier-mode magnitude) on FNO block states, replicated across 8 held-out function batches, Bonferroni + BH-FDR across 8 candidates (`experiments/operator_causal.py`, artifact `runs/operator_causal/operator_causal_report.json`):
 
 > **Current artifact update (October 25, 2026):** the complete CPU pipeline
 > regenerated this stage under the repaired controls. The current artifact is

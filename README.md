@@ -138,7 +138,7 @@ secondary contributions, not part of the causal chain above.
 5. SAE–PCA causal-strength equivalence is formally unestablished at the current sample size; the observed difference is statistically indistinguishable from zero and changes sign across replication.
 6. The principal causal null survives checkpoint-clustered resampling; the PCA negative-side exclusion does not — reworded per pre-written rule.
 
-**Verification (current checkout):** 345 tests passed · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count.
+**Verification (current checkout):** 345 tests passed CPU-only (344 passed + 1 skipped with CUDA) · 33/33 checksums · grounding check passed. The 201-test receipt in the validation-rerun section above is the historical 2026-10-25 record, not the current tree's count. The test denominator is in [`publication/test_denominator.md`](publication/test_denominator.md).
 
 ---
 
@@ -207,9 +207,9 @@ pip install -r requirements.txt
 ### 2. Run Test Suite
 
 ```bash
-pytest tests/ -v
+CUDA_VISIBLE_DEVICES="" pytest tests/ -q
 ```
-*(The suite currently contains 196 tests. CUDA determinism warnings may appear on systems without the documented cuBLAS workspace setting.)*
+*(The current suite contains 345 tests CPU-only; with CUDA available, 344 pass and one CUDA-specific test skips. The 196-test figure in older campaign notes is historical. See [publication/test_denominator.md](publication/test_denominator.md).)*
 
 ### 3. Launch End-to-End Master Research Pipeline
 
@@ -320,7 +320,7 @@ Stages 1–15 run through `experiments/run_pipeline.py`; stages 16–19 and R1�
 │   ├── r4_sae_seed_robustness.py # SAE-seed robustness, Hungarian matching (R4)
 │   ├── r5_burgers_boundary.py # Within-PINN boundary on Burgers (R5)
 │   └── run_pipeline.py       # Master end-to-end research campaign (stages 1–15)
-├── tests/                    # Comprehensive Unit Test Suite (196 tests)
+├── tests/                    # Comprehensive unit-test suite (345 tests)
 │   └── unit/
 ├── docs/
 │   ├── theory_activation_rank.md # Tangent-rank bound + corrected covariance discussion

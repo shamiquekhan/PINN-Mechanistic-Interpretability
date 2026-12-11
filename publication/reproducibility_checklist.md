@@ -13,7 +13,8 @@ v4.3 paper).
 - [x] R14 checksums: 737 entries verify.
 - [x] R11/R12/R13/R14/results grounding pass.
 - [x] Current CI: 345 CPU-only tests across the four layers
-      (`scripts/verify_all.sh`).
+      (`scripts/verify_all.sh`). With CUDA available, 344 pass and one
+      CUDA-specific test skips. Denominator: `publication/test_denominator.md`.
 - [x] R15.4 receipt: 296 passed, 1 skipped (historical, 2026-12-08).
 - [x] `final_repo_audit`: 33/33 on main.
 

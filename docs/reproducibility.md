@@ -31,8 +31,9 @@ development: [requirements.txt](../requirements.txt). The
 
 **GPU memory:** the full campaign runs on a 4 GB GPU. Peak observed usage
 is < 2 GB (largest model: 512-wide Poisson; largest SAE input: 65,000×64).
-CPU-only execution works for the entire unit-test suite (196 tests) and all
-analysis stages; only stage-1 training is slower (see §6).
+CPU-only execution works for the entire test suite (345 tests) and all
+analysis stages; only stage-1 training is slower (see §6). With CUDA
+available, one CUDA-specific test skips (344 passed + 1 skipped).
 
 ## 2. Installation
 
@@ -82,7 +83,7 @@ pip install -r requirements.txt
 Unit tests first, then the full 15-stage campaign:
 
 ```bash
-python -m pytest tests/ -q                 # 196 tests, ~90 s CPU
+CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q   # 345 tests, ~55 s CPU
 python -m experiments.run_pipeline          # all 15 stages
 ```
 
@@ -148,12 +149,13 @@ The reproducibility checklist for a fresh environment is maintained at
 
 ## 6. CPU-only execution
 
-All 195 unit tests pass CPU-only (`CUDA_VISIBLE_DEVICES="" python -m
-pytest tests/ -q`, ~12 s). Analysis stages (2–15) that only read `runs/`
-artifacts are CPU-only by construction. Stage 1 training and stages 7/10/11
-retraining arms run on CPU at roughly 5–10× slower wall time. The GitHub CI
-workflow (`.github/workflows/tests.yml`) runs the CPU path, including a
-60-step training + effective-rank smoke test.
+All 345 tests pass CPU-only (`CUDA_VISIBLE_DEVICES="" python -m pytest
+tests/ -q`, ~55 s). With CUDA available, 344 pass and one CUDA-specific test
+skips. Analysis stages (2–15) that only read `runs/` artifacts are CPU-only by
+construction. Stage 1 training and stages 7/10/11 retraining arms run on CPU at
+roughly 5–10× slower wall time. The four GitHub CI workflows and
+`scripts/verify_all.sh` run the CPU path; the published denominator is
+[publication/test_denominator.md](../publication/test_denominator.md).
 
 ## 7. Random seeds
 

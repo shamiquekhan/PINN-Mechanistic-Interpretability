@@ -26,8 +26,9 @@ have different standards:
   `runs/` artifacts (see `figures/_common.py` and
   `scripts/generate_tables.py` for the pattern).
 * **Tests.** New modules need unit tests; the suite must pass:
-  `python -m pytest tests/ -q` (171 tests at time of writing). CI runs the
-  CPU path on Python 3.10/3.12.
+  `CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q` (345 tests CPU-only;
+  with CUDA available, 344 pass + 1 skips). CI runs the CPU path on Python
+  3.10/3.12.
 * **Claim ladder.** Result summaries must respect the claim-strength
   language in `RESULTS.md` §8 (e.g., "supported with scope",
   "rejected (hardened negative)") — do not strengthen a claim beyond its
@@ -40,7 +41,7 @@ have different standards:
    (RESULTS.md, experiment_matrix.md, CHANGELOG.md).
 3. Run locally:
    ```bash
-   python -m pytest tests/ -q
+   CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q
    python -m compileall -q analysis controller experiments interventions monitoring operators pinn pinn_logging sae tests
    bash scripts/run_smoke_test.sh        # if training-related code changed
    bash scripts/generate_figures.sh      # if figures/artifacts changed

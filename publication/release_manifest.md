@@ -1,6 +1,6 @@
 # Release manifest
 
-**Status:** current public snapshot and verification receipt, 2026-12-11.
+**Status:** verified public snapshot and verification receipt, 2026-12-11.
 **Scope:** repository release identity, environment, evidence completeness and
 open decisions. This is not a new scientific release and does not change any
 frozen artifact or manuscript result.
@@ -26,6 +26,13 @@ The current public commit contains PR #3; its base is the PR #2 merge at
 PR head `72a6d91` adds only documentation corrections, and the merge at
 `ccd18c01` changes no code, evidence, manuscript numbers or builds. The public
 merge advances `main` from `aa2c62f` to `ccd18c01`; no history was rewritten.
+
+**Receipt scope.** This manifest records the verified public state at
+`ccd18c01`. The manifest revision itself is documentation-only and is
+re-verified on `research/post-r15-merge-consistency` with
+`scripts/verify_all.sh`. Any later merge changes the public tip, so a final
+release must regenerate the receipt on the tagged commit; do not treat the
+`ccd18c01` row as the tip after a subsequent merge.
 
 ## 2. Canonical manuscripts
 
@@ -97,7 +104,7 @@ test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 
 | Check | Result |
 | --- | --- |
-| Unit/integration tests | 345 passed |
+| Unit/integration tests | 345 passed CPU-only; 344 passed + 1 skipped with CUDA |
 | Code-quality ratchet | pass with pinned Ruff 0.12.0 |
 | R11 checksums | 166/166 |
 | R12 checksums | 12/12 |
@@ -112,8 +119,15 @@ test run used CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
-| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
+| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (6 + 326 + 13), same pinned environment |
 | CI on merged commit `ccd18c01` | All four workflows passed: software-quality, scientific-regression, evidence-integrity, publication |
+
+The test denominator is recorded in
+[`test_denominator.md`](test_denominator.md): 345 = 326 scientific + 13
+audit-safety + 6 config, with disjoint scopes and a verified union. CPU-only
+gives 345 passed; with CUDA available, 344 pass and one CUDA-specific test
+skips. The frozen `runs/release_test_receipt.txt` records 171 passed at
+`4df7c0c` (dirty) and is historical, not the current count.
 
 The clean-clone check is a fresh checkout on the same machine, not an
 independent environment or an external replication. The final PR head `72a6d91`

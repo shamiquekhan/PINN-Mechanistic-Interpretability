@@ -49,7 +49,7 @@ python scripts/check_r15_grounded.py          # PASS
 python scripts/check_results_grounded.py      # PASS
 python scripts/check_dependency_licences.py   # 10 dependency rows (R15.5.3)
 python scripts/check_r11/r12/r13/r14_grounded.py
-python -m pytest tests/ -q                    # 345 passed (CPU-only)
+CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q   # 345 passed (CPU-only)
 python scripts/final_repo_audit.py            # 33/33
 ```
 

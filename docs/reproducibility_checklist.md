@@ -13,8 +13,10 @@ maps to a command and an expected outcome (details in
 
 ## Unit tests
 
-- [ ] `python -m pytest tests/ -q` → **171 passed** (~15 s, CPU or GPU)
-- [ ] `python -m compileall -q analysis controller experiments interventions monitoring operators pinn pinn_logging sae tests` → no output (clean compile)
+- [ ] `CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q` → **345 passed** (~55 s CPU)
+  - with CUDA available the same collection gives 344 passed + 1 skipped (CUDA-specific test)
+- [ ] `python -m compileall -q analysis controller experiments interventions monitoring operators pinn pinn_logging sae causal_alignment scripts tests` → no output (clean compile)
+- [ ] Historical v3.5 receipt: `runs/release_test_receipt.txt` records 171 passed at `4df7c0c` (dirty); it is frozen evidence, not the current suite. See [test_denominator.md](../publication/test_denominator.md).
 
 ## Smoke tests
 

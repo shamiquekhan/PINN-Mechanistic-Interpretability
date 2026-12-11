@@ -10,6 +10,8 @@ Files:
 
 - `release_manifest.md` — canonical identity, environment, verification
   receipt and open release decisions.
+- `test_denominator.md` — test collection scopes, disjoint-layer union and
+  CPU/CUDA pass counts; explains the historical 171-test receipt.
 - `evidence_ledger.csv` — claim -> experiment -> artifact -> status.
 - `claim_to_artifact.csv` — manuscript section -> claim -> artifact.
 - `frozen_commit.txt` — frozen baseline and R11 code commit.

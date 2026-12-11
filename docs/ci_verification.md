@@ -37,6 +37,10 @@ Each test file runs in exactly **one** layer, so the totals still add up:
 available, `test_external_review_fixes.py:242` skips and the total is 344
 passed + 1 skipped; CI runs CPU-only, so it sees 345.
 
+The files under `runs/release_*` are historical v3.5 receipts at `4df7c0c`
+(dirty, 171 passed); they are frozen and are not the current denominator. See
+[`publication/test_denominator.md`](../publication/test_denominator.md).
+
 ## 1. Integrity and coverage are never collapsed
 
 This is the central design decision of layer 3, and it is the reason the layer

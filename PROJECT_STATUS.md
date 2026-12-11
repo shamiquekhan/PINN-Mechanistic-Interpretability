@@ -318,7 +318,7 @@ counterfactual, not a fully faithful physical mechanism.
 ```bash
 git clone https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability
 cd PINN-Mechanistic-Interpretability
-python -m pytest tests/ -q                              # 345 passed (CPU-only)
+CUDA_VISIBLE_DEVICES="" python -m pytest tests/ -q      # 345 passed (CPU-only)
 python scripts/check_results_grounded.py                # doc/artifact grounding
 sha256sum -c data/checksums.sha256                      # artifact integrity
 python -m experiments.run_pipeline --stages 5           # re-run any stage
