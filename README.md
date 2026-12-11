@@ -70,8 +70,8 @@ publication campaign.
   sign-exchangeable null (5.4% rejection). See
   [`docs/preregistration_statistical_audit_2026-10-25.md`](docs/preregistration_statistical_audit_2026-10-25.md)
   and the separate report under `runs/statistical_calibration/`.
-- Verification: the rerun receipt records **201 tests passed**; the current
-  checkout has **208 tests passing**, with results grounding still passing and
+- Verification: the rerun receipt records **201 tests passed**; the checkout at
+  that rerun had **208 tests passing**, with results grounding still passing and
   the frozen manifest/checksum metadata unchanged.
 
 ## Published Evidence (v4.3 frozen campaign)

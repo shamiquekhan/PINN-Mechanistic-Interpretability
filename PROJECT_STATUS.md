@@ -41,7 +41,7 @@ full ledger is [`docs/fresh_pipeline_rerun_2026-10-25.md`](docs/fresh_pipeline_r
 | R6 dose response | High-rank SAE/PCA/FNO arms 0 R6a; tanh-PCA retains 2 scoped shape-only R6a findings. |
 | R7 equivalence | R7b at the current 8-pair checkpoint-matched test. |
 | R7+ replication | R7+c; 21 combined checkpoints; cluster 90% CI [−0.03235, −0.01374]. |
-| Verification | Rerun receipt: 201 tests; current checkout: 208 tests; grounding check and 33/33 frozen checksums pass. |
+| Verification | Rerun receipt: 201 tests; checkout at that rerun: 208 tests; grounding check and 33/33 frozen checksums pass. |
 | Prospective statistical/control audit | Separate synthetic calibration report; frozen campaign artifacts unchanged. Max-control sign test: 0.0% rejection under the exchangeable target-vs-three-controls null; sign-flip randomization: 5.4% under the sign-exchangeable null. |
 
 ## Historical publication campaign (v4.3)

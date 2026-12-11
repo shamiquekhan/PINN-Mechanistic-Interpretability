@@ -16,7 +16,7 @@ is claimed.
 | --- | --- | --- |
 | **Title** | *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* |
 | **Source** | [`paper/r15_fidelity/`](../paper/r15_fidelity/) | [`paper/main.tex`](../paper/main.tex) |
-| **Status** | Current journal draft (R15.4); R15.5.3 provenance audit complete; not submitted | Frozen publication campaign (v4.3) |
+| **Status** | Current journal draft (R15.4); R15.5.3 audit and R15.5.4 release-readiness fixes on `research/r15-5-4-release`; not submitted | Frozen publication campaign (v4.3) |
 | **Evidence tier** | R11–R14.7 coupled-source DAS/fidelity experiments | v4.3 SAE/PCA campaign (H1–H19, R1–R10) |
 | **Claim ledger** | [`evidence_matrix.csv`](../paper/r15_fidelity/evidence_matrix.csv) (20 claims) | [`RESULTS.md`](../RESULTS.md) §8 claim ladder |
 | **Run inventory** | [`run_inventory.json`](../paper/r15_fidelity/run_inventory.json) (306 alignment runs) | `runs/` campaign artifacts |
@@ -36,7 +36,9 @@ as evidence for the other.
 - **Experimental programme:** R11–R14.7, frozen at commit `7579162`
   (`docs(r15): evidence synthesis, figures/tables plan and threats to
   validity`).
-- **Public supporting snapshot:** `aa2c62f` (the R15.5.3 audit merge).
+- **Public evidence snapshot:** `aa2c62f` (the R15.5.3 audit merge). The
+  R15.5.4 release candidate, including the validation-reporting update, is on
+  `research/r15-5-4-release` at reviewed candidate `ddf4c28`.
 - **Protocol:** `docs/r14_protocol.md`; preregistered H1/H2 margins and the
   checkpoint-level inferential unit.
 - **Primary cohort:** 18 checkpoints (six per family), 108 saved primary
@@ -90,8 +92,8 @@ does not replace the R12-scoped control table in the manuscript.
 - **Not included:** a 2D PDE family, architecture independence beyond the
   Poisson/Fourier cohort, a coupled-source MMD ranking, a validated combined
   derivative+physics objective, or a full coefficient Pareto surface.
-- **Partial evidence:** R13 is 152/189 logs (37 missing, 0 mismatches) and is
-  not described as complete. See `docs/r13_availability.md`.
+- **Partial evidence:** R13 is 152/189 files (37 missing logs, 0 mismatches)
+  and is not described as complete. See `docs/r13_availability.md`.
 - **Statistical boundary:** N=6 is the minimum conventional sign-test
   threshold. The Poisson field interval would need ~140 checkpoints at the
   observed effect; the PDE endpoint fails on magnitude and cannot be rescued
@@ -140,10 +142,12 @@ The repository currently exposes three different kinds of version:
 | `4.3.0` | Frozen v4.3 SAE/PCA campaign cited by `CITATION.cff` | `CITATION.cff` |
 | `v4.3.1` / `v4.3.2` | Historical validation/extension labels in README and `PROJECT_STATUS.md` | historical receipts |
 
-The R15 manuscript has no assigned semantic version; it is identified by the
-R15.4 manuscript state and the `aa2c62f` supporting snapshot. These identifiers
-are not interchangeable. A single release version has not been assigned; do
-not infer that `3.0.0`, `4.3.0` and `v4.3.2` describe the same artifact.
+The R15 manuscript has no assigned semantic version. Its public evidence
+snapshot is `aa2c62f`; the R15.5.4 release-candidate manuscript, including the
+R15.5.0 validation-reporting update, is on `research/r15-5-4-release` at
+reviewed candidate `ddf4c28`. These identifiers are not interchangeable. A
+single release version has not been assigned; do not infer that `3.0.0`,
+`4.3.0` and `v4.3.2` describe the same artifact.
 
 ## 5. Known release gaps
 

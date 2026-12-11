@@ -25,8 +25,8 @@ identity and verification receipts are in
 - **Not included:** the v4.3 SAE/PCA campaign, a 2D PDE family, architecture
   independence beyond the Poisson/Fourier cohort, a coupled-source MMD ranking,
   or a validated combined derivative+physics objective.
-- **Partial evidence:** R13 is 152/189 logs (37 missing, 0 mismatches) and is
-  not described as complete.
+- **Partial evidence:** R13 is 152/189 files (37 missing logs, 0 mismatches)
+  and is not described as complete.
 
 ## Build
 

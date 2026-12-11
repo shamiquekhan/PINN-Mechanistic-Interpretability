@@ -4,7 +4,8 @@
 **R15.5.3 baseline:** `03001f3` (public `main`)
 **R15.5.3 branch:** `research/r15-5-3-provenance` (merged at `aa2c62f`, PR #2)
 **R15.5.3 worktree:** `../pinn-r15-5-3-provenance`
-**Post-review branch:** `research/r15-5-4-release` (release identity only)
+**Post-review branch:** `research/r15-5-4-release` (release identity and
+validation-reporting only)
 **State:** R15.4 manuscript and camera-ready additions frozen; no new
 scientific method development. R15.5.0-R15.5.3 are complete; the post-review
 release-integrity fixes do not change a claim, endpoint or frozen artifact.

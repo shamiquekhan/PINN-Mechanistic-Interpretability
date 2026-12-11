@@ -10,15 +10,20 @@ frozen artifact or manuscript result.
 | Item | Value |
 | --- | --- |
 | Public branch | `main` |
-| Public commit | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
-| Merge | PR #2, `research/r15-5-3-provenance` |
+| Public base commit | `aa2c62f0fe87bc4bbc960fb952ff22f8cd5f41c9` |
+| Public merge | PR #2, `research/r15-5-3-provenance` |
+| Release candidate branch | `research/r15-5-4-release` |
+| Reviewed candidate commit | `ddf4c283cb5904e2a5b65ae5388f495fcc53e875` |
 | R15 experimental freeze | `7579162` |
-| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit |
+| R15 manuscript state | R15.4 draft + R15.5.3 provenance audit + R15.5.4 validation-reporting update |
 | v4.3 campaign | frozen; cited as version 4.3.0 |
 | Release manifest | this file |
 
-The public snapshot contains the R15.5.3 audit merge. Local `main` was
-fast-forwarded to this commit; no history was rewritten.
+The public base contains the R15.5.3 audit merge. The R15.5.4 release
+candidate is four commits ahead at `ddf4c28`; that is the commit reviewed for
+this release-readiness pass. Later documentation-only commits do not change
+code, evidence or manuscript results. Local `main` was fast-forwarded to the
+public base; no history was rewritten.
 
 ## 2. Canonical manuscripts
 
@@ -82,8 +87,9 @@ Acceptance sequence:
 bash scripts/verify_all.sh
 ```
 
-Result at the R15.5.3 acceptance run: **OVERALL: PASS**, with all four layers
-(software, scientific, evidence, publication) passing. The test run used
+Result at the R15.5.4 release-readiness acceptance run on reviewed candidate
+`ddf4c283cb5904e2a5b65ae5388f495fcc53e875`: **OVERALL: PASS**, with all four
+layers (software, scientific, evidence, publication) passing. The test run used
 CPU-only execution and the pinned Ruff 0.12.0 environment.
 
 | Check | Result |
@@ -103,12 +109,15 @@ CPU-only execution and the pinned Ruff 0.12.0 environment.
 | Frozen evidence diff | empty |
 | Secret scan | no key/token/private-key pattern in the current tree or 124 audited commits; pattern-based only |
 | Absolute paths | 49 tracked files (45 evidence, 4 docs); disclosed, not redacted |
-| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone of this branch: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
+| Clean-clone check | PASS on a fresh local `--no-hardlinks` clone at `ddf4c28`: all four layers, 345 tests (326 + 13 + 6), same pinned environment |
 
 The clean-clone check is a fresh checkout on the same machine, not an
-independent environment or an external replication. The publication layer also
-builds `paper/main.tex` and `paper/r15_fidelity/main.tex` from a temporary
-copy, so the frozen trees are not rewritten by verification.
+independent environment or an external replication. A documentation-only
+follow-up commit was re-verified at the branch tip with the same 345-test
+result; it changes no code, evidence, manuscript numbers or builds. The
+publication layer also builds `paper/main.tex` and
+`paper/r15_fidelity/main.tex` from a temporary copy, so the frozen trees are
+not rewritten by verification.
 
 ## 6. Open release decisions
 
