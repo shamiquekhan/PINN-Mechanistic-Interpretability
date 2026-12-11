@@ -164,7 +164,7 @@ CHANGELOG research sections).
   the sign-flip subcriterion tested a property of signed-linear readouts,
   not causality; corrected pre-verdict to anchor-dose sensitivity (the
   planted effect clears 2× the control floor at both anchors). The
-  corrected gate PASSES (cosine 0.989, anchors 2.0×/2.1× the floor).
+  corrected gate passes (cosine 0.989, anchors 2.0×/2.1× the floor).
 - **R6 control-matching:** uniform control sampling degenerated on the
   low-rank PCA spectrum (near-inert comps 4–7 drawn 6/7 of the time →
   inflated 46–2187× margins); corrected to closest-mean-activity controls
