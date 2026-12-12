@@ -1,0 +1,61 @@
+\section{Autograd and Intervention Validation}
+\label{sec:validation}
+
+A PDE objective needs gradients to pass through the intervention, so we checked this first. A source-forward hook captures the donor activation
+with the coordinate graph preserved; the interchange re-injects the mixed
+activation into the base forward pass; the predicted field is differentiated
+with respect to the coordinates. Automated gates check full-donor and no-swap
+behaviour, finite-difference agreement for first and second derivatives, and
+gradient propagation to the alignment parameters. All gates pass on the three
+families.
+
+The PINN parameters remain frozen: optimizer parameter groups contain only
+alignment parameters, and the checkpoint hash is unchanged after every run.
+Nothing in the underlying model is fine-tuned.
+
+\paragraph{Reference-solver adequacy.}
+Poisson uses the closed-form field $a\sin(\pi x)$. Burgers and Allen--Cahn
+use a Chebyshev collocation reference \cite{trefethen2000}.
+Table~\ref{tab:solver} reports a
+three-resolution sweep: the coarse-to-medium relative difference is 8.1\% for
+Burgers and 2.2\% for Allen--Cahn, while the medium-to-fine difference falls
+to 0.21\% and 0.07\%, respectively. The production grids lie in the
+medium-to-fine regime, so reference discretization error is small relative to
+the model differences interpreted here.
+
+\input{tables/solver_validation}
+
+\paragraph{Intervention identity controls.}
+Table~\ref{tab:controls} reports controls run at the initial validation checkpoint. The full-donor
+hook reproduces the direct source output exactly, and the no-swap hook
+reproduces the target exactly (both 0.0000), so the implementation does not
+manufacture a counterfactual when the interchange is trivial. Random and
+shuffled interchanges degrade field fidelity in Poisson; in Burgers and
+Allen--Cahn the random control is already close to the direct baseline, so
+those families are less discriminative at the field level. An evaluation-only
+extension repeated the two hook controls and added a DAS-mediated no-swap check
+on all 18 primary checkpoints and 108 saved primary aligners; all 108
+passed (both hook controls exactly 0.0; worst DAS no-swap mean
+$7.75\times10^{-6}$, maximum $1.94\times10^{-5}$, at the learned-rotation
+orthogonality floor). Checkpoint, aligner and coordinate hashes were verified
+for every record, and no checkpoint or aligner bytes changed. This run checks identity behaviour only. Evidence on damage from random or shuffled interchanges comes from Table~\ref{tab:controls}.
+
+\input{tables/controls}
+
+\paragraph{Source-path correction.}
+An earlier implementation detached the source activation from the coordinate
+graph. That is sufficient for a forward field comparison but not for a
+derivative or PDE objective, because the residual then cannot be
+differentiated with respect to the input coordinates. The distribution-objective experiments used this path, so we treat them as exploratory. The primary comparisons use a graph-attached, coupled source path for every method, and
+the historical detached runs are never pooled with them.
+
+\paragraph{Coordinate-draw correction.}
+An initial pass generated coordinates on the compute device. CPU and
+CUDA random generators differ for the same seed, so some runs in a checkpoint
+were not matched. The pass was discarded. Coordinates are now drawn on CPU and
+moved to the compute device; every run verifies the same manifest hashes. Only
+the corrected campaign is reported.
+
+\paragraph{Residual reconciliation.}
+The canonical evaluator separates the signed residual from the mean-squared
+residual and defines per-example and global relative metrics explicitly. The artifact record preserves how earlier residual values were reconciled with these definitions, which we use throughout.

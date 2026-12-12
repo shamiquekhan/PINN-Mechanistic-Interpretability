@@ -1,0 +1,23 @@
+\section{PDE-Reweighted DAS}
+\label{sec:pde}
+
+The Standard objective already contains one counterfactual PDE term. Our treatment only changes its weight. In normalized form the objective is
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{field}}
++ \lambda_{\mathrm{PDE}}\frac{\mathcal{L}_{\mathrm{PDE}}}{s_u}
++ \epsilon_{\mathrm{CL}}\mathcal{L}_{\mathrm{CL}},
+\end{equation}
+where $\mathcal{L}_{\mathrm{PDE}}$ is the mean-squared counterfactual residual
+under the source operator, $s_u$ is the direct-source field mean square and
+$\lambda_{\mathrm{PDE}}=0.01$. The value of $\lambda_{\mathrm{PDE}}$ that is exactly equivalent to the Standard raw coefficient of $10^{-3}$ is $10^{-3}s_u$, and using it reproduces Standard DAS to numerical precision.
+
+BC and IC terms are available in the implementation but are excluded from the
+empirical treatment. A gradient audit at three alignment initializations found
+that their gradients reach the alignment parameters but are four to six orders
+of magnitude weaker than the interchange gradient, with no material change in
+the evaluated condition values across objective modes. We therefore report them only as diagnostics.
+
+The physical endpoint is the canonical global relative PDE residual. The
+per-example relative residual is reported as secondary because its denominator
+can be small for Poisson. The residual is evaluated with the same source
+operator and the same coordinates as the field counterfactual.

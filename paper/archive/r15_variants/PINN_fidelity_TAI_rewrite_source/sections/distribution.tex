@@ -1,0 +1,29 @@
+\section{Distributional Fidelity}
+\label{sec:distribution}
+
+To judge how unusual an edited activation is, we first need to know how far
+natural activations lie from one another. We split the training activations, fit
+a regularized covariance to one part and compute the Mahalanobis distance of
+held-out natural activations. Each intervened activation is scored against the
+same reference. We report its excess over the natural baseline, a
+nearest-neighbour distance and its distance to the source and target means.
+
+Reweighting changes these quantities little. The median change in excess
+Mahalanobis distance is $-0.0016$ on Burgers and $-0.0462$ on Poisson, and the
+change in conditional target distance is $+0.0009$ and $+0.0029$. Allen--Cahn is
+essentially unchanged. Each value is a median over six checkpoints and three
+initializations, with per-checkpoint values in the supplement. These endpoints are
+secondary and do not enter the H1 and H2 decisions.
+
+Earlier runs also tried centroid regularization and conditional MMD
+\cite{gretton2012}. The MMD runs used a detached source path, so we do not rank
+them against the coupled method. That comparison is left to future work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/activation_distribution.pdf}
+\caption{Distributional cost of PDE reweighting (median over checkpoints and
+alignment initializations). Positive values indicate a larger distance from
+the natural manifold or target distribution.}
+\label{fig:distribution}
+\end{figure}

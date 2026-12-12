@@ -1,0 +1,25 @@
+\section{Counterfactual and Differential Fidelity}
+\label{sec:field}
+
+In the tested Poisson cells, Standard DAS has a much lower field error than
+matched random, PCA and SAE baselines, and interchange agreement ranks the
+methods the same way. Burgers is less clear. The reconstruction comparison is
+favourable there, but the margin over a matched random basis does not hold up
+consistently. A parameter-dependent direction can be recovered in the tested
+configurations; we make no broader statement about DAS.
+
+Derivative errors run consistently higher than field errors. The reference for
+both is the direct-source model at the same coordinates, so the gap is not caused
+by a change of PDE family or sample. A counterfactual close in $L_2$ can still
+have a noticeably different gradient and curvature. Sections~\ref{sec:replication}
+and~\ref{sec:derivative} examine this under matched objectives.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/field_counterfactuals.pdf}
+\caption{Representative field counterfactuals for Poisson, Burgers and
+Allen--Cahn (seed 7, PDE-reweighted alignment). Top: source (direct), target
+(base) and intervened fields; bottom: intervention error against the direct
+source.}
+\label{fig:fields}
+\end{figure*}

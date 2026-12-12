@@ -1,0 +1,61 @@
+\section{Independent-Checkpoint Replication}
+\label{sec:replication}
+
+Each PDE family has six PINN checkpoints trained independently. We average the
+three alignment initializations within a checkpoint before any inference.
+Table~\ref{tab:cross_pde} gives the paired effects of PDE reweighting and
+Figure~\ref{fig:cross} shows them checkpoint by checkpoint.
+
+\input{tables/cross_pde_main}
+
+\paragraph{Burgers.}
+Both co-primary criteria are met. The median relative change in the PDE residual
+is $-11.45\%$ (90\% CI $[-17.21,-6.98]\%$), and all six checkpoints improve. The
+median field change is $-0.0003$ (CI $[-0.0014,+0.0007]$), whose upper bound of
+$+0.00067$ also clears the stricter sensitivity margin of $0.0015$. The median
+$u_{xx}$ error changes by $-7.79\%$. The exact sign test gives $p=0.03125$.
+Removing the PDE term removes the gain (Table~\ref{tab:ablation}), which points
+to that term as the cause.
+
+\paragraph{Poisson.}
+All six checkpoints improve here too, by a median of $7.74\%$
+(CI $[-11.79,-4.41]\%$). That is short of the pre-registered threshold of 10\%.
+The field criterion also fails, with a median change of $+0.0018$ and an upper
+bound of $+0.0076$. Seed 123 accounts for part of the field tail. Without it the
+median field change is $+0.00136$ and the median PDE change $-8.00\%$; the
+primary analysis keeps all six.
+
+\paragraph{Allen--Cahn.}
+The residual falls in every checkpoint, but by a median of only $0.54\%$
+(CI $[-0.91,-0.20]\%$ for the change). The median field change is about zero (CI
+upper bound $+0.00005$) and the median $u_{xx}$ change is $-0.12\%$. Under this
+protocol the effect is consistent in sign and too small to matter.
+
+\input{tables/objective_ablation}
+
+\paragraph{Multiplicity.}
+The three families were pre-registered as separate analyses and are never pooled.
+We compute no combined $p$-value, and the sign tests are descriptive. Success is
+decided by the H1 and H2 rules.
+
+\paragraph{Validation selection.}
+Every Burgers and Poisson run selected a step after initialization (median 1250,
+or 1375 for reweighted Burgers), as did 42 of 54 Allen--Cahn runs (median 750).
+The remaining 12, four of the 18 runs per method at seeds 11 and 123, kept step 0,
+which is the identity alignment. The test set played no part in selection.
+
+\paragraph{Sensitivity.}
+With the budget fixed at 2000 steps, the Burgers medians are $-13.33\%$ for the
+PDE residual and $-0.0002$ for the field ($N=5$ fixed-budget replication). The
+corresponding PDE medians are $-7.12\%$ for Poisson and $-1.07\%$ for
+Allen--Cahn, with the same signs as the validation-selected results. All
+evaluated runs are numerically finite.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cross_pde_effects.pdf}
+\caption{Checkpoint-level paired effects of PDE reweighting. Left: relative
+PDE change; right: field change. Dashed lines are checkpoint medians. Families
+are not pooled.}
+\label{fig:cross}
+\end{figure*}

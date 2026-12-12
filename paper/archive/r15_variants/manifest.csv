@@ -1,0 +1,6 @@
+filename,original_name,sha256,pages,created,author_block,references,role,status
+../../r15_tai_submission/main.pdf,paper/r15_tai_submission/main.pdf,058caf5d9bbe393a8b5ad1b1152dc4cf8cbb239d9958c706745cb7cbc17bc43b,10,2026-12-12,Anonymous Submission,31,canonical submission candidate,active
+main_author_identified_9pp.pdf,main (2).pdf,ce53ec4ddf3e6ce2f0cc472db112001f293eb3c7603f81b277f39564c05d0a5e,9,2026-12-12 18:12 IST,Shamique Khan,not audited,author-identified source snapshot,archive only
+PINN_fidelity_TAI_humanized_9pp.pdf,PINN_fidelity_TAI_humanized.pdf,8b5e89300823c4c36d235e11176e198de4000f0ed3a18319bbe186c44bec5c78,9,2026-12-12 18:52 IST,Anonymous Submission,not audited,earlier humanized anonymized snapshot,superseded
+PINN_fidelity_TAI_rewrite_9pp.pdf,PINN_fidelity_TAI_rewrite (1).pdf,1515cad2aedffe9a4d2e0d26dc0bb505e07aa87a069f7efed8accc90b63750fe,9,2026-12-12 19:04 IST,Anonymous Submission,31,alternative plain-language rewrite,archive only; not a drop-in replacement
+PINN_fidelity_TAI_rewrite_source/,PINN_fidelity_TAI_rewrite_source/,c260c5bafa18f5bacbab35c0f5a93de6ec5a58906e62a0eb731acbca55e4fa05,n/a,2026-12-12,Anonymous Submission,31,rewrite LaTeX source,archive only; ungated

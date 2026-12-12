@@ -1,0 +1,16 @@
+When we intervene inside a physics-informed neural network (PINN) and the output
+field looks right, has the physics come with it? We tested this with distributed
+alignment search on frozen PINNs for the Poisson, Burgers and Allen--Cahn
+equations, using six independently trained checkpoints per equation and three
+alignment initializations nested in each. Every intervention was scored on its
+field, its derivatives, its hidden activations and its residual in the governing
+partial differential equation (PDE). Raising the weight of the PDE term that the
+training objective already contained had a different effect on each equation.
+For Burgers, the median held-out residual fell by 11.45\% in relative terms and
+the second-derivative error by 7.79\%, the residual improved in 6/6 checkpoints
+(sign test $p=0.03125$), and the median field change of $-0.0003$ stayed within
+the pre-registered non-inferiority margin. For Poisson the residual also fell in
+all six checkpoints, but the field missed that margin. Allen--Cahn barely moved.
+Adding a derivative loss cut the second-derivative error on Burgers by 43.19\%
+at the price of failing the field criterion. A gain in one of these measures
+cannot be read as a gain in the others.

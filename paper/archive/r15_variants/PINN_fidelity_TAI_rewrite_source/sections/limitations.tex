@@ -1,0 +1,21 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The study covers three one-dimensional PDEs, and its conclusions may not carry
+over to higher-dimensional or stiff systems of the kind included in broader
+benchmarks \cite{hao2024pinnacle}. Each family has one primary architecture; the
+only alternative is the Poisson Fourier cohort, and the Burgers cohort without
+Fourier features was excluded by the quality gate.
+
+Six checkpoints is a small sample. It is the smallest number at which a
+unanimous two-sided sign test falls below 0.05, and the field intervals for
+Poisson remain wide. The three alignment initializations are nested within a
+checkpoint and add no independent PINN seeds. We used one treatment coefficient,
+$\lambda_{\mathrm{PDE}}=0.01$, and do not know whether others would behave the
+same way. Different reference solvers or coordinate samples could also change the
+absolute errors.
+
+Two comparisons are missing. The MMD runs used a detached source path and cannot
+be ranked against the coupled method. A combined derivative and physics objective
+was never implemented, because the derivative objective failed the field
+criterion first.
