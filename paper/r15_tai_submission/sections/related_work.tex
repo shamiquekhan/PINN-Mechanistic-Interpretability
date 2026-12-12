@@ -6,12 +6,15 @@ PINNs minimize a data or boundary loss together with a PDE residual evaluated
 by automatic differentiation \cite{raissi2019,karniadakis2021}; see
 \cite{cuomo2022} for a review of scientific machine learning. Their
 multi-objective nature makes weighting, collocation and optimization choices
-part of the method. PINN training can fail through gradient imbalance, spectral
-bias and collocation starvation
-\cite{krishnapriyan2021,wang2021gradient,wang2022ntk}; adaptive weighting and
-causality-aware training alter this balance
-\cite{mcclenny2023,wang2024causality}, and PINNacle benchmarks the behaviour
-across PDEs and architectures \cite{hao2024pinnacle}. We therefore treat
+part of the method. PINN training can fail through gradient-flow pathologies
+\cite{wang2021gradient} and other configuration-dependent failure modes
+\cite{krishnapriyan2021,wang2022ntk}. Spectral bias is a general property of
+neural-network training \cite{rahaman2019}, and fixed or poorly allocated
+collocation points can fail to cover important solution regions
+\cite{gao2023failure,daw2023r3}. Adaptive weighting and causality-aware training
+alter this balance \cite{mcclenny2023,wang2024causality}, and PINNacle
+benchmarks the behaviour across PDEs and architectures \cite{hao2024pinnacle}.
+We therefore treat
 the PINN checkpoint, its training configuration and the evaluation coordinates
 as part of the experimental unit.
 
@@ -47,11 +50,12 @@ what else changes when it is?
 
 \paragraph{Multi-objective PINN optimization and distribution shift.}
 Loss weighting and gradient balancing affect PINN training
-\cite{kendall2018,wang2021gradient,mcclenny2023,wang2024causality}. Intervened
-activations may leave the natural manifold even when the output field is close,
-and activation-patching studies show that intervention metrics matter
-\cite{zhang2024activationpatching}. We measure distributional
-distance alongside field, derivative and PDE endpoints. We treat
+\cite{kendall2018,wang2021gradient,mcclenny2023,wang2024causality}.
+Activation-patching studies show that the choice of metric and corruption
+method can change the resulting interpretation
+\cite{zhang2024activationpatching}. We treat the relation between the intervened
+and natural activation distributions as a separate question and measure
+distributional distance alongside field, derivative and PDE endpoints. We treat
 distribution-regularized objectives as exploratory because the historical MMD
 \cite{gretton2012} runs used a detached source path and are not directly
 comparable to the coupled primary experiments.

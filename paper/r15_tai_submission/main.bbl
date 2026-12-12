@@ -45,6 +45,16 @@ S.~Wang, Y.~Teng, and P.~Perdikaris, ``Understanding and mitigating gradient
   flow pathologies in physics-informed neural networks,'' \emph{SIAM Journal on
   Scientific Computing}, vol.~43, no.~5, pp. A3055--A3081, 2021.
 
+\bibitem{rahaman2019}
+\BIBentryALTinterwordspacing
+N.~Rahaman, A.~Baratin, D.~Arpit, F.~Draxler, M.~Lin, F.~Hamprecht, Y.~Bengio,
+  and A.~Courville, ``On the spectral bias of neural networks,'' in
+  \emph{Proceedings of the 36th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol.~97.\hskip 1em plus 0.5em
+  minus 0.4em\relax PMLR, 2019, pp. 5301--5310. [Online]. Available:
+  \url{https://proceedings.mlr.press/v97/rahaman19a.html}
+\BIBentrySTDinterwordspacing
+
 \bibitem{geiger2022}
 \BIBentryALTinterwordspacing
 A.~Geiger, Z.~Wu, H.~Lu, J.~Rozner, E.~Kreiss, T.~Icard, N.~D. Goodman, and
@@ -80,6 +90,22 @@ S.~Cuomo, V.~S. Di~Cola, F.~Giampaolo, G.~Rozza, M.~Raissi, and F.~Piccialli,
 S.~Wang, X.~Yu, and P.~Perdikaris, ``When and why {PINNs} fail to train: A
   neural tangent kernel perspective,'' \emph{Journal of Computational Physics},
   vol. 449, p. 110768, 2022.
+
+\bibitem{gao2023failure}
+Z.~Gao, L.~Yan, and T.~Zhou, ``Failure-informed adaptive sampling for
+  {PINNs},'' \emph{SIAM Journal on Scientific Computing}, vol.~45, no.~4, pp.
+  A1971--A1994, 2023.
+
+\bibitem{daw2023r3}
+\BIBentryALTinterwordspacing
+A.~Daw, J.~Bu, S.~Wang, P.~Perdikaris, and A.~Karpatne, ``Mitigating
+  propagation failures in physics-informed neural networks using
+  retain-resample-release ({R}3) sampling,'' in \emph{Proceedings of the 40th
+  International Conference on Machine Learning}, ser. Proceedings of Machine
+  Learning Research, vol. 202.\hskip 1em plus 0.5em minus 0.4em\relax PMLR,
+  2023, pp. 7264--7302. [Online]. Available:
+  \url{https://proceedings.mlr.press/v202/daw23a.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{mcclenny2023}
 L.~D. McClenny and U.~M. Braga-Neto, ``Self-adaptive physics-informed neural
@@ -186,16 +212,6 @@ A.~Gretton, K.~M. Borgwardt, M.~J. Rasch, B.~Sch{\"o}lkopf, and A.~Smola, ``A
   \url{https://jmlr.org/papers/v13/gretton12a.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{rahaman2019}
-\BIBentryALTinterwordspacing
-N.~Rahaman, A.~Baratin, D.~Arpit, F.~Draxler, M.~Lin, F.~Hamprecht, Y.~Bengio,
-  and A.~Courville, ``On the spectral bias of neural networks,'' in
-  \emph{Proceedings of the 36th International Conference on Machine Learning},
-  ser. Proceedings of Machine Learning Research, vol.~97.\hskip 1em plus 0.5em
-  minus 0.4em\relax PMLR, 2019, pp. 5301--5310. [Online]. Available:
-  \url{https://proceedings.mlr.press/v97/rahaman19a.html}
-\BIBentrySTDinterwordspacing
-
 \bibitem{tancik2020}
 \BIBentryALTinterwordspacing
 M.~Tancik, P.~P. Srinivasan, B.~Mildenhall, S.~Fridovich-Keil, N.~Raghavan,
@@ -220,9 +236,8 @@ A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen,
 B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{The
   Annals of Statistics}, vol.~7, no.~1, pp. 1--26, 1979.
 
-\bibitem{weideman2000}
-J.~A.~C. Weideman and S.~C. Reddy, ``A {MATLAB} differentiation matrix suite,''
-  \emph{ACM Transactions on Mathematical Software}, vol.~26, no.~4, pp.
-  465--519, 2000.
+\bibitem{trefethen2000}
+L.~N. Trefethen, \emph{Spectral Methods in {MATLAB}}.\hskip 1em plus 0.5em
+  minus 0.4em\relax Society for Industrial and Applied Mathematics, 2000.
 
 \end{thebibliography}

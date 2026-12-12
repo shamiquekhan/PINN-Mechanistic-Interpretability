@@ -29,9 +29,9 @@ frozen v4.3 paper).
 - [x] Tables generated programmatically; no hand-typed numbers.
 - [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
 - [x] Bibliography gate: no placeholder entries; committed `.bbl` files match a fresh BibTeX run (`scripts/check_bibliography.py`).
-- [x] Citation audit: 29 R15 references verified against publisher, proceedings, JMLR or arXiv records; see `publication/citation_audit.csv`.
+- [x] Citation audit: 31 R15 references verified against publisher, proceedings, JMLR or arXiv records; see `publication/citation_audit.csv`.
 - [x] Anonymized IEEE TAI master at `paper/r15_tai_submission/`: 10 pages,
-      title 12/15, abstract 209/250, impact 122/150, keywords 6/6; 29 cited
+      title 12/15, abstract 209/250, impact 122/150, keywords 6/6; 31 cited
       references; tables, figures, supplementary CSVs, evidence matrix and run
       inventory byte-identical to `paper/r15_fidelity/`.
 - [x] Six main figures and nine tables generated from raw artifacts.

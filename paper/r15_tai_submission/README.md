@@ -25,7 +25,7 @@ changed.
 | Abstract | 183 words, technical opening | 209 words, plain-language opening; all numbers and claims preserved |
 | Impact statement | 118 words | 122 words, plain-language version; same claims |
 | Prose sections | Technical AI-style phrasing | Humanized throughout: staged contrasts, inflated significance and stock connectors removed |
-| Related work | 9 cited references | 29 verified cited references; all entries cited and audited in `publication/citation_audit.csv` |
+| Related work | 9 cited references | 31 verified cited references; all entries cited and audited in `publication/citation_audit.csv` |
 | `physsae2026` metadata | Placeholder `PhysSAE authors` | Verified arXiv title and authors (Patil, Eshwar R. A., Honnavar) |
 | Tables, figures, supplementary | — | Byte-identical to `paper/r15_fidelity/` |
 | `evidence_matrix.csv`, `run_inventory.json` | — | Byte-identical to `paper/r15_fidelity/` |
@@ -75,7 +75,7 @@ Completed:
       without changing claims or numbers.
 - [x] Humanize all prose sections, preserving every numeric token and citation.
 - [x] Audit every reference against publisher, proceedings, JMLR or arXiv records
-      and expand the bibliography from 14 to 29 cited references.
+      and expand the bibliography from 14 to 31 cited references.
 - [x] Record the audit in `publication/citation_audit.csv` and the
       claim-to-citation map in `publication/citation_claim_map.md`.
 - [x] Correct the `physsae2026` placeholder metadata.
