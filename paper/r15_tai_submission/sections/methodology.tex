@@ -4,7 +4,9 @@
 \paragraph{PINN checkpoints.}
 All PINNs are MLPs with hidden layers $[64,64,64]$ and $\tanh$ activations.
 Burgers and Allen--Cahn use Fourier input features (16 frequencies, scale
-0.25); Poisson uses raw coordinates. Checkpoints were trained with 4000 steps,
+0.25) \cite{rahaman2019,tancik2020}; Poisson uses raw coordinates. All models
+and interventions are implemented in PyTorch \cite{paszke2019}. Checkpoints
+were trained with 4000 steps,
 batch 256, learning rate $10^{-3}$, boundary weight 1.0 and gradient clipping
 10. Parameter ranges are $a\in[0.5,1.5]$, $\nu\in[0.01,0.05]$ and
 $\varepsilon\in[0.03,0.08]$. Each family uses six independently trained
@@ -57,8 +59,9 @@ generate every table and figure from the committed JSON.
 \paragraph{Statistical analysis.}
 The independent unit is the PINN checkpoint, not the alignment initialization.
 For each checkpoint we average the three paired effects and report the median,
-minimum, maximum, 90\% bootstrap confidence interval (10,000 resamples over
-checkpoints) and the proportion of checkpoints improving. The exact two-sided
+minimum, maximum, 90\% bootstrap confidence interval
+\cite{efron1979} (10,000 resamples over checkpoints) and the proportion of
+checkpoints improving. The exact two-sided
 sign test is descriptive. The PDE-reweighting hypotheses were pre-registered:
 H1 requires a median relative PDE reduction of at least 10\% with at least
 five of six checkpoints improving; H2 requires a median field change at most

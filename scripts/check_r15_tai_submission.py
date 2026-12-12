@@ -55,6 +55,16 @@ ALLOWED_PROSE_DIFFS = {
     "related_work.tex",
     "validation.tex",
 }
+
+# The source manuscript retains the original keys for four entries that were
+# corrected in the submission master. Map them when checking citation
+# coverage so a metadata correction is not mistaken for a dropped citation.
+CITATION_KEY_ALIASES = {
+    "anthropic2023": "bricken2023",
+    "cunningham2023": "cunningham2024sae",
+    "makelov2023": "zhang2024activationpatching",
+    "wu2024": "wu2023boundlessdas",
+}
 EVIDENCE_DIRS = ("tables", "figures", "supplementary")
 EVIDENCE_FILES = ("evidence_matrix.csv", "run_inventory.json")
 
@@ -200,7 +210,7 @@ def check_numeric_and_citation_invariance() -> None:
             )
 
         src_cites = Counter(
-            key.strip()
+            CITATION_KEY_ALIASES.get(key.strip(), key.strip())
             for match in re.findall(r"\\cite\{([^}]*)\}", src)
             for key in match.split(",")
         )

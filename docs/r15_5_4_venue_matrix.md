@@ -266,10 +266,10 @@ manuscript.
 **Conversion status (2026-12-12).** The IEEE TAI master is at
 [`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Completed:
 scientific freeze, anonymization, accessibility rewrite, related-work expansion
-to 14 cited references, class and limit checks, bibliography metadata
-correction, and the evidence-invariance check. Open: anonymous artifact route,
-AI-text disclosure, external similarity check, ORCID, business model, portal
-upload and the IEEE sample-manuscript question.
+to 29 verified cited references, citation audit, class and limit checks,
+bibliography metadata correction, and the evidence-invariance check. Open:
+anonymous artifact route, AI-text disclosure, external similarity check,
+ORCID, business model, portal upload and the IEEE sample-manuscript question.
 
 ### Common to all venues
 
@@ -281,9 +281,9 @@ upload and the IEEE sample-manuscript question.
 - [ ] Provide an anonymized artifact route (for example an anonymous mirror) or
       state that code/artifacts will be released upon acceptance. Do not link
       the named repository in the anonymized submission.
-- [x] Expand the related work from 9 cited references to 14 cited references
-      (all 14 bibliography entries are now cited). This is manuscript
-      refinement, not a claim change.
+- [x] Expand the related work from 9 cited references to 29 verified cited
+      references (all 29 bibliography entries are now cited and audited).
+      This is manuscript refinement, not a claim change.
 - [ ] Confirm the AI-text disclosure position and add the required statement if
       applicable.
 - [ ] Run a similarity check against the public repository, the v4.3 manuscript
@@ -297,7 +297,7 @@ upload and the IEEE sample-manuscript question.
 - [x] Keep `IEEEtai.cls`.
 - [x] Check the source manuscript at 12/15 title, 183/250 abstract, 118/150
       impact, 6/6 keywords and 9/10 pages; check the converted master at
-      12/15 title, 236/250 abstract, 127/150 impact, 6/6 keywords and 9/10
+      12/15 title, 209/250 abstract, 122/150 impact, 6/6 keywords and 10/10
       pages.
 - [x] Rewrite the abstract, impact statement, introduction and conclusion for
       broad AI accessibility without changing claims or numbers.
@@ -362,8 +362,10 @@ decision selects the TAI row.
    three venues permit preprint overlap in principle, but the anonymized
    submission must not link a named version. Decide whether to post before or
    after the first decision.
-5. **Related-work expansion — resolved for the master.** 14 cited references;
-   further expansion is optional and must not change claims or results.
+5. **Related-work expansion — resolved for the master.** 29 verified cited
+   references, with a per-entry audit in `publication/citation_audit.csv` and a
+   claim-to-citation map in `publication/citation_claim_map.md`. Further
+   expansion is optional and must not change claims or results.
 6. **IEEE TAI asset question — open.** The sample-manuscript redistribution
    issue from R15.5.3 remains unresolved; resolve it before a public release
    announcement, not necessarily before submission.
@@ -399,10 +401,12 @@ count from `main.bbl`; bibliography-entry count from `references.bib`. The
 source abstract is **183** words, not 171: an earlier count stripped the rest of
 a line at `\%`, which is an escaped percent sign, not a LaTeX comment. The
 converted master was checked on 2026-12-12 with
-`scripts/check_r15_tai_submission.py`: 9 pages, 12/15 title, 209/250 abstract,
+`scripts/check_r15_tai_submission.py`: 10 pages, 12/15 title, 209/250 abstract,
 122/150 impact, 6/6 keywords, anonymized sources and PDF, byte-identical
 tables, figures, supplementary files, evidence matrix and run inventory, and
-unchanged numeric tokens and source citations. A prose humanization pass on
+unchanged numeric tokens and source citations. The 29 references were audited
+against publisher, proceedings, JMLR or arXiv records; see
+`publication/citation_audit.csv`. A prose humanization pass on
 2026-12-12 removed AI-style staging and inflated phrasing; it did not change
 claims, numbers or citations.
 

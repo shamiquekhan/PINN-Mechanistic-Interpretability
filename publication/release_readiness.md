@@ -5,7 +5,8 @@
 `paper/r15_tai_submission/`.
 **Commit at R15.4:** see the final commit for this file.
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class); the
-submission master is `paper/r15_tai_submission/main.pdf` (9 pages, anonymized).
+submission master is `paper/r15_tai_submission/main.pdf` (10 pages, anonymized,
+citation-audited).
 
 > **Superseding note (2026-12-12).** The R15.5.3 provenance audit is complete,
 > post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
