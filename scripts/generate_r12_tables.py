@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +19,11 @@ def fmt(x, d=3):
         return "--"
 
 
+def tex_escape(s: str) -> str:
+    """Escape characters that are special in the generated LaTeX table labels."""
+    return s.replace("_", r"\_")
+
+
 def main():
     reports = sorted((RUNS / "reports").glob("*.json"))
     metrics = sorted((RUNS / "metrics").glob("distribution_*.json"))
@@ -33,7 +37,7 @@ def main():
     for p in reports:
         d = json.loads(p.read_text())
         lines.append(
-            f"{d['pde'].replace('parametric_', '').replace('_1d', '')} {d['arch']} & "
+            f"{tex_escape(d['pde'].replace('parametric_', '').replace('_1d', ''))} {tex_escape(d['arch'])} & "
             f"{fmt(d['direct_vs_reference']['mean'])} & "
             f"{fmt(d['das_vs_reference']['mean'])} & "
             f"{fmt(d['das_vs_direct']['mean'])} & "
@@ -54,7 +58,7 @@ def main():
         d = json.loads(p.read_text())
         m = d["methods"]
         lines.append(
-            f"{d['pde'].replace('parametric_', '').replace('_1d', '')} {d['arch']} & "
+            f"{tex_escape(d['pde'].replace('parametric_', '').replace('_1d', ''))} {tex_escape(d['arch'])} & "
             f"{fmt(m['natural']['mahalanobis_mean'])} & {fmt(m['das']['mahalanobis_mean'])} & "
             f"{fmt(m['natural']['nearest_neighbour_mean'])} & {fmt(m['das']['nearest_neighbour_mean'])} \\\\"
         )

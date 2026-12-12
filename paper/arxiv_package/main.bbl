@@ -18,8 +18,8 @@ Maziar Raissi, Paris Perdikaris, and George~Em Karniadakis.
 Sifan Wang, Yujun Teng, and Paris Perdikaris.
 \newblock Understanding and mitigating gradient flow pathologies in
   physics-informed neural networks.
-\newblock In \emph{SIAM Journal on Scientific Computing}, volume~43, pages
-  A3055--A3081, 2021.
+\newblock \emph{SIAM Journal on Scientific Computing}, 43\penalty0
+  (5):\penalty0 A3055--A3081, 2021.
 
 \bibitem[Krishnapriyan et~al.(2021)Krishnapriyan, Gholami, Zewi, Mahoney, and
   Willcox]{krishnapriyan2021characterizing}
@@ -101,9 +101,11 @@ Alexander Korznikov et~al.
 \newblock Sparse autoencoders discard information relevant to target concepts.
 \newblock \emph{arXiv preprint}, 2026.
 
-\bibitem[Patil et~al.(2026)Patil, Eshwar, and Honnavar]{patil2026physSAE}
-Nandita~N. Patil, R.~A. Eshwar, and Gajanan~V. Honnavar.
-\newblock Physsae: Mechanistic interpretability with sparse autoencoders.
+\bibitem[Patil et~al.(2026)Patil, {Eshwar R. A.}, and
+  Honnavar]{patil2026physSAE}
+Nandita~N. Patil, {Eshwar R. A.}, and Gajanan~V. Honnavar.
+\newblock {PhysSAE}: Mechanistic interpretability of {PINNs} with sparse
+  autoencoders.
 \newblock \emph{arXiv preprint arXiv:2609.07061}, 2026.
 \newblock Concurrent work; penultimate-layer SAEs on six time-dependent PDE
   families reporting physical-observable alignment and spatially concentrated
@@ -159,13 +161,11 @@ Youngkyu Kim, Yoonsang Choi, Dirk Widemann, and Tarek Zohdi.
   model with shallow masked autoencoder.
 \newblock \emph{Journal of Computational Physics}, 451:\penalty0 110841, 2022.
 
-\bibitem[Chen et~al.(2023)]{chen2023toy}
-Yizhou Chen et~al.
-\newblock A toy model of superposition phase transitions.
-\newblock \emph{arXiv preprint}, 2023.
-\newblock PLACEHOLDER — the Bayesian/dynamical phase-transition analysis of
-  the Elhage toy model; verify the actual authors, title, and identifier
-  against the literature before submitting.
+\bibitem[Chen et~al.(2023)Chen, Lau, Mendel, Wei, and Murfet]{chen2023toy}
+Zhongtian Chen, Edmund Lau, Jake Mendel, Susan Wei, and Daniel Murfet.
+\newblock Dynamical versus {Bayesian} phase transitions in a toy model of
+  superposition.
+\newblock \emph{arXiv preprint arXiv:2310.06301}, 2023.
 
 \bibitem[Wu et~al.(2025)]{wu2025axbench}
 Zhengxuan Wu et~al.
