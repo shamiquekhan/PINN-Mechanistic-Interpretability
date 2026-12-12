@@ -6,17 +6,26 @@ PINNs minimize a data or boundary loss together with a PDE residual evaluated
 by automatic differentiation \cite{raissi2019,karniadakis2021}; see
 \cite{cuomo2022} for a review of scientific machine learning. Their
 multi-objective nature makes weighting, collocation and optimization choices
-part of the method. We therefore treat
+part of the method. PINN training can fail through gradient imbalance, spectral
+bias and collocation starvation
+\cite{krishnapriyan2021,wang2021gradient,wang2022ntk}; adaptive weighting and
+causality-aware training alter this balance
+\cite{mcclenny2023,wang2024causality}, and PINNacle benchmarks the behaviour
+across PDEs and architectures \cite{hao2024pinnacle}. We therefore treat
 the PINN checkpoint, its training configuration and the evaluation coordinates
 as part of the experimental unit.
 
 \paragraph{Mechanistic interpretability and causal abstraction.}
 Causal abstraction and interchange interventions test whether a high-level
-variable is causally used by a network \cite{geiger2021,geiger2022}, and the
-approach has been scaled to larger models and factual associations
-\cite{wu2024,meng2022}. In language models, distributed alignment search
-learns an orthogonal basis and interchanges a candidate subspace
-\cite{geiger2022}. We adapt that interchange to continuous PDE fields.
+variable is causally used by a network \cite{geiger2021,geiger2022}; the
+broader theoretical treatment is given by \cite{geiger2025causal}. The approach
+has been scaled to larger models and factual associations
+\cite{wu2023boundlessdas,meng2022}. Distributed alignment search learns an
+orthogonal basis and interchanges a candidate subspace by gradient descent
+\cite{geiger2022,geiger2024das}. Activation-patching studies show that the choice of
+metric and corruption method can change the resulting interpretation
+\cite{zhang2024activationpatching}. We adapt that interchange to continuous
+PDE fields.
 
 \paragraph{Distributed alignment and interchange.}
 DAS is an established intervention method. We apply it to
@@ -25,23 +34,27 @@ resulting interventions. We use a coupled source path throughout the primary
 comparisons and explicitly separate it from detached historical runs.
 
 \paragraph{Sparse representations of PINNs.}
-Sparse-autoencoder (SAE) and PCA dictionaries have been used to interpret PINN
-activations \cite{physsae2026,anthropic2023,templeton2024}. The motivation
-comes from superposition, where models represent more features than they have
-dimensions \cite{elhage2022}, and SAEs have been used to extract interpretable
-features in language models \cite{cunningham2023}. Reconstruction and linear
-decodability are useful, but neither establishes causal use on its own.
-This study asks a different question: can a parameter-dependent computation be
-causally transferred, and what else changes when it is?
+SAEs have been used to extract interpretable features in language models
+\cite{bricken2023,templeton2024,cunningham2024sae}, motivated by superposition,
+where models represent more features than they have dimensions
+\cite{elhage2022}. PhysSAE applies SAEs to PINN activations and tests whether
+the learned atoms align with physical fields \cite{physsae2026}. Recent work
+cautions that SAE features need not form canonical units of analysis
+\cite{leask2025canonical}. Reconstruction and linear decodability are useful,
+but neither establishes causal use on its own. This study asks a different
+question: can a parameter-dependent computation be causally transferred, and
+what else changes when it is?
 
 \paragraph{Multi-objective PINN optimization and distribution shift.}
 Loss weighting and gradient balancing affect PINN training
-\cite{kendall2018}. Intervened activations may leave the natural manifold even
-when the output field is close \cite{makelov2023}. We measure distributional
+\cite{kendall2018,wang2021gradient,mcclenny2023,wang2024causality}. Intervened
+activations may leave the natural manifold even when the output field is close,
+and activation-patching studies show that intervention metrics matter
+\cite{zhang2024activationpatching}. We measure distributional
 distance alongside field, derivative and PDE endpoints. We treat
 distribution-regularized objectives as exploratory because the historical MMD
-runs used a detached source path and are not directly comparable to the
-coupled primary experiments.
+\cite{gretton2012} runs used a detached source path and are not directly
+comparable to the coupled primary experiments.
 
 \begin{table}[t]
 \centering

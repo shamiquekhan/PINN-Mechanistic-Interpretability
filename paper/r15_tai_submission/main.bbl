@@ -32,11 +32,38 @@ G.~E. Karniadakis, I.~G. Kevrekidis, L.~Lu, P.~Perdikaris, S.~Wang, and
   L.~Yang, ``Physics-informed machine learning,'' \emph{Nature Reviews
   Physics}, vol.~3, no.~6, pp. 422--440, 2021.
 
+\bibitem{krishnapriyan2021}
+\BIBentryALTinterwordspacing
+A.~S. Krishnapriyan, A.~Gholami, S.~Zhe, R.~M. Kirby, and M.~W. Mahoney,
+  ``Characterizing possible failure modes in physics-informed neural
+  networks,'' in \emph{Advances in Neural Information Processing Systems},
+  vol.~34, 2021. [Online]. Available: \url{https://arxiv.org/abs/2109.01050}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wang2021gradient}
+S.~Wang, Y.~Teng, and P.~Perdikaris, ``Understanding and mitigating gradient
+  flow pathologies in physics-informed neural networks,'' \emph{SIAM Journal on
+  Scientific Computing}, vol.~43, no.~5, pp. A3055--A3081, 2021.
+
 \bibitem{geiger2022}
-A.~Geiger, Z.~Wu, H.~Lu, J.~Rozner, E.~Kreiss, T.~Icard, N.~Goodman, and
+\BIBentryALTinterwordspacing
+A.~Geiger, Z.~Wu, H.~Lu, J.~Rozner, E.~Kreiss, T.~Icard, N.~D. Goodman, and
   C.~Potts, ``Inducing causal structure for interpretable neural networks,'' in
   \emph{Proceedings of the 39th International Conference on Machine Learning},
-  2022.
+  ser. Proceedings of Machine Learning Research, vol. 162.\hskip 1em plus 0.5em
+  minus 0.4em\relax PMLR, 2022, pp. 7324--7338. [Online]. Available:
+  \url{https://proceedings.mlr.press/v162/geiger22a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{geiger2024das}
+\BIBentryALTinterwordspacing
+A.~Geiger, Z.~Wu, C.~Potts, T.~Icard, and N.~Goodman, ``Finding alignments
+  between interpretable causal variables and distributed neural
+  representations,'' in \emph{Proceedings of the Third Conference on Causal
+  Learning and Reasoning}, ser. Proceedings of Machine Learning Research, vol.
+  236.\hskip 1em plus 0.5em minus 0.4em\relax PMLR, 2024, pp. 160--187.
+  [Online]. Available: \url{https://proceedings.mlr.press/v236/geiger24a.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{physsae2026}
 N.~N. Patil, {Eshwar R. A.}, and G.~V. Honnavar, ``{PhysSAE}: Mechanistic
@@ -49,42 +76,101 @@ S.~Cuomo, V.~S. Di~Cola, F.~Giampaolo, G.~Rozza, M.~Raissi, and F.~Piccialli,
   we are and what's next,'' \emph{Journal of Scientific Computing}, vol.~92,
   no.~3, p.~88, 2022.
 
+\bibitem{wang2022ntk}
+S.~Wang, X.~Yu, and P.~Perdikaris, ``When and why {PINNs} fail to train: A
+  neural tangent kernel perspective,'' \emph{Journal of Computational Physics},
+  vol. 449, p. 110768, 2022.
+
+\bibitem{mcclenny2023}
+L.~D. McClenny and U.~M. Braga-Neto, ``Self-adaptive physics-informed neural
+  networks,'' \emph{Journal of Computational Physics}, vol. 474, p. 111722,
+  2023.
+
+\bibitem{wang2024causality}
+S.~Wang, S.~Sankaran, and P.~Perdikaris, ``Respecting causality for training
+  physics-informed neural networks,'' \emph{Computer Methods in Applied
+  Mechanics and Engineering}, vol. 421, p. 116813, 2024.
+
+\bibitem{hao2024pinnacle}
+Z.~Hao, J.~Yao, C.~Su, H.~Su, Z.~Wang, F.~Lu, Z.~Xia, Y.~Zhang, S.~Liu, L.~Lu,
+  and J.~Zhu, ``{PINNacle}: A comprehensive benchmark of physics-informed
+  neural networks for solving {PDEs},'' in \emph{Advances in Neural Information
+  Processing Systems}, vol.~37, 2024, pp. 76\,721--76\,774.
+
 \bibitem{geiger2021}
+\BIBentryALTinterwordspacing
 A.~Geiger, H.~Lu, T.~Icard, and C.~Potts, ``Causal abstractions of neural
   networks,'' in \emph{Advances in Neural Information Processing Systems},
-  2021.
+  vol.~34, 2021. [Online]. Available: \url{https://arxiv.org/abs/2106.02997}
+\BIBentrySTDinterwordspacing
 
-\bibitem{wu2024}
-Z.~Wu, A.~Geiger, J.~Huang, C.~Potts, and T.~Icard, ``Interpretability at
-  scale: Identifying causal mechanisms in alpaca,'' \emph{arXiv preprint
-  arXiv:2305.08809}, 2024.
+\bibitem{geiger2025causal}
+\BIBentryALTinterwordspacing
+A.~Geiger, D.~Ibeling, A.~Zur, M.~Chaudhary, S.~Chauhan, J.~Huang, A.~Arora,
+  Z.~Wu, N.~Goodman, C.~Potts, and T.~Icard, ``Causal abstraction: A
+  theoretical foundation for mechanistic interpretability,'' \emph{Journal of
+  Machine Learning Research}, vol.~26, no.~83, pp. 1--64, 2025. [Online].
+  Available: \url{https://jmlr.org/papers/v26/23-0058.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wu2023boundlessdas}
+Z.~Wu, A.~Geiger, T.~Icard, C.~Potts, and N.~Goodman, ``Interpretability at
+  scale: Identifying causal mechanisms in alpaca,'' in \emph{Advances in Neural
+  Information Processing Systems}, vol.~36, 2023, pp. 78\,205--78\,226.
 
 \bibitem{meng2022}
+\BIBentryALTinterwordspacing
 K.~Meng, D.~Bau, A.~Andonian, and Y.~Belinkov, ``Locating and editing factual
   associations in {GPT},'' in \emph{Advances in Neural Information Processing
-  Systems}, 2022.
+  Systems}, vol.~35, 2022. [Online]. Available:
+  \url{https://arxiv.org/abs/2202.05262}
+\BIBentrySTDinterwordspacing
 
-\bibitem{anthropic2023}
+\bibitem{zhang2024activationpatching}
+F.~Zhang and N.~Nanda, ``Towards best practices of activation patching in
+  language models: Metrics and methods,'' in \emph{International Conference on
+  Learning Representations}, 2024.
+
+\bibitem{bricken2023}
+\BIBentryALTinterwordspacing
 T.~Bricken, A.~Templeton, J.~Batson, B.~Chen, A.~Jermyn, T.~Conerly, N.~Turner,
   C.~Anil, C.~Denison, A.~Askell \emph{et~al.}, ``Towards monosemanticity:
-  Decomposing language models with dictionary learning,'' \emph{Transformer
-  Circuits Thread}, 2023.
+  Decomposing language models with dictionary learning,'' Transformer Circuits
+  Thread, 2023. [Online]. Available:
+  \url{https://transformer-circuits.pub/2023/monosemantic-features/index.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{templeton2024}
+\BIBentryALTinterwordspacing
 A.~Templeton, T.~Conerly, J.~Marcus, J.~Lindsey, T.~Bricken, B.~Chen,
   A.~Pearce, C.~Citro, E.~Ameisen, A.~Jones \emph{et~al.}, ``Scaling
   monosemanticity: Extracting interpretable features from claude 3 sonnet,''
-  \emph{Transformer Circuits Thread}, 2024.
+  Transformer Circuits Thread, 2024. [Online]. Available:
+  \url{https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{cunningham2024sae}
+\BIBentryALTinterwordspacing
+H.~Cunningham, A.~Ewart, L.~Riggs, R.~Huben, and L.~Sharkey, ``Sparse
+  autoencoders find highly interpretable features in language models,'' in
+  \emph{International Conference on Learning Representations}, 2024. [Online].
+  Available:
+  \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Abstract-Conference.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{elhage2022}
+\BIBentryALTinterwordspacing
 N.~Elhage, T.~Hume, C.~Olsson, N.~Schiefer, T.~Henighan, S.~Kravec,
   Z.~Hatfield-Dodds, R.~Lasenby, D.~Drain, C.~Chen \emph{et~al.}, ``Toy models
-  of superposition,'' \emph{Transformer Circuits Thread}, 2022.
+  of superposition,'' Transformer Circuits Thread, 2022. [Online]. Available:
+  \url{https://transformer-circuits.pub/2022/toy_model/index.html}
+\BIBentrySTDinterwordspacing
 
-\bibitem{cunningham2023}
-H.~Cunningham, A.~Ewart, L.~Riggs, R.~Huben, and L.~Sharkey, ``Sparse
-  autoencoders find highly interpretable features in language models,''
-  \emph{arXiv preprint arXiv:2309.08600}, 2023.
+\bibitem{leask2025canonical}
+P.~Leask, B.~Bussmann, M.~Pearce, J.~Bloom, C.~Tigges, N.~Al~Moubayed,
+  L.~Sharkey, and N.~Nanda, ``Sparse autoencoders do not find canonical units
+  of analysis,'' in \emph{International Conference on Learning
+  Representations}, 2025.
 
 \bibitem{kendall2018}
 A.~Kendall, Y.~Gal, and R.~Cipolla, ``Multi-task learning using uncertainty to
@@ -92,9 +178,51 @@ A.~Kendall, Y.~Gal, and R.~Cipolla, ``Multi-task learning using uncertainty to
   IEEE Conference on Computer Vision and Pattern Recognition}, 2018, pp.
   7482--7491.
 
-\bibitem{makelov2023}
-A.~Makelov, G.~Lange, and N.~Nanda, ``Towards best practices of activation
-  patching in language models: Metrics and methods,'' in \emph{International
-  Conference on Learning Representations}, 2023.
+\bibitem{gretton2012}
+\BIBentryALTinterwordspacing
+A.~Gretton, K.~M. Borgwardt, M.~J. Rasch, B.~Sch{\"o}lkopf, and A.~Smola, ``A
+  kernel two-sample test,'' \emph{Journal of Machine Learning Research},
+  vol.~13, no.~25, pp. 723--773, 2012. [Online]. Available:
+  \url{https://jmlr.org/papers/v13/gretton12a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{rahaman2019}
+\BIBentryALTinterwordspacing
+N.~Rahaman, A.~Baratin, D.~Arpit, F.~Draxler, M.~Lin, F.~Hamprecht, Y.~Bengio,
+  and A.~Courville, ``On the spectral bias of neural networks,'' in
+  \emph{Proceedings of the 36th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol.~97.\hskip 1em plus 0.5em
+  minus 0.4em\relax PMLR, 2019, pp. 5301--5310. [Online]. Available:
+  \url{https://proceedings.mlr.press/v97/rahaman19a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{tancik2020}
+\BIBentryALTinterwordspacing
+M.~Tancik, P.~P. Srinivasan, B.~Mildenhall, S.~Fridovich-Keil, N.~Raghavan,
+  U.~Singhal, R.~Ramamoorthi, J.~T. Barron, and R.~Ng, ``Fourier features let
+  networks learn high frequency functions in low dimensional domains,'' in
+  \emph{Advances in Neural Information Processing Systems}, vol.~33, 2020.
+  [Online]. Available: \url{https://arxiv.org/abs/2006.10739}
+\BIBentrySTDinterwordspacing
+
+\bibitem{paszke2019}
+\BIBentryALTinterwordspacing
+A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen,
+  Z.~Lin, N.~Gimelshein, L.~Antiga, A.~Desmaison, A.~K{\"o}pf, E.~Yang,
+  Z.~DeVito, M.~Raison, A.~Tejani, S.~Chilamkurthy, B.~Steiner, L.~Fang,
+  J.~Bai, and S.~Chintala, ``{PyTorch}: An imperative style, high-performance
+  deep learning library,'' in \emph{Advances in Neural Information Processing
+  Systems}, vol.~32, 2019, pp. 8026--8037. [Online]. Available:
+  \url{https://arxiv.org/abs/1912.01703}
+\BIBentrySTDinterwordspacing
+
+\bibitem{efron1979}
+B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{The
+  Annals of Statistics}, vol.~7, no.~1, pp. 1--26, 1979.
+
+\bibitem{weideman2000}
+J.~A.~C. Weideman and S.~C. Reddy, ``A {MATLAB} differentiation matrix suite,''
+  \emph{ACM Transactions on Mathematical Software}, vol.~26, no.~4, pp.
+  465--519, 2000.
 
 \end{thebibliography}

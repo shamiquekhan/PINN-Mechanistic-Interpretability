@@ -12,13 +12,17 @@ intervention on those structures preserves the physics behind the output.
 
 Physics-informed neural networks (PINNs) solve forward and inverse problems by
 embedding a governing differential equation in the training objective
-\cite{raissi2019,karniadakis2021}. A PINN trained over a family of physical
-parameters does more than fit one field: it encodes a parameter-conditioned
-computation. Mechanistic interpretability asks whether that computation is
+\cite{raissi2019,karniadakis2021}. Their training is sensitive to loss
+balancing, gradient pathologies and spectral bias
+\cite{krishnapriyan2021,wang2021gradient}. A PINN trained over a family of
+physical parameters does more than fit one field: it encodes a
+parameter-conditioned computation. Mechanistic interpretability asks whether that computation is
 represented in a way that can be isolated, transferred and tested.
 
 Causal interchange interventions provide a direct test
-\cite{geiger2022}. A source and a target parameter configuration are evaluated
+\cite{geiger2022}. Distributed alignment search (DAS) learns a distributed
+subspace for this interchange by gradient descent \cite{geiger2024das}. A
+source and a target parameter configuration are evaluated
 on the same coordinates; an alignment selects a candidate subspace of a hidden
 activation; replacing the source subspace with the target subspace produces a
 counterfactual prediction. If the intervention recovers the source-parameter
