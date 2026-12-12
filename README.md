@@ -21,7 +21,7 @@ manuscript sources; neither is the evidence base for the other.
 
 | Manuscript | Status | Source | Evidence map | Verify / regenerate |
 | --- | --- | --- | --- | --- |
-| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit complete; **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](paper/r15_tai_submission/) (PR #6, `d286f1a`); repo-wide prose humanization merged at `57bf10b` (PR #8); R15.5.5 external review not started; not submitted | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
+| **R15 fidelity/DAS** — *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | Current journal draft (R15.4); R15.5.3 audit complete; **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](paper/r15_tai_submission/) (10 pages, 31 verified references; PRs #6, #11, #12); repo-wide prose humanization merged at `57bf10b` (PR #8); 9-page variants archived at `6dbcae9` (PR #13); R15.5.5 external review not started; not submitted | [`paper/r15_fidelity/`](paper/r15_fidelity/) | [`evidence_matrix.csv`](paper/r15_fidelity/evidence_matrix.csv), [`run_inventory.json`](paper/r15_fidelity/run_inventory.json) | `python scripts/inventory_r15_runs.py`; `python scripts/generate_r15_tables.py`; build steps in the [R15 README](paper/r15_fidelity/README.md) |
 | **v4.3 SAE/PCA** — *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* | Frozen publication campaign | [`paper/main.tex`](paper/main.tex) | [`RESULTS.md`](RESULTS.md), [`docs/experiment_matrix.md`](docs/experiment_matrix.md) | `bash scripts/reproduce_main_results.sh` |
 
 The R15 manuscript is the fidelity/DAS study. The v4.3 SAE/PCA campaign
@@ -29,10 +29,10 @@ described below is a separate paper; it is not the evidence base for the R15
 claims and should not be read as one. The full claim-to-artifact mapping,
 frozen commits and known exclusions are in
 [`docs/paper_repository_map.md`](docs/paper_repository_map.md). The last
-verified public merge is `57bf10b` (PR #8; the R15.5.4 merge `d286f1a` was its
-base); run `git rev-parse origin/main` for the live tip. The R15 evidence
-snapshot is `aa2c62f`, and the reviewed release-identity candidate was
-`ddf4c28`.
+verified public merge is `6dbcae9` (PR #13; the citation-correction merge
+`7593bc9` was its base); run `git rev-parse origin/main` for the live tip. The
+R15 evidence snapshot is `aa2c62f`, and the reviewed release-identity candidate
+was `ddf4c28`.
 
 ---
 
@@ -468,7 +468,9 @@ provenance. Post-review release-identity consolidation merged at `ccd18c01`
 the post-PR-#4 record merged at `83ff04c` (PR #5); R15.5.4 selected IEEE TAI
 and added the anonymized master at
 [`paper/r15_tai_submission/`](paper/r15_tai_submission/) (PR #6, `d286f1a`).
-A repo-wide prose humanization pass merged at `57bf10b` (PR #8).
+A repo-wide prose humanization pass merged at `57bf10b` (PR #8). The TAI
+bibliography was audited and expanded to 31 verified references (PRs #11–#12),
+and the three supplied 9-page variants were archived with hashes (PR #13).
 Draft not yet submitted; R15.5.5 external review remains.
 
 R15.2/R15.3 full manuscript draft and structured review complete: 8-page IEEE

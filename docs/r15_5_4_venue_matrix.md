@@ -6,18 +6,19 @@ No manuscript has been submitted.
 **Prepared:** 2026-12-11; updated 2026-12-12.
 **Public base:** `83ff04c` (PR #5 merge); the venue branch merged at `d286f1a`
 (PR #6, 2026-12-12); the repo-wide humanization merged at `57bf10b` (PR #8,
-2026-12-12).
+2026-12-12); the citation audit and correction merged at `89c34d5` and
+`7593bc9` (PRs #11–#12); the variant archive merged at `6dbcae9` (PR #13).
 **Manuscript:** `paper/r15_fidelity/main.pdf` (9 pages, IEEE TAI class).
 
 > R15.5.4 venue selection and conversion are complete for IEEE TAI. This file
 > records the comparison and the decision; the submission master is
 > [`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Submission,
 > external review remain separate.
-> The unmerged `research/phase2-bibliography` branch is a separate
-> bibliography/wheel workstream; it does not change anything here.
+> The Phase 2 bibliography/wheel workstream merged at `2df38ad` (PR #10); it
+> does not change the venue decision.
 
-**Record note.** `publication/release_manifest.md` records `57bf10b` (PR #8,
-the repo-wide humanization merge) as the last verified public merge. The R15.5.4
+**Record note.** `publication/release_manifest.md` records `6dbcae9` (PR #13,
+the variant archive merge) as the last verified public merge. The R15.5.4
 conversion merged earlier at `d286f1a` (PR #6). The live tip can always be
 checked with `git ls-remote origin main`.
 

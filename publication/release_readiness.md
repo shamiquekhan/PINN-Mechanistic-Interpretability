@@ -8,21 +8,27 @@
 submission master is `paper/r15_tai_submission/main.pdf` (10 pages, anonymized,
 citation-audited).
 
-> **Superseding note (2026-12-12).** The R15.5.3 provenance audit is complete,
+> **Superseding note (2026-12-13).** The R15.5.3 provenance audit is complete,
 > post-review release-identity consolidation is merged at `ccd18c01` (PR #3),
 > the release-record consistency updates are merged at `4cad501` (PR #4) and
 > `83ff04c` (PR #5), the R15.5.4 IEEE TAI master is merged at `d286f1a` (PR #6),
 > the post-R15.5.4 record refresh is merged at `03c70f6` (PR #7), the repo-wide
-> prose humanization is merged at `57bf10b` (PR #8), and the current release
-> identity, environment and verification receipt are in
+> prose humanization is merged at `57bf10b` (PR #8), the humanization record
+> sync is merged at `0d4c5d8` (PR #9), the wheel and bibliography gates are
+> merged at `2df38ad` (PR #10), the bibliography audit is merged at `89c34d5`
+> (PR #11), the interchange/solver correction is merged at `7593bc9` (PR #12),
+> and the 9-page variants are archived at `6dbcae9` (PR #13). The current
+> release identity, environment and verification receipt are in
 > [`release_manifest.md`](release_manifest.md). **R15.5.4 is complete:** IEEE
 > TAI was selected on 2026-12-12 and the anonymized master is
-> `paper/r15_tai_submission/`; the comparison is in
-> [`docs/r15_5_4_venue_matrix.md`](../docs/r15_5_4_venue_matrix.md). No
-> manuscript has been submitted; R15.5.5 external review is next. The R15.4
-> verification figures below are a historical receipt, not the current tree's
-> test count. Per-checkpoint identity controls are complete (R15.5.0; 108/108);
-> the remaining camera-ready list below is updated accordingly.
+> `paper/r15_tai_submission/` (10 pages, 31 verified references); the comparison
+> is in [`docs/r15_5_4_venue_matrix.md`](../docs/r15_5_4_venue_matrix.md). The
+> three supplied 9-page variants are archived, not for submission; see
+> [`r15_rewrite_comparison.md`](r15_rewrite_comparison.md). No manuscript has
+> been submitted; R15.5.5 external review is next. The R15.4 verification
+> figures below are a historical receipt, not the current tree's test count.
+> Per-checkpoint identity controls are complete (R15.5.0; 108/108); the
+> remaining camera-ready list below is updated accordingly.
 
 ## 1. Package inventory
 
