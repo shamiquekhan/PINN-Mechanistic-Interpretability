@@ -7,17 +7,18 @@
 **v4.3.2 historical verification:** 296 passed, 1 skipped (297 collected) · grounding PASS · 33/33 frozen checksums
 **R11 causal-alignment extension:** complete (12 runs); strict overall R11b, 7 R11a / 5 R11b per run
 
-> **Repository engineering status (2026-12-11).** The last verified public merge
-> is `4cad501` (PR #4: release-record consistency); run
+> **Repository engineering status (2026-12-13).** The last verified public merge
+> is `6dbcae9` (PR #13: manuscript-variant archive); run
 > `git rev-parse origin/main` for the live tip. PR #3, merged at `ccd18c01`,
 > added the post-review release-identity consolidation; PR #2
 > (`research/r15-5-3-provenance`) merged at `aa2c62f` is the prior public base.
 > The reviewed release-identity candidate was `ddf4c28`, the final PR #3 head
-> was `72a6d91`, and PR #4 merged the branch head `cfd9552`. CI is four
-> workflows; all four passed on the `4cad501` merge, and 345 tests pass
-> CPU-only. The v4.3.2 verification figures below are the historical release
-> record, not the current tree's test count. Current release identity and
-> evidence completeness:
+> was `72a6d91`, and PR #4 merged the branch head `cfd9552`. PRs #6–#13 added
+> the IEEE TAI master, the citation audit, the final-readiness corrections and
+> the variant archive. CI is four workflows; all seven jobs passed on the
+> `6dbcae9` merge, and 345 tests pass CPU-only. The v4.3.2 verification figures
+> below are the historical release record, not the current tree's test count.
+> Current release identity and evidence completeness:
 > [`publication/release_manifest.md`](publication/release_manifest.md).
 
 ---

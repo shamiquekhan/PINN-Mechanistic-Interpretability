@@ -1,10 +1,10 @@
 # R15 reproducibility checklist
 
 Baseline: `7579162` (experimental freeze). Last verified public merge:
-`57bf10b` (PR #8; the R15.5.4 merge `d286f1a` was its base); run
+`6dbcae9` (PR #13; the citation-correction merge `7593bc9` was its base); run
 `git rev-parse origin/main` for the live tip. Manuscript: `paper/r15_fidelity/`;
-the anonymized IEEE TAI master is `paper/r15_tai_submission/` (separate from the
-frozen v4.3 paper).
+the anonymized IEEE TAI master is `paper/r15_tai_submission/` (10 pages, 31
+verified references; separate from the frozen v4.3 paper).
 
 ## Evidence and counts
 - [x] 306 R14 alignment runs derived from raw per-run JSON
@@ -34,6 +34,11 @@ frozen v4.3 paper).
       title 12/15, abstract 209/250, impact 122/150, keywords 6/6; 31 cited
       references; tables, figures, supplementary CSVs, evidence matrix and run
       inventory byte-identical to `paper/r15_fidelity/`.
+- [x] Canonical submission source frozen at `paper/r15_tai_submission/` (PR #12,
+      `7593bc9`); the three supplied 9-page variants and rewrite source are
+      archived under `paper/archive/r15_variants/` with SHA-256 hashes and a
+      not-for-submission notice (PR #13, `6dbcae9`); comparison in
+      `publication/r15_rewrite_comparison.md`.
 - [x] Six main figures and nine tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
 - [x] Reference-solver resolution table generated from R12 solver validation.

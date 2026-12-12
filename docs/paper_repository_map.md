@@ -1,13 +1,15 @@
 # Paper-to-repository map
 
 **Status:** release-readiness documentation, 2026-12-12.
-**Last verified public merge:** `57bf10b25c4c2329ef93795eed8886fb40aaff5b`
-(PR #8); run `git rev-parse origin/main` for the live tip.
+**Last verified public merge:** `6dbcae9e5c370b509bd9e41b8455f157aad1ee2a`
+(PR #13); run `git rev-parse origin/main` for the live tip.
 **Provenance chain:** PR #2 base `aa2c62f`; PR #3 reviewed candidate `ddf4c28`;
 PR #3 final head `72a6d91`; PR #3 merge `ccd18c01`; PR #4 head `cfd9552`;
 PR #4 merge `4cad501`; PR #5 head `ea87e2a`, merge `83ff04c`; PR #6 head
 `efb3666`, merge `d286f1a`; PR #7 head `bd720d8`, merge `03c70f6`; PR #8 head
-`907cc68`, merge `57bf10b`.
+`907cc68`, merge `57bf10b`; PR #9 head `4b7f8fc`, merge `0d4c5d8`; PR #10 head
+`2eb976f`, merge `2df38ad`; PR #11 head `51e41eb`, merge `89c34d5`; PR #12 head
+`ae9bc14`, merge `7593bc9`; PR #13 head `b321007`, merge `6dbcae9`.
 **Purpose:** identify which manuscript a reader is looking at, which
 artifacts support its claims, and which material is explicitly out of scope.
 
@@ -21,7 +23,7 @@ is claimed.
 | --- | --- | --- |
 | **Title** | *Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks* | *When Sparse Features Become Mechanistic: Representation Geometry and Causal Interpretability in Physics-Informed Neural Networks* |
 | **Source** | [`paper/r15_fidelity/`](../paper/r15_fidelity/) | [`paper/main.tex`](../paper/main.tex) |
-| **Status** | Current journal draft (R15.4); R15.5.3 audit complete; post-review release-identity consolidation merged at `ccd18c01` (PR #3), release-record consistency merged at `4cad501` (PR #4) and `83ff04c` (PR #5), **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](../paper/r15_tai_submission/) (PR #6, `d286f1a`), and repo-wide prose humanization merged at `57bf10b` (PR #8); R15.5.5 external review not started; not submitted | Frozen publication campaign (v4.3) |
+| **Status** | Current journal draft (R15.4); R15.5.3 audit complete; post-review release-identity consolidation merged at `ccd18c01` (PR #3), release-record consistency merged at `4cad501` (PR #4) and `83ff04c` (PR #5), **R15.5.4 complete** — IEEE TAI selected, anonymized master at [`paper/r15_tai_submission/`](../paper/r15_tai_submission/) (10 pages, 31 verified references; PRs #6, #11, #12), repo-wide prose humanization merged at `57bf10b` (PR #8), and the 9-page variants archived at `6dbcae9` (PR #13); R15.5.5 external review not started; not submitted | Frozen publication campaign (v4.3) |
 | **Evidence tier** | R11–R14.7 coupled-source DAS/fidelity experiments | v4.3 SAE/PCA campaign (H1–H19, R1–R10) |
 | **Claim ledger** | [`evidence_matrix.csv`](../paper/r15_fidelity/evidence_matrix.csv) (20 claims) | [`RESULTS.md`](../RESULTS.md) §8 claim ladder |
 | **Run inventory** | [`run_inventory.json`](../paper/r15_fidelity/run_inventory.json) (306 alignment runs) | `runs/` campaign artifacts |
@@ -53,6 +55,20 @@ as evidence for the other.
   (PR #6, head `efb3666`). No manuscript has been submitted.
 - **Repo-wide prose humanization:** merged at `57bf10b` (PR #8, head `907cc68`).
   First-party prose and comments only; no evidence file changed.
+- **Citation audit and expansion:** PR #11 (`89c34d5`, head `51e41eb`) expanded
+  the TAI bibliography from 14 to 29 verified references and added
+  `publication/citation_audit.csv` and `publication/citation_claim_map.md`;
+  PR #12 (`7593bc9`, head `ae9bc14`) added the Gao/Daw collocation sources and
+  brought the master to 31.
+- **Final-readiness correction:** PR #12 corrected the source/target
+  interchange direction to match `h_cf = (I-P)h_base + P h_src`, replaced the
+  Chebyshev solver citation with Trefethen (2000), and separated the collocation
+  coverage claim from gradient-flow and spectral-bias failures.
+- **Variant archive:** PR #13 (`6dbcae9`, head `b321007`) archived the three
+  supplied 9-page variants and the 31-reference rewrite under
+  `paper/archive/r15_variants/` with SHA-256 hashes. The canonical master
+  remains `paper/r15_tai_submission/`; the rewrite is not a drop-in
+  replacement. See `publication/r15_rewrite_comparison.md`.
 - **Protocol:** `docs/r14_protocol.md`; preregistered H1/H2 margins and the
   checkpoint-level inferential unit.
 - **Primary cohort:** 18 checkpoints (six per family), 108 saved primary
@@ -162,8 +178,12 @@ including the R15.5.0 validation-reporting update, was reviewed at `ddf4c28`,
 merged from `72a6d91` as `ccd18c01` (PR #3), and the release-record
 consistency updates merged as `4cad501` (PR #4) and `83ff04c` (PR #5). The
 R15.5.4 IEEE TAI master merged as `d286f1a` (PR #6); the release-record refresh
-merged as `03c70f6` (PR #7), and the repo-wide prose humanization merged as
-`57bf10b` (PR #8). The master is not submitted.
+merged as `03c70f6` (PR #7), the repo-wide prose humanization merged as
+`57bf10b` (PR #8), the humanization record sync merged as `0d4c5d8` (PR #9),
+the wheel and bibliography gates merged as `2df38ad` (PR #10), the bibliography
+audit merged as `89c34d5` (PR #11), the interchange/solver correction merged as
+`7593bc9` (PR #12), and the variant archive merged as `6dbcae9` (PR #13). The
+master is not submitted.
 These identifiers are not interchangeable. A single release
 version has not been assigned; do not infer that `3.0.0`, `4.3.0` and `v4.3.2`
 describe the same artifact.
