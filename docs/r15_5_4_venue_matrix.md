@@ -266,7 +266,7 @@ manuscript.
 **Conversion status (2026-12-12).** The IEEE TAI master is at
 [`paper/r15_tai_submission/`](../paper/r15_tai_submission/). Completed:
 scientific freeze, anonymization, accessibility rewrite, related-work expansion
-to 29 verified cited references, citation audit, class and limit checks,
+to 31 verified cited references, citation audit, class and limit checks,
 bibliography metadata correction, and the evidence-invariance check. Open:
 anonymous artifact route, AI-text disclosure, external similarity check,
 ORCID, business model, portal upload and the IEEE sample-manuscript question.
@@ -281,8 +281,8 @@ ORCID, business model, portal upload and the IEEE sample-manuscript question.
 - [ ] Provide an anonymized artifact route (for example an anonymous mirror) or
       state that code/artifacts will be released upon acceptance. Do not link
       the named repository in the anonymized submission.
-- [x] Expand the related work from 9 cited references to 29 verified cited
-      references (all 29 bibliography entries are now cited and audited).
+- [x] Expand the related work from 9 cited references to 31 verified cited
+      references (all 31 bibliography entries are now cited and audited).
       This is manuscript refinement, not a claim change.
 - [ ] Confirm the AI-text disclosure position and add the required statement if
       applicable.
@@ -362,7 +362,7 @@ decision selects the TAI row.
    three venues permit preprint overlap in principle, but the anonymized
    submission must not link a named version. Decide whether to post before or
    after the first decision.
-5. **Related-work expansion — resolved for the master.** 29 verified cited
+5. **Related-work expansion — resolved for the master.** 31 verified cited
    references, with a per-entry audit in `publication/citation_audit.csv` and a
    claim-to-citation map in `publication/citation_claim_map.md`. Further
    expansion is optional and must not change claims or results.
@@ -404,7 +404,7 @@ converted master was checked on 2026-12-12 with
 `scripts/check_r15_tai_submission.py`: 10 pages, 12/15 title, 209/250 abstract,
 122/150 impact, 6/6 keywords, anonymized sources and PDF, byte-identical
 tables, figures, supplementary files, evidence matrix and run inventory, and
-unchanged numeric tokens and source citations. The 29 references were audited
+unchanged numeric tokens and source citations. The 31 references were audited
 against publisher, proceedings, JMLR or arXiv records; see
 `publication/citation_audit.csv`. A prose humanization pass on
 2026-12-12 removed AI-style staging and inflated phrasing; it did not change

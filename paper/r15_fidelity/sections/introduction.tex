@@ -10,9 +10,10 @@ represented in a way that can be isolated, transferred and tested.
 
 Causal interchange interventions provide a direct test
 \cite{geiger2022}. A source and a target parameter configuration are evaluated
-on the same coordinates; an alignment selects a candidate subspace of a hidden
-activation; replacing the source subspace with the target subspace produces a
-counterfactual prediction. If the intervention recovers the source-parameter
+on the same coordinates. The alignment selects a candidate subspace of the
+hidden activation, and the counterfactual is formed by replacing the target
+activation's selected component with the corresponding source activation
+component. If the intervention recovers the source-parameter
 computation, the alignment has found a causally relevant direction. This
 approach has been developed for language models and has recently been applied
 to PINNs with sparse-autoencoder-style dictionaries \cite{physsae2026}.
