@@ -28,8 +28,9 @@ frozen v4.3 paper).
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
 - [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
+- [x] Bibliography gate: no placeholder entries; committed `.bbl` files match a fresh BibTeX run (`scripts/check_bibliography.py`).
 - [x] Anonymized IEEE TAI master at `paper/r15_tai_submission/`: 9 pages,
-      title 12/15, abstract 236/250, impact 127/150, keywords 6/6; tables,
+      title 12/15, abstract 209/250, impact 122/150, keywords 6/6; tables,
       figures, supplementary CSVs, evidence matrix and run inventory
       byte-identical to `paper/r15_fidelity/`.
 - [x] Six main figures and nine tables generated from raw artifacts.
@@ -54,6 +55,8 @@ frozen v4.3 paper).
 - [x] BC/IC weak-gradient classification and exclusion documented.
 
 ## Before public release
+- [x] Wheel builds and all 11 top-level packages import from an isolated
+      install (`scripts/check_wheel.py`).
 - [x] Verify licences for code, data and third-party dependencies
       (`publication/dependency_licences.md`).
 - [x] Check repository for secrets/local configuration/personal information.

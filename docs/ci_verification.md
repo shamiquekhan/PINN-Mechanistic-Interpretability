@@ -19,10 +19,10 @@ no step trains a model, runs an alignment campaign, or rewrites a manifest.
 
 | Layer | Workflow | Purpose |
 | --- | --- | --- |
-| 1 | `software-quality.yml` | compilation, imports, lint ratchet, config tests, repository audit |
+| 1 | `software-quality.yml` | compilation, imports, wheel build/import, lint ratchet, config tests, repository audit |
 | 2 | `scientific-regression.yml` | PDE, autograd/derivative, graph, residual, loss, R14/R15 protocol tests |
 | 3 | `evidence-integrity.yml` | integrity **and** coverage as separate verdicts, grounding gates, identity verifier |
-| 4 | `publication.yml` | run inventory, R15 grounding, both source manuscripts and the anonymized TAI submission master in a temporary copy |
+| 4 | `publication.yml` | run inventory, bibliography integrity, R15 grounding, both source manuscripts and the anonymized TAI submission master in a temporary copy |
 
 Each test file runs in exactly **one** layer, so the totals still add up:
 
@@ -172,7 +172,28 @@ mismatch, a rewritten manifest, or a spurious training run.
 
 The check enforces that shape; any deviation fails.
 
-## 5. Nothing writes into evidence
+## 5. The wheel is built and imported from an isolated install
+
+`pyproject.toml` is the installable package surface. The v3.0.0 wheel was
+missing `causal_alignment` because the setuptools include list did not name it;
+`scripts/check_wheel.py` now builds a wheel from a temporary copy of every
+top-level package, rejects evidence/tests/caches/generated output, installs the
+wheel with `--no-deps` into a temporary target, and imports every package from
+outside the repository. The check runs in layer 1 on both Python versions.
+
+## 6. Bibliography integrity is checked against a fresh BibTeX run
+
+Every `references.bib` under `paper/` with a sibling `main.tex` is an active
+manuscript: the frozen v4.3 paper, the R15 draft, the R11 focused draft and the
+anonymized TAI master. `scripts/check_bibliography.py` fails on placeholder
+authors or titles, runs a fresh LaTeX + BibTeX pass in a temporary copy, fails
+on BibTeX warnings, missing entries or an empty bibliography, and compares the
+freshly generated `.bbl` with the committed one when the `.bbl` is tracked.
+R11's `.bbl` is intentionally untracked, so its `.bib` and generated
+bibliography are checked instead. The gate runs in the publication layer and
+in CI.
+
+## 7. Nothing writes into evidence
 
 Every layer asserts that verification did not modify tracked evidence:
 
@@ -203,7 +224,7 @@ The master's PDF is also built in `mktemp -d`, so the check cannot modify
 `paper/`. Passing this check means the master is anonymized and within the
 recorded format limits; it does not mean the manuscript was submitted.
 
-## 6. What this CI does not claim
+## 8. What this CI does not claim
 
 - It does not prove R11 is fully reproducible; the evidence inventory is now
   complete (166/166 after WP9), but no R11 experiment was re-run to demonstrate
@@ -218,7 +239,7 @@ recorded format limits; it does not mean the manuscript was submitted.
 - The TAI submission check verifies anonymity and format limits, not external
   similarity, ORCID linkage, fee payment or portal acceptance.
 
-## 7. Removed workflows
+## 9. Removed workflows
 
 | Removed | Replaced by | Reason |
 | --- | --- | --- |

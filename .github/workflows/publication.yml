@@ -18,6 +18,7 @@ on:
       - "scripts/make_r15_figures.py"
       - "scripts/inventory_r15_runs.py"
       - "scripts/check_r15_tai_submission.py"
+      - "scripts/check_bibliography.py"
       - ".github/workflows/publication.yml"
 
 concurrency:
@@ -55,6 +56,9 @@ jobs:
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra texlive-science \
             poppler-utils
+
+      - name: Bibliography integrity (no placeholders, current .bbl)
+        run: python scripts/check_bibliography.py
 
       - name: R15 run inventory (306 alignment runs, no problems)
         run: |
