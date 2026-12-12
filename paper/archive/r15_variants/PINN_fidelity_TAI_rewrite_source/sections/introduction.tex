@@ -1,0 +1,50 @@
+\section{Introduction}
+\label{sec:intro}
+
+Physics-informed neural networks (PINNs) solve forward and inverse problems by
+putting a differential equation into the training objective
+\cite{raissi2019,karniadakis2021}. Training them can be delicate: loss balancing
+and gradient pathologies affect what is learned
+\cite{krishnapriyan2021,wang2021gradient}, as does the spectral bias of neural
+networks \cite{rahaman2019}. When one PINN is trained across a range of a
+physical parameter, such as the viscosity in Burgers' equation, its hidden layers
+have to carry the dependence on that parameter somehow. We want to know whether
+that dependence can be picked out and moved from one input to another.
+
+Causal interchange interventions test this directly \cite{geiger2022}. The
+network is run twice on the same coordinates, once with a source parameter and
+once with a target parameter. Part of the target run's hidden activation is then
+replaced by the matching part from the source run. Distributed alignment search
+(DAS) chooses that part by gradient descent, as a subspace that need not line up
+with individual neurons \cite{geiger2024das}. If the edited network now behaves
+as it would under the source parameter, the subspace has a causal role. DAS was
+developed on language models. For PINNs, recent work has edited hidden states
+along sparse-autoencoder dictionary atoms \cite{physsae2026}.
+
+Matching the source field is the obvious success criterion, and it leaves a lot
+unchecked. Two fields can be close while their second derivatives differ, and it
+is the derivatives that enter the PDE. The edited activation may also sit far
+from anything the network produces on its own. The reverse failure is possible
+too, where an intervention lowers the PDE residual and drifts away from the
+source field. We therefore score each intervention on \emph{field fidelity}
+against the source-parameter output, \emph{differential fidelity} of the spatial
+and temporal derivatives, \emph{distributional fidelity} to natural activations,
+and \emph{physical consistency}, measured by the PDE residual under the source
+parameter.
+
+All experiments keep the PINN frozen and keep the source activation attached to
+the computation graph, which we call a coupled source path. Training, validation
+and test coordinates are disjoint, and inference is over checkpoints. Against
+Standard DAS we compare a reweighted PDE term, removal of that term, an added
+derivative loss, a second Poisson architecture and other intervention layers.
+
+This paper contributes an evaluation protocol that reports the four measures
+separately, together with a pre-registered replication on six checkpoints for
+each of three PDEs. The replication shows that reweighting the PDE term helps on
+Burgers within the field margin, fails that margin on Poisson and does little on
+Allen--Cahn. We also report a case in which large derivative and residual gains
+came with a failed field criterion, so we did not go on to combine the two
+objectives. Protocols, per-run artifacts and a map from each claim to its
+artifact are prepared for release. The main claims rest only on the
+independent-checkpoint runs. Pilot reproductions and the association with
+baseline residual are exploratory.

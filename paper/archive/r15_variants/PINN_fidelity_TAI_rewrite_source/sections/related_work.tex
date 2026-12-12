@@ -1,0 +1,58 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Physics-informed neural networks.}
+A PINN is fitted to data or boundary conditions and to a PDE residual obtained by
+automatic differentiation \cite{raissi2019,karniadakis2021}; Cuomo et al.\
+review the wider field \cite{cuomo2022}. How these terms are weighted and where
+the residual is sampled can decide whether training succeeds. Documented failures
+involve gradient flow \cite{wang2021gradient,wang2022ntk}, particular problem
+configurations \cite{krishnapriyan2021} and collocation points that miss
+important regions \cite{gao2023failure,daw2023r3}. Remedies include adaptive
+weights \cite{mcclenny2023} and causality-aware training \cite{wang2024causality},
+and PINNacle compares many of them across PDEs \cite{hao2024pinnacle}. For this
+reason we treat a checkpoint, its training settings and its evaluation
+coordinates as one experimental unit.
+
+\paragraph{Causal abstraction and interpretability.}
+Causal abstraction asks whether a network uses a high-level variable
+\cite{geiger2021}, with interchange interventions as the test \cite{geiger2022}.
+Geiger et al.\ give the theory \cite{geiger2025causal}. Related methods have been
+applied to larger language models \cite{wu2023boundlessdas} and to factual
+associations \cite{meng2022}. Conclusions from activation patching can change
+with the metric and the corruption method \cite{zhang2024activationpatching}. We
+take DAS as given \cite{geiger2024das} and move it to continuous PDE fields.
+
+\paragraph{Sparse features.}
+Sparse autoencoders (SAEs) are used to find interpretable features in language
+models \cite{bricken2023,templeton2024,cunningham2024sae}. The motivation is
+superposition, in which a model stores more features than it has dimensions
+\cite{elhage2022}, although SAE features need not be canonical units
+\cite{leask2025canonical}. PhysSAE applies SAEs to PINN activations and compares
+the learned atoms with physical fields \cite{physsae2026}. Its question is which
+concepts are represented. Ours is whether a parameter-dependent computation can
+be transferred, and what else changes when it is (Table~\ref{tab:positioning}).
+
+\paragraph{Loss weighting and distribution shift.}
+Weighting strategies for multi-term losses come from multi-task learning
+\cite{kendall2018} as well as from the PINN literature above. An intervention can
+also push activations off their natural distribution, so we measure that shift.
+We tried to penalize it with maximum mean discrepancy (MMD) \cite{gretton2012},
+but those runs used a detached source path and cannot be compared with the
+coupled experiments reported here.
+
+\begin{table}[t]
+\centering
+\caption{Positioning relative to sparse PINN interpretation.}
+\label{tab:positioning}
+\begin{tabular}{p{0.20\columnwidth}p{0.32\columnwidth}p{0.32\columnwidth}}
+\toprule
+Dimension & Sparse PINN interpretation & This study \\
+\midrule
+Representation & Sparse features & Distributed causal alignments \\
+Core question & Which concepts are represented? & Can a parameter-dependent computation be transferred? \\
+Evaluation & Feature alignment/intervention & Field, derivative, distribution and physical fidelity \\
+Main concern & Feature interpretation & Counterfactual fidelity and physical consistency \\
+\bottomrule
+\end{tabular}
+\end{table}

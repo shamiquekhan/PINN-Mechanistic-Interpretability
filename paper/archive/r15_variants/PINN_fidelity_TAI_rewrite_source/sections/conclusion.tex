@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Interchange interventions can transfer parameter dependence inside the frozen
+PINNs we tested, but how faithful the transfer is depends on what is measured.
+Reweighting the PDE term was useful for Burgers, costly in field terms for
+Poisson and nearly inert for Allen--Cahn. A derivative loss bought much better
+derivatives and residuals and failed on the field.
+
+The next experiments follow from the gaps. A coupled-source MMD replication would
+settle the distributional comparison. A combined objective is worth
+pre-registering if a derivative term can be designed to preserve the field, and
+higher-dimensional PDEs would show whether the pattern holds beyond one spatial
+dimension.

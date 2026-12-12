@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Derivative-aware DAS versus Standard (Burgers; $N=6$).}
+\label{tab:derivative}
+\begin{tabular}{lccc}
+\toprule
+Endpoint & Median & 90\% CI & Decision \\
+\midrule
+$\Delta$PDE & -21.18\% & [-38.19\%, -17.79\%] & D3: pass \\
+$\Delta u_{xx}$ & -43.19\% & [-51.02\%, -35.49\%] & D1: pass \\
+$\Delta$field & +0.0047 & [-0.0019, +0.0218] & D2: fail \\
+\bottomrule
+\end{tabular}
+\end{table}

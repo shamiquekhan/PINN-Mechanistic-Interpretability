@@ -1,0 +1,30 @@
+\section{Architecture and Intervention-Layer Analysis}
+\label{sec:arch}
+
+\input{tables/architecture_results}
+\input{tables/layer_results}
+
+\paragraph{Architecture variant.}
+The primary Poisson network takes raw coordinates. A second cohort with Fourier
+features passed the quality gate and behaved similarly, with a median PDE change
+of $-6.43\%$ and a field change of $+0.0021$ (H2 passes, H1 fails). So the
+Poisson pattern is not peculiar to the raw-coordinate model, though two input
+representations cannot establish independence from architecture. We had also
+planned a Burgers cohort without Fourier features. Two of its three checkpoints
+failed the field-quality gate and we excluded it, since a comparison of methods
+on a poor PINN would not be informative.
+
+\paragraph{Intervention layer.}
+Layer 1 was fixed in advance. On a three-checkpoint subset of Burgers, the median
+PDE change is $-15.10\%$ at layer 0, $-6.98\%$ at layer 1 and $-25.03\%$ at layer
+2, with the field inside its margin each time. The benefit therefore appears at
+other layers as well, and its size varies more than threefold between them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/layer_sensitivity.pdf}
+\caption{Burgers intervention-layer sensitivity: median PDE and field changes
+for layers 0, 1 and 2. Layer 1 is the three-checkpoint subset of the primary
+N=6 result.}
+\label{fig:layers}
+\end{figure}

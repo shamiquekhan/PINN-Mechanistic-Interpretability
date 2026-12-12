@@ -1,0 +1,32 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The PDE residual depends only on the counterfactual field and its derivatives. It
+contains no information about which source field the intervention was meant to
+reproduce. An edit can therefore move the field toward satisfying the equation and
+away from the source output, and Poisson shows a small, repeatable version of
+this.
+
+Why the three equations respond so differently is less clear. A single
+normalized coefficient translates into different pressure on each objective,
+because residual magnitudes and parameter sensitivities differ. Burgers starts
+with a large residual and responds strongly. Allen--Cahn starts with a small one
+and has little to gain. Poisson also has a large residual but pays in field
+error. We have not tested this explanation.
+
+The derivative result surprised us in one respect. The added loss includes a
+value term on $u$ next to the three derivative terms, each normalized and given
+unit weight, and the field criterion still failed. The derivative terms may
+dominate during optimization, but we have not isolated the cause. Any combined
+objective would first need a way to protect the field.
+
+Across checkpoints, the baseline residual is associated with the size of the
+response: Spearman $\rho=-0.943$ ($p=0.005$) for Burgers, $+0.257$ for Poisson
+and $-0.771$ for Allen--Cahn. With six checkpoints per family this is only a
+hypothesis. It would be consistent with models that have more residual to lose
+responding more.
+
+For practice, the lesson is to report the measures side by side. A residual or
+reconstruction score on its own would have hidden the Poisson field cost and the
+failure of the derivative objective.
+

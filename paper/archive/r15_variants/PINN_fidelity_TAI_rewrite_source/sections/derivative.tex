@@ -1,0 +1,27 @@
+\section{Derivative-Aware Objective Comparison}
+\label{sec:derivative}
+
+\input{tables/derivative_results}
+
+For this comparison we added the loss
+$\mathcal{L}_D=\sum_{\partial\in\{u,u_x,u_t,u_{xx}\}}\mathrm{MSE}
+(\partial\hat{u}_{\mathrm{cf}},\partial u_{\mathrm{src}})/s_{\partial}$
+to the Standard objective, with unit weights and $\lambda_D=1.0$, on six Burgers
+checkpoints. The median $u_{xx}$ error changed by $-43.19\%$
+(CI $[-51.02,-35.49]\%$) and all six improved. This is the largest differential
+gain in our experiments. The median PDE residual changed by $-21.18\%$
+(CI $[-38.19,-17.79]\%$).
+
+The field did not hold. Its median change was $+0.0047$ (CI
+$[-0.0019,+0.0218]$), with seeds 33 and 7 driving the upper tail. Criterion D2
+therefore fails, and under the pre-registered rule we did not proceed to a
+combined derivative and physics objective (Figure~\ref{fig:derivative}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/derivative_fidelity.pdf}
+\caption{Differential fidelity. Left: median absolute $u_{xx}$ error for
+Standard and PDE-reweighted DAS by family. Right: median relative $u_{xx}$
+change for the derivative-aware objective on Burgers.}
+\label{fig:derivative}
+\end{figure}
