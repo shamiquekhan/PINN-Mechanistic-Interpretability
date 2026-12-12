@@ -33,7 +33,7 @@ changed.
 All prose sections differ from the source. `scripts/check_r15_tai_submission.py`
 allows prose changes but enforces the byte-identity of every evidence-bearing
 file, an unchanged multiset of numeric tokens, and retention of every source
-citation.
+citation; the four corrected keys are mapped to their verified replacements.
 
 ## IEEE TAI limits
 
