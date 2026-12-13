@@ -1,12 +1,14 @@
 \begin{table}[t]
 \centering
-\caption{Architecture variant: Poisson/Fourier (primary Poisson is tanh).}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Architecture variant: Poisson/Fourier (primary Poisson is tanh). $\Delta A$ is the amended agreement endpoint; $\Delta$ref is the numerical-reference diagnostic.}
 \label{tab:architecture}
-\begin{tabular}{lccccc}
+\begin{tabular}{lccccccc}
 \toprule
-Variant & $N$ & Median $\Delta$PDE & Median $\Delta$field & H1 & H2 \\
+Variant & $N$ & $\Delta$PDE & $\Delta A$ & $\Delta$ref & H1 & H2 ($A$) & H2 (ref.) \\
 \midrule
-Poisson/Fourier & 3 & -6.43\% & +0.0021 & fail & pass \\
+Poisson/Fourier & 3 & -6.43\% & +0.0033 & +0.0021 & fail & fail & pass \\
 \bottomrule
 \end{tabular}
 \end{table}

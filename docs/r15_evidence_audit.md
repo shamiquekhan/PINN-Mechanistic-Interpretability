@@ -1,5 +1,15 @@
 # R15.0 evidence audit
 
+> **R15.6 amendment note (2026-12-13).** This audit records the R15.0
+> baseline and is retained as history. The R15.6 revision makes direct-source
+> agreement the primary field endpoint through a documented post hoc
+> amendment; the original reference-error analysis remains in the paper and
+> in this audit. The amended analysis is
+> `analysis/r15_revision/endpoint_results.json`, and the authority is
+> `docs/r15_6_field_endpoint_amendment.md`. Where this audit says "field" or
+> "H2" without qualification, it refers to the original reference-error
+> operationalization.
+
 **Baseline commit:** `7579162` (branch `research/r15-manuscript`).
 **Scope:** evidence audit and manuscript setup only. No new experiments, no
 changes to frozen R11/R12/R13/R14 artifacts, no changes to the v4.3

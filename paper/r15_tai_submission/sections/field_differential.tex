@@ -1,9 +1,11 @@
 \section{Counterfactual and Differential Fidelity}
 \label{sec:field}
 
-Field and derivative fidelity diverge. Standard DAS
-substantially reduces the field counterfactual error relative to matched
-random, PCA and SAE baselines in the tested Poisson cells, and the
+Field and derivative fidelity diverge. In this section the field error is the
+numerical-reference diagnostic used in the baseline comparison; the amended
+direct-source agreement endpoint is analyzed in Section~\ref{sec:replication}.
+Standard DAS substantially reduces the reference field error relative to
+matched random, PCA and SAE baselines in the tested Poisson cells, and the
 interchange agreement follows the same ordering. In the Burgers cells the
 reconstruction comparison is favourable but the specificity margin over a
 matched random basis is not consistently established. We therefore present
@@ -15,21 +17,14 @@ that is close in $L_2$ can still have a substantially different gradient and
 second derivative, and those are the quantities that enter the governing
 equation. The direct-source model is used as the derivative reference at the
 same coordinates, so the comparison isolates the effect of the intervention
-from the effect of the PDE family or coordinate sample.
+from the effect of the PDE family or coordinate sample. The direct source
+itself differs from the numerical reference by a median scaled error of 0.084
+(Burgers), 0.037 (Poisson) and 0.056 (Allen--Cahn), so the two field targets
+are not interchangeable.
 
-This motivates the four-dimensional evaluation. A low field error is necessary
-for a useful counterfactual, but it is not sufficient for physical or
-differential fidelity. The independent-checkpoint experiments in
+This motivates the four-dimensional evaluation. Low reference error is
+necessary for an accurate counterfactual, but it is not sufficient for
+physical or differential fidelity. The independent-checkpoint experiments in
 Section~\ref{sec:replication} and the derivative-aware comparison in
 Section~\ref{sec:derivative} test whether the gap persists under matched
 objectives.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/field_counterfactuals.pdf}
-\caption{Representative field counterfactuals for Poisson, Burgers and
-Allen--Cahn (seed 7, PDE-reweighted alignment). Top: source (direct), target
-(base) and intervened fields; bottom: intervention error against the direct
-source.}
-\label{fig:fields}
-\end{figure*}

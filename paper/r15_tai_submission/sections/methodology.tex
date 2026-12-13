@@ -45,9 +45,11 @@ $\lambda_{\mathrm{PDE}}=0.01$.
 \item \emph{Derivative-aware}: Standard objective plus the R13.5.1 derivative
 loss with unit weights and $\lambda_D=1.0$.
 \end{itemize}
-The primary comparison excludes BC/IC, CL, MMD and combined objectives.
-The BC/IC gradient audit found weak gradients and no material effect; those
-terms are diagnostics, not treatment components.
+The primary comparison excludes BC/IC, MMD and combined objectives. The small
+CL-inspired centroid term ($\epsilon_{\mathrm{CL}}=0.05$) is inherited from
+R11 and is present in every primary method, so it cannot explain a
+between-method difference. The BC/IC gradient audit found weak gradients and
+no material effect; those terms are diagnostics, not treatment components.
 
 \paragraph{Reproducibility.}
 Every run records the checkpoint hash, the coordinate hashes, the objective
@@ -62,12 +64,27 @@ For each checkpoint we average the three paired effects and report the median,
 minimum, maximum, 90\% bootstrap confidence interval
 \cite{efron1979} (10,000 resamples over checkpoints) and the proportion of
 checkpoints improving. The exact two-sided
-sign test is descriptive. The PDE-reweighting hypotheses were pre-registered:
-H1 requires a median relative PDE reduction of at least 10\% with at least
-five of six checkpoints improving; H2 requires a median field change at most
-$+0.003$ with a 90\% CI upper bound at most $+0.006$; H3 (secondary) requires
-the median $u_{xx}$ change to be non-positive. Family success is H1 and H2;
+sign test is descriptive. H1 requires a median relative PDE reduction of at
+least 10\% with at least five of six checkpoints improving; H3 (secondary)
+requires the median $u_{xx}$ change to be non-positive. The original H2 used
+the numerical-reference error. The R14 protocol's hypothesis named
+direct-source field-counterfactual error, while its endpoint table used
+reference error. We report both.
+The amended H2 uses direct-source agreement with the original absolute
+margins (median at most $+0.003$, 90\% CI upper at most $+0.006$), the strict
+$0.0015$ sensitivity, paired relative rules at 2.5\%, 5\% and 7.5\%, and a
+5\%/10\% CI-guard analogue. All rules are reported; a disagreement between
+rules is not resolved by choosing one. Family success is H1 and amended H2;
 the three families are not pooled.
+
+\paragraph{Field-endpoint amendment.}
+The amendment was recorded in
+\texttt{docs/r15\_6\_field\_endpoint\_amendment.md} before any revision table
+was regenerated. It is post hoc and is not described as preregistered. The
+original reference-error analysis, its per-checkpoint values and its table are
+retained unchanged. The amended endpoint is recomputed from the frozen
+per-run JSON; no checkpoint, aligner, seed, coordinate, treatment or
+coefficient was changed, and no new training was performed.
 
 \begin{figure*}[t]
 \centering

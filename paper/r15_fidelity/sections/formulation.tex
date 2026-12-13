@@ -26,12 +26,13 @@ reference is
 u_{\mathrm{src}}(z) = f_\theta\big(z(\mu_{\mathrm{src}})\big).
 \end{equation}
 The intervened counterfactual $\hat{u}_{\mathrm{cf}}$ is obtained by replacing
-a hidden activation at layer $\ell$ with a source-derived activation, as
-defined next.
+a hidden activation at layer $\ell$ with a source-derived activation, defined
+below.
 
 \paragraph{Distributed alignment and interchange.}
 Let $h=f_\theta^{\ell}(z)$ be the hidden activation at layer $\ell$ and let
-$Q\in\mathbb{R}^{d\times d}$ be an orthogonal basis learned by DAS. With
+$Q\in\mathbb{R}^{d\times d}$ be an orthogonal basis learned by DAS
+\cite{geiger2024das}. With
 $k=1$ and a hard top-$k$ mask, the projection is
 $P=Q_{:k}Q_{:k}^{\top}$. The interchange is
 \begin{equation}
@@ -49,16 +50,23 @@ automatic differentiation, we report
 \begin{align}
 \Efield &= \frac{1}{n}\sum_i
   \|\hat{u}_{\mathrm{cf},i}-u_{\mathrm{src},i}\|_2
-  \big/ \mathrm{RMS}(u_{\mathrm{src}}), \\
+  \big/ \mathrm{RMS}(u_{\mathrm{src}}), \label{eq:field}\\
+E_{\mathrm{ref}} &= \frac{1}{n}\sum_i
+  \|\hat{u}_{\mathrm{cf},i}-y_{\mathrm{ref},i}\|_2
+  \big/ \mathrm{RMS}(y_{\mathrm{ref}}), \label{eq:reference}\\
 \Ederiv &= \frac{1}{n}\sum_i
   \|\partial\hat{u}_{\mathrm{cf},i}-\partial u_{\mathrm{src},i}\|_2
   \big/ \Bigl(\frac{1}{n}\sum_j\|\partial u_{\mathrm{src},j}\|_2\Bigr), \\
 \Epde &= \frac{\|\mathcal{N}_{\mu_{\mathrm{src}}}[\hat{u}_{\mathrm{cf}}]\|_2}
-              {\|\hat{u}_{\mathrm{cf}}\|_2}, \\
-D &= \text{excess Mahalanobis and conditional distance} \notag\\
-  &\quad \text{to the natural activation distribution.}
+              {\|\hat{u}_{\mathrm{cf}}\|_2}.
 \end{align}
-All errors are oriented so that lower is better. Interchange agreement is the
-scaled field error against the direct source output. The PDE metric is the
-canonical global relative $L_2$ residual; the per-example relative variant is
-ill-conditioned for Poisson and is reported only as secondary.
+All errors are oriented so that lower is better. $E_u$ in
+Eq.~\eqref{eq:field} is the primary field endpoint: the counterfactual is
+compared with the direct source output. $E_{\mathrm{ref}}$ in
+Eq.~\eqref{eq:reference} is a secondary accuracy diagnostic. The two targets
+differ by the source network's own error against the solver, which is not
+zero. The PDE metric is the canonical global relative $L_2$ residual. The
+per-example relative variant is ill-conditioned for Poisson, so we report it
+only as a secondary metric. A distributional diagnostic $D$ (excess
+Mahalanobis and conditional distance to the natural activation distribution)
+is reported separately.

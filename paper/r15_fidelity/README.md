@@ -3,15 +3,20 @@
 **Working title:** *Physical and Counterfactual Fidelity of Distributed Causal
 Interventions in Physics-Informed Neural Networks*
 
-**Status:** R15.4 manuscript and release-readiness package complete (9 pages,
-six figures, nine tables); R15.5.3 provenance audit complete; post-review
+**Status:** R15.4 manuscript and release-readiness package complete; R15.5.3
+provenance audit complete; post-review
 release-identity consolidation merged at `ccd18c01` (PR #3; reviewed candidate
 `ddf4c28`), and the release-record consistency updates merged at `4cad501`
 (PR #4) and `83ff04c` (PR #5). **R15.5.4 venue selection is complete:** IEEE
 TAI was selected on 2026-12-12 and the anonymized submission master is
 [`paper/r15_tai_submission/`](../r15_tai_submission/), merged at `d286f1a`
 (PR #6). A repo-wide prose humanization pass merged at `57bf10b` (PR #8).
-R15.5.5 external review is not started. The experimental programme
+**R15.6 revision (2026-12-13):** a post hoc field-endpoint amendment makes
+direct-source agreement the primary field endpoint; the original
+reference-error analysis is retained unchanged. The amendment record is
+[`docs/r15_6_field_endpoint_amendment.md`](../../docs/r15_6_field_endpoint_amendment.md),
+and the re-evaluation is in `analysis/r15_revision/`. R15.5.5 external review
+is not started. The experimental programme
 (R11–R14.7) is frozen at commit `7579162`; the public evidence snapshot is
 `aa2c62f`. This directory is a separate manuscript; `paper/main.tex` (the v4.3
 SAE/PINN paper) is not modified.
@@ -48,8 +53,8 @@ pdflatex main
 compiles independently. This directory remains the source/review draft. The
 anonymized IEEE TAI submission master is
 [`paper/r15_tai_submission/`](../r15_tai_submission/); it preserves every
-scientific file byte-for-byte. Its prose is anonymized, rewritten for
-accessibility and humanized; claims, numbers and evidence are unchanged.
+scientific file byte-for-byte. Both copies now share the R15.6 prose; the TAI
+master anonymizes the author block and is checked against the venue limits.
 
 ## Evidence rule
 
@@ -57,6 +62,8 @@ Every numerical table is generated from raw run artifacts:
 
 ```
 runs/... JSON -> scripts/generate_r15_tables.py -> paper/r15_fidelity/tables/*.tex
+analysis/r15_revision/endpoint_results.json
+  -> analysis/r15_revision/make_tables.py -> amended tables
 ```
 
 Do not hand-edit table numbers. `scripts/generate_r15_tables.py` verifies the
@@ -96,12 +103,12 @@ supplementary/   per-checkpoint and secondary tables (R15.1)
   validation reports the completed R15.5.0 per-checkpoint identity controls
   (108/108).
 - Results: verified tables included; prose uses the N=6 and derivative
-  numbers.
-- Introduction, related work, discussion, limitations and conclusion: drafted
-  and included in the current 9-page manuscript.
-- Abstract: this directory keeps the pre-conversion 183-word abstract. The
-  anonymized TAI master uses a 236-word accessibility rewrite with the same
-  claims and numbers.
+  numbers, and reports the amended direct-source agreement endpoint beside the
+  original reference-error analysis.
+- Introduction, related work, discussion, limitations and conclusion: revised
+  for the R15.6 four-quantity thesis.
+- Abstract: the source and anonymized masters share the revised abstract; the
+  TAI master is checked against the 250-word limit.
 
 ## What this manuscript does not claim
 

@@ -1,45 +1,58 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Why physical and counterfactual fidelity can conflict.}
-A counterfactual is a field computed by the frozen network after an
-intervention. A PDE residual is a functional of that field and its
-derivatives. The two can move in opposite directions: an intervention can
-smooth a field toward a lower residual while moving away from the direct
-source-parameter output. The derivative-aware result is the clearest example:
-the intervened derivatives become much closer to the direct source, and the
-residual drops, but the field error rises beyond the margin.
+\paragraph{Four fidelity quantities, not one.}
+A counterfactual can be close to the direct source computation, close to the
+numerical reference, close in its derivatives, and physically consistent, and
+these need not coincide. The direct source is itself a PINN output; its median
+scaled distance from the reference is 0.084 (Burgers), 0.037 (Poisson) and
+0.056 (Allen--Cahn). Reference error therefore mixes the effect of the
+intervention with the source network's solver error. On Burgers, agreement
+improves by 0.0031 while reference error changes by $-0.0003$. On Poisson,
+agreement improves at $N=6$ but reference error worsens. Under the
+derivative-aware objective, reference error worsens sharply while the
+agreement point estimate improves. A single field number would have hidden
+these differences.
 
-\paragraph{Why the response varies by PDE.}
-The same normalized coefficient changes the objective by different amounts
-because the residual magnitude and the sensitivity of the field to the
-parameter differ. Burgers has a large baseline residual and a strong response;
-Poisson has a large residual but a field cost; Allen--Cahn has a small
-residual and little to gain. This is a family-dependent interaction, not a
-universal property of the treatment.
+\paragraph{Residual and source agreement.}
+The PDE residual is a functional of the intervened field and its derivatives,
+not of the distance to the source computation. Lowering it can move the field
+toward the source (Burgers, all three layers) or leave the two field targets
+pointing in different directions (Poisson, alternative architecture). On
+Poisson the PDE-reweighted arm also increases counterfactual boundary error at
+the base parameters (mean absolute $+0.0169$; 0/6 improve; sign
+$p=0.031$), so an improved global residual coexists with worse boundary
+satisfaction. The dense-grid check confirms that the residual gain is not a
+96-point artifact, but it does not convert the residual into evidence of
+source transfer.
+
+\paragraph{Poisson is fragile, not a success.}
+Ten of the twelve test pairs involve a parameter outside the training range.
+When both parameters are in range, the Poisson agreement change is $+0.0002$
+(3/6). The $N=5$ cohort and five of six leave-one-out intervals cross the
+margin; only dropping seed 123 passes. The original reference-error H2 fails.
+Poisson therefore supplies the clearest evidence for separability, not a
+reproducible intervention gain. The architecture cohort is consistent with
+this reading: the Fourier Poisson model worsens both field targets while
+reducing the residual.
 
 \paragraph{Derivative matching is not field preserving.}
-The derivative loss constrains local derivatives but does not constrain the
-field level. A field can be offset by a near-constant while its derivatives
-match. This explains why D1 and D3 can pass while D2 fails, and why a combined
-objective would need an explicit field-preservation term before it could be
-considered.
-
-\paragraph{Distribution regularization needs a coupled-source comparison.}
-The historical MMD and CL runs used a detached source path. Even if their
-field metrics look competitive, they are not a matched comparison to the
-coupled physics-aware runs. A coupled-source MMD replication is the minimum
-requirement for a comparative claim; we do not make one.
-
-\paragraph{Baseline PINN quality.}
-The exploratory baseline-residual association (Burgers Spearman
-$\rho=-0.943$, $p=0.005$; Poisson $+0.257$; Allen--Cahn $-0.771$) is a
-hypothesis, not a causal result. With six checkpoints it is consistent with
-the idea that checkpoints with more residual headroom respond more, but the
-sample is too small and the association is observational.
+The derivative loss constrains local derivatives but includes a direct
+field-matching term, so part of the agreement gain is by construction. The
+reference D2 fails outright (median $+0.0047$, 1/6 improve). The amended D2
+has a favorable point estimate ($-0.0129$) but a CI upper of $+0.0081$, above
+the $+0.006$ margin, and only four of six checkpoints improve. The result is a
+counterexample to using derivative or residual gains as a proxy for field
+preservation, not a validated combined objective.
 
 \paragraph{Practical implication.}
-Mechanistic interventions in scientific machine learning should report field,
-differential, distributional and physical fidelity separately. A single
-residual or reconstruction number is not a sufficient evaluation of a causal
-intervention.
+Mechanistic interventions in scientific machine learning should report
+source agreement, reference accuracy, differential fidelity and physical
+consistency separately, with distributional fidelity as a secondary
+diagnostic. The old headline,
+``improving physical consistency damages counterfactual fidelity,'' is not
+supported once field fidelity is measured against the direct source. The
+supported claim is weaker and more useful: these quantities can move
+separately, and no single metric identifies a faithful intervention. The
+exploratory baseline-residual association remains a hypothesis with six
+checkpoints per family.

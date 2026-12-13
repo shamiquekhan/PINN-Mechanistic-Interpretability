@@ -24,22 +24,28 @@ verified references; separate from the frozen v4.3 paper).
 - [x] `evidence_matrix.csv` maps 20 claims to artifacts, counts, metrics,
       controls and status.
 - [x] `publication/table_to_data.csv` maps generated tables to artifacts and
-      `scripts/generate_r15_tables.py`.
+      the baseline or amended table generator.
 - [x] `publication/figure_to_data.csv` maps the six planned figures to data.
 - [x] Tables generated programmatically; no hand-typed numbers.
-- [x] `main.tex` compiles (9 pages with figures/tables) with no undefined citations or overfull boxes.
+- [x] `main.tex` compiles (10 pages with figures/tables) with no undefined citations or overfull boxes.
 - [x] Bibliography gate: no placeholder entries; committed `.bbl` files match a fresh BibTeX run (`scripts/check_bibliography.py`).
 - [x] Citation audit: 31 R15 references verified against publisher, proceedings, JMLR or arXiv records; see `publication/citation_audit.csv`.
 - [x] Anonymized IEEE TAI master at `paper/r15_tai_submission/`: 10 pages,
-      title 12/15, abstract 209/250, impact 122/150, keywords 6/6; 31 cited
+      title 12/15, abstract 237/250, impact 148/150, keywords 6/6; 31 cited
       references; tables, figures, supplementary CSVs, evidence matrix and run
       inventory byte-identical to `paper/r15_fidelity/`.
+- [x] R15.6 post hoc field-endpoint amendment recorded in
+      `docs/r15_6_field_endpoint_amendment.md`; direct-source agreement is the
+      primary field endpoint, the original reference-error analysis and table
+      are retained unchanged, and the amendment is not described as
+      preregistered. Re-evaluation is in `analysis/r15_revision/` (133-file
+      manifest; 40/40 reference-endpoint checks; 114/114 canonical checks).
 - [x] Canonical submission source frozen at `paper/r15_tai_submission/` (PR #12,
       `7593bc9`); the three supplied 9-page variants and rewrite source are
       archived under `paper/archive/r15_variants/` with SHA-256 hashes and a
       not-for-submission notice (PR #13, `6dbcae9`); comparison in
       `publication/r15_rewrite_comparison.md`.
-- [x] Six main figures and nine tables generated from raw artifacts.
+- [x] Six main figures and eleven tables generated from raw artifacts.
 - [x] Six supplementary CSVs generated.
 - [x] Reference-solver resolution table generated from R12 solver validation.
 - [x] R12 identity/damage controls tabulated. R15.5.0 evaluated all 108 primary

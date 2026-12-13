@@ -1,14 +1,16 @@
-% R15.0 impact statement (<=150 words).
-Mechanistic interpretability of scientific neural networks is often evaluated
-by reconstruction or feature alignment, which do not establish that a
-physical computation has been preserved. This work provides an evaluation
-framework that separates counterfactual field fidelity, differential
-fidelity, distributional fidelity and physical consistency, and applies it to
-distributed causal interventions in physics-informed neural networks. The
-results show that a reduction in a governing-equation residual can coexist
-with a counterfactual field cost, and that a large derivative improvement can
-violate field preservation. Practitioners should therefore report these
-fidelity dimensions separately instead of treating one metric as a proxy for
-another. The released protocols, checkpoints and artifact-to-claim mappings
-make the evaluation reproducible and reusable for other scientific
-machine-learning interventions.
+% IEEE TAI submission impact statement (anonymized; 100--150 words).
+Computer simulations rely on neural networks that learn the
+equations of physics. Before we trust an explanation of how such a network
+works, we need to know whether an intervention preserves the physical
+computation; a plausible output does not settle that question. This work
+separates four properties: agreement with the direct source computation,
+accuracy against a numerical reference, derivative fidelity, and satisfaction
+of the governing equation. Across three physics problems, these properties
+move independently. In one family, improving
+the equation residual also improves source agreement; in another, source
+agreement is fragile while reference accuracy degrades; in a third, nothing
+material changes. A derivative-aware objective improves derivatives and
+residual but does not establish field preservation. Practitioners should
+report source agreement and reference accuracy separately, because a single
+metric can hide a failure. The protocols, checkpoints and artifact-to-claim
+mappings are prepared for release so that the evaluation can be reused.

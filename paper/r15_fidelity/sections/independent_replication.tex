@@ -4,66 +4,83 @@
 The central experiment repeats the matched comparison on six independently
 trained PINN checkpoints per PDE family. The inferential unit is the
 checkpoint; the three alignment initializations are nested and are averaged
-before inference. Figure~\ref{fig:cross} and Table~\ref{tab:cross_pde} summarize the result.
+before inference. Table~\ref{tab:cross_pde} reports the original
+reference-error analysis unchanged; in that table ``field'' means reference
+error and the verdict applies the original H2. Table~\ref{tab:agreement}
+reports the amended primary endpoint, direct-source agreement.
 
 \input{tables/cross_pde_main}
+\input{tables/cross_pde_agreement}
 
 \paragraph{Burgers.}
-PDE reweighting passes both co-primary criteria. The median relative PDE
+PDE reweighting passes H1 and both field criteria. The median relative PDE
 change is $-11.45\%$ with a 90\% CI of $[-17.21,-6.98]\%$, all six checkpoints
-improve, and the median field change is $-0.0003$ with a CI of
-$[-0.0014,+0.0007]$. The strict sensitivity margin of $0.0015$ is also
-satisfied (CI upper $+0.00067$). The median $u_{xx}$ change is $-7.79\%$. The
-exact sign test is $6/6$ with $p=0.03125$. The PDE-off ablation removes the
-gain (Table~\ref{tab:ablation}), supporting the interpretation that the PDE
-component is responsible.
+improve, and the median agreement change is $-0.00310$ (CI
+$[-0.00530,-0.00167]$; 6/6 improve; sign test $p=0.03125$). The strict
+$0.0015$ and relative $5\%$ margins also pass. Reference error is essentially
+unchanged ($-0.00032$, CI $[-0.00141,+0.00067]$; 4/6 improve). The agreement
+gain is therefore not an artifact of reference accuracy: the intervention
+moves the field toward the source computation by about ten times the
+reference-error change. The PDE-off ablation removes the gain
+(Table~\ref{tab:ablation}), supporting the interpretation that the PDE term is
+responsible.
 
 \paragraph{Poisson.}
-The PDE endpoint improves in all six checkpoints (median $-7.74\%$,
-CI $[-11.79,-4.41]\%$), but the magnitude is below the pre-registered 10\%
-practical threshold and the field criterion fails: median field change
-$+0.0018$, CI upper $+0.0076$. This is a reproducible trade-off, not a weaker
-version of the Burgers success. Seed 123 contributes to the field tail; a
-leave-one-out sensitivity that drops it gives a median field change of
-$+0.00136$ and a median PDE change of $-8.00\%$, but the primary analysis
-retains all six checkpoints.
+The PDE endpoint improves in all six checkpoints (median $-7.74\%$, CI
+$[-11.79,-4.41]\%$), but the magnitude is below the pre-registered $10\%$
+practical threshold, so H1 fails. The amended field endpoint passes the
+absolute rule at $N=6$: median agreement $-0.00404$, CI
+$[-0.00672,+0.00384]$, five of six checkpoints improve. The pass is fragile.
+It fails the strict $0.0015$ and the $2.5\%$ and $5\%$ relative rules; at
+$N=5$ the median is
+$-0.00649$ with CI upper $+0.00925$; five of six leave-one-out intervals cross
+the margin (only dropping seed 123 passes). When both parameters lie inside
+the training range (two of the twelve test pairs), the agreement change is
+$+0.00021$ (3/6). Seed 123 is the only worsening checkpoint ($+0.00925$).
+Reference error worsens: median $+0.00184$, CI $[-0.00091,+0.00765]$, with
+only two of six improving, so the original H2 fails. The Poisson result is a
+fragile, extrapolation-weighted agreement gain accompanied by worse reference
+accuracy, not a reproducible field-preservation success.
 
 \paragraph{Allen--Cahn.}
 All six checkpoints show a small PDE decrease, but the median is only
-$-0.54\%$ (CI $[-0.91,-0.20]\%$), far below the practical threshold. Field
-fidelity is unchanged (median $\approx 0$; CI upper $+0.00005$) and the
-median $u_{xx}$ change is $-0.12\%$. The direction is consistent but the
-effect is practically small under this protocol.
+$-0.54\%$ (CI $[-0.91,-0.20]\%$), far below the practical threshold. Agreement
+changes by $-0.00003$ (CI $[-0.00007,+0.00005]$; 5/6 improve), reference error
+by $+0.000004$, and the median $u_{xx}$ change is $-0.12\%$. The direction is
+consistent but the effect is practically negligible under this protocol.
 
 \input{tables/objective_ablation}
+\input{tables/margin_sensitivity}
 
-\paragraph{Multiplicity.}
+\paragraph{Margin transfer.}
+Table~\ref{tab:margins} reports every pre-declared rule. Burgers and
+Allen--Cahn pass all of them. Poisson passes the original absolute and the
+$7.5\%$ relative and $5\%/10\%$ rules, but fails the strict $0.0015$, $2.5\%$
+and $5\%$ rules; the disagreement is reported rather than resolved. The
+derivative-aware comparison shows the opposite pattern: it fails the absolute
+and $2.5$--$7.5\%$ rules and passes only the $5\%/10\%$ CI guard. A verdict
+that depended on the rule choice would not be robust, so we do not select one.
+
+\paragraph{Inference and sensitivity.}
 The three family-specific tests were pre-registered as separate family
-analyses; families are not pooled. The sign tests are reported as
-descriptive $6/6$ results, not as three independent confirmatory
-discoveries, and no family-combined $p$-value is computed. The H1/H2
-decision rules, not the sign test alone, determine success.
+analyses; families are not pooled. The sign tests are descriptive $6/6$ or
+$5/6$ results, not three independent confirmatory discoveries. The $N=5$
+cohort, the leave-one-out intervals and the in-range subsets are sensitivity
+analyses, not replacements for the primary cohort. Validation selected a
+non-trivial step in every Burgers and Poisson run (median 1250; 1375 for
+Burgers/PDE-reweighted) and in 42 of 54 Allen--Cahn runs (median 750); the
+other 12 selected step 0. The test set was never used for selection. The
+Burgers result is unchanged under a fixed 2000-step budget ($N=5$: median PDE
+$-13.33\%$, agreement $-0.00370$). All evaluated runs are finite.
 
-\paragraph{Validation selection.}
-Validation selected a non-trivial step in every Burgers and Poisson run
-(median 1250; 1375 for Burgers/PDE-reweighted) and in 42 of 54 Allen--Cahn
-runs (median 750). The other 12 Allen--Cahn runs (four of 18 per method, at
-seeds 11 and 123) selected step 0, the identity alignment. The test set was
-never used for selection. The fixed-budget sensitivity in the last paragraph
-confirms that the conclusions do not depend on the selection rule.
-
-\paragraph{Sensitivity.}
-The Burgers result is unchanged under a fixed 2000-step budget (N=5
-fixed-budget replication: median PDE $-13.33\%$, field $-0.0002$).
-Poisson and Allen--Cahn fixed-budget medians are $-7.12\%$ and $-1.07\%$,
-consistent with their selected results. All evaluated runs are numerically
-finite.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/cross_pde_effects.pdf}
-\caption{Checkpoint-level paired effects of PDE reweighting. Left: relative
-PDE change; right: field change. Dashed lines are checkpoint medians. Families
-are not pooled.}
-\label{fig:cross}
-\end{figure*}
+\paragraph{Resolution and baselines.}
+The 96-point test grid is sparse. On a 64$\times$64 grid for Burgers and
+Allen--Cahn and 64 points for Poisson, the PDE gain holds in 6/6 checkpoints
+in every family (median global residual change $-0.0337$, $-0.0779$ and
+$-0.0003$). The agreement gain is less stable: $-0.0039$ (5/6) for Burgers,
+$-0.0021$ with a CI spanning zero for Poisson, and $-0.00006$ (4/6) for
+Allen--Cahn. Without any interchange, the base prediction's agreement error
+is 0.069 (Burgers), 0.334 (Poisson) and 0.0188 (Allen--Cahn); the intervention
+recovers 20\%, 81\% and 18\% of that error respectively. The Poisson
+intervention therefore does most of the work, whereas the Burgers and
+Allen--Cahn gains are smaller fractions of a smaller baseline.

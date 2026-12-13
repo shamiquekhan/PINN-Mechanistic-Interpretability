@@ -9,17 +9,29 @@ $\mathcal{L}_D=\sum_{\partial\in\{u,u_x,u_t,u_{xx}\}}\mathrm{MSE}
 to the Standard objective with unit weights and $\lambda_D=1.0$. On six
 Burgers checkpoints it produces the largest differential improvement in the
 programme: median $u_{xx}$ change $-43.19\%$ (CI $[-51.02,-35.49]\%$, 6/6
-improve) and median PDE change $-21.18\%$ (CI $[-38.19,-17.79]\%$). It also
-violates field non-inferiority: median field change $+0.0047$, CI
-$[-0.0019,+0.0218]$, driven by seeds 33 and 7.
+improve) and median PDE change $-21.18\%$ (CI $[-38.19,-17.79]\%$). D1 and D3
+pass. The original D2, on reference error, fails: median $+0.0047$, CI
+$[-0.0019,+0.0218]$, with one of six checkpoints improving. Table~\ref{tab:derivative}
+reports that original reference-error comparison.
+
+Under the amended endpoint the point estimate is a large improvement: median
+agreement $-0.0129$, CI $[-0.0183,+0.0081]$. The CI upper exceeds the $+0.006$
+margin, so D2 still fails, and four of six checkpoints improve. At $N=5$ the
+interval passes ($-0.0136$, CI $[-0.0245,+0.0009]$); dropping seed 33 produces
+that cohort, and every other leave-one-out interval crosses the margin. The
+agreement gain is therefore not robust. It is also partly circular:
+$\mathcal{L}_D$ includes a direct field-matching term with unit weight
+($\partial=u$), so improved agreement with the direct source is expected by
+construction and is not independent evidence that derivative matching
+preserves the field.
 
 Figure~\ref{fig:derivative} summarizes the comparison. The derivative-aware
 objective is a fidelity counterexample: it substantially improves derivative
-and physical metrics while producing an unacceptable field-counterfactual
-change. Under the pre-registered rule D2 fails, so a combined
-derivative-plus-physics objective is not justified by these data. The result
-supports the paper's central claim that differential, physical and
-counterfactual fidelity are distinct and cannot be substituted for one another.
+and physical metrics while producing an unacceptable reference-error change.
+Under the amended rule D2 fails because the interval is too wide, not because
+the point estimate is adverse; we do not claim a field-preservation success.
+A combined derivative-plus-physics objective is not justified on the current
+evidence.
 
 \begin{figure}[t]
 \centering

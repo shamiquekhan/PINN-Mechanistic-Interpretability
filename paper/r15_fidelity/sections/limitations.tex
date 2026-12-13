@@ -2,26 +2,40 @@
 \label{sec:limitations}
 
 \begin{itemize}
-\item \emph{Limited PDE families.} Three one-dimensional families are studied;
-the conclusions may not transfer to higher-dimensional or stiff systems.
-\item \emph{Limited architecture variation.} One primary architecture per
-family and one alternative Poisson/Fourier cohort; the Burgers/tanh cohort
-was excluded by the quality gate. Architecture independence is not
-established.
+\item \emph{Post hoc endpoint.} Direct-source agreement became the primary
+field endpoint after the referee review. The amendment is recorded and is not
+described as preregistered. The original reference-error analysis is retained,
+but the amended verdict was chosen with knowledge of the results. The
+amended H2 passes for Poisson only at $N=6$ and is not robust.
+\item \emph{Agreement is not accuracy.} A counterfactual can agree with the
+direct source while both differ from the true solution. We report reference
+error separately, but the design cannot decide which target is normatively
+correct for every use.
+\item \emph{Poisson fragility and parameter coverage.} Ten of twelve test pairs
+involve a parameter outside the training range. The Poisson agreement gain
+vanishes when both parameters are in range, fails at $N=5$, and fails under
+five of six leave-one-out drops. The dense grid addresses spatial resolution,
+not parameter coverage.
 \item \emph{Finite checkpoint cohort.} Six checkpoints per family; the exact
-sign test at $N=6$ is the minimum conventional threshold, and the
-field-non-inferiority intervals remain wide in Poisson.
-\item \emph{Single coefficient.} The main treatment uses
-$\lambda_{\mathrm{PDE}}=0.01$; the paper does not claim optimality or
-coefficient robustness.
-\item \emph{Nested initialization.} Three alignment initializations are
-nested within each checkpoint and are not independent PINN seeds.
-\item \emph{Solver and collocation dependence.} The reference solvers and
-coordinate samples are part of the pipeline; other choices could change the
-absolute errors.
+sign test at $N=6$ is the minimum conventional threshold. The intervals remain
+wide for Poisson, and the three alignment initializations are nested rather
+than independent.
+\item \emph{Derivative-aware circularity.} The derivative loss contains a
+direct field-matching term, so its agreement gain is partly by construction.
+D2 fails on the interval, and the result does not establish that derivative
+matching preserves the field.
+\item \emph{Condition diagnostics.} The counterfactual BC/IC check was added
+during the revision and is not preregistered. It shows a Poisson boundary cost
+for the PDE-reweighted arm, but it is a diagnostic, not a decision endpoint.
+\item \emph{Fixed objective.} The CL centroid term is present at
+$\epsilon_{\mathrm{CL}}=0.05$ in every primary method and is not varied. The
+main treatment uses $\lambda_{\mathrm{PDE}}=0.01$; we do not claim optimality
+or coefficient robustness.
+\item \emph{Limited scope.} Three one-dimensional families, one primary
+architecture per family and one alternative Poisson/Fourier cohort are
+studied. The Burgers/tanh cohort was excluded by the quality gate, so
+architecture independence is not established. Broader PINN benchmarks cover
+more families \cite{hao2024pinnacle}.
 \item \emph{Incomplete MMD comparison.} The historical MMD runs used a
 detached source path; no coupled-source head-to-head ranking is claimed.
-\item \emph{No combined objective.} The derivative-only method fails field
-non-inferiority, so a combined derivative+physics objective was not
-implemented or validated.
 \end{itemize}
