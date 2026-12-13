@@ -1,0 +1,2826 @@
+{
+  "stage": "r15_6_evaluation_diagnostics",
+  "n_run_records": 108,
+  "in_range": {
+    "burgers/all/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.003102227489257023,
+      "ci90_lower": -0.005295261481983796,
+      "ci90_upper": -0.0016726808001597607,
+      "sign_test": {
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.04127414058893919,
+          "pde_norm": 0.03757803139483763,
+          "delta": -0.0036961091941015572
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.035874767177220844,
+          "pde_norm": 0.033366421392808356,
+          "delta": -0.0025083457844124885
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.08262360411592656,
+          "pde_norm": 0.07732834263394277,
+          "delta": -0.005295261481983796
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07136769282321136,
+          "pde_norm": 0.06911585241970088,
+          "delta": -0.00225184040351048
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.06022255218380856,
+          "pde_norm": 0.0548677442388402,
+          "delta": -0.005354807944968357
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.06668724756066997,
+          "pde_norm": 0.06585023174476294,
+          "delta": -0.0008370158159070329
+        }
+      ]
+    },
+    "poisson/all/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.00403675637466628,
+      "ci90_lower": -0.006718971973492034,
+      "ci90_upper": 0.0038347808618305335,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.05398271444977986,
+          "pde_norm": 0.04609165550209582,
+          "delta": -0.007891058947684042
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.10133909159857367,
+          "pde_norm": 0.09484757896926667,
+          "delta": -0.006491512629307
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.04474348445526427,
+          "pde_norm": 0.03802451248177224,
+          "delta": -0.006718971973492034
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.054492534810884126,
+          "pde_norm": 0.054420097989754536,
+          "delta": -7.243682112959005e-05
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07335290910365681,
+          "pde_norm": 0.07177090898363125,
+          "delta": -0.001582000120025559
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07169499734623565,
+          "pde_norm": 0.08094655918992227,
+          "delta": 0.009251561843686626
+        }
+      ]
+    },
+    "allen_cahn/all/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -3.1524751749301486e-05,
+      "ci90_lower": -7.188078274743444e-05,
+      "ci90_upper": 5.281499276558674e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.00851739188591536,
+          "pde_norm": 0.008393975217283392,
+          "delta": -0.00012341666863196696
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.018420899325671296,
+          "pde_norm": 0.01842044304228491,
+          "delta": -4.5628338638664667e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.012618268109185414,
+          "pde_norm": 0.01254638732643798,
+          "delta": -7.188078274743444e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.01612331962678581,
+          "pde_norm": 0.016115318349976506,
+          "delta": -8.00127680930518e-06
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.015334975711690882,
+          "pde_norm": 0.015448606974031361,
+          "delta": 0.00011363126234047866
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.017699950866194233,
+          "pde_norm": 0.017644902639504936,
+          "delta": -5.504822668929779e-05
+        }
+      ]
+    },
+    "burgers/all/reference": {
+      "n_checkpoints": 6,
+      "median_delta": -0.00032181675649352315,
+      "ci90_lower": -0.001409831560320332,
+      "ci90_upper": 0.0006722325666083176,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.04445440166940292,
+          "pde_norm": 0.04359853117623263,
+          "delta": -0.000855870493170291
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.08684821266473995,
+          "pde_norm": 0.08454380179237987,
+          "delta": -0.00230441087236008
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07384570211999947,
+          "pde_norm": 0.07410586325244771,
+          "delta": 0.0002601611324482417
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.08867964945319627,
+          "pde_norm": 0.08855126818848981,
+          "delta": -0.00012838126470646194
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07999770457131995,
+          "pde_norm": 0.07948245232303937,
+          "delta": -0.0005152522482805844
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.08710195331109893,
+          "pde_norm": 0.08896167069259615,
+          "delta": 0.0018597173814972195
+        }
+      ]
+    },
+    "poisson/all/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.001841541211534712,
+      "ci90_lower": -0.0009066574275493552,
+      "ci90_upper": 0.00764577348147415,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.05063787066481179,
+          "pde_norm": 0.053359966983811714,
+          "delta": 0.002722096318999924
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.09081202103859849,
+          "pde_norm": 0.08764248858723377,
+          "delta": -0.003169532451364726
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.046875493290523686,
+          "pde_norm": 0.049202358117327094,
+          "delta": 0.0023268648268034084
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.06142552341851923,
+          "pde_norm": 0.06278174101478524,
+          "delta": 0.0013562175962660156
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.07435337629997067,
+          "pde_norm": 0.07390642838759555,
+          "delta": -0.000446947912375123
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.0937318733582894,
+          "pde_norm": 0.1066965554944343,
+          "delta": 0.012964682136144892
+        }
+      ]
+    },
+    "allen_cahn/all/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 3.812032648257968e-06,
+      "ci90_lower": -2.5002285838127136e-05,
+      "ci90_upper": 4.717288538813591e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 3,
+        "worse": 3,
+        "p_two_sided": 1.0
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.03477526316419244,
+          "pde_norm": 0.034822436049580574,
+          "delta": 4.717288538813591e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.043985791659603514,
+          "pde_norm": 0.04398551428069671,
+          "delta": -2.773789068016841e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.05547217341760794,
+          "pde_norm": 0.055447171131769814,
+          "delta": -2.5002285838127136e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.06025100457999442,
+          "pde_norm": 0.060258906024197735,
+          "delta": 7.90144420331762e-06
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.05762094704227314,
+          "pde_norm": 0.05768210171825355,
+          "delta": 6.11546759804113e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "all",
+          "n_pairs": 12,
+          "standard": 0.0547025062971645,
+          "pde_norm": 0.0546709491043455,
+          "delta": -3.155719281899838e-05
+        }
+      ]
+    },
+    "burgers/source_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.003937994983668135,
+      "ci90_lower": -0.006637240656548089,
+      "ci90_upper": -0.001287296750686227,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.05310437911086612,
+          "pde_norm": 0.0466943620186713,
+          "delta": -0.006410017092194825
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.03377522321210966,
+          "pde_norm": 0.03082331575246321,
+          "delta": -0.002951907459646453
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.09393885690304969,
+          "pde_norm": 0.09114680832458867,
+          "delta": -0.0027920485784610205
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.08873510878119205,
+          "pde_norm": 0.08381102627350223,
+          "delta": -0.004924082507689817
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.07725472023917569,
+          "pde_norm": 0.06890432143376933,
+          "delta": -0.008350398805406362
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.048730782233178616,
+          "pde_norm": 0.049108096191452615,
+          "delta": 0.000377313958273999
+        }
+      ]
+    },
+    "poisson/source_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.002750170675830693,
+      "ci90_lower": -0.006447452818974846,
+      "ci90_upper": 0.003114580978742905,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.03606129178984297,
+          "pde_norm": 0.03256957962488135,
+          "delta": -0.0034917121649616217
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.09040075778547262,
+          "pde_norm": 0.08443944466610749,
+          "delta": -0.005961313119365125
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.045052282719148525,
+          "pde_norm": 0.035649089246160455,
+          "delta": -0.00940319347298807
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.046684877636531986,
+          "pde_norm": 0.049284182178477444,
+          "delta": 0.0025993045419454575
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.0680573406215343,
+          "pde_norm": 0.06604871143483454,
+          "delta": -0.0020086291866997646
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.06831012355784576,
+          "pde_norm": 0.07654791470203133,
+          "delta": 0.008237791144185574
+        }
+      ]
+    },
+    "allen_cahn/source_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -1.8760367917520712e-05,
+      "ci90_lower": -6.204302836623245e-05,
+      "ci90_upper": 9.298296127882404e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.009273780367544128,
+          "pde_norm": 0.009186866227537394,
+          "delta": -8.691414000673407e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.016494385510062177,
+          "pde_norm": 0.016493513611041833,
+          "delta": -8.718990203437915e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.012409609923553134,
+          "pde_norm": 0.012347566895186901,
+          "delta": -6.204302836623245e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.012960976377750436,
+          "pde_norm": 0.01305395933902926,
+          "delta": 9.298296127882404e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.01570297004137602,
+          "pde_norm": 0.015802199072721932,
+          "delta": 9.922903134591127e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.017625230364501476,
+          "pde_norm": 0.01758858152768678,
+          "delta": -3.664883681469763e-05
+        }
+      ]
+    },
+    "burgers/source_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": -0.0008311622465650148,
+      "ci90_lower": -0.0016800358684526534,
+      "ci90_upper": 0.001723644427127316,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.04656926956441668,
+          "pde_norm": 0.0451716777558128,
+          "delta": -0.001397591808603875
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.06623119829843442,
+          "pde_norm": 0.06513492090420592,
+          "delta": -0.0010962773942285037
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.08340096473693848,
+          "pde_norm": 0.08512460916406579,
+          "delta": 0.001723644427127316
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.11626473855641152,
+          "pde_norm": 0.11569869145751,
+          "delta": -0.0005660470989015259
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.09742826595902443,
+          "pde_norm": 0.09516447161634763,
+          "delta": -0.002263794342676803
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.08574410072631306,
+          "pde_norm": 0.08893531188368797,
+          "delta": 0.003191211157374918
+        }
+      ]
+    },
+    "poisson/source_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.0002258575210968665,
+      "ci90_lower": -0.004658369425063331,
+      "ci90_upper": 0.00586306024342775,
+      "sign_test": {
+        "n": 6,
+        "better": 3,
+        "worse": 3,
+        "p_two_sided": 1.0
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.03223011839307016,
+          "pde_norm": 0.037075869014693626,
+          "delta": 0.004845750621623464
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.09455431852903633,
+          "pde_norm": 0.0910719179858764,
+          "delta": -0.0034824005431599303
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.04872876591980457,
+          "pde_norm": 0.04180021154590779,
+          "delta": -0.006928554373896785
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.04679052448934979,
+          "pde_norm": 0.0496304240077734,
+          "delta": 0.0028398995184236095
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.06900063364042176,
+          "pde_norm": 0.06661244916419189,
+          "delta": -0.0023881844762298765
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.06951309802631538,
+          "pde_norm": 0.07839931899474727,
+          "delta": 0.00888622096843189
+        }
+      ]
+    },
+    "allen_cahn/source_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": -4.329868695802236e-05,
+      "ci90_lower": -6.349798705844456e-05,
+      "ci90_upper": 4.378100857138634e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.03739678766578436,
+          "pde_norm": 0.03731765701538987,
+          "delta": -7.913065039449191e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.04563043928808636,
+          "pde_norm": 0.04562841355800629,
+          "delta": -2.025730080075505e-06
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.062138332260979555,
+          "pde_norm": 0.06207483427392111,
+          "delta": -6.349798705844456e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.06848383487926589,
+          "pde_norm": 0.0684377524173922,
+          "delta": -4.608246187369491e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.055943365726206035,
+          "pde_norm": 0.05607144265539116,
+          "delta": 0.00012807692918512248
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "source_in_range",
+          "n_pairs": 6,
+          "standard": 0.054809432269798376,
+          "pde_norm": 0.054768917357756026,
+          "delta": -4.0514912042349804e-05
+        }
+      ]
+    },
+    "burgers/base_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.0022368363053020535,
+      "ci90_lower": -0.004987949453708201,
+      "ci90_upper": -0.001521589622522402,
+      "sign_test": {
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.037939443459941276,
+          "pde_norm": 0.03569387665225399,
+          "delta": -0.0022455668076872826
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.03731758457918962,
+          "pde_norm": 0.035089478776272796,
+          "delta": -0.0022281058029168244
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07418339989251561,
+          "pde_norm": 0.0664530677927865,
+          "delta": -0.00773033209972912
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.06257603752116363,
+          "pde_norm": 0.06176096407903565,
+          "delta": -0.0008150734421279796
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.04827518005751901,
+          "pde_norm": 0.04465688506348265,
+          "delta": -0.0036182949940363612
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07652043375290103,
+          "pde_norm": 0.07476071527020799,
+          "delta": -0.0017597184826930456
+        }
+      ]
+    },
+    "poisson/base_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.0025408725875119414,
+      "ci90_lower": -0.007500385762088835,
+      "ci90_upper": 0.003852927074250244,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.06876489778773653,
+          "pde_norm": 0.05938405145166648,
+          "delta": -0.009380846336070052
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.0963696600455377,
+          "pde_norm": 0.08886927428344886,
+          "delta": -0.007500385762088835
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.039811381242341466,
+          "pde_norm": 0.03732138002912203,
+          "delta": -0.002490001213219434
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.06832338890267743,
+          "pde_norm": 0.06573164494087298,
+          "delta": -0.002591743961804449
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.0748800384398136,
+          "pde_norm": 0.07471376792010333,
+          "delta": -0.00016627051971027096
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07768361539476448,
+          "pde_norm": 0.08798121350506942,
+          "delta": 0.010297598110304937
+        }
+      ]
+    },
+    "allen_cahn/base_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -8.495913870218592e-05,
+      "ci90_lower": -0.00010143649867839187,
+      "ci90_upper": 2.8578926705653644e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.00975924877760311,
+          "pde_norm": 0.009640277958371574,
+          "delta": -0.00011897081923153627
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.02037436843642758,
+          "pde_norm": 0.020374669693410397,
+          "delta": 3.012569828181322e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.014494470139551496,
+          "pde_norm": 0.014402609008053938,
+          "delta": -9.186113149755801e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.02051819206422402,
+          "pde_norm": 0.020432175964944895,
+          "delta": -8.601609927912438e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.015359053543458382,
+          "pde_norm": 0.015500113574994936,
+          "delta": 0.00014106003153655476
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.01733487073539032,
+          "pde_norm": 0.017250968557265073,
+          "delta": -8.390217812524747e-05
+        }
+      ]
+    },
+    "burgers/base_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.0005436990824010668,
+      "ci90_lower": -0.00194390739003817,
+      "ci90_upper": 0.001067285839882165,
+      "sign_test": {
+        "n": 6,
+        "better": 1,
+        "worse": 5,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.055679476716452174,
+          "pde_norm": 0.05674676255633434,
+          "delta": 0.001067285839882165
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.10312923623455895,
+          "pde_norm": 0.09891242740882768,
+          "delta": -0.0042168088257312775
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.0730784156670173,
+          "pde_norm": 0.07340740971267223,
+          "delta": 0.0003289940456549373
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.08536509859065215,
+          "pde_norm": 0.0855895953459872,
+          "delta": 0.0002244967553350491
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07069406575626797,
+          "pde_norm": 0.07145246987541516,
+          "delta": 0.0007584041191471963
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.06999717197484441,
+          "pde_norm": 0.07106971761418712,
+          "delta": 0.0010725456393427119
+        }
+      ]
+    },
+    "poisson/base_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.002655576914548874,
+      "ci90_lower": -0.000947762901584312,
+      "ci90_upper": 0.014002483803778887,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.05464899974564711,
+          "pde_norm": 0.057526344640387424,
+          "delta": 0.0028773448947403135
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07558784695963065,
+          "pde_norm": 0.07427628276248772,
+          "delta": -0.0013115641971429282
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.034358380983273186,
+          "pde_norm": 0.04836086478705207,
+          "delta": 0.014002483803778887
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.070979421130485,
+          "pde_norm": 0.07003165822890069,
+          "delta": -0.000947762901584312
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.07716892514791752,
+          "pde_norm": 0.07960273408227496,
+          "delta": 0.0024338089343574343
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.10759948007762432,
+          "pde_norm": 0.12436189440389474,
+          "delta": 0.016762414326270417
+        }
+      ]
+    },
+    "allen_cahn/base_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 9.056853337432308e-06,
+      "ci90_lower": -1.611125965913368e-05,
+      "ci90_upper": 6.609554919932009e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.037831531941062875,
+          "pde_norm": 0.03796231519016954,
+          "delta": 0.00013078324910666822
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.04468228781802786,
+          "pde_norm": 0.044683695667319834,
+          "delta": 1.4078492919719632e-06
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.048647791561153196,
+          "pde_norm": 0.04866449741853609,
+          "delta": 1.6705857382892653e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.06098791501588292,
+          "pde_norm": 0.06103489941192997,
+          "delta": 4.6984396047056176e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.05467940908339289,
+          "pde_norm": 0.054663297823733754,
+          "delta": -1.611125965913368e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "base_in_range",
+          "n_pairs": 6,
+          "standard": 0.04614614281389448,
+          "pde_norm": 0.04611364555441671,
+          "delta": -3.249725947777199e-05
+        }
+      ]
+    },
+    "burgers/both_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": -0.0026738119777292004,
+      "ci90_lower": -0.004627301047245659,
+      "ci90_upper": -0.0008674710988998413,
+      "sign_test": {
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.03500346653163433,
+          "pde_norm": 0.031085824593901634,
+          "delta": -0.0039176419377326965
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.01594417666395505,
+          "pde_norm": 0.014514194646229347,
+          "delta": -0.0014299820177257044
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.027081114550431568,
+          "pde_norm": 0.026213643451531727,
+          "delta": -0.0008674710988998413
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.04797890968620777,
+          "pde_norm": 0.04335160863896211,
+          "delta": -0.004627301047245659
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.030996831133961678,
+          "pde_norm": 0.02636322317024072,
+          "delta": -0.004633607963720959
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.016273254839082558,
+          "pde_norm": 0.015656632992128532,
+          "delta": -0.0006166218469540255
+        }
+      ]
+    },
+    "poisson/both_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": 0.00021443407361706156,
+      "ci90_lower": -0.0022316124911109653,
+      "ci90_upper": 0.0006740017173190935,
+      "sign_test": {
+        "n": 6,
+        "better": 3,
+        "worse": 3,
+        "p_two_sided": 1.0
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.024184654466807842,
+          "pde_norm": 0.025234214806308348,
+          "delta": 0.0010495603395005056
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.019632303155958652,
+          "pde_norm": 0.02007748621205489,
+          "delta": 0.00044518305609623707
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.011870218440890312,
+          "pde_norm": 0.008719463522235552,
+          "delta": -0.0031507549186547603
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.044074188296993576,
+          "pde_norm": 0.04184257580588261,
+          "delta": -0.0022316124911109653
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.03216459151978294,
+          "pde_norm": 0.03283859323710203,
+          "delta": 0.0006740017173190935
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.039665856709082924,
+          "pde_norm": 0.03964954180022081,
+          "delta": -1.6314908862113953e-05
+        }
+      ]
+    },
+    "allen_cahn/both_in_range/agreement": {
+      "n_checkpoints": 6,
+      "median_delta": 1.9354900966088266e-05,
+      "ci90_lower": -4.859454929828644e-05,
+      "ci90_upper": 7.305783219635487e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.008526002600168189,
+          "pde_norm": 0.00859214753533403,
+          "delta": 6.614493516584122e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.010108625904346505,
+          "pde_norm": 0.010109213646501303,
+          "delta": 5.877421547974965e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.008634116578226289,
+          "pde_norm": 0.008581708030154308,
+          "delta": -5.2408548071980476e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.009710108318055669,
+          "pde_norm": 0.009818101922671,
+          "delta": 0.0001079936046153307
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.007770779620235165,
+          "pde_norm": 0.007808901680012544,
+          "delta": 3.8122059777379036e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.007504849539448817,
+          "pde_norm": 0.007456254990150531,
+          "delta": -4.859454929828644e-05
+        }
+      ]
+    },
+    "burgers/both_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.0007816795259714231,
+      "ci90_lower": -0.0009677285949389186,
+      "ci90_upper": 0.002920998881260555,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      },
+      "per_checkpoint": [
+        {
+          "family": "burgers",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.08468692004680634,
+          "pde_norm": 0.08694600438078244,
+          "delta": 0.002259084333976105
+        },
+        {
+          "family": "burgers",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.08911214768886566,
+          "pde_norm": 0.08814441909392674,
+          "delta": -0.0009677285949389186
+        },
+        {
+          "family": "burgers",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.07278572147091229,
+          "pde_norm": 0.07713485260804494,
+          "delta": 0.004349131137132645
+        },
+        {
+          "family": "burgers",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.13559902335206667,
+          "pde_norm": 0.13566951577862105,
+          "delta": 7.049242655438048e-05
+        },
+        {
+          "family": "burgers",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.09071820725997289,
+          "pde_norm": 0.08945975949366887,
+          "delta": -0.0012584477663040161
+        },
+        {
+          "family": "burgers",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.05807247757911682,
+          "pde_norm": 0.05956534420450529,
+          "delta": 0.0014928666253884657
+        }
+      ]
+    },
+    "poisson/both_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": 0.0038871411234140396,
+      "ci90_lower": 0.00016113619009653496,
+      "ci90_upper": 0.005766027762244146,
+      "sign_test": {
+        "n": 6,
+        "better": 1,
+        "worse": 5,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "poisson",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.026901114111145336,
+          "pde_norm": 0.03456111500660578,
+          "delta": 0.0076600008954604455
+        },
+        {
+          "family": "poisson",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.033381797994176544,
+          "pde_norm": 0.03913185062507788,
+          "delta": 0.005750052630901337
+        },
+        {
+          "family": "poisson",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.017629992216825485,
+          "pde_norm": 0.02339601997906963,
+          "delta": 0.005766027762244146
+        },
+        {
+          "family": "poisson",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.04583709997435411,
+          "pde_norm": 0.04413514273862044,
+          "delta": -0.0017019572357336726
+        },
+        {
+          "family": "poisson",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.0460039097815752,
+          "pde_norm": 0.048028139397501945,
+          "delta": 0.0020242296159267426
+        },
+        {
+          "family": "poisson",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.04244713671505451,
+          "pde_norm": 0.04380559486647447,
+          "delta": 0.0013584581514199598
+        }
+      ]
+    },
+    "allen_cahn/both_in_range/reference": {
+      "n_checkpoints": 6,
+      "median_delta": -2.2172772636018523e-05,
+      "ci90_lower": -6.073418383797241e-05,
+      "ci90_upper": -1.3100604216720324e-07,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "per_checkpoint": [
+        {
+          "family": "allen_cahn",
+          "seed": 7,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.0485009935994943,
+          "pde_norm": 0.048401668667793274,
+          "delta": -9.932493170102669e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 11,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.0454715204735597,
+          "pde_norm": 0.04547138946751753,
+          "delta": -1.3100604216720324e-07
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 22,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.05675323245426019,
+          "pde_norm": 0.05676710978150368,
+          "delta": 1.3877327243484727e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 33,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.07368551318844159,
+          "pde_norm": 0.0736278307934602,
+          "delta": -5.768239498138428e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 42,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.04474504478275776,
+          "pde_norm": 0.04472284267346064,
+          "delta": -2.220210929711891e-05
+        },
+        {
+          "family": "allen_cahn",
+          "seed": 123,
+          "mask": "both_in_range",
+          "n_pairs": 2,
+          "standard": 0.032837335020303726,
+          "pde_norm": 0.03281519158432881,
+          "delta": -2.2143435974918135e-05
+        }
+      ]
+    }
+  },
+  "no_intervention": {
+    "burgers/standard_raw": {
+      "agreement": 0.06345490304132302,
+      "reference": 0.0834229625761509,
+      "no_intervention_agreement": 0.06932617351412773,
+      "no_intervention_reference": 0.09100999683141708,
+      "recovery_agreement_median": 0.19882401405702033,
+      "recovery_reference_median": 0.15886619989795908,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.01354837852219741,
+        "ci90_lower": -0.04429191971818606,
+        "ci90_upper": 0.002725999802350998,
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.015054854253927871,
+        "ci90_lower": -0.02660405014952024,
+        "ci90_upper": -0.0044383679827054295,
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    "burgers/pde_norm": {
+      "agreement": 0.060358990604678794,
+      "reference": 0.08201313018798828,
+      "no_intervention_agreement": 0.0693260890742143,
+      "no_intervention_reference": 0.09100999683141708,
+      "recovery_agreement_median": 0.2593503482521908,
+      "recovery_reference_median": 0.16930191859484056,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.018044057612617813,
+        "ci90_lower": -0.046800183753172554,
+        "ci90_upper": -0.002628890176614121,
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.016076982021331787,
+        "ci90_lower": -0.027459919452667236,
+        "ci90_upper": -0.004953615367412567,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "poisson/standard_raw": {
+      "agreement": 0.06309376905361812,
+      "reference": 0.06788945198059082,
+      "no_intervention_agreement": 0.334311251839002,
+      "no_intervention_reference": 0.3202402740716934,
+      "recovery_agreement_median": 0.8124234515774406,
+      "recovery_reference_median": 0.7855090369976454,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.27347975224256516,
+        "ci90_lower": -0.2849500017861525,
+        "ci90_upper": -0.24779420346021652,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.249203160405159,
+        "ci90_lower": -0.27066543449958164,
+        "ci90_upper": -0.22836522261301678,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "poisson/pde_norm": {
+      "agreement": 0.06309550628066063,
+      "reference": 0.06834408516685167,
+      "no_intervention_agreement": 0.3343109289805094,
+      "no_intervention_reference": 0.3202402740716934,
+      "recovery_agreement_median": 0.8107591255034753,
+      "recovery_reference_median": 0.7841214568175134,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.27092368279894197,
+        "ci90_lower": -0.2916680574417114,
+        "ci90_upper": -0.24844720711310705,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.24874852721889815,
+        "ci90_lower": -0.2679433400432269,
+        "ci90_upper": -0.22514765585462254,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "allen_cahn/standard_raw": {
+      "agreement": 0.015729147630433243,
+      "reference": 0.05508733975390593,
+      "no_intervention_agreement": 0.018794463947415352,
+      "no_intervention_reference": 0.057021426036953926,
+      "recovery_agreement_median": 0.17675886039464456,
+      "recovery_reference_median": 0.040461615689346156,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.002906221430748701,
+        "ci90_lower": -0.008180064149200916,
+        "ci90_upper": -0.00035465260346730434,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.001973694811264675,
+        "ci90_lower": -0.00325992082556089,
+        "ci90_upper": -0.000200090308984123,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "allen_cahn/pde_norm": {
+      "agreement": 0.015781963088860117,
+      "reference": 0.055059062937895455,
+      "no_intervention_agreement": 0.01879447977989912,
+      "no_intervention_reference": 0.057021426036953926,
+      "recovery_agreement_median": 0.18027496044341987,
+      "recovery_reference_median": 0.03930133485008471,
+      "delta_vs_no_intervention_agreement": {
+        "median": -0.002911063066373269,
+        "ci90_lower": -0.008127203987290462,
+        "ci90_upper": -0.00035510522623856747,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      },
+      "delta_vs_no_intervention_reference": {
+        "median": -0.0019195321947336197,
+        "ci90_lower": -0.003252018243074417,
+        "ci90_upper": -0.0002316435178120954,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    }
+  },
+  "direct_vs_reference": {
+    "burgers": {
+      "median": 0.0844805600742499,
+      "min": 0.05547663445274035,
+      "max": 0.09468322495619456
+    },
+    "poisson": {
+      "median": 0.03726656983296077,
+      "min": 0.03207231188813845,
+      "max": 0.04297106464703878
+    },
+    "allen_cahn": {
+      "median": 0.05605442014833291,
+      "min": 0.034651252130667366,
+      "max": 0.06346192210912704
+    }
+  },
+  "dense": {
+    "burgers/agreement": {
+      "standard_median": 0.06030406678716342,
+      "pde_norm_median": 0.05589479021728039,
+      "delta": {
+        "median": -0.003881756837169334,
+        "ci90_lower": -0.005862467611829441,
+        "ci90_upper": -0.0014727481951316256,
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    "burgers/reference": {
+      "standard_median": 0.07668251792589824,
+      "pde_norm_median": 0.07714074477553368,
+      "delta": {
+        "median": -0.0005861011644204481,
+        "ci90_lower": -0.0009155590087175369,
+        "ci90_upper": 0.00045822684963543747,
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    "burgers/pde_global": {
+      "standard_median": 0.4160554359356562,
+      "pde_norm_median": 0.382381409406662,
+      "delta": {
+        "median": -0.03367402652899423,
+        "ci90_lower": -0.04685403903325397,
+        "ci90_upper": -0.022377888361612946,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "poisson/agreement": {
+      "standard_median": 0.05706421534220378,
+      "pde_norm_median": 0.059863196685910225,
+      "delta": {
+        "median": -0.0021205333371957166,
+        "ci90_lower": -0.0046413044134775705,
+        "ci90_upper": 0.002119123314817742,
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    "poisson/reference": {
+      "standard_median": 0.06776171798507373,
+      "pde_norm_median": 0.06735762829581897,
+      "delta": {
+        "median": 0.004328284412622452,
+        "ci90_lower": -0.0015438646078109741,
+        "ci90_upper": 0.010035847624142967,
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      }
+    },
+    "poisson/pde_global": {
+      "standard_median": 1.2125264406204224,
+      "pde_norm_median": 1.0646929343541465,
+      "delta": {
+        "median": -0.07789496580759675,
+        "ci90_lower": -0.18925247589747107,
+        "ci90_upper": -0.06775542100270582,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    },
+    "allen_cahn/agreement": {
+      "standard_median": 0.016150922669718664,
+      "pde_norm_median": 0.016191271754602592,
+      "delta": {
+        "median": -6.277471159895319e-05,
+        "ci90_lower": -8.416734635829926e-05,
+        "ci90_upper": 1.435137043396574e-05,
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    "allen_cahn/reference": {
+      "standard_median": 0.05570544612904389,
+      "pde_norm_median": 0.05566646779576938,
+      "delta": {
+        "median": -4.705662528671495e-06,
+        "ci90_lower": -2.6413549979526635e-05,
+        "ci90_upper": 1.4555330077804796e-05,
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    "allen_cahn/pde_global": {
+      "standard_median": 0.062454392512639366,
+      "pde_norm_median": 0.061814920976758,
+      "delta": {
+        "median": -0.00032045754293600487,
+        "ci90_lower": -0.0008277979989846536,
+        "ci90_upper": -0.00010357548793157867,
+        "n": 6,
+        "better": 6,
+        "worse": 0,
+        "p_two_sided": 0.03125
+      }
+    }
+  },
+  "bc_ic": [
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.06919794157147408,
+      "min": 0.03840526565909386,
+      "max": 0.08290230482816696
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.02482013590633869,
+      "min": 0.016472244635224342,
+      "max": 0.046083323657512665
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "ic_max_abs",
+      "n": 18,
+      "median": 0.14727981388568878,
+      "min": 0.10136353969573975,
+      "max": 0.16253650188446045
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "ic_mean_abs",
+      "n": 18,
+      "median": 0.06299527361989021,
+      "min": 0.05360192060470581,
+      "max": 0.09487345814704895
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.0691983588039875,
+      "min": 0.03840455040335655,
+      "max": 0.08290483802556992
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.02481977827847004,
+      "min": 0.01647193916141987,
+      "max": 0.04608320817351341
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "ic_max_abs",
+      "n": 18,
+      "median": 0.14728035032749176,
+      "min": 0.10136336088180542,
+      "max": 0.16253626346588135
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "ic_mean_abs",
+      "n": 18,
+      "median": 0.06299510598182678,
+      "min": 0.053601812571287155,
+      "max": 0.09487330913543701
+    },
+    {
+      "family": "poisson",
+      "mode": "standard_raw",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.1531161293387413,
+      "min": 0.1432298719882965,
+      "max": 0.16957023739814758
+    },
+    {
+      "family": "poisson",
+      "mode": "standard_raw",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.06568561121821404,
+      "min": 0.06164001673460007,
+      "max": 0.07573544234037399
+    },
+    {
+      "family": "poisson",
+      "mode": "pde_norm",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.1531200036406517,
+      "min": 0.14323565363883972,
+      "max": 0.1695726215839386
+    },
+    {
+      "family": "poisson",
+      "mode": "pde_norm",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.06568464636802673,
+      "min": 0.0616300031542778,
+      "max": 0.07573597878217697
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.06378678977489471,
+      "min": 0.0502747967839241,
+      "max": 0.07979799807071686
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.018280355259776115,
+      "min": 0.014448246918618679,
+      "max": 0.020295826718211174
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "ic_max_abs",
+      "n": 18,
+      "median": 0.10963079333305359,
+      "min": 0.06925559043884277,
+      "max": 0.12412616610527039
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "ic_mean_abs",
+      "n": 18,
+      "median": 0.05034635029733181,
+      "min": 0.034323688596487045,
+      "max": 0.06658462435007095
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "bc_max_abs",
+      "n": 18,
+      "median": 0.06378599628806114,
+      "min": 0.050274379551410675,
+      "max": 0.07979756593704224
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "bc_mean_abs",
+      "n": 18,
+      "median": 0.018280277028679848,
+      "min": 0.014448786154389381,
+      "max": 0.020295867696404457
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "ic_max_abs",
+      "n": 18,
+      "median": 0.10963045805692673,
+      "min": 0.06925702095031738,
+      "max": 0.12412676215171814
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "ic_mean_abs",
+      "n": 18,
+      "median": 0.050346286967396736,
+      "min": 0.034324366599321365,
+      "max": 0.06658530235290527
+    }
+  ],
+  "bc_ic_counterfactual": [
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.02618149109184742,
+      "min": 0.01585766300559044,
+      "max": 0.03949835151433945
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.047593917697668076,
+      "min": 0.03841472789645195,
+      "max": 0.0658411979675293
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "cf_ic_mean_abs",
+      "n": 18,
+      "median": 0.07939031347632408,
+      "min": 0.04440316557884216,
+      "max": 0.0844762772321701
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "cf_ic_max_abs",
+      "n": 18,
+      "median": 0.1392083466053009,
+      "min": 0.07851099967956543,
+      "max": 0.15511566400527954
+    },
+    {
+      "family": "burgers",
+      "mode": "standard_raw",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n": 18,
+      "median": 0.12323764844026633,
+      "min": 0.06892707018813066,
+      "max": 0.13113259413171782
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.026180404238402843,
+      "min": 0.01573348604142666,
+      "max": 0.039506878703832626
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.04754638671875,
+      "min": 0.038377564400434494,
+      "max": 0.06582523882389069
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "cf_ic_mean_abs",
+      "n": 18,
+      "median": 0.07936584204435349,
+      "min": 0.04438592121005058,
+      "max": 0.0845598503947258
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "cf_ic_max_abs",
+      "n": 18,
+      "median": 0.13939987123012543,
+      "min": 0.07847657799720764,
+      "max": 0.15495926141738892
+    },
+    {
+      "family": "burgers",
+      "mode": "pde_norm",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n": 18,
+      "median": 0.12319966141643474,
+      "min": 0.06890030174037357,
+      "max": 0.13126232482019976
+    },
+    {
+      "family": "poisson",
+      "mode": "standard_raw",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.11741230636835098,
+      "min": 0.10430614650249481,
+      "max": 0.1779148280620575
+    },
+    {
+      "family": "poisson",
+      "mode": "standard_raw",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.30043040215969086,
+      "min": 0.23079454898834229,
+      "max": 0.4545495808124542
+    },
+    {
+      "family": "poisson",
+      "mode": "pde_norm",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.1693342626094818,
+      "min": 0.13419698178768158,
+      "max": 0.18419229984283447
+    },
+    {
+      "family": "poisson",
+      "mode": "pde_norm",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.40531836450099945,
+      "min": 0.28012773394584656,
+      "max": 0.4669496715068817
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.03098796121776104,
+      "min": 0.02165508270263672,
+      "max": 0.0384492352604866
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.07829819247126579,
+      "min": 0.06584823876619339,
+      "max": 0.106101393699646
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "cf_ic_mean_abs",
+      "n": 18,
+      "median": 0.06022588536143303,
+      "min": 0.043768510222435,
+      "max": 0.0719820111989975
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "cf_ic_max_abs",
+      "n": 18,
+      "median": 0.10331705212593079,
+      "min": 0.07031995058059692,
+      "max": 0.12248623371124268
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "standard_raw",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n": 18,
+      "median": 0.09348869102764655,
+      "min": 0.06794189416011355,
+      "max": 0.1117377347654744
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "cf_bc_mean_abs",
+      "n": 18,
+      "median": 0.030987681820988655,
+      "min": 0.02164989709854126,
+      "max": 0.038448676466941833
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "cf_bc_max_abs",
+      "n": 18,
+      "median": 0.07828772440552711,
+      "min": 0.06583236157894135,
+      "max": 0.10610564798116684
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "cf_ic_mean_abs",
+      "n": 18,
+      "median": 0.060228317975997925,
+      "min": 0.043773435056209564,
+      "max": 0.07197825610637665
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "cf_ic_max_abs",
+      "n": 18,
+      "median": 0.10331432893872261,
+      "min": 0.07031631469726562,
+      "max": 0.12250840663909912
+    },
+    {
+      "family": "allen_cahn",
+      "mode": "pde_norm",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n": 18,
+      "median": 0.09349246717722214,
+      "min": 0.06794953898360348,
+      "max": 0.1117319057321326
+    }
+  ],
+  "bc_ic_counterfactual_contrast": [
+    {
+      "family": "burgers",
+      "metric": "cf_bc_mean_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.026192806040247284,
+      "pde_norm_median": 0.026187661103904247,
+      "median_delta": -1.8918265898993508e-06,
+      "ci90_lower": -3.4175502757230816e-05,
+      "ci90_upper": 1.2525667746864089e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "burgers",
+      "metric": "cf_bc_max_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.04752290373047193,
+      "pde_norm_median": 0.047540703788399696,
+      "median_delta": -1.698732376098286e-05,
+      "ci90_lower": -7.410223285356926e-05,
+      "ci90_upper": 8.312364419300194e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "burgers",
+      "metric": "cf_ic_mean_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.07938446601231894,
+      "pde_norm_median": 0.0793626643717289,
+      "median_delta": -2.0923713843028907e-05,
+      "ci90_lower": -3.3927460511527785e-05,
+      "ci90_upper": -4.538645346965214e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    {
+      "family": "burgers",
+      "metric": "cf_ic_max_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.13918713231881458,
+      "pde_norm_median": 0.13933917880058289,
+      "median_delta": 3.4905970096588135e-05,
+      "ci90_lower": -0.0004298960169156346,
+      "ci90_upper": 0.00012232859929403594,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "burgers",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n_checkpoints": 6,
+      "standard_median": 0.12322857141711603,
+      "pde_norm_median": 0.12319472871262467,
+      "median_delta": -3.247989808506657e-05,
+      "ci90_lower": -5.2665624657576016e-05,
+      "ci90_upper": -7.045342878396477e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    {
+      "family": "poisson",
+      "metric": "cf_bc_mean_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.1237512156367302,
+      "pde_norm_median": 0.15903454273939133,
+      "median_delta": 0.016931983331839255,
+      "ci90_lower": 0.010319565733273806,
+      "ci90_upper": 0.04244655619064967,
+      "sign_test": {
+        "n": 6,
+        "better": 0,
+        "worse": 6,
+        "p_two_sided": 0.03125
+      }
+    },
+    {
+      "family": "poisson",
+      "metric": "cf_bc_max_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.31130472819010413,
+      "pde_norm_median": 0.3957587331533432,
+      "median_delta": 0.0498111496369044,
+      "ci90_lower": 0.025391379992167118,
+      "ci90_upper": 0.10327836871147157,
+      "sign_test": {
+        "n": 6,
+        "better": 0,
+        "worse": 6,
+        "p_two_sided": 0.03125
+      }
+    },
+    {
+      "family": "allen_cahn",
+      "metric": "cf_bc_mean_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.03098528180271387,
+      "pde_norm_median": 0.030985459995766483,
+      "median_delta": -2.0774702231066144e-06,
+      "ci90_lower": -3.401810924209825e-06,
+      "ci90_upper": 4.470348358154297e-08,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "allen_cahn",
+      "metric": "cf_bc_max_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.07826260353128114,
+      "pde_norm_median": 0.07825236767530441,
+      "median_delta": -2.872198820107197e-06,
+      "ci90_lower": -1.2516975402832031e-05,
+      "ci90_upper": 1.0405977566990687e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 4,
+        "worse": 2,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "allen_cahn",
+      "metric": "cf_ic_mean_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.060238051538666085,
+      "pde_norm_median": 0.06024051209290822,
+      "median_delta": 2.0178655783104071e-07,
+      "ci90_lower": -1.6335397958755493e-06,
+      "ci90_upper": 4.793206850692289e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      }
+    },
+    {
+      "family": "allen_cahn",
+      "metric": "cf_ic_max_abs",
+      "n_checkpoints": 6,
+      "standard_median": 0.10339446490009627,
+      "pde_norm_median": 0.10339240108927092,
+      "median_delta": -2.0638108253479004e-06,
+      "ci90_lower": -6.683170795440674e-06,
+      "ci90_upper": 1.1128683884940871e-05,
+      "sign_test": {
+        "n": 6,
+        "better": 5,
+        "worse": 1,
+        "p_two_sided": 0.21875
+      }
+    },
+    {
+      "family": "allen_cahn",
+      "metric": "cf_ic_mean_abs_over_target_rms",
+      "n_checkpoints": 6,
+      "standard_median": 0.09350757659450046,
+      "pde_norm_median": 0.09351139611485984,
+      "median_delta": 3.132334385133606e-07,
+      "ci90_lower": -2.5357451591059843e-06,
+      "ci90_upper": 7.440498908509174e-06,
+      "sign_test": {
+        "n": 6,
+        "better": 2,
+        "worse": 4,
+        "p_two_sided": 0.6875
+      }
+    }
+  ],
+  "secondary_cohorts": [
+    {
+      "cohort": "poisson_fourier",
+      "family": "poisson",
+      "endpoint": "agreement",
+      "n_checkpoints": 3,
+      "standard_median": 0.08380329112211864,
+      "pde_norm_median": 0.08614867428938548,
+      "median_delta": 0.0033317655324935913,
+      "ci90_lower": 0.0023453831672668457,
+      "ci90_upper": 0.006582568089167282,
+      "sign_test": {
+        "n": 3,
+        "better": 0,
+        "worse": 3,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "poisson_fourier",
+      "family": "poisson",
+      "endpoint": "reference",
+      "n_checkpoints": 3,
+      "standard_median": 0.072482630610466,
+      "pde_norm_median": 0.07440034051736195,
+      "median_delta": 0.002119705080986023,
+      "ci90_lower": 0.0019177099068959508,
+      "ci90_upper": 0.004280224442481995,
+      "sign_test": {
+        "n": 3,
+        "better": 0,
+        "worse": 3,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "burgers_layer0",
+      "family": "burgers",
+      "endpoint": "agreement",
+      "n_checkpoints": 3,
+      "standard_median": 0.052216904858748116,
+      "pde_norm_median": 0.04835640142361323,
+      "median_delta": -0.0026617683470249176,
+      "ci90_lower": -0.0038605034351348877,
+      "ci90_upper": -0.0019103189309438023,
+      "sign_test": {
+        "n": 3,
+        "better": 3,
+        "worse": 0,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "burgers_layer0",
+      "family": "burgers",
+      "endpoint": "reference",
+      "n_checkpoints": 3,
+      "standard_median": 0.07990280042092006,
+      "pde_norm_median": 0.08100061863660812,
+      "median_delta": 0.001097818215688065,
+      "ci90_lower": 0.0009756485621134486,
+      "ci90_upper": 0.0027070107559363024,
+      "sign_test": {
+        "n": 3,
+        "better": 0,
+        "worse": 3,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "burgers_layer2",
+      "family": "burgers",
+      "endpoint": "agreement",
+      "n_checkpoints": 3,
+      "standard_median": 0.04062703624367714,
+      "pde_norm_median": 0.03977474942803383,
+      "median_delta": -0.003218023727337524,
+      "ci90_lower": -0.008313671996196113,
+      "ci90_upper": -0.0004946812987327576,
+      "sign_test": {
+        "n": 3,
+        "better": 3,
+        "worse": 0,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "burgers_layer2",
+      "family": "burgers",
+      "endpoint": "reference",
+      "n_checkpoints": 3,
+      "standard_median": 0.08535613616307576,
+      "pde_norm_median": 0.0863316481312116,
+      "median_delta": -0.0011491725842158046,
+      "ci90_lower": -0.002706047147512436,
+      "ci90_upper": 0.0009755119681358337,
+      "sign_test": {
+        "n": 3,
+        "better": 2,
+        "worse": 1,
+        "p_two_sided": 1.0
+      }
+    },
+    {
+      "cohort": "burgers_layer1",
+      "family": "burgers",
+      "endpoint": "agreement",
+      "n_checkpoints": 3,
+      "standard_median": 0.06668731570243835,
+      "pde_norm_median": 0.06585030009349187,
+      "median_delta": -0.002251654863357544,
+      "ci90_lower": -0.003696087747812271,
+      "ci90_upper": -0.000837015608946487,
+      "sign_test": {
+        "n": 3,
+        "better": 3,
+        "worse": 0,
+        "p_two_sided": 0.25
+      }
+    },
+    {
+      "cohort": "burgers_layer1",
+      "family": "burgers",
+      "endpoint": "reference",
+      "n_checkpoints": 3,
+      "standard_median": 0.08710200587908427,
+      "pde_norm_median": 0.08855131020148595,
+      "median_delta": -0.0001284753282864981,
+      "ci90_lower": -0.0008558581272761004,
+      "ci90_upper": 0.0018597543239593506,
+      "sign_test": {
+        "n": 3,
+        "better": 2,
+        "worse": 1,
+        "p_two_sided": 1.0
+      }
+    }
+  ],
+  "correlation": [
+    {
+      "group": "burgers",
+      "x": "agreement_abs",
+      "y": "reference_abs",
+      "n": 6,
+      "pearson_r": 0.28111985538577505,
+      "pearson_p": 0.5894284393288522,
+      "spearman_rho": 0.3142857142857143,
+      "spearman_p": 0.5440932944606415
+    },
+    {
+      "group": "burgers",
+      "x": "agreement_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": 0.7009411311075204,
+      "pearson_p": 0.12078096513368947,
+      "spearman_rho": 0.6571428571428573,
+      "spearman_p": 0.1561749271137024
+    },
+    {
+      "group": "burgers",
+      "x": "agreement_abs",
+      "y": "uxx_rel",
+      "n": 6,
+      "pearson_r": 0.04024732342077969,
+      "pearson_p": 0.9396616121227371,
+      "spearman_rho": -0.08571428571428573,
+      "spearman_p": 0.8717434402332361
+    },
+    {
+      "group": "burgers",
+      "x": "reference_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": 0.49087277415515856,
+      "pearson_p": 0.3228302285866772,
+      "spearman_rho": 0.3714285714285715,
+      "spearman_p": 0.4684781341107872
+    },
+    {
+      "group": "poisson",
+      "x": "agreement_abs",
+      "y": "reference_abs",
+      "n": 6,
+      "pearson_r": 0.7867494816303181,
+      "pearson_p": 0.06336480816602924,
+      "spearman_rho": 0.08571428571428573,
+      "spearman_p": 0.8717434402332361
+    },
+    {
+      "group": "poisson",
+      "x": "agreement_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": 0.310930218517901,
+      "pearson_p": 0.5486346659924842,
+      "spearman_rho": 0.48571428571428577,
+      "spearman_p": 0.3287230320699708
+    },
+    {
+      "group": "poisson",
+      "x": "agreement_abs",
+      "y": "uxx_rel",
+      "n": 6,
+      "pearson_r": 0.34155647977616926,
+      "pearson_p": 0.5075884113552604,
+      "spearman_rho": 0.4285714285714286,
+      "spearman_p": 0.3965014577259473
+    },
+    {
+      "group": "poisson",
+      "x": "reference_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": -0.2642383188345176,
+      "pearson_p": 0.6128673310503904,
+      "spearman_rho": -0.6571428571428573,
+      "spearman_p": 0.1561749271137024
+    },
+    {
+      "group": "allen_cahn",
+      "x": "agreement_abs",
+      "y": "reference_abs",
+      "n": 6,
+      "pearson_r": 0.4003600154611717,
+      "pearson_p": 0.431546458308934,
+      "spearman_rho": 0.3142857142857143,
+      "spearman_p": 0.5440932944606415
+    },
+    {
+      "group": "allen_cahn",
+      "x": "agreement_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": 0.1852976435795579,
+      "pearson_p": 0.7252346520053099,
+      "spearman_rho": 0.3142857142857143,
+      "spearman_p": 0.5440932944606415
+    },
+    {
+      "group": "allen_cahn",
+      "x": "agreement_abs",
+      "y": "uxx_rel",
+      "n": 6,
+      "pearson_r": 0.7718440141305482,
+      "pearson_p": 0.07214438335463398,
+      "spearman_rho": 0.48571428571428577,
+      "spearman_p": 0.3287230320699708
+    },
+    {
+      "group": "allen_cahn",
+      "x": "reference_abs",
+      "y": "pde_rel",
+      "n": 6,
+      "pearson_r": -0.471745933832397,
+      "pearson_p": 0.34487326612870883,
+      "spearman_rho": -0.6,
+      "spearman_p": 0.208
+    },
+    {
+      "group": "pooled",
+      "x": "agreement_abs",
+      "y": "reference_abs",
+      "n": 18,
+      "pearson_r": 0.6276431000928919,
+      "pearson_p": 0.0052934797199618066,
+      "spearman_rho": 0.1991744066047472,
+      "spearman_p": 0.42815803191920493
+    },
+    {
+      "group": "pooled",
+      "x": "agreement_abs",
+      "y": "pde_rel",
+      "n": 18,
+      "pearson_r": 0.48043646612340485,
+      "pearson_p": 0.04358351116776341,
+      "spearman_rho": 0.6904024767801857,
+      "spearman_p": 0.0015160249841227739
+    },
+    {
+      "group": "pooled",
+      "x": "agreement_abs",
+      "y": "uxx_rel",
+      "n": 18,
+      "pearson_r": 0.4227362896081717,
+      "pearson_p": 0.0805017351236239,
+      "spearman_rho": 0.6264189886480908,
+      "spearman_p": 0.005410032721793995
+    },
+    {
+      "group": "pooled",
+      "x": "reference_abs",
+      "y": "pde_rel",
+      "n": 18,
+      "pearson_r": -0.09372359628785078,
+      "pearson_p": 0.7114534976446105,
+      "spearman_rho": -0.09597523219814243,
+      "spearman_p": 0.7048123642968974
+    }
+  ]
+}

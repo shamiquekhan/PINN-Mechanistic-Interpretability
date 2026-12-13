@@ -1,0 +1,697 @@
+{
+  "stage": "r15_6_canonical_reproduction",
+  "scripts": [
+    "scripts/analyze_r14_family.py",
+    "scripts/analyze_r14_6.py"
+  ],
+  "inputs": "symlink mirrors of runs/r14_replication (read-only)",
+  "n_checks": 114,
+  "n_pass": 114,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "burgers/n5: field median",
+      "got": -0.000515433649222056,
+      "want": -0.000515433649222056,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: field CI low",
+      "got": -0.0023050581415494284,
+      "want": -0.0023050581415494284,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: field CI high",
+      "got": 0.0018597543239593506,
+      "want": 0.0018597543239593506,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: PDE median",
+      "got": -0.12709934546832038,
+      "want": -0.12709934546832038,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: PDE CI low",
+      "got": -0.18153876027095003,
+      "want": -0.18153876027095003,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: PDE CI high",
+      "got": -0.037968420683366075,
+      "want": -0.037968420683366075,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: u_xx median",
+      "got": -0.09599057894588758,
+      "want": -0.09599057894588758,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: agreement rel median",
+      "got": -0.0700414163435339,
+      "want": -0.0700414163435339,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: H1",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: H2 reference",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: overall",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: seed 7 field",
+      "got": -0.0008558581272761027,
+      "want": -0.0008558581272761027,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: seed 11 field",
+      "got": -0.0023050581415494284,
+      "want": -0.0023050581415494284,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: seed 22 field",
+      "got": 0.000260015328725179,
+      "want": 0.000260015328725179,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: seed 42 field",
+      "got": -0.000515433649222056,
+      "want": -0.000515433649222056,
+      "pass": true
+    },
+    {
+      "check": "burgers/n5: seed 123 field",
+      "got": 0.0018597543239593506,
+      "want": 0.0018597543239593506,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: field median",
+      "got": -0.00032195448875427246,
+      "want": -0.00032195448875427246,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: field CI low",
+      "got": -0.0014102458953857422,
+      "want": -0.0014102458953857422,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: field CI high",
+      "got": 0.0006721603373686473,
+      "want": 0.0006721603373686473,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: PDE median",
+      "got": -0.11451882572528947,
+      "want": -0.11451882572528947,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: PDE CI low",
+      "got": -0.17205659641180274,
+      "want": -0.17205659641180274,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: PDE CI high",
+      "got": -0.06982198493712562,
+      "want": -0.06982198493712562,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: u_xx median",
+      "got": -0.07790236291280365,
+      "want": -0.07790236291280365,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: agreement rel median",
+      "got": -0.06399060566654799,
+      "want": -0.06399060566654799,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: H1",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: H2 reference",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: overall",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 7 field",
+      "got": -0.0008558581272761027,
+      "want": -0.0008558581272761027,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 11 field",
+      "got": -0.0023050581415494284,
+      "want": -0.0023050581415494284,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 22 field",
+      "got": 0.000260015328725179,
+      "want": 0.000260015328725179,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 33 field",
+      "got": -0.00012847532828648886,
+      "want": -0.00012847532828648886,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 42 field",
+      "got": -0.000515433649222056,
+      "want": -0.000515433649222056,
+      "pass": true
+    },
+    {
+      "check": "burgers/n6: seed 123 field",
+      "got": 0.0018597543239593506,
+      "want": 0.0018597543239593506,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: field median",
+      "got": 0.0023261656363805137,
+      "want": 0.0023261656363805137,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: field CI low",
+      "got": -0.00316925843556722,
+      "want": -0.00316925843556722,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: field CI high",
+      "got": 0.012965542574723562,
+      "want": 0.012965542574723562,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: PDE median",
+      "got": -0.07474740071559144,
+      "want": -0.07474740071559144,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: PDE CI low",
+      "got": -0.1606318156521517,
+      "want": -0.1606318156521517,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: PDE CI high",
+      "got": -0.02791847240544044,
+      "want": -0.02791847240544044,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: u_xx median",
+      "got": -0.07178788408648416,
+      "want": -0.07178788408648416,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: agreement rel median",
+      "got": -0.06388001887978362,
+      "want": -0.06388001887978362,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: H1",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: H2 reference",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: overall",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: seed 7 field",
+      "got": 0.002722239742676417,
+      "want": 0.002722239742676417,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: seed 11 field",
+      "got": -0.00316925843556722,
+      "want": -0.00316925843556722,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: seed 22 field",
+      "got": 0.0023261656363805137,
+      "want": 0.0023261656363805137,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: seed 42 field",
+      "got": -0.0004485324025154114,
+      "want": -0.0004485324025154114,
+      "pass": true
+    },
+    {
+      "check": "poisson/n5: seed 123 field",
+      "got": 0.012965542574723562,
+      "want": 0.012965542574723562,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: field median",
+      "got": 0.0018414563188950221,
+      "want": 0.0018414563188950221,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: field CI low",
+      "got": -0.0009062557170788448,
+      "want": -0.0009062557170788448,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: field CI high",
+      "got": 0.007645854105552038,
+      "want": 0.007645854105552038,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: PDE median",
+      "got": -0.07738345380151387,
+      "want": -0.07738345380151387,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: PDE CI low",
+      "got": -0.11785832109946465,
+      "want": -0.11785832109946465,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: PDE CI high",
+      "got": -0.04407600963372619,
+      "want": -0.04407600963372619,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: u_xx median",
+      "got": -0.06997105420105543,
+      "want": -0.06997105420105543,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: agreement rel median",
+      "got": -0.043183156258928886,
+      "want": -0.043183156258928886,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: H1",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: H2 reference",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: overall",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 7 field",
+      "got": 0.002722239742676417,
+      "want": 0.002722239742676417,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 11 field",
+      "got": -0.00316925843556722,
+      "want": -0.00316925843556722,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 22 field",
+      "got": 0.0023261656363805137,
+      "want": 0.0023261656363805137,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 33 field",
+      "got": 0.0013567470014095306,
+      "want": 0.0013567470014095306,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 42 field",
+      "got": -0.0004485324025154114,
+      "want": -0.0004485324025154114,
+      "pass": true
+    },
+    {
+      "check": "poisson/n6: seed 123 field",
+      "got": 0.012965542574723562,
+      "want": 0.012965542574723562,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: field median",
+      "got": -3.0919909477233887e-07,
+      "want": -3.0919909477233887e-07,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: field CI low",
+      "got": -3.130485614140829e-05,
+      "want": -3.130485614140829e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: field CI high",
+      "got": 6.151571869850159e-05,
+      "want": 6.151571869850159e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: PDE median",
+      "got": -0.0053261013623130795,
+      "want": -0.0053261013623130795,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: PDE CI low",
+      "got": -0.00944242827245434,
+      "want": -0.00944242827245434,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: PDE CI high",
+      "got": -5.889013200214812e-05,
+      "want": -5.889013200214812e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: u_xx median",
+      "got": -0.0010387152087847587,
+      "want": -0.0010387152087847587,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: agreement rel median",
+      "got": -0.0030418899612252343,
+      "want": -0.0030418899612252343,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: H1",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: H2 reference",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: overall",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: seed 7 field",
+      "got": 4.703924059867859e-05,
+      "want": 4.703924059867859e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: seed 11 field",
+      "got": -3.0919909477233887e-07,
+      "want": -3.0919909477233887e-07,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: seed 22 field",
+      "got": -2.5323281685511272e-05,
+      "want": -2.5323281685511272e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: seed 42 field",
+      "got": 6.151571869850159e-05,
+      "want": 6.151571869850159e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n5: seed 123 field",
+      "got": -3.130485614140829e-05,
+      "want": -3.130485614140829e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: field median",
+      "got": 4.0978193283081055e-06,
+      "want": 4.0978193283081055e-06,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: field CI low",
+      "got": -2.5323281685511272e-05,
+      "want": -2.5323281685511272e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: field CI high",
+      "got": 4.703924059867859e-05,
+      "want": 4.703924059867859e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: PDE median",
+      "got": -0.005446210385457262,
+      "want": -0.005446210385457262,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: PDE CI low",
+      "got": -0.00905665541121362,
+      "want": -0.00905665541121362,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: PDE CI high",
+      "got": -0.001975999535342579,
+      "want": -0.001975999535342579,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: u_xx median",
+      "got": -0.0012029233765341115,
+      "want": -0.0012029233765341115,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: agreement rel median",
+      "got": -0.0018279714117542104,
+      "want": -0.0018279714117542104,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: H1",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: H2 reference",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: overall",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 7 field",
+      "got": 4.703924059867859e-05,
+      "want": 4.703924059867859e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 11 field",
+      "got": -3.0919909477233887e-07,
+      "want": -3.0919909477233887e-07,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 22 field",
+      "got": -2.5323281685511272e-05,
+      "want": -2.5323281685511272e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 33 field",
+      "got": 8.50483775138855e-06,
+      "want": 8.50483775138855e-06,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 42 field",
+      "got": 6.151571869850159e-05,
+      "want": 6.151571869850159e-05,
+      "pass": true
+    },
+    {
+      "check": "allen_cahn/n6: seed 123 field",
+      "got": -3.130485614140829e-05,
+      "want": -3.130485614140829e-05,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: field median",
+      "got": 0.00471636156241099,
+      "want": 0.00471636156241099,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: field CI low",
+      "got": -0.0019265636801719666,
+      "want": -0.0019265636801719666,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: field CI high",
+      "got": 0.021838066478570305,
+      "want": 0.021838066478570305,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: PDE median",
+      "got": -0.2117609992558161,
+      "want": -0.2117609992558161,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: u_xx median",
+      "got": -0.4319197006018382,
+      "want": -0.4319197006018382,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: D1",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: D2 reference",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: D3",
+      "got": true,
+      "want": true,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: overall",
+      "got": false,
+      "want": false,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 7 field",
+      "got": 0.011484860132137934,
+      "want": 0.011484860132137934,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 11 field",
+      "got": 0.0004393955071767171,
+      "want": 0.0004393955071767171,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 22 field",
+      "got": -0.005988955497741699,
+      "want": -0.005988955497741699,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 33 field",
+      "got": 0.03637923796971639,
+      "want": 0.03637923796971639,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 42 field",
+      "got": 0.002135828137397766,
+      "want": 0.002135828137397766,
+      "pass": true
+    },
+    {
+      "check": "derivative/n6: seed 123 field",
+      "got": 0.007296894987424214,
+      "want": 0.007296894987424214,
+      "pass": true
+    }
+  ]
+}

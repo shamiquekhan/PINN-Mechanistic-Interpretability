@@ -1,0 +1,256 @@
+{
+  "family": "burgers",
+  "seed": 11,
+  "mode": "standard_raw",
+  "init": 2,
+  "checkpoint": "runs/r11_causal_alignment/pinn/burgers_fourier_seed11/checkpoint.pt",
+  "checkpoint_sha256": "3c073d4de0bf4feafcff970d654a9b68e012de69d8fa5b0eae225471f1df6540",
+  "train_range": [
+    0.009999999776482582,
+    0.03999999910593033
+  ],
+  "test_params": [
+    0.022499999031424522,
+    0.0325000025331974,
+    0.04500000178813934,
+    0.05000000074505806
+  ],
+  "frozen_test": {
+    "reference": 0.08592035621404648,
+    "agreement": 0.036152876913547516,
+    "pde_global": 0.34046006202697754,
+    "no_intervention_reference": 0.09740927070379257,
+    "no_intervention_agreement": 0.0801667869091034,
+    "direct_vs_reference": 0.08849301934242249,
+    "per_pair": [
+      {
+        "pair": 0,
+        "param_base": 0.022499999031424522,
+        "param_src": 0.0325000025331974,
+        "reference": 0.07948952913284302,
+        "agreement": 0.012351512908935547,
+        "no_intervention_reference": 0.0638623982667923,
+        "no_intervention_agreement": 0.0372236892580986,
+        "direct_vs_reference": 0.0836445540189743
+      },
+      {
+        "pair": 1,
+        "param_base": 0.022499999031424522,
+        "param_src": 0.04500000178813934,
+        "reference": 0.10235957056283951,
+        "agreement": 0.03685316443443298,
+        "no_intervention_reference": 0.07666226476430893,
+        "no_intervention_agreement": 0.05386169254779816,
+        "direct_vs_reference": 0.07692241668701172
+      },
+      {
+        "pair": 2,
+        "param_base": 0.022499999031424522,
+        "param_src": 0.05000000074505806,
+        "reference": 0.13587501645088196,
+        "agreement": 0.0801679790019989,
+        "no_intervention_reference": 0.10765208303928375,
+        "no_intervention_agreement": 0.16780108213424683,
+        "direct_vs_reference": 0.13015401363372803
+      },
+      {
+        "pair": 3,
+        "param_base": 0.0325000025331974,
+        "param_src": 0.022499999031424522,
+        "reference": 0.09797610342502594,
+        "agreement": 0.019576676189899445,
+        "no_intervention_reference": 0.10500547289848328,
+        "no_intervention_agreement": 0.039574723690748215,
+        "direct_vs_reference": 0.09739239513874054
+      },
+      {
+        "pair": 4,
+        "param_base": 0.0325000025331974,
+        "param_src": 0.04500000178813934,
+        "reference": 0.09096823632717133,
+        "agreement": 0.018184542655944824,
+        "no_intervention_reference": 0.0815146416425705,
+        "no_intervention_agreement": 0.07269196212291718,
+        "direct_vs_reference": 0.10406074672937393
+      },
+      {
+        "pair": 5,
+        "param_base": 0.0325000025331974,
+        "param_src": 0.05000000074505806,
+        "reference": 0.10620930790901184,
+        "agreement": 0.05712931975722313,
+        "no_intervention_reference": 0.11119814217090607,
+        "no_intervention_agreement": 0.12129095196723938,
+        "direct_vs_reference": 0.08060768246650696
+      },
+      {
+        "pair": 6,
+        "param_base": 0.04500000178813934,
+        "param_src": 0.022499999031424522,
+        "reference": 0.03281882405281067,
+        "agreement": 0.03417982533574104,
+        "no_intervention_reference": 0.11890459060668945,
+        "no_intervention_agreement": 0.11990240961313248,
+        "direct_vs_reference": 0.03547103703022003
+      },
+      {
+        "pair": 7,
+        "param_base": 0.04500000178813934,
+        "param_src": 0.0325000025331974,
+        "reference": 0.07728257775306702,
+        "agreement": 0.04584243893623352,
+        "no_intervention_reference": 0.10008667409420013,
+        "no_intervention_agreement": 0.08705279231071472,
+        "direct_vs_reference": 0.09839973598718643
+      },
+      {
+        "pair": 8,
+        "param_base": 0.04500000178813934,
+        "param_src": 0.05000000074505806,
+        "reference": 0.11325468868017197,
+        "agreement": 0.021239113062620163,
+        "no_intervention_reference": 0.11688809096813202,
+        "no_intervention_agreement": 0.02274073287844658,
+        "direct_vs_reference": 0.10333431512117386
+      },
+      {
+        "pair": 9,
+        "param_base": 0.05000000074505806,
+        "param_src": 0.022499999031424522,
+        "reference": 0.038847021758556366,
+        "agreement": 0.05442371219396591,
+        "no_intervention_reference": 0.060838401317596436,
+        "no_intervention_agreement": 0.09603297710418701,
+        "direct_vs_reference": 0.08328279107809067
+      },
+      {
+        "pair": 10,
+        "param_base": 0.05000000074505806,
+        "param_src": 0.0325000025331974,
+        "reference": 0.0639742761850357,
+        "agreement": 0.039479926228523254,
+        "no_intervention_reference": 0.13225221633911133,
+        "no_intervention_agreement": 0.10178481042385101,
+        "direct_vs_reference": 0.07163302600383759
+      },
+      {
+        "pair": 11,
+        "param_base": 0.05000000074505806,
+        "param_src": 0.04500000178813934,
+        "reference": 0.09198899567127228,
+        "agreement": 0.014406280592083931,
+        "no_intervention_reference": 0.09404630959033966,
+        "no_intervention_agreement": 0.04204362630844116,
+        "direct_vs_reference": 0.09701353311538696
+      }
+    ],
+    "counterfactual_bc": {
+      "n": 24,
+      "loss": 0.0015005702152848244,
+      "max_abs": 0.05587363615632057,
+      "mean_abs": 0.03681027889251709,
+      "mean_abs_over_target_rms": 36810279039.60371,
+      "no_intervention_max_abs": 0.05584685504436493,
+      "no_intervention_mean_abs": 0.03695467486977577
+    },
+    "counterfactual_ic": {
+      "n": 12,
+      "loss": 0.008119532838463783,
+      "max_abs": 0.1433527171611786,
+      "mean_abs": 0.07983937859535217,
+      "mean_abs_over_target_rms": 0.12393473259124496,
+      "no_intervention_max_abs": 0.14309537410736084,
+      "no_intervention_mean_abs": 0.07994644343852997
+    },
+    "reproduction": {
+      "reference": {
+        "got": 0.08592035621404648,
+        "want": 0.08592019230127335,
+        "abs_diff": 1.6391277313232422e-07,
+        "pass": true
+      },
+      "agreement": {
+        "got": 0.036152876913547516,
+        "want": 0.036152955144643784,
+        "abs_diff": 7.82310962677002e-08,
+        "pass": true
+      },
+      "pde_global": {
+        "got": 0.34046006202697754,
+        "want": 0.34046000242233276,
+        "abs_diff": 5.960464477539063e-08,
+        "pass": true
+      }
+    }
+  },
+  "dense": {
+    "n_side": 64,
+    "n_coords_per_pair": 4096,
+    "reference": 0.08683280646800995,
+    "agreement": 0.03464530035853386,
+    "pde_global": 0.2802751362323761,
+    "pde_per_example": 0.7931079864501953,
+    "per_pair": [
+      {
+        "pair": 0,
+        "reference": 0.0904160887002945,
+        "agreement": 0.02351992204785347
+      },
+      {
+        "pair": 1,
+        "reference": 0.08525316417217255,
+        "agreement": 0.042875371873378754
+      },
+      {
+        "pair": 2,
+        "reference": 0.0897330492734909,
+        "agreement": 0.05250643566250801
+      },
+      {
+        "pair": 3,
+        "reference": 0.09749060124158859,
+        "agreement": 0.023553766310214996
+      },
+      {
+        "pair": 4,
+        "reference": 0.08025696128606796,
+        "agreement": 0.027720529586076736
+      },
+      {
+        "pair": 5,
+        "reference": 0.08652624487876892,
+        "agreement": 0.041489049792289734
+      },
+      {
+        "pair": 6,
+        "reference": 0.09317667037248611,
+        "agreement": 0.04444005340337753
+      },
+      {
+        "pair": 7,
+        "reference": 0.07853682339191437,
+        "agreement": 0.02867131307721138
+      },
+      {
+        "pair": 8,
+        "reference": 0.08459588885307312,
+        "agreement": 0.01566370017826557
+      },
+      {
+        "pair": 9,
+        "reference": 0.09481393545866013,
+        "agreement": 0.05578983947634697
+      },
+      {
+        "pair": 10,
+        "reference": 0.08054015040397644,
+        "agreement": 0.043645989149808884
+      },
+      {
+        "pair": 11,
+        "reference": 0.08065411448478699,
+        "agreement": 0.01586763560771942
+      }
+    ]
+  }
+}

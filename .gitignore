@@ -55,5 +55,8 @@ ENV/
 # Generated figure output (regenerate with scripts/generate_figures.sh)
 figures/generated/
 
+# R15.6 local rerun workspace (symlink mirror; regenerate with run_canonical.py)
+analysis/r15_revision/canonical_work/
+
 # Repowise local index
 .repowise/
