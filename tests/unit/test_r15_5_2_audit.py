@@ -70,9 +70,12 @@ def test_manuscript_selection_paragraph_reports_n6_values():
     tex = (ROOT / "paper" / "r15_fidelity" / "sections" /
            "independent_replication.tex").read_text()
     assert "no run selected step 0" not in tex
+    normalized = " ".join(tex.split())
+    assert "Validation selected a non-trivial step" in normalized
 
-    paragraph = tex.split(r"\paragraph{Validation selection.}")[1]
+    paragraph = tex.split(r"\paragraph{Inference and sensitivity.}")[1]
     paragraph = paragraph.split(r"\paragraph{")[0]
+    paragraph = " ".join(paragraph.split())
     assert "42 of 54 Allen--Cahn" in paragraph
     assert "1250" in paragraph and "1375" in paragraph and "750" in paragraph
-    assert "12 Allen--Cahn runs" in paragraph
+    assert "the other 12 selected step 0" in paragraph
