@@ -14,12 +14,12 @@ The primary R14 comparisons show a small distributional cost. On Burgers the
 median excess Mahalanobis change is $-0.0016$ and the conditional
 target-distance change is $+0.0009$. Poisson shows a larger change in the
 excess Mahalanobis ($-0.0462$) with a small positive target distance
-($+0.0029$). Allen--Cahn is essentially unchanged. Each checkpoint first
-averages its three nested alignment initializations; the reported values are
-medians over the six checkpoint means, not over 18 independent runs. The
-per-checkpoint values are in the supplement. These are secondary endpoints,
-not part of the H1/H2 decision. They show whether a field-only summary misses
-a manifold shift.
+($+0.0029$). Allen--Cahn is essentially unchanged. Both arms share one natural
+baseline, so this is a paired Mahalanobis difference. Each checkpoint first
+averages its three nested alignment initializations; values are medians over
+the six checkpoint means, not over 18 independent runs. These are secondary
+endpoints, not part of the H1/H2 decision, and show whether a field-only
+summary misses a distribution shift.
 
 \paragraph{Historical distribution objectives.}
 CL-inspired centroid regularization and conditional MMD \cite{gretton2012}
@@ -35,7 +35,7 @@ MMD replication is left to future work.
 \includegraphics[width=\columnwidth]{figures/activation_distribution.pdf}
 \caption{Distributional cost of PDE reweighting (median over the six
 checkpoint means; three alignments are averaged within each checkpoint).
-Positive values indicate a larger distance from the natural manifold or target
-distribution.}
+Positive values indicate a larger distance from the natural-activation
+reference distribution or target distribution.}
 \label{fig:distribution}
 \end{figure}

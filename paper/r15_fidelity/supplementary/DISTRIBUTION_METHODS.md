@@ -10,10 +10,11 @@ and is not part of the H1/H2 decision (Section VII of the manuscript).
 
 For each checkpoint the frozen PINN is evaluated on the training
 counterfactual set, giving activations $h \in \mathbb{R}^{n \times d}$ at the
-single audited layer $\ell$ (`cfg.layer_index`), with $n = 256$ pairs and
-$d$ the layer width. A permutation of the $n$ rows is drawn with
+single audited layer $\ell$ (`cfg.layer_index`), with $n = 2048$ rows
+(256 parameter pairs $\times$ 8 coordinates each) and $d$ the layer width. A
+permutation of the $n$ rows is drawn with
 `numpy.random.default_rng(seed)`, where `seed` is the PINN seed, and the rows
-are split into two disjoint halves $a$ and $b$ of size $c = \lfloor n/2 \rfloor$.
+are split into two disjoint halves $a$ and $b$ of size $c = n/2 = 1024$.
 
 The mean and covariance are estimated on half $a$ only:
 
@@ -170,12 +171,12 @@ initializations are not exposed as separate rows.
 
 - The diagnostic is secondary and exploratory. It is not used for model
   selection, for the H1/H2 decision, or to rank objectives.
-- The covariance is estimated from 128 training activations per checkpoint
-  after the half split, which is small relative to typical layer width, so
-  $\tilde\Sigma$ is expected to be poorly conditioned. That is why the
-  pseudo-inverse and the 0.9 shrinkage are used; the resulting distances should
-  be read as a regularized descriptive summary, not as a calibrated likelihood
-  ratio.
+- The covariance is estimated from 1024 training activations per checkpoint
+  after the half split, which is small relative to the layer width and to the
+  number of free covariance parameters, so $\tilde\Sigma$ is expected to be
+  poorly conditioned. That is why the pseudo-inverse and the 0.9 shrinkage are
+  used; the resulting distances should be read as a regularized descriptive
+  summary, not as a calibrated likelihood ratio.
 - Only the single audited layer $\ell$ is measured. The diagnostic makes no
   claim about other layers or about the full network.
 - The three initializations are optimization replicates of the same alignment
