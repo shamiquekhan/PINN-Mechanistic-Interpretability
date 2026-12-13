@@ -48,14 +48,14 @@ def cross_pde():
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
-        r"\caption{Independent-checkpoint PDE-reweighting results (N=6 per family; checkpoint-level paired effects).}",
+        r"\caption{Independent-checkpoint PDE-reweighting results (N=6 per family; checkpoint-level paired effects). $\Delta$ref is the numerical-reference diagnostic; the amended direct-source endpoint is Table~\ref{tab:agreement}.}",
         r"\label{tab:cross_pde}",
         r"\begin{tabular}{lcccccc}",
         r"\toprule",
-        r"PDE & $N$ & Median $\Delta$PDE & 90\% CI & Improving & Median $\Delta$field & Verdict \\",
+        r"PDE & $N$ & Median $\Delta$PDE & 90\% CI & Improving & Median $\Delta$ref & Verdict \\",
         r"\midrule",
     ]
-    verdict = {"burgers": "success", "poisson": "trade-off", "allen_cahn": "neutral"}
+    verdict = {"burgers": "success", "poisson": "fragile", "allen_cahn": "neutral"}
     for f in ("burgers", "poisson", "allen_cahn"):
         v = fams[f]
         ci = v["delta_pde_rel"]["ci90"]
@@ -76,7 +76,7 @@ def ablation():
         r"\begin{table}[t]", r"\centering",
         r"\caption{PDE-off ablation (candidate $-$ standard; PDE-off removes the PDE term).}",
         r"\label{tab:ablation}", r"\begin{tabular}{lccc}", r"\toprule",
-        r"PDE & Median $\Delta$PDE & Improving & Median $\Delta$field \\", r"\midrule"]
+        r"PDE & Median $\Delta$PDE & Improving & Median $\Delta$ref \\", r"\midrule"]
     for f in ("burgers", "poisson", "allen_cahn"):
         d = _load(f"runs/r14_replication/{f}/analysis_n6/summary.json")
         a = d["ablation_pde_off"]
@@ -134,10 +134,28 @@ def derivative():
     d = _load("runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json")
     if len(d["per_checkpoint"]) != 6:
         raise SystemExit("derivative: expected 6 checkpoints")
+    import csv
+    import numpy as np
+    with (ROOT / "analysis" / "r15_revision" / "derivative_summary.csv").open() as fh:
+        rows = list(csv.DictReader(fh))
+    amended = next(r for r in rows
+                   if r["cohort"] == "n6" and r["decision"] == "D2_agreement")
+    with (ROOT / "analysis" / "r15_revision" / "per_checkpoint_derivative.csv").open() as fh:
+        per = [float(row["delta_agreement_abs"]) for row in csv.DictReader(fh)]
+    rng = np.random.default_rng(0)
+    boot = [float(np.median(rng.choice(per, size=len(per), replace=True)))
+            for _ in range(10000)]
+    lo, hi = float(np.percentile(boot, 5)), float(np.percentile(boot, 95))
     lines = [
-        r"\begin{table}[t]", r"\centering",
-        r"\caption{Derivative-aware DAS versus Standard (Burgers; $N=6$).}",
-        r"\label{tab:derivative}", r"\begin{tabular}{lccc}", r"\toprule",
+        r"\begin{table}[t]", r"\centering", r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Derivative-aware DAS versus Standard (Burgers; $N=6$). "
+        r"D1: median relative $u_{xx}$ change $\le-5\%$. D2: median field "
+        r"change $\le+0.003$ and 90\% CI upper $\le+0.006$; the closed form "
+        r"uses reference error ($\Delta$ref), the amended row uses "
+        r"direct-source agreement ($\Delta A$). D3: median relative PDE "
+        r"change $\le0$.}", r"\label{tab:derivative}",
+        r"\begin{tabular}{lccc}", r"\toprule",
         r"Endpoint & Median & 90\% CI & Decision \\", r"\midrule",
         f"$\\Delta$PDE & {_pct(d['delta_pde_rel']['median'])} & "
         f"[{_pct(d['delta_pde_rel']['bootstrap']['lo'])}, {_pct(d['delta_pde_rel']['bootstrap']['hi'])}] & "
@@ -145,9 +163,12 @@ def derivative():
         f"$\\Delta u_{{xx}}$ & {_pct(d['delta_uxx_rel']['median'])} & "
         f"[{_pct(d['delta_uxx_rel']['bootstrap']['lo'])}, {_pct(d['delta_uxx_rel']['bootstrap']['hi'])}] & "
         f"D1: {'pass' if d['D1_differential']['pass'] else 'fail'} \\\\",
-        f"$\\Delta$field & {_f(d['delta_field']['median'])} & "
+        f"$\\Delta$ref & {_f(d['delta_field']['median'])} & "
         f"[{_f(d['delta_field']['bootstrap']['lo'])}, {_f(d['delta_field']['bootstrap']['hi'])}] & "
         f"D2: {'pass' if d['D2_field_non_inferiority']['pass'] else 'fail'} \\\\",
+        f"$\\Delta A$ (amended) & {float(amended['median']):+.4f} & "
+        f"[${lo:+.4f}$, ${hi:+.4f}$] & "
+        f"D2: {'pass' if amended['pass'] == 'True' else 'fail'} \\\\",
         r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     (OUT / "derivative_results.tex").write_text("\n".join(lines))
 
@@ -157,11 +178,11 @@ def configurations():
     rows = []
     specs = {"burgers": ("fourier", 6), "poisson": ("tanh", 6),
              "allen_cahn": ("fourier", 6)}
-    for fam, (arch, n) in specs.items():
-        ckpt = ROOT / "runs" / "r11_causal_alignment" / "pinn" / f"{fam}_{arch}_seed7" / "checkpoint.pt"
+    for family, (arch, n) in specs.items():
+        ckpt = ROOT / "runs" / "r11_causal_alignment" / "pinn" / f"{family}_{arch}_seed7" / "checkpoint.pt"
         cfg = torch.load(ckpt, map_location="cpu", weights_only=True)["config"]
         hidden = cfg["hidden_layers"]
-        rows.append((fam.replace("_", "-"), arch, n,
+        rows.append((family.replace("_", "-"), arch, n,
                      f"{len(hidden)}$\\times${hidden[0]}",
                      "yes" if cfg["fourier_embed"] else "no",
                      cfg["steps"], cfg["batch_size"], cfg["lr"]))
@@ -204,9 +225,9 @@ def solver_validation():
             raise SystemExit(f"solver validation missing {name}")
     lines = [
         r"\begin{table}[t]", r"\centering", r"\small",
-        r"\caption{Reference-solver resolution check. Relative $L_2$ difference "
-        r"between successive Chebyshev resolutions; lower is better. Poisson "
-        r"uses its closed-form solution.}",
+        r"\caption{Reference-solver resolution check ($64/96/192$ Chebyshev "
+        r"modes). Relative $L_2$ difference between successive resolutions; "
+        r"lower is better. Poisson uses its closed-form solution.}",
         r"\label{tab:solver}", r"\begin{tabular}{lcc}", r"\toprule",
         r"Family & Coarse vs medium & Medium vs fine \\", r"\midrule",
         f"Burgers ($\\nu=0.03$) & {_sci(fams['burgers']['coarse_vs_medium'])} & "
@@ -221,10 +242,10 @@ def solver_validation():
 
 def controls():
     rows = []
-    for fam, label in (("poisson_tanh", "Poisson"),
+    for family, label in (("poisson_tanh", "Poisson"),
                        ("burgers_fourier", "Burgers"),
                        ("allen_cahn_fourier", "Allen--Cahn")):
-        d = _load(f"runs/r12_fidelity/reports/{fam}_seed7.json")
+        d = _load(f"runs/r12_fidelity/reports/{family}_seed7.json")
         c = d["controls"]
         if c["full_donor"]["agreement_with_direct"] > 1e-6:
             raise SystemExit(f"{fam}: full-donor control is not exact")

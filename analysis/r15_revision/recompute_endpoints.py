@@ -469,7 +469,7 @@ def validate(families: dict, derivative: dict) -> dict:
 def _write_csv(path: Path, rows: List[dict], fieldnames: List[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         w.writeheader()
         for row in rows:
             w.writerow({k: row.get(k) for k in fieldnames})

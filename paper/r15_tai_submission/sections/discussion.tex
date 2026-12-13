@@ -7,11 +7,12 @@ numerical reference, close in its derivatives, and physically consistent, and
 these need not coincide. The direct source is itself a PINN output; its median
 scaled distance from the reference is 0.084 (Burgers), 0.037 (Poisson) and
 0.056 (Allen--Cahn). Reference error therefore mixes the effect of the
-intervention with the source network's solver error. On Burgers, agreement
-improves by 0.0031 while reference error changes by $-0.0003$. On Poisson,
-agreement improves at $N=6$ but reference error worsens. Under the
-derivative-aware objective, reference error worsens sharply while the
-agreement point estimate improves. A single field number would have hidden
+intervention with the source network's solver error. Standard DAS closes only
+8.5\% of the Burgers gap by ratio of medians (19.9\% median checkpoint ratio)
+and 16\% for Allen--Cahn, but 81\% for Poisson; the fraction of the computation
+recovered is family-dependent. Burgers improves agreement while reference error
+is unchanged; Poisson improves agreement but worsens reference error; the
+derivative-aware objective does the reverse. A single field number would hide
 these differences.
 
 \paragraph{Residual and source agreement.}
@@ -20,21 +21,20 @@ not of the distance to the source computation. Lowering it can move the field
 toward the source (Burgers, all three layers) or leave the two field targets
 pointing in different directions (Poisson, alternative architecture). On
 Poisson the PDE-reweighted arm also increases counterfactual boundary error at
-the base parameters (mean absolute $+0.0169$; 0/6 improve; sign
-$p=0.031$), so an improved global residual coexists with worse boundary
-satisfaction. The dense-grid check confirms that the residual gain is not a
-96-point artifact, but it does not convert the residual into evidence of
-source transfer.
+the base parameters (mean absolute $+0.0169$, from 0.124 to 0.159; 0/6 improve;
+sign $p=0.031$), so an improved global residual coexists with worse boundary
+satisfaction. The residual gain is not a 96-point artifact, but it is not
+evidence of source transfer.
 
 \paragraph{Poisson is fragile, not a success.}
 Ten of the twelve test pairs involve a parameter outside the training range.
 When both parameters are in range, the Poisson agreement change is $+0.0002$
-(3/6). The $N=5$ cohort and five of six leave-one-out intervals cross the
-margin; only dropping seed 123 passes. The original reference-error H2 fails.
-Poisson therefore supplies the clearest evidence for separability, not a
-reproducible intervention gain. The architecture cohort is consistent with
-this reading: the Fourier Poisson model worsens both field targets while
-reducing the residual.
+(3/6) on 16 points, so there is no gain. At $N=5$ the percentile interval is
+dominated by seed 123, and only dropping that checkpoint leaves an interval
+below the margin. The original reference-error H2 fails. Poisson therefore
+supplies the clearest evidence for separability, not a reproducible
+intervention gain. The Fourier Poisson model, which worsens both field targets
+while reducing the residual, is consistent with this reading.
 
 \paragraph{Derivative matching is not field preserving.}
 The derivative loss constrains local derivatives but includes a direct
@@ -53,6 +53,4 @@ diagnostic. The old headline,
 ``improving physical consistency damages counterfactual fidelity,'' is not
 supported once field fidelity is measured against the direct source. The
 supported claim is weaker and more useful: these quantities can move
-separately, and no single metric identifies a faithful intervention. The
-exploratory baseline-residual association remains a hypothesis with six
-checkpoints per family.
+separately.

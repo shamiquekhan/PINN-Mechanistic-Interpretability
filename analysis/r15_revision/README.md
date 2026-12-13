@@ -38,6 +38,14 @@ primary derivative cohort.
 
 See `endpoint_results.json` for per-checkpoint values and all margins.
 
+## BC/IC gradient audit
+
+`diagnostics/bc_ic_gradient_corrected.json` is evaluation-only. The audit
+requires a saved PINN checkpoint and skips seeds without one (13 of 18
+checkpoints available), so it cannot trigger training. The Poisson boundary
+gradient exceeds the field gradient (median 3.1x, range 0.9--41x; 13/15 rows),
+which is why "weak gradients" is not used to justify excluding BC/IC.
+
 ## Manifest
 
 `manifest.csv` records SHA-256 and size for every committed file in this
