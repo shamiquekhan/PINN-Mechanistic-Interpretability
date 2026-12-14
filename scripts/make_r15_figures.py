@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+# IEEE PDF eXpress accepts Type 1 / TrueType only; Matplotlib's default Type 3
+# fonts are rejected. 42 = embed TrueType (CID) subsets.
+matplotlib.rcParams["pdf.fonttype"] = 42
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -23,7 +27,9 @@ from experiments.r11_das_pinn import (
 )
 
 BASE = ROOT / "runs" / "r14_replication"
-OUT = ROOT / "paper" / "r15_fidelity" / "figures"
+# Default remains the frozen R15.1 output; R15_FIG_OUT redirects regeneration
+# (used by the IEEE submission candidate) without touching the frozen figures.
+OUT = Path(os.environ.get("R15_FIG_OUT", ROOT / "paper" / "r15_fidelity" / "figures"))
 FAMILIES = ("burgers", "poisson", "allen_cahn")
 ARCH = {"burgers": "fourier", "poisson": "tanh", "allen_cahn": "fourier"}
 COLORS = {"burgers": "#1f6feb", "poisson": "#d29922", "allen_cahn": "#8250df"}
