@@ -74,9 +74,12 @@ generate every table and figure from the committed JSON.
 The independent unit is the PINN checkpoint, not the alignment initialization.
 For each checkpoint we first average the three nested paired effects, so the
 three initializations are not treated as independent replicates. We then report
-the median, minimum, maximum, 90\% bootstrap confidence interval
+the median, minimum, maximum, 90\% percentile bootstrap confidence interval
 \cite{efron1979} (10,000 resamples over checkpoints) and the proportion of
-checkpoints improving. The exact two-sided
+checkpoints improving. For the $N=6$ agreement endpoint we additionally compute
+the exact percentile bootstrap over all $6^6=46{,}656$ checkpoint resamples;
+this agrees with the 10,000-resample interval on the upper bound and gives a
+slightly wider lower bound ($-0.0072$). The exact two-sided
 sign test is descriptive. At six checkpoints the percentile bootstrap is
 discrete and can place the interval between order statistics; we therefore
 report the full checkpoint range and the sign count with every interval, and
