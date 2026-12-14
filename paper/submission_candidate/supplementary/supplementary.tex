@@ -1,0 +1,177 @@
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\renewcommand{\labelitemi}{$\bullet$}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\hypersetup{
+  pdftitle={Supplementary Material: Physical and Counterfactual Fidelity of Distributed Causal Interventions in Physics-Informed Neural Networks},
+  pdfauthor={},
+  pdfsubject={Supplementary material for an anonymous IEEE TAI submission}
+}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supplementary Material}\\[0.4em]
+{\large Physical and Counterfactual Fidelity of Distributed Causal
+Interventions in Physics-Informed Neural Networks}\\[0.6em]
+{\small Anonymous submission}
+\end{center}
+
+\section{Scope and contents}
+
+This supplement accompanies the manuscript and contains no new result or
+claim. It collects material referenced by the main text:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item the contextual positioning table relative to sparse PINN
+        interpretation (Section~\ref{sec:positioning});
+  \item the fidelity-metric summary table (Section~\ref{sec:metrics});
+  \item the implemented distributional diagnostics, estimators and
+        aggregation rules (Section~\ref{sec:distribution});
+  \item a dictionary for the nine supplementary CSV files
+        (Section~\ref{sec:data}); and
+  \item the artifact inventory and checksum convention
+        (Section~\ref{sec:inventory}).
+\end{enumerate}
+
+The endpoints, statistical qualifications and limitations are stated in the
+manuscript. Where this supplement describes an estimator, it transcribes the
+code as written rather than proposing an idealized procedure.
+
+\section{Positioning relative to sparse PINN interpretation}
+\label{sec:positioning}
+
+\input{tables/positioning}
+
+\section{Fidelity metric definitions}
+\label{sec:metrics}
+
+\input{tables/metrics}
+
+\input{distribution_methods}
+
+\section{Supplementary data files}
+\label{sec:data}
+
+\subsection{File inventory}
+
+The package contains nine comma-separated files with 243 data rows in total.
+Table~\ref{tab:files} lists their contents.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}p{0.33\textwidth}p{0.06\textwidth}p{0.55\textwidth}@{}}
+\caption{Supplementary data files.}\label{tab:files}\\
+\toprule
+File & Rows & Contents \\
+\midrule
+\endfirsthead
+\toprule
+File & Rows & Contents \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{architecture\_layers.csv} & 9 &
+Architecture and layer sensitivity: three checkpoints each for
+Poisson/Fourier at layer~1 and Burgers/Fourier at layers~0 and~2; paired
+field, PDE and $u_{xx}$ effects. \\
+\texttt{checkpoint\_quality.csv} & 18 &
+Per-checkpoint quality diagnostics (scaled field error, global PDE residual,
+boundary- and initial-condition maxima), the family-specific gate flag, and
+the frozen checkpoint SHA-256. \\
+\texttt{distribution.csv} & 18 &
+Per-checkpoint mean over the three alignment initializations of the
+PDE-regularized minus standard excess Mahalanobis distance and conditional
+target distance. \\
+\texttt{fixed\_budget.csv} & 3 &
+Median PDE and field effects for the fixed-budget cohorts (Burgers $N=5$;
+Poisson and Allen--Cahn $N=6$). \\
+\texttt{margin\_sensitivity.csv} & 48 &
+Pre-declared margin-transfer grid (three families, $N=5$ and $N=6$, seven
+agreement margins and one reference rule): endpoint median, 90\% CI upper
+bound, thresholds and pass flag. \\
+\texttt{parameter\_pairs.csv} & 36 &
+Ordered base/source index pairs from the held-out test values (12 per
+family) used to construct counterfactual coordinates;
+\texttt{both\_in\_train\_range} flags pairs inside the training range. \\
+\texttt{parameter\_values.csv} & 51 &
+The 17-point parameter grid per family with its deterministic
+train/validation/test assignment and an in-training-range flag. \\
+\texttt{per\_checkpoint\_cross\_pde.csv} & 54 &
+Per-initialization (three per checkpoint) cross-PDE effects for six
+checkpoints in three families. \\
+\texttt{per\_checkpoint\_derivative.csv} & 6 &
+Per-checkpoint derivative-aware DAS effects for Burgers ($N=6$). \\
+\end{longtable}
+\endgroup
+
+\subsection{Column conventions}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \texttt{family} is one of \texttt{burgers}, \texttt{poisson} or
+        \texttt{allen\_cahn}; \texttt{pinn\_seed} is one of
+        $7,11,22,33,42,123$; \texttt{alignment\_init} is $0,1$ or $2$.
+  \item \texttt{delta\_field} is the paired difference in scaled field error
+        (intervened minus baseline), so a negative value means lower error.
+        \texttt{delta\_pde\_rel} is the relative change in the PDE residual,
+        and \texttt{delta\_uxx\_rel} is the relative change in the
+        second-derivative error.
+  \item In \texttt{distribution.csv},
+        \texttt{delta\_excess\_mahalanobis} and
+        \texttt{delta\_conditional\_target} are within-checkpoint means over
+        the three initializations of the PDE-regularized minus standard
+        mode. They are descriptive; no interval or test is attached.
+  \item \texttt{gate\_pass}, \texttt{both\_in\_train\_range},
+        \texttt{in\_train\_range} and \texttt{pass} are booleans
+        (\texttt{True}/\texttt{False}, or $1/0$ where noted in the header).
+  \item \texttt{checkpoint\_sha256} is the SHA-256 of the frozen checkpoint
+        file evaluated for that row.
+  \item In \texttt{margin\_sensitivity.csv}, \texttt{median} and
+        \texttt{ci90\_upper} are the endpoint median and its 90\% CI upper
+        bound; \texttt{median\_margin} and \texttt{ci\_margin} are the
+        pre-declared thresholds. A row passes when
+        $\texttt{median} \le \texttt{median\_margin}$ and
+        $\texttt{ci90\_upper} \le \texttt{ci\_margin}$.
+  \item In \texttt{parameter\_values.csv}, the deterministic training
+        indices are $0,1,2,4,6,8,10,11,12$; the remaining eight indices
+        alternate between validation and test. The 12 ordered pairs per
+        family in \texttt{parameter\_pairs.csv} are built from the four test
+        indices, and each pair is evaluated at eight coordinates
+        (\texttt{n\_coords}).
+\end{itemize}
+
+\section{Artifact inventory and checksums}
+\label{sec:inventory}
+
+The files in Table~\ref{tab:files} are generated from the committed
+per-run artifacts; the per-run JSON files are not duplicated here.
+\texttt{SHA256SUMS} lists the SHA-256 of each CSV and of the data-package
+README, so a recipient can verify the package after transfer. The
+supplementary PDF is built separately from
+\texttt{supplementary.tex} and is not part of the checksum set.
+
+This supplement contains no author names, affiliations, contact details,
+acknowledgements, funding information or repository links, in accordance
+with the double-anonymous review policy.
+
+\end{document}
