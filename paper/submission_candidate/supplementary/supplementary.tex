@@ -46,6 +46,7 @@ claim. It collects material referenced by the main text:
   \item the contextual positioning table relative to sparse PINN
         interpretation (Section~\ref{sec:positioning});
   \item the fidelity-metric summary table (Section~\ref{sec:metrics});
+  \item the pre-declared margin-transfer grid (Section~\ref{sec:margins});
   \item the implemented distributional diagnostics, estimators and
         aggregation rules (Section~\ref{sec:distribution});
   \item a dictionary for the nine supplementary CSV files
@@ -67,6 +68,16 @@ code as written rather than proposing an idealized procedure.
 \label{sec:metrics}
 
 \input{tables/metrics}
+
+\section{Pre-declared margin-transfer rules}
+\label{sec:margins}
+
+\input{tables/margin_sensitivity}
+
+This grid reports every pre-declared rule discussed in the manuscript's
+independent-replication section. The agreement-rule rows are also recorded in
+\texttt{margin\_sensitivity.csv}; the derivative-aware row summarizes the
+Burgers comparison.
 
 \input{distribution_methods}
 
@@ -109,7 +120,8 @@ Poisson and Allen--Cahn $N=6$). \\
 \texttt{margin\_sensitivity.csv} & 48 &
 Pre-declared margin-transfer grid (three families, $N=5$ and $N=6$, seven
 agreement margins and one reference rule): endpoint median, 90\% CI upper
-bound, thresholds and pass flag. \\
+bound, thresholds and pass flag. The derivative-aware row is reported in
+Table~\ref{tab:margins}. \\
 \texttt{parameter\_pairs.csv} & 36 &
 Ordered base/source index pairs from the held-out test values (12 per
 family) used to construct counterfactual coordinates;
@@ -169,9 +181,5 @@ per-run artifacts; the per-run JSON files are not duplicated here.
 README, so a recipient can verify the package after transfer. The
 supplementary PDF is built separately from
 \texttt{supplementary.tex} and is not part of the checksum set.
-
-This supplement contains no author names, affiliations, contact details,
-acknowledgements, funding information or repository links, in accordance
-with the double-anonymous review policy.
 
 \end{document}

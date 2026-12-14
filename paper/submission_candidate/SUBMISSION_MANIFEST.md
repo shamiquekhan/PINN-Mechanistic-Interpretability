@@ -16,7 +16,7 @@ only remaining inputs; they are collected outside this directory in
 | Portal item | File | Status |
 |---|---|---|
 | Main document (PDF) | `main.pdf` | Ready — 10 pages |
-| Supplementary material (PDF) | `supplementary/supplementary.pdf` | Ready — 5 pages |
+| Supplementary material (PDF) | `supplementary/supplementary.pdf` | Ready — 6 pages |
 | Supplementary data package (optional) | `supplementary/R15_6_supplementary_data.zip` | Ready — deterministic ZIP |
 | Figure 1 | `figures/architecture_overview.pdf` | Ready |
 | Figure 2 | `figures/activation_distribution.pdf` | Ready |
@@ -36,8 +36,8 @@ manuscript keywords to the closest available choices).
 |---|---|
 | `main.pdf` | `4abc9d097b792b8b9fb1ec27b8df96ea85b241df85a6461a973209a0515d44b6` |
 | `main.bbl` | `3e1a6f45690e811298ebf7abad148dc52eb7de05c2f6fae2db9a2fffab26d8b2` |
-| `supplementary/supplementary.pdf` | `25520210e727af86fd885e00e0d83678356f684c076e36bb6b78510026ae43cc` |
-| `supplementary/R15_6_supplementary_data.zip` | `20bec2063dc2e5bb25776ae39d15d6af0e0c4ed1c96271020c5fc7fbfae3cac5` |
+| `supplementary/supplementary.pdf` | `44105fb884be8da1b759b61cb4a12382c3f860df89d302856c7eefd70bae545b` |
+| `supplementary/R15_6_supplementary_data.zip` | `56a37e96e054949b49bc66941fd769bc7bee7ad848c90f4f5dd979f2c98eb70a` |
 
 The supplement's own `SHA256SUMS` covers the nine CSVs and its README; all
 ten entries verify with `sha256sum -c`.

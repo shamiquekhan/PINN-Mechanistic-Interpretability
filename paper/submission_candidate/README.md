@@ -20,7 +20,7 @@ Identity-bearing portal text is deliberately **outside** this directory:
 | `figures/` | Six generated figure PDFs; three are used in the manuscript. |
 | `references.bib` | 32 verified bibliography entries. |
 | `main.bbl` | Generated bibliography for portals that request LaTeX source. |
-| `supplementary/` | Five-page supplement, nine data CSVs, checksums and deterministic data ZIP. |
+| `supplementary/` | Six-page supplement (five tables), nine data CSVs, checksums and deterministic data ZIP. |
 | `SUBMISSION_MANIFEST.md` | Upload map and package checksums. |
 | `BUILD_PROVENANCE.md` | Reproducible build record (internal; not a submission item). |
 | `citation_audit_r15_tai_v2.csv`, `citation_claim_map_r15_tai_v2.md`, `evidence_matrix.csv`, `run_inventory.json` | Internal audit records; not uploaded. |
@@ -84,5 +84,5 @@ The PDF has no running head; set it in the portal. A 24-character candidate is
 - Main PDF: 10 pages, 32/32 references, 0 undefined references/citations,
   0 overfull boxes, 0 Type 3 fonts, 0 unembedded fonts, 0 identity strings,
   0 annotations/URI actions, empty Title/Author metadata.
-- Supplement: 5 pages, 0 Type 3 fonts, all fonts embedded, 0 overfull boxes,
-  243 data rows, checksums verified.
+- Supplement: 6 pages, 5 tables (S1–S5), 0 Type 3 fonts, all fonts embedded,
+  0 overfull boxes, 243 data rows, checksums verified.
