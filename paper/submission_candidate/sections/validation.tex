@@ -7,13 +7,12 @@ with the coordinate graph preserved; the interchange re-injects the mixed
 activation into the base forward pass; the predicted field is differentiated
 with respect to the coordinates. The R13.1 gates check full-donor and no-swap
 behaviour, finite-difference agreement for first and second derivatives, and
-gradient propagation to the alignment parameters. All gates pass on the three
+gradient propagation to the alignment parameters; all pass on the three
 families.
 
 The PINN parameters remain frozen: optimizer parameter groups contain only
 alignment parameters, and the checkpoint hash is unchanged after every run.
-This separates an intervention on a frozen computation from fine-tuning the
-underlying model.
+This separates intervention from fine-tuning.
 
 \paragraph{Reference-solver adequacy.}
 Poisson uses the closed-form field $a\sin(\pi x)$. Burgers and Allen--Cahn
@@ -31,7 +30,11 @@ small relative to the interpreted model differences.
 Table~\ref{tab:controls} reports the R12 validation controls. The full-donor
 hook reproduces the direct source output exactly, and the no-swap hook
 reproduces the target exactly (both 0.0000), so the implementation does not
-manufacture a counterfactual when the interchange is trivial. Random and
+manufacture a counterfactual when the interchange is trivial. The DAS column
+is the $\alpha=1$ endpoint of the R12 intervention-strength path for the same
+seed-7 checkpoint, where the selected component is fully replaced by the
+source activation; it is a single-checkpoint reference-error value from that
+sweep, not from the controls block. Random and
 shuffled interchanges degrade field fidelity in Poisson; in Burgers and
 Allen--Cahn the random control is already close to the direct baseline, so
 those families are less discriminative at the field level. An evaluation-only
@@ -45,19 +48,17 @@ R12 table remains the R12-scoped damage/control evidence.
 
 \paragraph{Source-path correction.}
 An earlier implementation detached the source activation from the coordinate
-graph. That is sufficient for a forward field comparison but not for a
-derivative or PDE objective, because the residual then cannot be
-differentiated with respect to the input coordinates. The R13.5.2 experiments
-were affected by this path and are treated as exploratory. The primary R14
-comparisons use a graph-attached, coupled source path for every method, and
-the historical detached runs are never pooled with them.
+graph, which suffices for a forward field comparison but not for a derivative
+or PDE objective. The R13.5.2 experiments used that path and are exploratory;
+all primary R14 comparisons use a graph-attached coupled path, and historical
+detached runs are never pooled with them.
 
 \paragraph{Coordinate-draw correction.}
-An initial R14.2 pass generated coordinates on the compute device. CPU and
-CUDA random generators differ for the same seed, so some runs in a checkpoint
-were not matched. The pass was discarded. Coordinates are now drawn on CPU and
-moved to the compute device; every run verifies the same manifest hashes. Only
-the corrected campaign is reported.
+An initial R14.2 pass drew coordinates on the compute device; CPU and CUDA
+generators differ for the same seed, leaving some runs unmatched. That pass was
+discarded. Coordinates are now drawn on CPU and moved to the compute device;
+every run verifies the same manifest hashes, and only the corrected campaign is
+reported.
 
 \paragraph{Residual reconciliation.}
 The canonical evaluator separates the signed residual from the mean-squared

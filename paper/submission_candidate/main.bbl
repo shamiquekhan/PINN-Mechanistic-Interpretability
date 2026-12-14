@@ -45,16 +45,6 @@ S.~Wang, Y.~Teng, and P.~Perdikaris, ``Understanding and mitigating gradient
   flow pathologies in physics-informed neural networks,'' \emph{SIAM Journal on
   Scientific Computing}, vol.~43, no.~5, pp. A3055--A3081, 2021.
 
-\bibitem{rahaman2019}
-\BIBentryALTinterwordspacing
-N.~Rahaman, A.~Baratin, D.~Arpit, F.~Draxler, M.~Lin, F.~Hamprecht, Y.~Bengio,
-  and A.~Courville, ``On the spectral bias of neural networks,'' in
-  \emph{Proceedings of the 36th International Conference on Machine Learning},
-  ser. Proceedings of Machine Learning Research, vol.~97.\hskip 1em plus 0.5em
-  minus 0.4em\relax PMLR, 2019, pp. 5301--5310. [Online]. Available:
-  \url{https://proceedings.mlr.press/v97/rahaman19a.html}
-\BIBentrySTDinterwordspacing
-
 \bibitem{geiger2022}
 \BIBentryALTinterwordspacing
 A.~Geiger, Z.~Wu, H.~Lu, J.~Rozner, E.~Kreiss, T.~Icard, N.~D. Goodman, and
@@ -90,6 +80,16 @@ S.~Cuomo, V.~S. Di~Cola, F.~Giampaolo, G.~Rozza, M.~Raissi, and F.~Piccialli,
 S.~Wang, X.~Yu, and P.~Perdikaris, ``When and why {PINNs} fail to train: A
   neural tangent kernel perspective,'' \emph{Journal of Computational Physics},
   vol. 449, p. 110768, 2022.
+
+\bibitem{rahaman2019}
+\BIBentryALTinterwordspacing
+N.~Rahaman, A.~Baratin, D.~Arpit, F.~Draxler, M.~Lin, F.~Hamprecht, Y.~Bengio,
+  and A.~Courville, ``On the spectral bias of neural networks,'' in
+  \emph{Proceedings of the 36th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol.~97.\hskip 1em plus 0.5em
+  minus 0.4em\relax PMLR, 2019, pp. 5301--5310. [Online]. Available:
+  \url{https://proceedings.mlr.press/v97/rahaman19a.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{gao2023failure}
 Z.~Gao, L.~Yan, and T.~Zhou, ``Failure-informed adaptive sampling for

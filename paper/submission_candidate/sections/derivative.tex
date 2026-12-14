@@ -11,21 +11,24 @@ criteria are D1 (median relative $u_{xx}$ change at most $-5\%$), D2 (median
 field change at most $+0.003$ and 90\% CI upper at most $+0.006$) and D3
 (median relative PDE change at most zero). On six
 Burgers checkpoints it produces the largest differential improvement: median
-$u_{xx}$ change $-43.19\%$ (CI $[-51.02,-35.49]\%$, 6/6 improve) and median PDE
-change $-21.18\%$ (CI $[-38.19,-17.79]\%$). D1 and D3 pass. The original D2, on
-reference error, fails: median $+0.0047$, CI $[-0.0019,+0.0218]$, with one of
+$u_{xx}$ change $-43.19\%$ (90\% CI $[-51.02,-35.49]\%$, 6/6 improve) and median PDE
+change $-21.18\%$ (90\% CI $[-38.19,-17.79]\%$). D1 and D3 pass. The original D2, on
+reference error, fails: median $+0.0047$, 90\% CI $[-0.0019,+0.0218]$, with one of
 six checkpoints improving. Table~\ref{tab:derivative} reports that original
 reference-error comparison and the amended agreement row.
 
 Under the amended endpoint the point estimate is a large improvement: median
-agreement $-0.0129$, CI $[-0.0183,+0.0081]$, range $-0.0245$ to $+0.0283$,
-with four of six checkpoints improving. The CI upper exceeds the $+0.006$
-margin, so D2 fails. Dropping seed 33, the only worsening checkpoint
-($+0.0283$), gives an $N=5$ interval that passes ($-0.0136$, CI
-$[-0.0245,+0.0009]$); removing any other checkpoint leaves the interval
-crossing the margin. The agreement gain is therefore not robust. It is also
-partly circular because $\mathcal{L}_D$ includes a direct field-matching term
-with unit weight ($\partial=u$), so improved agreement is expected by
+agreement $-0.0129$ (10,000-resample bootstrap 90\% CI $[-0.0183,+0.0081]$;
+range $-0.0245$ to $+0.0283$), with four of six checkpoints improving. The CI
+upper exceeds the $+0.006$ margin, so D2 fails. Exact enumeration over all
+$6^6$ checkpoint resamples gives 90\% bounds $[-0.0190,+0.0081]$; the upper
+bound is unchanged and D2 fails under either procedure. Two checkpoints worsen
+under agreement: seed 11 ($+0.00089$) and seed 33 ($+0.02827$), with seed 33 the
+larger. Dropping seed 33 gives an $N=5$ bootstrap interval that passes
+($-0.0136$, 90\% CI $[-0.0245,+0.0009]$); removing any other checkpoint leaves
+the interval crossing the margin. The agreement gain is therefore not robust.
+It is also partly circular because $\mathcal{L}_D$ includes a direct
+field-matching term ($\partial=u$), so improved agreement is expected by
 construction.
 
 Figure~\ref{fig:derivative} summarizes the comparison. The derivative-aware
@@ -37,7 +40,7 @@ not justified on the current evidence.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/derivative_fidelity.pdf}
+\includegraphics[width=0.85\columnwidth]{figures/derivative_fidelity.pdf}
 \caption{Differential fidelity. Left: median absolute $u_{xx}$ error for
 Standard and PDE-reweighted DAS by family; each checkpoint first averages its
 three nested alignments. Right: per-checkpoint relative $u_{xx}$ changes for the

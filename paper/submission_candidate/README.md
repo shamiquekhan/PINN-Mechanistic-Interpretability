@@ -13,7 +13,7 @@ Identity-bearing portal text is deliberately **outside** this directory:
 
 | Path | Role |
 |---|---|
-| `main.pdf` | Anonymous 10-page manuscript, SHA-256 `4abc9d09…d44b6`. |
+| `main.pdf` | Anonymous 10-page rewritten manuscript, SHA-256 `f9cb0de41265af11b13b6c715c9114ebab78f22faf2c42016c4d15b5a38dd3e4`. |
 | `main.tex` | Manuscript master. |
 | `sections/` | Section sources (abstract through conclusion). |
 | `tables/` | Table sources. The metrics table is retained for the supplement; the positioning table lives in `supplementary/tables/`. |
@@ -36,8 +36,8 @@ SOURCE_DATE_EPOCH=1797206400 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmo
 SOURCE_DATE_EPOCH=1797206400 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode main.tex
 ```
 
-The fixed epoch is `2026-12-14T00:00:00Z`. The current PDF is 10 pages and
-reproduces SHA-256 `4abc9d097b792b8b9fb1ec27b8df96ea85b241df85a6461a973209a0515d44b6`.
+The fixed epoch is `2026-12-14T00:00:00Z`. The rewritten PDF is 10 pages and
+has SHA-256 `f9cb0de41265af11b13b6c715c9114ebab78f22faf2c42016c4d15b5a38dd3e4`.
 The supplement is built separately; see `supplementary/README.md`.
 
 ## Anonymity — never add these here
@@ -55,7 +55,7 @@ portal collects them outside the manuscript.
 |---|---:|---|
 | Pages | 10 | 10 normal (15 maximum, US$200/extra page) |
 | Title | 12 words | 15 words |
-| Abstract | 249 words | 250 words |
+| Abstract | 230 words | 250 words |
 | Impact statement | 148 words | 100–150 words |
 | Keywords | 6 | 3–6 |
 | Running head | portal field only | 25 characters |

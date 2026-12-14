@@ -115,8 +115,10 @@ Per-checkpoint mean over the three alignment initializations of the
 PDE-regularized minus standard excess Mahalanobis distance and conditional
 target distance. \\
 \texttt{fixed\_budget.csv} & 3 &
-Median PDE and field effects for the fixed-budget cohorts (Burgers $N=5$;
-Poisson and Allen--Cahn $N=6$). \\
+Median PDE and reference-field effects for the fixed-budget cohorts
+(Burgers $N=5$; Poisson and Allen--Cahn $N=6$). The file reports
+\texttt{median\_delta\_pde\_rel} and \texttt{median\_delta\_field}
+(reference error), not the direct-source agreement change. \\
 \texttt{margin\_sensitivity.csv} & 48 &
 Pre-declared margin-transfer grid (three families, $N=5$ and $N=6$, seven
 agreement margins and one reference rule): endpoint median, 90\% CI upper
@@ -144,7 +146,12 @@ Per-checkpoint derivative-aware DAS effects for Burgers ($N=6$). \\
         \texttt{allen\_cahn}; \texttt{pinn\_seed} is one of
         $7,11,22,33,42,123$; \texttt{alignment\_init} is $0,1$ or $2$.
   \item \texttt{delta\_field} is the paired difference in scaled field error
-        (intervened minus baseline), so a negative value means lower error.
+        against the numerical reference (intervened minus baseline), so a
+        negative value means lower reference error. It is not the
+        direct-source agreement change; that endpoint is summarized in the
+        manuscript tables. In \texttt{per\_checkpoint\_derivative.csv} the
+        \texttt{delta\_field} column is the reference-error change
+        ($\Delta$ref), not the agreement change ($\Delta A$).
         \texttt{delta\_pde\_rel} is the relative change in the PDE residual,
         and \texttt{delta\_uxx\_rel} is the relative change in the
         second-derivative error.

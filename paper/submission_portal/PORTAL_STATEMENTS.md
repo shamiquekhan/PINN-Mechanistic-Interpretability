@@ -17,7 +17,7 @@ with brackets left in place.
 | Running head (≤25 characters) | `Causal Fidelity in PINNs` (24 characters) — **[AUTHOR TO CONFIRM]** |
 | Keywords | Select 3–6 from the portal dropdown. Current manuscript keywords: physics-informed neural networks; mechanistic interpretability; causal abstraction; distributed alignment search; counterfactual fidelity; physical consistency. |
 
-The title, abstract (249 words) and impact statement (148 words) are already
+The title, abstract (230 words) and impact statement (148 words) are already
 in `main.pdf`. The portal keyword field is a dropdown, so the six free-text
 keywords must be mapped to the closest available choices.
 
@@ -82,9 +82,9 @@ is sufficient and no manuscript change is needed.
 **[AUTHOR TO CONFIRM THE RELEASE PLAN]** — proposed wording:
 
 > The supplementary data package reports the per-checkpoint values behind
-> every table. Source code and run artifacts will be released at
-> **[REPOSITORY/DOI]** upon publication. The repository is withheld during
-> review to preserve double anonymity.
+> every table. **[AUTHOR TO STATE THE FINAL SOURCE-CODE AND DATA-RELEASE PLAN,
+> INCLUDING ANY PUBLIC REPOSITORY OR DOI WITHOUT CLAIMING AN UNSCHEDULED
+> RELEASE.]**
 
 Do not claim a public repository, DOI or release date that does not yet
 exist. If the code will not be released, replace the second sentence with an

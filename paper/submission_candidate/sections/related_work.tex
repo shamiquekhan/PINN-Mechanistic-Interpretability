@@ -19,16 +19,16 @@ therefore part of the experimental unit.
 \paragraph{Mechanistic interpretability and causal abstraction.}
 Causal abstraction and interchange interventions test whether a high-level
 variable is causally used by a network \cite{geiger2021,geiger2022}; the
-broader theoretical treatment is given by \cite{geiger2025causal}. The approach
-has been scaled to larger models and factual associations
+theoretical treatment is given by \cite{geiger2025causal}. The approach has
+been scaled to larger models and factual associations
 \cite{wu2023boundlessdas,meng2022}. Distributed alignment search learns an
 orthogonal basis and interchanges a candidate subspace by gradient descent
-\cite{geiger2022,geiger2024das}. Activation-patching studies show that the choice of
-metric and corruption method can change the resulting interpretation
-\cite{zhang2024activationpatching}, and that subspace patching can produce an
+\cite{geiger2022,geiger2024das}. The choice of activation-patching metric and
+corruption method can change the interpretation
+\cite{zhang2024activationpatching}, and subspace patching can produce an
 interpretability illusion unless the subspace is validated causally
-\cite{makelov2023subspace}. We adapt that interchange to continuous
-PDE fields.
+\cite{makelov2023subspace}. We adapt this interchange to continuous PDE
+fields.
 
 \paragraph{Sparse representations of PINNs.}
 SAEs have been used to extract interpretable features in language models
@@ -37,20 +37,18 @@ where models represent more features than they have dimensions
 \cite{elhage2022}. PhysSAE applies SAEs to PINN activations and tests whether
 the learned atoms align with physical fields \cite{physsae2026}. Recent work
 cautions that SAE features need not form canonical units of analysis
-\cite{leask2025canonical}. Reconstruction and linear decodability are useful,
-but neither establishes causal use on its own. This study asks a different
-question: can a parameter-dependent computation be causally transferred, and
-what else changes when it is?
+\cite{leask2025canonical}. Reconstruction and linear decodability alone do not establish causal use. This
+study asks whether a parameter-dependent computation can be causally
+transferred and what else changes.
 
 \paragraph{Multi-objective PINN optimization and distribution shift.}
 Loss weighting is a general multi-task problem \cite{kendall2018}; in PINN
 training, gradient balancing and adaptive weighting schemes also affect the
-result \cite{wang2021gradient,mcclenny2023,wang2024causality}. We treat the
-relation between the intervened
-and natural activation distributions as a separate question and measure
-distributional distance alongside field, derivative and PDE endpoints. We treat
-distribution-regularized objectives as exploratory because the historical MMD
-\cite{gretton2012} runs used a detached source path and are not directly
+result \cite{wang2021gradient,mcclenny2023,wang2024causality}. We measure
+distributional distance alongside the field, derivative and PDE endpoints, and
+treat distribution-regularized objectives as exploratory because the historical
+MMD \cite{gretton2012} runs used a detached source path and are not directly
 comparable to the coupled primary experiments.
 
-A tabular positioning summary is provided in the supplementary material.
+A tabular positioning summary is provided in the supplementary material
+(Table S1).

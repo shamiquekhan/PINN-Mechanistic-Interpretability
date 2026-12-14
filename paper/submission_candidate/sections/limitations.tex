@@ -10,16 +10,18 @@ retained. The amended H2 passes for Poisson at $N=6$ but is not robust.
 direct source while both differ from the true solution, and the design cannot
 decide which target is normatively correct.
 \item \emph{Poisson fragility.} Ten of twelve test pairs involve a parameter
-outside the training range; for the two in-range pairs (16 points) the mean
-change is $+0.0002$ (3/6). At $N=5$ the percentile interval is dominated by the
-one worsening checkpoint, and only its leave-one-out drop stays below the
-margin. The dense grid addresses spatial, not parameter, coverage.
+outside the training range; for the two in-range pairs (16 points) the median
+change is $+0.0002$ (3/6; mean $-0.0005$, opposite in sign). At $N=5$ the
+percentile interval is dominated by the one worsening checkpoint, and only
+dropping that checkpoint leaves the leave-one-out interval below the margin.
+The dense grid addresses spatial, not parameter, coverage.
 \item \emph{Small-$n$ intervals.} Six checkpoints per family; the exact sign
 test at $N=6$ is the minimum conventional threshold. The percentile bootstrap
 is discrete, so every interval is reported with its range and sign count, and
-no $N=5$ or leave-one-out verdict is decisive. Seed 33, the late-added
-checkpoint, flips both the Poisson $N=5$ H2 and the derivative D2 verdicts. The
-three alignment initializations are nested, not independent.
+$N=5$ or leave-one-out intervals are sensitivity checks rather than verdicts.
+Seed 33, the late-added checkpoint, flips both the Poisson $N=5$ H2 and the
+derivative D2 verdicts. The three alignment initializations are nested, not
+independent.
 \item \emph{Derivative-aware circularity.} The derivative loss contains a
 direct field-matching term, so its agreement gain is partly by construction;
 D2 fails on the interval and does not establish field preservation.
@@ -33,7 +35,7 @@ which maps to raw coefficients differing by family ($\times18$--$39$), so
 cross-family magnitudes are not dose-matched. Three one-dimensional families
 and one alternative Poisson/Fourier cohort are studied; the Burgers/tanh cohort
 was excluded by the quality gate, so architecture independence is not
-established \cite{hao2024pinnacle}.
+established.
 \item \emph{Incomplete MMD comparison.} Historical MMD runs used a detached
 source path; no coupled-source head-to-head ranking is claimed.
 \end{itemize}

@@ -1,12 +1,14 @@
 \begin{table}[t]
 \centering
-\caption{Architecture variant: Poisson/Fourier (primary Poisson is tanh).}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Architecture variant: Poisson/Fourier (primary Poisson is tanh); three checkpoints. $\Delta$PDE is from the supplementary \texttt{architecture\_layers.csv}; $\Delta A$ and $\Delta$ref are from the same cohort. H2($A$) applies the amended agreement margin and H2(ref) the original reference-error margin.}
 \label{tab:architecture}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Variant & $N$ & Median $\Delta$PDE & Median $\Delta$field & H1 & H2 \\
+Variant & $N$ & Median $\Delta$PDE & Median $\Delta A$ & Median $\Delta$ref & H2($A$) & H2(ref) \\
 \midrule
-Poisson/Fourier & 3 & -6.43\% & +0.0021 & fail & pass \\
+Poisson/Fourier & 3 & -6.43\% & +0.0033 & +0.0021 & fail & pass \\
 \bottomrule
 \end{tabular}
 \end{table}

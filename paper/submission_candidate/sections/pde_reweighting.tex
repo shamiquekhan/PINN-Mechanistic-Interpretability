@@ -14,8 +14,7 @@ under the source operator, $s_u$ is the direct-source field mean square and
 $\lambda_{\mathrm{PDE}}=0.01$. The CL-inspired centroid term is inherited from
 R11 with $\epsilon_{\mathrm{CL}}=0.05$ in every primary method; it is not
 varied. The raw coefficient that is exactly equivalent to the R11 value is
-$10^{-3}s_u$; using it reproduces Standard DAS to numerical precision. The
-treatment therefore reweights the same PDE term.
+$10^{-3}s_u$; using it reproduces Standard DAS to numerical precision.
 
 BC and IC losses are defined in the codebase but are not terms in the alignment
 objective, and the primary modes never included them. An earlier audit built
@@ -30,6 +29,6 @@ is a diagnostic (Section~\ref{sec:replication}); BC/IC remain outside the
 treatment claim.
 
 The physical-consistency endpoint is the canonical global relative PDE residual. The
-per-example relative residual is reported as secondary because its denominator
-can be small for Poisson. The residual is evaluated with the same source
-operator and the same coordinates as the field counterfactual.
+per-example relative residual is secondary because its denominator can be small
+for Poisson. The residual uses the same source operator and coordinates as the
+field counterfactual.

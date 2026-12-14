@@ -12,9 +12,9 @@ batch 256, learning rate $10^{-3}$, boundary weight 1.0 and gradient clipping
 $\varepsilon\in[0.03,0.08]$. Each family uses six independently trained
 checkpoints: seeds 7, 11, 22, 33, 42 and 123. The seed-33 checkpoints and the
 two missing Allen--Cahn checkpoints were trained with the frozen seed-7 recipe;
-all pass a pre-registered direct-source quality gate. R11, R13.5, R14 and R15
-are internal protocol identifiers from successive development rounds; R15 is
-this manuscript.
+all pass the direct-source quality gate defined in the R14.0 protocol. R11,
+R13.5, R14 and R15 are internal protocol identifiers from successive development
+rounds; R15 is this manuscript.
 
 \paragraph{Alignment optimization.}
 For each checkpoint we train three alignments with initialization seeds
@@ -23,7 +23,9 @@ $k=1$, fixed-k DAS. Training uses 2000 steps, Adam with learning rate
 $3\times10^{-3}$, a cosine schedule and gradient clipping 1.0. The PINN weights
 are frozen; only alignment parameters receive gradients. Validation selects
 the step with the lowest method-specific validation objective; the test set is
-locked and never used for selection.
+locked and never used for selection. Each run also records a fixed 2000-step
+evaluation (\texttt{test\_final\_budget}) alongside the validation-selected
+evaluation, both on the same locked test set.
 
 \paragraph{Coordinates and normalization.}
 For each checkpoint we draw disjoint training (2048), validation (512) and
@@ -33,11 +35,10 @@ coordinates each, $12\times8=96$. The 17 parameter values form a uniform grid;
 a deterministic interleaved split assigns four to test, and the test set
 enumerates all 12 ordered pairs among them, so both directions are covered.
 The same parameter pairs are used for every checkpoint; each checkpoint draws
-its own fixed coordinates, shared by all methods on that checkpoint. Source and
-target are held-out values, not independent random draws. The PDE
-residual endpoint is evaluated on these 96 locked test
-points; it is a sample-based estimator of the residual norm, not a
-continuum norm. The PDE normalization scale $s_u$ is the mean square of the
+its own fixed coordinates, shared by all methods. Source and target are
+held-out values, not independent draws. The PDE residual endpoint is evaluated
+on these 96 locked test points; it is a sample-based estimator of the residual
+norm, not a continuum norm. The PDE normalization scale $s_u$ is the mean square of the
 direct-source field, estimated from training parameters only. The normalized
 coefficient is $\lambda_{\mathrm{PDE}}=0.01$, so the effective raw coefficient
 is $0.01/s_u$ and is logged per checkpoint.
@@ -71,20 +72,19 @@ run is coupled-source, frozen-PINN, coordinate-consistent and finite. Scripts
 generate every table and figure from the committed JSON.
 
 \paragraph{Statistical analysis.}
-The independent unit is the PINN checkpoint, not the alignment initialization.
-For each checkpoint we first average the three nested paired effects, so the
-three initializations are not treated as independent replicates. We then report
-the median, minimum, maximum, 90\% percentile bootstrap confidence interval
-\cite{efron1979} (10,000 resamples over checkpoints) and the proportion of
-checkpoints improving. For the $N=6$ agreement endpoint we additionally compute
-the exact percentile bootstrap over all $6^6=46{,}656$ checkpoint resamples;
-this agrees with the 10,000-resample interval on the upper bound and gives a
-slightly wider lower bound ($-0.0072$). The exact two-sided
+The independent unit is the PINN checkpoint, not the alignment initialization;
+each checkpoint's three nested paired effects are averaged before inference. We
+then report the median, minimum, maximum, 90\% percentile bootstrap confidence
+interval \cite{efron1979} (10,000 resamples over checkpoints) and the
+proportion of checkpoints improving. For the $N=6$ agreement endpoint we additionally
+enumerate all $6^6=46{,}656$ checkpoint resamples exactly; this agrees with
+the 10,000-resample interval on the upper bound and gives a slightly wider
+lower bound ($-0.0072$). Main-table intervals are 10,000-resample percentile
+bootstrap intervals over checkpoints unless labelled otherwise; exact and
+bootstrap bounds are not combined. The exact two-sided
 sign test is descriptive. At six checkpoints the percentile bootstrap is
-discrete and can place the interval between order statistics; we therefore
-report the full checkpoint range and the sign count with every interval, and
-treat $N=5$ and leave-one-out intervals as sensitivity checks rather than
-decisive verdicts. H1 requires a median relative PDE reduction of at
+discrete; we therefore report the full range and sign count with every interval
+and treat $N=5$ and leave-one-out intervals as sensitivity checks. H1 requires a median relative PDE reduction of at
 least 10\% with at least five of six checkpoints improving; H3 (secondary)
 requires the median $u_{xx}$ change to be non-positive. The original H2 used
 the numerical-reference error. The R14 protocol's hypothesis named
@@ -98,20 +98,22 @@ rules is not resolved by choosing one. Family success is H1 and amended H2;
 the three families are not pooled.
 
 \paragraph{Field-endpoint amendment.}
-The amendment is recorded in a dated amendment document committed
-before any revision table
-was regenerated. It is post hoc and is not described as preregistered. The
-original reference-error analysis, its per-checkpoint values and its table are
-retained unchanged. The amended endpoint is recomputed from the frozen
-per-run JSON; no checkpoint, aligner, seed, coordinate, treatment or
-coefficient was changed, and no new training was performed. Only the original
-R14.0 protocol predates its results; the R14.5 sensitivity and R14.6 derivative
-protocols were committed together with their runs and are not described as
+The amendment is recorded in a dated amendment document committed before any
+revision table was regenerated. It is post hoc and not described as
+preregistered. The original reference-error analysis, its per-checkpoint
+values and its table are retained unchanged. The amended endpoint is
+recomputed from the frozen per-run JSON; no checkpoint, aligner, seed,
+coordinate, treatment or coefficient changed, and no new training was
+performed. Only the R14.0 protocol predates its results. The R14.5 protocol was committed
+with the $N=6$ results, so the history does not show that it preceded seed-33
+training; R14.0's reserve seeds show that more checkpoints were contemplated,
+not that the $N=6$ protocol was fixed in advance. The derivative and further
+sensitivity protocols, committed with their runs, are not described as
 preregistered.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/architecture_overview.pdf}
+\includegraphics[width=0.82\textwidth]{figures/architecture_overview.pdf}
 \caption{Intervention and evaluation framework. A frozen PINN produces a
 target field, a direct source field and a hidden activation. DAS learns an
 alignment and the interchange produces the counterfactual. The four fidelity

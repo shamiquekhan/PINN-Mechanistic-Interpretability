@@ -13,7 +13,7 @@ not guaranteed to be pair-disjoint. We therefore treat this diagnostic as
 secondary and exploratory. The
 intervened activation is then scored against the same reference; we report the
 excess over the natural-to-natural baseline plus nearest-neighbour and
-conditional distances (see supplementary methods).
+conditional distances (see supplementary methods, Section S5 and Table S4).
 
 The primary R14 comparisons show a small distributional cost. On Burgers the
 median excess Mahalanobis change is $-0.0016$ and the conditional
@@ -27,7 +27,8 @@ endpoints, not part of the H1/H2 decision, and show whether a field-only
 summary misses a distribution shift.
 
 \paragraph{Historical distribution objectives.}
-CL-inspired centroid regularization and conditional MMD \cite{gretton2012}
+CL-inspired centroid regularization and a conditional distribution-matching
+penalty based on maximum mean discrepancy \cite{gretton2012}
 were explored in R13.5.2. The centroid term remains in the primary objective
 at a fixed weight and is not varied (Section~\ref{sec:pde}); the MMD
 experiments used a detached source path and are not directly comparable to the
@@ -37,7 +38,7 @@ MMD replication is left to future work.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/activation_distribution.pdf}
+\includegraphics[width=0.85\columnwidth]{figures/activation_distribution.pdf}
 \caption{Distributional cost of PDE reweighting (median over the six
 checkpoint means; three alignments are averaged within each checkpoint).
 Positive values indicate a larger distance from the natural-activation

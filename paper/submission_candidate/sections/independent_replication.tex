@@ -14,69 +14,76 @@ reports the amended primary endpoint, direct-source agreement.
 
 \paragraph{Burgers.}
 PDE reweighting passes H1 and both field criteria. The median relative PDE
-change is $-11.45\%$ with a 90\% CI of $[-17.21,-6.98]\%$, all six checkpoints
-improve, and the median agreement change is $-0.00310$ (CI
-$[-0.00530,-0.00167]$; range $-0.00535$ to $-0.00084$; 6/6 improve; nominal
-sign test $p=0.03125$). Reference error is essentially unchanged ($-0.00032$, CI
-$[-0.00141,+0.00067]$; 4/6 improve), so the agreement gain is not an artifact
-of reference accuracy: the intervention moves the field toward the source by
-about ten times the reference-error change. Setting the normalized PDE weight
-to zero (PDE-off) removes the gain (Table~\ref{tab:ablation}). Standard DAS closes 8.5\% of the
-base-to-source gap by ratio of medians; because two checkpoints worsen, the
-median checkpoint ratio is 19.9\% (range $-22\%$ to $+55\%$).
+change is $-11.45\%$ with a 90\% CI of $[-17.21,-6.98]\%$ and all six
+checkpoints improve. The median direct-source agreement change is $-0.00310$
+(90\% CI $[-0.00530,-0.00167]$; range $-0.00535$ to $-0.00084$; 6/6 improve;
+nominal sign test $p=0.03125$). Reference error is essentially unchanged
+($-0.00032$, 90\% CI $[-0.00141,+0.00067]$; 4/6 improve), so the median
+agreement change is roughly ten times the reference-error change. In the
+PDE-off ablation, the median paired change in agreement is $+0.000104$ (90\%
+CI $+0.000048$ to $+0.000205$; 0/6 improve; Table~\ref{tab:ablation}). The
+comparator is PDE-off minus Standard DAS, so positive values mean worse
+agreement; all six Burgers checkpoints move toward worse agreement when the
+PDE term is removed. The same comparison is positive in Poisson ($+0.000625$,
+90\% CI $-0.000169$ to $+0.002979$; 2/6 improve) and Allen--Cahn ($+0.0000040$,
+90\% CI $-0.0000011$ to $+0.0000071$; 1/6 improve), where the intervals span
+zero. Standard DAS closes 8.5\% of the
+base-to-source gap by ratio of medians; because two checkpoints have negative
+recovery, the median checkpoint ratio is 19.9\% (range $-22\%$ to $+55\%$).
 
 \paragraph{Poisson.}
-The PDE endpoint improves in all six checkpoints (median $-7.74\%$, CI
+The PDE endpoint improves in all six checkpoints (median $-7.74\%$, 90\% CI
 $[-11.79,-4.41]\%$), but the magnitude is below the pre-registered $10\%$
 practical threshold, so H1 fails. The amended field endpoint passes the
-absolute rule at $N=6$: median agreement $-0.00404$ (CI
+absolute rule at $N=6$: median agreement $-0.00404$ (90\% CI
 $[-0.00672,+0.00384]$; range $-0.00789$ to $+0.00925$; five of six checkpoints
-improve). The estimate is smaller than the checkpoint spread: seed 123 worsens
+improve). The estimate is smaller than the checkpoint spread; seed 123 worsens
 by $+0.00925$ and sets the interval's upper end. The $N=5$ percentile bootstrap
 is discrete. Dropping seed 33 (closest to zero) gives median $-0.00649$, but
 seed 123 again sets the upper end: at $n=5$ the resampled median equals that
 outlier with probability $P(\mathrm{Bin}(5,0.2)\ge 3)=181/3125=0.05792$,
-computed analytically (at least three of five resampled values are that
-checkpoint), just above the $5\%$ tail; this is a property of the resampling
-scheme, not a $p$-value. Only dropping seed
+computed analytically (three or more of five resampled values), just above the
+$5\%$ tail; this is a property of the resampling scheme, not a $p$-value. Only dropping seed
 123 leaves the leave-one-out interval below the margin (upper $-0.00007$); we
 report the point estimate and sign count, not an $N=5$ verdict. When both
 parameters lie inside the training range (2 of 12 pairs; 16 of 96 points), the
-change is $+0.00021$ (CI $[-0.00223,+0.00067]$; 3/6), so this subset shows no
-gain.
-Reference error worsens: median $+0.00184$, CI $[-0.00091,+0.00765]$, with
-only two of six improving, so the original H2 fails. Standard DAS closes 81\%
-of the base-to-source gap; the treatment moves that fraction by less than one
-percentage point. The Poisson result is a fragile,
-extrapolation-weighted agreement gain accompanied by worse reference
-accuracy, not a reproducible field-preservation success.
+median change is $+0.00021$ (90\% CI $[-0.00223,+0.00067]$; 3/6 improve; mean
+$-0.00054$, opposite in sign), so this subset shows no evidence of a gain.
+Reference error has a positive point estimate (median $+0.00184$, 90\% CI
+$[-0.00091,+0.00765]$; only two of six improve), so the original H2 fails.
+Standard DAS closes 81.1\%
+of the base-to-source gap; the PDE-reweighted arm changes that fraction by
+less than one percentage point. The Poisson result is a fragile,
+extrapolation-weighted agreement gain accompanied by no improvement in
+reference accuracy, not a reproducible field-preservation success.
 
 \paragraph{Allen--Cahn.}
 All six checkpoints show a small PDE decrease, but the median is only
-$-0.54\%$ (CI $[-0.91,-0.20]\%$), far below the practical threshold. Agreement
-changes by $-0.00003$ (CI $[-0.00007,+0.00005]$; range $-0.00012$ to
-$+0.00011$; 5/6 improve), reference error by $+0.000004$, and the median $u_{xx}$
-change is $-0.12\%$. The direction is consistent but the effect is practically
-negligible under this protocol.
+$-0.54\%$ (90\% CI $[-0.91,-0.20]\%$), far below the practical threshold.
+Agreement changes by $-0.00003$ (90\% CI $[-0.00007,+0.00005]$; range
+$-0.00012$ to $+0.00011$; 5/6 improve), reference error by $+0.000004$, and
+the median $u_{xx}$ change is $-0.12\%$. The direction is consistent but the
+effect is practically negligible under this protocol.
 
 \input{tables/objective_ablation}
 
 \paragraph{Margin transfer.}
-Every pre-declared rule is reported in the supplementary material. Burgers and
-Allen--Cahn pass all. Poisson passes the absolute, $7.5\%$ and $5\%/10\%$ rules
-but fails the strict $0.0015$, $2.5\%$ and $5\%$ rules. The derivative-aware
-comparison fails the absolute and $2.5$--$7.5\%$ rules and passes only the
-$5\%/10\%$ guard. A verdict that depended on the rule choice would not be
-robust, so we do not select one.
+Every pre-declared rule is reported in the supplementary material (Table S3).
+Burgers and Allen--Cahn pass all rules. Poisson passes the absolute, $7.5\%$
+and $5\%/10\%$ rules but fails the strict $0.0015$, $2.5\%$ and $5\%$ rules.
+The derivative-aware comparison fails the absolute rules ($0.003/0.006$ and
+$0.0015$) and all three relative rules, and passes only the $5\%/10\%$ guard.
+A verdict that depended on the rule choice would not be robust, so we do not
+select one.
 
 \paragraph{Inference and sensitivity.}
 The three family-specific analyses are reported separately and families are
 not pooled. The $N=6$ extension is an adaptive extension: its protocol entered
 the committed history together with the $N=6$ results, so the committed
 chronology does not independently establish that the protocol preceded
-seed-33 training. The sign tests are therefore descriptive $6/6$ or
-$5/6$ results, not three independent confirmatory discoveries, and we do not
-treat $N=6$ as independent confirmation. The $N=5$
+seed-33 training. The sign tests are therefore descriptive
+$6/6$ or $5/6$ results, not three independent confirmatory discoveries, and we
+do not treat $N=6$ as independent confirmation. The $N=5$
 cohort, the leave-one-out intervals and the in-range subsets are sensitivity
 analyses, not replacements for the primary cohort; at these sizes the
 percentile bootstrap is an unstable summary, so the checkpoint range is
@@ -84,8 +91,9 @@ reported alongside it. Validation selected a non-trivial step in every Burgers
 and Poisson run (median 1250; 1375 for Burgers/PDE-reweighted) and in 42 of 54
 Allen--Cahn runs (median 750); the other 12 selected step 0. The test set was
 never used. The Burgers result is unchanged under a fixed 2000-step budget
-($N=5$: median PDE $-13.33\%$, agreement $-0.00370$), and all evaluated runs
-are finite.
+($N=5$): the fixed-budget evaluation gives median PDE $-13.33\%$ and agreement
+$-0.00395$; the validation-selected evaluation gives $-12.71\%$ and $-0.00370$.
+All evaluated runs are finite.
 
 \paragraph{Resolution and baselines.}
 The 96-point test set is sparse. On a 64$\times$64 grid for Burgers and
