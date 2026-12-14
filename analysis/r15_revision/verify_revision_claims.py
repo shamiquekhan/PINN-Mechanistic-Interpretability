@@ -109,7 +109,9 @@ def main() -> None:
           f"{not deriv['D2_field_non_inferiority']['pass']}; D3 pass: {deriv['D3_physical_not_worse']['pass']}.")
     print(f"- D1 median u_xx change: {deriv['delta_uxx_rel']['median']*100:.2f}%; "
           f"D3 median PDE change: {deriv['delta_pde_rel']['median']*100:.2f}%.")
-    print("- PDE-off sets lambda_PDE=0 and keeps epsilon_CL=0.05, so it is a pure PDE ablation.")
+    print("- PDE-off sets lambda_PDE=0 in the normalized objective and keeps epsilon_CL=0.05; "
+          "BC/IC terms are absent in the primary methods, so the contrast also reflects the "
+          "objective implementation and normalization, not a single-coefficient change.")
     print()
     print("## Recovery fractions (Standard DAS)")
     print()

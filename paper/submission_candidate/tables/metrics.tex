@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Fidelity metrics (all oriented so lower is better).}
+\label{tab:metrics}
+\begin{tabular}{p{0.22\columnwidth}p{0.68\columnwidth}}
+\toprule
+Metric & Definition \\
+\midrule
+Field & $\frac{1}{n}\sum_i \|\hat u_{cf,i}-u_{src,i}\|_2/\mathrm{RMS}(u_{src})$ \\
+Differential & $\frac{1}{n}\sum_i \|\partial\hat u_{cf,i}-\partial u_{src,i}\|_2 / \overline{\|\partial u_{src}\|_2}$ \\
+Physical & $\|\mathcal{N}_{\mu_{src}}[\hat u_{cf}]\|_2/\|\hat u_{cf}\|_2$ (global) \\
+Agreement & scaled field error against the direct source output \\
+Distribution & excess Mahalanobis; conditional target distance \\
+BC/IC & mean-squared and maximum absolute violation (diagnostic) \\
+\bottomrule
+\end{tabular}
+\end{table}

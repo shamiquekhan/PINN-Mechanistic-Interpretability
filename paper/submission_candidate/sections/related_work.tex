@@ -1,0 +1,70 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Physics-informed neural networks.}
+PINNs minimize a data or boundary loss together with a PDE residual evaluated
+by automatic differentiation \cite{raissi2019,karniadakis2021,cuomo2022}.
+Their multi-objective nature makes weighting, collocation and optimization
+choices part of the method. PINN training can fail through gradient-flow
+pathologies \cite{wang2021gradient} and other configuration-dependent failure
+modes \cite{krishnapriyan2021,wang2022ntk}. Spectral bias is a general property
+of neural-network training \cite{rahaman2019}, and poorly allocated
+collocation points can fail to cover important solution regions
+\cite{gao2023failure,daw2023r3}. Adaptive weighting and causality-aware training
+alter this balance \cite{mcclenny2023,wang2024causality}, and PINNacle
+benchmarks behaviour across PDEs and architectures \cite{hao2024pinnacle}.
+The checkpoint, its training configuration and the evaluation coordinates are
+therefore part of the experimental unit.
+
+\paragraph{Mechanistic interpretability and causal abstraction.}
+Causal abstraction and interchange interventions test whether a high-level
+variable is causally used by a network \cite{geiger2021,geiger2022}; the
+broader theoretical treatment is given by \cite{geiger2025causal}. The approach
+has been scaled to larger models and factual associations
+\cite{wu2023boundlessdas,meng2022}. Distributed alignment search learns an
+orthogonal basis and interchanges a candidate subspace by gradient descent
+\cite{geiger2022,geiger2024das}. Activation-patching studies show that the choice of
+metric and corruption method can change the resulting interpretation
+\cite{zhang2024activationpatching}, and that subspace patching can produce an
+interpretability illusion unless the subspace is validated causally
+\cite{makelov2023subspace}. We adapt that interchange to continuous
+PDE fields.
+
+\paragraph{Sparse representations of PINNs.}
+SAEs have been used to extract interpretable features in language models
+\cite{bricken2023,templeton2024,cunningham2024sae}, motivated by superposition,
+where models represent more features than they have dimensions
+\cite{elhage2022}. PhysSAE applies SAEs to PINN activations and tests whether
+the learned atoms align with physical fields \cite{physsae2026}. Recent work
+cautions that SAE features need not form canonical units of analysis
+\cite{leask2025canonical}. Reconstruction and linear decodability are useful,
+but neither establishes causal use on its own. This study asks a different
+question: can a parameter-dependent computation be causally transferred, and
+what else changes when it is?
+
+\paragraph{Multi-objective PINN optimization and distribution shift.}
+Loss weighting is a general multi-task problem \cite{kendall2018}; in PINN
+training, gradient balancing and adaptive weighting schemes also affect the
+result \cite{wang2021gradient,mcclenny2023,wang2024causality}. We treat the
+relation between the intervened
+and natural activation distributions as a separate question and measure
+distributional distance alongside field, derivative and PDE endpoints. We treat
+distribution-regularized objectives as exploratory because the historical MMD
+\cite{gretton2012} runs used a detached source path and are not directly
+comparable to the coupled primary experiments.
+
+\begin{table}[t]
+\centering
+\caption{Positioning relative to sparse PINN interpretation.}
+\label{tab:positioning}
+\begin{tabular}{p{0.20\columnwidth}p{0.32\columnwidth}p{0.32\columnwidth}}
+\toprule
+Dimension & Sparse PINN interpretation & This study \\
+\midrule
+Representation & Sparse features & Distributed causal alignments \\
+Core question & Which concepts are represented? & Can a parameter-dependent computation be transferred? \\
+Evaluation & Feature alignment/intervention & Source agreement, reference accuracy, derivatives, PDE residual; distribution diagnostic \\
+Main concern & Feature interpretation & Counterfactual fidelity and physical consistency \\
+\bottomrule
+\end{tabular}
+\end{table}

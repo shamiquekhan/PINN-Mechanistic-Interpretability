@@ -1,0 +1,21 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A network can reproduce a physical field without preserving the computation
+that produced it. We separated source agreement, reference accuracy, derivative
+fidelity and physical consistency across three families, six checkpoints per
+family, multiple objectives and layers.
+
+PDE reweighting is family-dependent. Burgers improves source agreement and
+residual at unchanged reference error; Poisson is fragile and misses the
+practical threshold, although the intervention closes 81\% of its gap;
+Allen--Cahn is neutral. Standard DAS itself closes only 8.5\% (Burgers) and
+16\% (Allen--Cahn) of the base-to-source gap. The derivative-aware objective
+gives the largest differential gain, but its agreement gain is not robust and
+is partly by construction. The supported claim is that the quantities can move
+separately, not that physical consistency damages fidelity.
+
+The released protocols, checkpoint inventory, per-run artifacts and
+claim-to-artifact mappings make every number traceable; an anonymized package
+accompanies the submission. Next, we plan a coupled-source distributional
+comparison and replication in higher-dimensional families.
