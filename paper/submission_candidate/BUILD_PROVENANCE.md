@@ -48,11 +48,14 @@ SOURCE_DATE_EPOCH=1797206400 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmo
 
 ## 5. Reproducibility
 
-Three independent builds produced the identical SHA-256:
+Four independent builds produced the identical SHA-256:
 
-1. worktree build 1 (`/home/shamique/.sra33_final1`);
-2. worktree build 2 (`/home/shamique/.sra33_final2`);
-3. clean `git archive` of commit `807b605` (`/home/shamique/.sra33_fromcommit`).
+1. worktree build 1;
+2. worktree build 2;
+3. clean `git archive` of commit `807b605`;
+4. clean `git archive` of commit `979cf28` (the PDF commit).
+
+Local build directories are omitted from this upload-facing record.
 
 ## 6. Verification summary
 
@@ -106,3 +109,11 @@ part of the six-figure evidence set and are carried for completeness.
 
 This PDF is a **submission candidate**, not evidence of submission. No IEEE
 account upload, DOI, acceptance or reviewer contact is implied.
+
+## 9. Packaging revision
+
+The anonymous supplementary PDF, data package, upload manifest and
+portal-facing templates were added after the PDF commit. No file that enters
+`main.pdf` changed. The packaging-tree rebuild is checked separately and must
+reproduce `4abc9d097b792b8b9fb1ec27b8df96ea85b241df85a6461a973209a0515d44b6`;
+the figure hashes above are unchanged.
