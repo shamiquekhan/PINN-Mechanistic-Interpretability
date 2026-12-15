@@ -28,12 +28,12 @@ manuscript.
 | Item | Source | Submission master |
 | --- | --- | --- |
 | Author block | Name, date, public GitHub URL | `Anonymous Submission` |
-| Abstract | Revised R15.6 abstract (237 words) | Same abstract; within the 250-word limit |
+| Abstract | Revised R15.6 abstract (247 words) | Same abstract; within the 250-word limit |
 | Impact statement | Revised R15.6 statement (148 words) | Same statement; within 100–150 words |
 | Field endpoint | Original reference-error H2 plus amended agreement H2 | Both, with agreement primary and reference diagnostic |
 | Tables | R15.6 tables, including agreement and margin-transfer tables | Byte-identical to `paper/r15_fidelity/` |
 | Prose sections | Revised R15.6 sections | Byte-identical to the source sections |
-| Related work | 31 verified cited references | Same references; all entries cited and audited in `publication/citation_audit.csv` |
+| Related work | 32 verified cited references | Same references; all entries cited. The frozen audit covers 31; the added Makelov entry was checked against arXiv/NeurIPS. |
 | `physsae2026` metadata | Placeholder `PhysSAE authors` | Verified arXiv title and authors (Patil, Eshwar R. A., Honnavar) |
 | Tables, figures, supplementary | — | Byte-identical to `paper/r15_fidelity/` |
 | `evidence_matrix.csv`, `run_inventory.json` | — | Byte-identical to `paper/r15_fidelity/` |
@@ -48,7 +48,7 @@ evidence-bearing file and the numeric/citation invariance of the prose.
 | --- | ---: | ---: | --- |
 | Pages | 10 | 10 normal; 15 maximum | At the normal limit, no over-length charge |
 | Title | 12 words | 15 | Pass |
-| Abstract | 237 words | 250 | Pass |
+| Abstract | 247 words | 250 | Pass |
 | Impact statement | 148 words | 100–150 | Pass |
 | Keywords | 6 | 3–6 | Pass |
 | Anonymity | No name, email, URL or absolute path in sources or PDF | Double-anonymous | Pass |
@@ -94,6 +94,24 @@ Completed:
 - [x] Verify page, title, abstract, impact and keyword limits.
 - [x] Keep tables, figures, supplementary files, evidence matrix and run
       inventory byte-identical.
+
+## Citation audit versions
+
+- `publication/citation_audit.csv` is the historical 31-entry audit. It remains
+  immutable and is not used as the current-manuscript audit.
+- `citation_audit_r15_tai_v2.csv` is the version-specific audit for this
+  submission's 32-entry bibliography. It uses the official ICLR 2024 author list
+  for `cunningham2024sae`, adds `makelov2023subspace`, and identifies
+  `physsae2026` as arXiv v3.
+- `citation_claim_map_r15_tai_v2.md` maps the manuscript's claims to those
+  references.
+
+## BC/IC audit provenance
+
+`analysis/r15_revision/BC_IC_AUDIT_PROVENANCE.md` records the earlier audit
+invocation that accidentally generated five missing R11 PINNs, the removal of
+those untracked artifacts, the fail-closed guard, and the final 13-checkpoint /
+39-row audit. Those generated checkpoints are not used in any reported result.
 
 Open before submission:
 

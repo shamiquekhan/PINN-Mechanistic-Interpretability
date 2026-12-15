@@ -1,0 +1,16 @@
+% IEEE TAI submission impact statement (anonymized; 100--150 words).
+Computer simulations rely on neural networks that learn the equations of
+physics. Before trusting an explanation of how such a network works, we need
+to know whether an intervention preserves the physical computation; a
+plausible output does not settle that question. This work separates four
+properties: agreement with the direct source computation, accuracy against a
+numerical reference, derivative fidelity and satisfaction of the governing
+equation. Across three physics problems, these properties need not move
+together. In one family, improving the equation residual also improves source
+agreement; in another, the agreement gain is fragile and the reference-error
+point estimate rises; in a third, nothing material changes. A derivative-aware
+objective improves derivatives and the residual without establishing field
+preservation. Practitioners should report source agreement and reference
+accuracy separately, because a single metric can hide a failure. The
+protocols, checkpoints and artifact-to-claim mappings are prepared for release
+so that the evaluation can be reused.

@@ -3,13 +3,20 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA-orange.svg)](https://pytorch.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests: 345 passed](https://img.shields.io/badge/Tests-345%20passed-brightgreen.svg)](tests/)
+[![Tests: see workflow runs](https://img.shields.io/badge/tests-see%20workflow%20runs-lightgrey.svg)](tests/)
 [![Software quality](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/software-quality.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/software-quality.yml)
 [![Scientific regression](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/scientific-regression.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/scientific-regression.yml)
 [![Evidence integrity](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/evidence-integrity.yml)
 [![Publication](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml/badge.svg)](https://github.com/shamiquekhan/PINN-Mechanistic-Interpretability/actions/workflows/publication.yml)
 
 A GPU-accelerated research framework for analyzing, monitoring, and intervening on optimization failure modes in Physics-Informed Neural Networks (PINNs) via Sparse Autoencoders (SAEs), causal counterfactuals, causal-abstraction interchange interventions, early-warning monitors, and closed-loop adaptive control, plus a Fourier Neural Operator (FNO) positive control that locates the regime where SAE methodology does work.
+
+> **R15.6 submission branch.** This branch (`submission/ieee-tai-ready`) prepares the IEEE
+> Transactions on Artificial Intelligence submission. The corrected manuscript source is
+> [`paper/submission_candidate/`](paper/submission_candidate/); the frozen research candidate is
+> commit `5ee2390`; the technical-review distributions are archived under `R15_release/` outside
+> this repository. Supported reproduction is **P0–P3 only** (see
+> [`docs/R15_6_submission_release.md`](docs/R15_6_submission_release.md)).
 
 ---
 

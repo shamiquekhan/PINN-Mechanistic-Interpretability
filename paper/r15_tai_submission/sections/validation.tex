@@ -19,11 +19,11 @@ underlying model.
 Poisson uses the closed-form field $a\sin(\pi x)$. Burgers and Allen--Cahn
 use a Chebyshev collocation reference \cite{trefethen2000}.
 Table~\ref{tab:solver} reports a
-three-resolution sweep: the coarse-to-medium relative difference is 8.1\% for
-Burgers and 2.2\% for Allen--Cahn, while the medium-to-fine difference falls
-to 0.21\% and 0.07\%, respectively. The production grids lie in the
-medium-to-fine regime, so reference discretization error is small relative to
-the model differences interpreted here.
+three-resolution sweep (64, 96 and 192 Chebyshev modes): the coarse-to-medium
+relative difference is 8.1\% for Burgers and 2.2\% for Allen--Cahn, and the
+medium-to-fine difference is 0.21\% and 0.07\%. The production grids are
+therefore in the medium-to-fine regime, where reference discretization error is
+small relative to the interpreted model differences.
 
 \input{tables/solver_validation}
 
@@ -36,14 +36,10 @@ shuffled interchanges degrade field fidelity in Poisson; in Burgers and
 Allen--Cahn the random control is already close to the direct baseline, so
 those families are less discriminative at the field level. An evaluation-only
 extension repeated the two hook controls and added a DAS-mediated no-swap check
-on all 18 R14 primary checkpoints and 108 saved primary aligners; all 108
-passed (both hook controls exactly 0.0; worst DAS no-swap mean
-$7.75\times10^{-6}$, maximum $1.94\times10^{-5}$, at the learned-rotation
-orthogonality floor). Checkpoint, aligner and coordinate hashes were verified
-for every record, and no checkpoint or aligner bytes changed
-(\texttt{runs/r15\_submission/identity\_controls/}). This per-checkpoint run
-establishes implementation identity. The R12 table remains the R12-scoped
-damage/control evidence.
+on all 18 R14 primary checkpoints and 108 saved aligners; all 108 passed (worst
+DAS no-swap mean $7.75\times10^{-6}$). Hashes were verified and no checkpoint
+or aligner bytes changed, so this run establishes implementation identity; the
+R12 table remains the R12-scoped damage/control evidence.
 
 \input{tables/controls}
 

@@ -78,7 +78,7 @@ A.~Geiger, Z.~Wu, C.~Potts, T.~Icard, and N.~Goodman, ``Finding alignments
 \bibitem{physsae2026}
 N.~N. Patil, {Eshwar R. A.}, and G.~V. Honnavar, ``{PhysSAE}: Mechanistic
   interpretability of {PINNs} with sparse autoencoders,'' \emph{arXiv preprint
-  arXiv:2609.07061}, 2026.
+  arXiv:2609.07061v3}, 2026.
 
 \bibitem{cuomo2022}
 S.~Cuomo, V.~S. Di~Cola, F.~Giampaolo, G.~Rozza, M.~Raissi, and F.~Piccialli,
@@ -157,6 +157,11 @@ F.~Zhang and N.~Nanda, ``Towards best practices of activation patching in
   language models: Metrics and methods,'' in \emph{International Conference on
   Learning Representations}, 2024.
 
+\bibitem{makelov2023subspace}
+A.~Makelov, G.~Lange, and N.~Nanda, ``Is this the subspace you are looking for?
+  an interpretability illusion for subspace activation patching,'' in
+  \emph{NeurIPS 2023 Workshop on Attributing Model Behavior at Scale}, 2023.
+
 \bibitem{bricken2023}
 \BIBentryALTinterwordspacing
 T.~Bricken, A.~Templeton, J.~Batson, B.~Chen, A.~Jermyn, T.~Conerly, N.~Turner,
@@ -177,10 +182,10 @@ A.~Templeton, T.~Conerly, J.~Marcus, J.~Lindsey, T.~Bricken, B.~Chen,
 
 \bibitem{cunningham2024sae}
 \BIBentryALTinterwordspacing
-H.~Cunningham, A.~Ewart, L.~Riggs, R.~Huben, and L.~Sharkey, ``Sparse
+R.~Huben, H.~Cunningham, L.~Smith, A.~Ewart, and L.~Sharkey, ``Sparse
   autoencoders find highly interpretable features in language models,'' in
-  \emph{International Conference on Learning Representations}, 2024. [Online].
-  Available:
+  \emph{International Conference on Learning Representations}, 2024, pp.
+  7827--7845. [Online]. Available:
   \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Abstract-Conference.html}
 \BIBentrySTDinterwordspacing
 

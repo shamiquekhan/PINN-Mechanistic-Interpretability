@@ -17,12 +17,17 @@ varied. The raw coefficient that is exactly equivalent to the R11 value is
 $10^{-3}s_u$; using it reproduces Standard DAS to numerical precision. The
 treatment therefore reweights the same PDE term.
 
-BC and IC terms are available in the implementation but are excluded from the
-empirical treatment. A gradient audit at three alignment initializations found
-that their gradients reach the alignment parameters but are four to six orders
-of magnitude weaker than the interchange gradient, with no material change in
-the evaluated condition values across objective modes. They are therefore
-diagnostics, not components of the method claim.
+BC and IC losses are defined in the codebase but are not terms in the alignment
+objective, and the primary modes never included them. An earlier audit built
+both the base and donor boundary passes at the source parameter, so the
+interchange replaced an activation with itself and the gradient was zero by
+construction; it therefore cannot show that BC/IC are inert. Re-evaluating the
+saved aligners with base condition points at base parameters gives boundary
+gradients of 0.5\% (Burgers) and 1.1\% (Allen--Cahn) of the field gradient, but
+3.1$\times$ (range 0.9--41$\times$; 13/15 rows) for Poisson on the 13
+checkpoints with saved PINNs. The Poisson boundary contrast
+is a diagnostic (Section~\ref{sec:replication}); BC/IC remain outside the
+treatment claim.
 
 The physical-consistency endpoint is the canonical global relative PDE residual. The
 per-example relative residual is reported as secondary because its denominator

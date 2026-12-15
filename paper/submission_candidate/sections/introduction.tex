@@ -1,0 +1,92 @@
+\section{Introduction}
+\label{sec:intro}
+
+A neural network can fit a physical field while encoding a computation that
+would not transfer to a new parameter regime or respond correctly to changed
+physical inputs. A plausible output does not show that the model has learned
+the mechanism behind it. Mechanistic interpretability asks which internal
+structures implement a computation and how to test an intervention on them.
+This paper asks whether such an intervention on a parameter-dependent PINN
+preserves the physics behind its output.
+
+Physics-informed neural networks (PINNs) solve forward and inverse problems by
+embedding a governing differential equation in the training objective
+\cite{raissi2019,karniadakis2021}. Their training is sensitive to loss
+balancing and gradient pathologies \cite{krishnapriyan2021,wang2021gradient}.
+A PINN trained over a family of physical parameters
+encodes a parameter-conditioned computation, not just one field. The question
+is whether that computation is represented in a way that can be isolated,
+transferred and tested.
+
+Causal interchange interventions test this directly \cite{geiger2022}.
+Distributed alignment search (DAS) learns a distributed subspace for the
+interchange by gradient descent \cite{geiger2024das}. A source and a target
+parameter configuration are evaluated on the same coordinates. The alignment
+selects a candidate subspace of the hidden activation, and the counterfactual
+is formed by replacing the target activation's selected component with the
+corresponding source activation component. If the intervention recovers the
+source-parameter computation, the alignment has found a causally relevant
+direction. This approach was developed for language models and has recently
+been applied to PINNs with sparse-autoencoder-style dictionaries
+\cite{physsae2026}.
+
+A counterfactual can match the source field while failing to preserve the
+computation. Field agreement does not guarantee accurate derivatives, a
+natural activation distribution or satisfaction of the governing equation,
+and lowering a PDE residual does not guarantee that the intervened network
+reproduces the direct source-parameter field. We treat four properties as
+separate evaluation dimensions:
+\begin{itemize}
+\item \emph{counterfactual field fidelity}: agreement with the direct
+source-parameter PINN output;
+\item \emph{reference accuracy}: agreement with the numerical solution, which
+is reported as a diagnostic rather than as the field endpoint;
+\item \emph{differential fidelity}: agreement of spatial and temporal
+derivatives;
+\item \emph{physical consistency}: residual of the governing equation under the
+counterfactual parameter.
+\end{itemize}
+A distributional diagnostic is reported alongside these four dimensions.
+
+We study whether distributed alignment search (DAS) recovers
+parameter-dependent PINN computations under a coupled, graph-attached source
+path, and how the four fidelity dimensions interact when the objective is
+altered. The experimental programme uses frozen PINN checkpoints, matched
+counterfactuals, disjoint training/validation/test coordinates and
+checkpoint-level inference. We compare Standard DAS with PDE-reweighted DAS,
+a PDE-off ablation, a derivative-aware objective, an alternative architecture
+and two intervention layers.
+
+The response is family-dependent: a fidelity-preserving improvement for
+Burgers, a fragile and parameter-range-dependent agreement gain for Poisson
+that coincides with worse boundary error, and a neutral response for
+Allen--Cahn. A derivative-aware objective strongly improves differential and
+physical metrics while failing the agreement field criterion; because it
+contains a direct field-matching term, part of that agreement gain is by
+construction. The results support separate reporting of the four dimensions.
+
+\paragraph{Contributions.}
+We make four contributions. First, we define a four-dimensional fidelity
+evaluation for distributed causal interventions in PINNs and show that the
+dimensions are not interchangeable. Second, we provide a matched
+independent-checkpoint replication across three PDE families ($N=6$
+checkpoints per family) with checkpoint-level confidence intervals, a PDE-off
+causal ablation, and a post hoc amendment that makes direct-source agreement
+the primary field endpoint; the original reference-error analysis is retained
+unchanged. Only the R14.0 protocol predates its results; the later protocols,
+committed with their runs, are not described as preregistered. Third, we show
+that the treatment effect is family-dependent across the three PDE families.
+Fourth, we report a derivative-aware counterexample: a large differential and
+physical improvement whose agreement gain is not robust and is partly built
+in, which does not justify a combined objective on the current evidence. All
+protocols, per-run artifacts and claim-to-artifact mappings are available in
+the project release.
+
+\paragraph{Evidence tiers.}
+We distinguish verified software properties, reproduced pilot findings,
+independent-checkpoint results, architecture and layer checks, and exploratory
+analyses; main claims use only the independent-checkpoint tier.\paragraph{Research questions.}
+Can distributed causal interchange recover parameter-dependent PINN
+computations, is field agreement sufficient for differential or physical
+fidelity, how do the objectives interact, and are the effects consistent
+across checkpoints, families, architectures and layers?

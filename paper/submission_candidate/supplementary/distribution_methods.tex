@@ -1,0 +1,227 @@
+\section{Distributional diagnostics: estimators and aggregation}
+\label{sec:distribution}
+
+This note transcribes the implemented distributional diagnostics in
+\texttt{scripts/distribution\_r14.py} and
+\texttt{scripts/generate\_r15\_supplementary.py}. It documents the code
+as written; it does not propose an idealized estimator and does not
+change any reported value. The diagnostic is secondary and exploratory
+and is not part of the H1/H2 decision (see the manuscript's distribution
+section).
+
+\subsection{Activation split and covariance
+estimator}\label{activation-split-and-covariance-estimator}
+
+For each checkpoint the frozen PINN is evaluated on the training
+counterfactual set, giving activations \(h \in \mathbb{R}^{n \times d}\)
+at the single audited layer \(\ell\) (\texttt{cfg.layer\_index}), with
+\(n = 2048\) rows (256 parameter pairs \(\times\) 8 coordinates each)
+and \(d\) the layer width. A permutation of the \(n\) rows is drawn with
+\texttt{numpy.random.default\_rng(seed)}, where \texttt{seed} is the
+PINN seed, and the rows are split into two disjoint halves \(a\) and
+\(b\) of size \(c = n/2 = 1024\).
+
+The mean and covariance are estimated on half \(a\) only:
+
+\[
+\hat\mu = \frac{1}{c}\sum_{i \in a} h_i, \qquad
+\hat\Sigma = \operatorname{Cov}(a) \quad (\text{unbiased sample covariance, } d \times d).
+\]
+
+The covariance is then shrunk toward an isotropic diagonal:
+
+\[
+\tilde\Sigma = 0.9\,\hat\Sigma + 0.1\,\frac{\operatorname{tr}\hat\Sigma}{d}\,I_d .
+\]
+
+The shrinkage intensity (0.9) and diagonal target weight (0.1) are fixed
+constants in the code, not tuned. Half \(b\) is held out and is used
+only as the natural-to-natural reference sample.
+
+\subsection{Mahalanobis distance and singular
+handling}\label{mahalanobis-distance-and-singular-handling}
+
+The inverse covariance is computed with the Moore-Penrose
+pseudo-inverse,
+
+\[
+\tilde\Sigma^{+} = \operatorname{pinv}(\tilde\Sigma),
+\]
+
+so a rank-deficient or ill-conditioned \(\tilde\Sigma\) yields the
+minimum-norm solution instead of a failure. The squared distance and its
+square root are
+
+\[
+D_M(h) = \sqrt{(h-\hat\mu)^{\top}\,\tilde\Sigma^{+}\,(h-\hat\mu)},
+\]
+
+and \texttt{mahalanobis\_mean} is the arithmetic mean of \(D_M\) over
+the evaluated activations. Because the pseudo-inverse is used rather
+than a strict inverse, no explicit eigenvalue floor is applied.
+
+\subsection{Natural-to-natural
+baseline}\label{natural-to-natural-baseline}
+
+The baseline is not an absolute number; it is computed by applying the
+same metric to the held-out natural half \(b\):
+
+\[
+D_M^{\mathrm{nat}} = \operatorname{mean}_{h \in b} D_M(h).
+\]
+
+The same \(\hat\mu\), \(\tilde\Sigma^{+}\) and reference half are reused
+for the intervened activations, so any intervened-vs-natural excess is
+measured against an identically-computed natural reference.
+
+\subsection{Nearest-neighbour metric}\label{nearest-neighbour-metric}
+
+Nearest-neighbour distance is computed in a standardised space built
+from half \(a\):
+
+\[
+s = \operatorname{std}(a) + 10^{-8}, \qquad
+z(h) = (h - \hat\mu)/s, \qquad
+r_i = (a_i - \hat\mu)/s .
+\]
+
+For each evaluated activation \(z(h)\),
+
+\[
+D_{\mathrm{NN}}(h) = \min_{i} \lVert z(h) - r_i \rVert_2 ,
+\]
+
+that is, the Euclidean distance to the closest point of the standardised
+reference set \(a\). The additive \(10^{-8}\) guards against a zero
+standard deviation. \texttt{nearest\_neighbour\_mean} averages
+\(D_{\mathrm{NN}}\) over the evaluated activations.
+
+\subsection{Conditional distances}\label{conditional-distances}
+
+Conditional distances are \emph{relative} distances to the two natural
+activation sets, computed per example and averaged:
+
+\[
+C_{\mathrm{src}}(h) = \frac{\lVert h - h_{\mathrm{src}} \rVert_2}{\lVert h_{\mathrm{src}} \rVert_2 + 10^{-8}}, \qquad
+C_{\mathrm{tgt}}(h) = \frac{\lVert h - h_{\mathrm{base}} \rVert_2}{\lVert h_{\mathrm{base}} \rVert_2 + 10^{-8}},
+\]
+
+where \(h_{\mathrm{src}}\) and \(h_{\mathrm{base}}\) are the source and
+base activations at the same coordinates.
+\texttt{conditional\_distance\_to\_source\_mean} and
+\texttt{conditional\_distance\_to\_target\_mean} are the means of these
+two quantities.
+
+\subsection{Three-alignment aggregation within a
+checkpoint}\label{three-alignment-aggregation-within-a-checkpoint}
+
+Each checkpoint has three nested alignment initializations
+(\texttt{init\ =\ 0,\ 1,\ 2}), each trained with
+\texttt{init\_seed\ =\ seed\ +\ 101\ *\ init}. They are \textbf{not}
+treated as independent observations.
+
+Per initialization \(k\) and per objective mode \(m \in
+\{\texttt{standard\_raw}, \texttt{pde\_norm}\}\) the raw file records
+\texttt{excess\_mahalanobis}, \texttt{excess\_nearest\_neighbour} and
+the two conditional distances. The natural baseline is identical across
+modes, so the excess difference reduces exactly to a difference of
+intervened distances; this was verified numerically (agreement to
+machine precision) but the code keeps the explicit form.
+
+The reported per-checkpoint quantity is the \textbf{within-checkpoint
+mean over the three initializations} of the mode difference:
+
+\[
+\Delta_M^{\mathrm{ckpt}} = \frac{1}{3}\sum_{k=0}^{2}\Big(
+  \mathrm{excess\_Mahalanobis}^{\texttt{pde\_norm}}_k
+  - \mathrm{excess\_Mahalanobis}^{\texttt{standard\_raw}}_k \Big),
+\]
+
+and analogously
+
+\[
+\Delta_C^{\mathrm{ckpt}} = \frac{1}{3}\sum_{k=0}^{2}\Big(
+  C^{\mathrm{pde\_norm}}_{\mathrm{tgt},k} - C^{\mathrm{standard\_raw}}_{\mathrm{tgt},k} \Big).
+\]
+
+An initialization is included only if both mode files exist; with the
+committed artifacts all three are present for all six checkpoints in all
+three families, so the divisor is 3 throughout.
+
+\textbf{Worked description.} Taking Burgers seed 7, the three
+per-initialization excess differences are \(-0.003518\), \(+0.001212\)
+and \(+0.053861\). Their mean, \(+0.017185\), is that checkpoint's
+single value in \texttt{distribution.csv}. That one
+number, not the three components, is what enters the across-checkpoint
+summary.
+
+\subsection{Six-checkpoint descriptive
+aggregation}\label{six-checkpoint-descriptive-aggregation}
+
+The cross-checkpoint summary is the \textbf{median of the six checkpoint
+means} per family:
+
+\[
+\overline{\Delta}_M^{\mathrm{fam}} = \operatorname{median}\big\{
+  \Delta_M^{\mathrm{ckpt}}(\text{seed}) : \text{seed} \in \{7,11,22,33,42,123\}
+\big\}.
+\]
+
+The committed values are:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\caption{Descriptive distributional summary: median excess Mahalanobis and
+conditional-target differences across the six checkpoints per family.}
+\label{tab:distribution_summary}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median \(\Delta\) excess Mahalanobis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median \(\Delta\) conditional target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Checkpoints
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Burgers & \(-0.001634\) & \(+0.000882\) & 6 \\
+Poisson & \(-0.046179\) & \(+0.002855\) & 6 \\
+Allen--Cahn & \(+0.000080\) & \(-0.000034\) & 6 \\
+\end{longtable}
+
+No confidence interval, \(p\)-value or hypothesis test is attached. The
+diagnostic is descriptive: six checkpoint-level values per family, three
+nested initializations collapsed within each.
+\texttt{distribution.csv} contains exactly 18 rows (6
+checkpoints \(\times\) 3 families); the three nested initializations are
+not exposed as separate rows.
+
+\subsection{Interpretation limits}\label{interpretation-limits}
+
+\begin{itemize}
+\tightlist
+\item
+  The diagnostic is secondary and exploratory. It is not used for model
+  selection, for the H1/H2 decision, or to rank objectives.
+\item
+  The covariance is estimated from 1024 training activations per
+  checkpoint after the half split, which is small relative to the layer
+  width and to the number of free covariance parameters, so
+  \(\tilde\Sigma\) is expected to be poorly conditioned. That is why the
+  pseudo-inverse and the 0.9 shrinkage are used; the resulting distances
+  should be read as a regularized descriptive summary, not as a
+  calibrated likelihood ratio.
+\item
+  Only the single audited layer \(\ell\) is measured. The diagnostic
+  makes no claim about other layers or about the full network.
+\item
+  The three initializations are optimization replicates of the same
+  alignment problem, not independent samples from a population.
+\end{itemize}

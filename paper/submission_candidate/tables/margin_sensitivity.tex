@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Transfer of the H2 field margin to the agreement scale. Each cell asks whether both the median and the 90\% CI upper bound satisfy the bound. The original absolute rule is $0.003/0.006$; the relative rule divides by the paired Standard agreement. All rules are reported; no rule is selected after seeing the results.}
+\label{tab:margins}
+\begin{tabular}{lcccccc}
+\toprule
+Cohort & \multicolumn{2}{c}{Absolute} & \multicolumn{3}{c}{Relative} & CI guard \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+ & $0.003/0.006$ & $0.0015$ & $2.5\%$ & $5\%$ & $7.5\%$ & $5\%/10\%$ \\
+\midrule
+Burgers & pass & pass & pass & pass & pass & pass \\
+Poisson & pass & fail & fail & fail & pass & pass \\
+Allen--Cahn & pass & pass & pass & pass & pass & pass \\
+\midrule
+Burgers, deriv. & fail & fail & fail & fail & fail & pass \\
+\bottomrule
+\end{tabular}
+\end{table}

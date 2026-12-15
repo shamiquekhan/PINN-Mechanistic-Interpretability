@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+# IEEE PDF eXpress accepts Type 1 / TrueType only; Matplotlib's default Type 3
+# fonts are rejected. 42 = embed TrueType (CID) subsets.
+matplotlib.rcParams["pdf.fonttype"] = 42
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -23,7 +27,9 @@ from experiments.r11_das_pinn import (
 )
 
 BASE = ROOT / "runs" / "r14_replication"
-OUT = ROOT / "paper" / "r15_fidelity" / "figures"
+# Default remains the frozen R15.1 output; R15_FIG_OUT redirects regeneration
+# (used by the IEEE submission candidate) without touching the frozen figures.
+OUT = Path(os.environ.get("R15_FIG_OUT", ROOT / "paper" / "r15_fidelity" / "figures"))
 FAMILIES = ("burgers", "poisson", "allen_cahn")
 ARCH = {"burgers": "fourier", "poisson": "tanh", "allen_cahn": "fourier"}
 COLORS = {"burgers": "#1f6feb", "poisson": "#d29922", "allen_cahn": "#8250df"}
@@ -34,30 +40,41 @@ def _load(rel):
 
 
 def fig_framework():
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 4); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(9.4, 4.5))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 4.5); ax.axis("off")
     boxes = [
-        (0.2, 2.6, 1.9, 0.8, "Frozen PINN\n$f_\\theta$"),
-        (2.5, 2.6, 1.9, 0.8, "Hidden\nactivation $h$"),
-        (4.8, 2.6, 1.9, 0.8, "DAS alignment\n$Q$, $k=1$"),
-        (7.1, 2.6, 1.9, 0.8, "Interchange\n$h_{cf}=(I-P)h_b+Ph_s$"),
-        (0.2, 0.6, 1.9, 0.8, "Target field\n$\\hat u_b$"),
-        (2.5, 0.6, 1.9, 0.8, "Counterfactual\n$\\hat u_{cf}$"),
-        (4.8, 0.6, 1.9, 0.8, "Direct source\n$u_{src}$"),
-        (7.1, 0.6, 1.9, 0.8, "Fidelity metrics\nfield, deriv, $D$, PDE"),
+        (0.3, 3.1, 2.0, 0.78, "Frozen PINN\n$f_\\theta$"),
+        (2.8, 3.1, 2.0, 0.78, "Hidden\nactivation $h$"),
+        (5.3, 3.1, 2.0, 0.78, "DAS alignment\n$Q$, $k=1$"),
+        (7.8, 3.1, 1.9, 0.78, "Interchange\n$h_{cf}=(I-P)h_b+Ph_s$"),
+        (0.3, 1.85, 2.0, 0.78, "Target field\n$\\hat u_b$"),
+        (2.8, 1.85, 2.0, 0.78, "Direct source\n$u_{src}=f_\\theta(z_s)$"),
+        (5.3, 1.85, 2.0, 0.78, "Counterfactual\n$\\hat u_{cf}$"),
     ]
     for x, y, w, h, t in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05",
                                     linewidth=1.2, edgecolor="#333", facecolor="#f5f5f5"))
         ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=8.5)
-    arrows = [((2.1, 3.0), (2.5, 3.0)), ((4.4, 3.0), (4.8, 3.0)),
-              ((6.7, 3.0), (7.1, 3.0)), ((8.05, 2.6), (8.05, 1.4)),
-              ((2.1, 1.0), (2.5, 1.0)), ((4.4, 1.0), (4.8, 1.0)),
-              ((6.7, 1.0), (7.1, 1.0))]
+    ax.add_patch(FancyBboxPatch((0.3, 0.45), 9.4, 0.9, boxstyle="round,pad=0.05",
+                                linewidth=1.2, edgecolor="#333", facecolor="#eef3fb"))
+    ax.text(5.0, 1.09, "Four fidelity dimensions, evaluated separately",
+            ha="center", va="center", fontsize=9, fontweight="bold")
+    ax.text(5.0, 0.78, "direct-source agreement (amended primary)  $\\cdot$  "
+            "reference accuracy  $\\cdot$  derivative fidelity  $\\cdot$  PDE residual",
+            ha="center", va="center", fontsize=8)
+    ax.text(5.0, 0.56, "Distribution and BC/IC: diagnostics only; BC/IC are not terms "
+            "in the alignment objective", ha="center", va="center", fontsize=7.5,
+            style="italic")
+    arrows = [((2.3, 3.49), (2.8, 3.49)), ((4.8, 3.49), (5.3, 3.49)),
+              ((7.3, 3.49), (7.8, 3.49)),
+              ((1.3, 3.1), (1.3, 2.63)), ((1.9, 3.1), (3.3, 2.63)),
+              ((8.75, 3.1), (6.3, 2.63)),
+              ((1.3, 1.85), (1.3, 1.35)), ((3.8, 1.85), (3.8, 1.35)),
+              ((6.3, 1.85), (6.3, 1.35))]
     for a, b in arrows:
         ax.add_patch(FancyArrowPatch(a, b, arrowstyle="->", mutation_scale=12,
                                      linewidth=1.2, color="#333"))
-    ax.text(5.0, 3.75, "Intervention and evaluation framework", ha="center",
+    ax.text(5.0, 4.22, "Intervention and evaluation framework", ha="center",
             fontsize=11, fontweight="bold")
     fig.tight_layout()
     fig.savefig(OUT / "architecture_overview.pdf", bbox_inches="tight")
@@ -132,26 +149,43 @@ def fig_derivative():
         vals_s, vals_c = [], []
         for seed in (7, 11, 22, 33, 42, 123):
             d = BASE / fam / f"seed{seed}"
+            per_seed_s, per_seed_c = [], []
             for k in range(3):
                 s = json.loads((d / f"standard_raw_init{k}.json").read_text())
                 c = json.loads((d / f"pde_norm_init{k}.json").read_text())
-                vals_s.append(s["test"]["derivative_relative_errors"]["u_xx"])
-                vals_c.append(c["test"]["derivative_relative_errors"]["u_xx"])
+                per_seed_s.append(s["test"]["derivative_relative_errors"]["u_xx"])
+                per_seed_c.append(c["test"]["derivative_relative_errors"]["u_xx"])
+            vals_s.append(np.mean(per_seed_s))
+            vals_c.append(np.mean(per_seed_c))
         fams.append(fam.replace("_", "-"))
         std.append(np.median(vals_s)); cand.append(np.median(vals_c))
     d = _load("runs/r14_replication/r14_6_derivative/burgers/analysis/summary.json")
     der = d["delta_uxx_rel"]["median"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6))
+    lo = d["delta_uxx_rel"]["bootstrap"]["lo"]
+    hi = d["delta_uxx_rel"]["bootstrap"]["hi"]
+    per = [r["delta_uxx_rel"] for r in d["per_checkpoint"]]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.7))
     idx = np.arange(len(fams)); w = 0.36
     a.bar(idx - w / 2, std, w, label="Standard", color="#999")
     a.bar(idx + w / 2, cand, w, label="PDE-reweighted", color="#1f6feb")
     a.set_xticks(idx); a.set_xticklabels(fams)
     a.set_ylabel("median relative $u_{xx}$ error")
     a.legend(frameon=False, fontsize=8)
-    b.bar(["derivative-aware"], [der], color="#d29922")
+    b.hlines(der, -0.22, 0.22, color="#d29922", lw=4, label="median")
+    b.errorbar([0], [der], yerr=[[der - lo], [hi - der]], fmt="none",
+               ecolor="#333", elinewidth=1.4, capsize=5, capthick=1.2,
+               label="90% CI")
+    jitter = np.linspace(-0.11, 0.11, len(per))
+    b.scatter(jitter, per, s=26, color="#333", zorder=3, label="checkpoint")
     b.axhline(0, color="k", lw=0.6)
-    b.set_ylabel("median $\\Delta u_{xx}$ (relative)")
+    b.set_xlim(-0.55, 0.55)
+    b.set_xticks([0]); b.set_xticklabels(["derivative-aware"])
+    b.set_ylabel("$\\Delta u_{xx}$ (relative)")
     b.set_title("Burgers derivative objective")
+    b.text(0.02, 0.04, "6/6 improve", transform=b.transAxes, fontsize=8,
+           color="#333")
+    b.legend(frameon=False, fontsize=7, loc="lower left", ncol=3,
+             bbox_to_anchor=(0.0, -0.33))
     fig.tight_layout()
     fig.savefig(OUT / "derivative_fidelity.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -200,7 +234,7 @@ def fig_cross_pde():
     axes[1].set_ylabel("$\\Delta$field")
     for ax in axes:
         ax.set_xlabel("checkpoint index")
-        ax.legend(frameon=False, fontsize=7)
+    axes[0].legend(frameon=False, fontsize=7)
     fig.tight_layout()
     fig.savefig(OUT / "cross_pde_effects.pdf", bbox_inches="tight")
     plt.close(fig)

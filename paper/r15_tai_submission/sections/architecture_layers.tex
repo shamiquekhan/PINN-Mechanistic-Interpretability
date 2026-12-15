@@ -1,17 +1,14 @@
 \section{Architecture and Intervention-Layer Analysis}
 \label{sec:arch}
 
-\input{tables/architecture_results}
-\input{tables/layer_results}
-
 \paragraph{Architecture variant.}
 The primary Poisson model uses a tanh network; the alternative Fourier
 checkpoint cohort passes the quality gate but does not reproduce the tanh
 agreement gain. The median PDE change is $-6.43\%$, but neither field target
 improves: $\Delta A$ is $+0.0033$ (0/3) and reference error is $+0.0021$
 (0/3). The amended H2 fails; the original reference H2 would pass the absolute
-margin, so the two targets disagree in the same cohort. This rules out the
-tanh input representation as the source of the Poisson agreement gain and
+margin, so the two targets disagree in the same cohort. This does not rule out
+the tanh input representation as a factor in the Poisson agreement gain, and it
 shows that architecture independence is not established. The Burgers/tanh
 cohort was excluded because two of three checkpoints failed the Burgers
 field-quality gate; that exclusion is itself evidence that method comparisons
@@ -23,7 +20,8 @@ changes of $-15.10\%$, $-6.98\%$ and $-25.03\%$ for the three-checkpoint
 subset. Agreement improves at every layer ($\Delta A$ $-0.0027$, $-0.0023$ and
 $-0.0032$; all 3/3), while reference error is $+0.0011$ at layer 0, $-0.0001$
 at layer 1 and $-0.0011$ at layer 2. The amended H2 passes at all layers. The
-magnitude is layer-dependent by up to an order of magnitude, and the measured
-benefit is not confined to the pre-selected layer 1, which was fixed before
-the comparison. The layer comparison is a clean example of agreement and
-reference accuracy moving separately.
+magnitude is layer-dependent by up to $3.6\times$ for the PDE change and
+$1.4\times$ for agreement, and the measured benefit is not confined to the
+pre-selected layer 1, which was fixed before the comparison. The layer
+comparison is a clean example of agreement and reference accuracy moving
+separately.

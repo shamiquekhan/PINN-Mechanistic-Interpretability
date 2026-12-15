@@ -1,0 +1,29 @@
+\section{Architecture and Intervention-Layer Analysis}
+\label{sec:arch}
+
+\paragraph{Architecture variant.}
+The primary Poisson model uses a tanh network. The alternative Fourier
+checkpoint cohort passes the quality gate but does not reproduce the tanh
+agreement gain: the median PDE change is $-6.43\%$ over its three checkpoints
+(supplementary \texttt{architecture\_layers.csv}), while neither field target
+improves. Direct-source agreement changes by $+0.0033$ (0/3) and reference
+error by $+0.0021$ (0/3). The amended H2 fails on agreement; the original
+reference H2 would pass the absolute margin, so the two targets disagree in
+the same cohort. This does not rule out the tanh input representation as a
+factor in the Poisson agreement gain, and architecture independence is not
+established. The Burgers/tanh cohort was excluded because two of three
+checkpoints failed the Burgers field-quality gate; that exclusion shows that
+method comparisons need to control for underlying PINN quality.
+
+\paragraph{Intervention layer.}
+On Burgers/Fourier, layers 0, 1 and 2 all reduce the PDE residual for the
+three-checkpoint subset (seeds 7, 33 and 123), with median changes of
+$-15.10\%$, $-6.98\%$ and $-25.03\%$. Layer 1 is the primary intervention
+layer; its three-checkpoint subset gives $-6.98\%$, while the full
+six-checkpoint result is $-11.45\%$ (Table~\ref{tab:cross_pde}). Agreement
+improves at every layer ($\Delta A$ $-0.0027$, $-0.0023$ and $-0.0032$; 3/3 at
+each layer), while reference error is $+0.0011$, $-0.0001$ and $-0.0011$. The
+amended H2 passes at all layers. The magnitude is layer-dependent by up to
+$3.6\times$ for the PDE change and $1.4\times$ for agreement, and the measured
+benefit is not confined to layer 1. Agreement and reference accuracy move
+separately across layers.

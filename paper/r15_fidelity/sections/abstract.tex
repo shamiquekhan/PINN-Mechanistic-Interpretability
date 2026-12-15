@@ -11,15 +11,14 @@ initializations, we reweight the existing counterfactual PDE term. The primary
 field endpoint is direct-source agreement. This is a post hoc amendment: the
 original protocol named direct-source field error in its hypothesis but
 operationalized reference error, and the original analysis is retained. On
-Burgers, PDE
-reweighting reduces the residual by 11.45\% and improves agreement by 0.0031
-(6/6 checkpoints; amended H2 passes), while reference error is essentially
-unchanged. Poisson reduces the residual by 7.74\% but misses the 10\%
-practical threshold; agreement improves by 0.0040 at N=6 but vanishes at
-N=5, under leave-one-out, and for in-range parameter pairs, while reference
-error worsens. Allen--Cahn is neutral. A derivative-aware objective reduces
-second-derivative error by 43.19\% and the residual by 21.18\%; its agreement
-gain is not robust, and its u-matching term makes part of that gain circular.
-Source agreement, reference accuracy, derivative fidelity and residual can
-therefore move separately, and no single field or residual number identifies
-a faithful intervention.
+Burgers, PDE reweighting reduces the residual by 11.45\% and improves agreement
+by 0.0031 (6/6 checkpoints; amended H2 passes), while reference error is
+essentially unchanged. Poisson reduces the residual by 7.74\% but misses the
+10\% practical threshold; its agreement gain (0.0040, 5/6) is smaller than the
+checkpoint spread and its N=5 bootstrap interval crosses the margin, while
+reference error worsens. Allen--Cahn is neutral. Standard DAS closes only
+8.5\% of the Burgers base-to-source gap by ratio of medians (median checkpoint
+ratio 19.9\%, range $-22\%$ to $+55\%$) and 16\% for Allen--Cahn, versus 81\%
+for Poisson. A derivative-aware objective reduces second-derivative error by
+43.19\% and the residual by 21.18\%; its agreement gain is not robust and is
+partly circular. These four quantities can therefore move separately.

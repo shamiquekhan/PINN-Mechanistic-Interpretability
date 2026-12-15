@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Absolute levels, effective dose and recovery (Standard DAS, $N=6$). Entries are relative $L_2$ residuals; recovery is the fraction of the no-intervention-to-source gap closed (ratio of medians / median checkpoint ratio).}
+\label{tab:levels}
+\begin{tabular}{lcccc}
+\toprule
+PDE & Global & Per-ex.\ $\Delta$ & Recovery & $\lambda_{\mathrm{eff}}$ \\
+\midrule
+Burgers & 0.452 [0.32, 0.59] & $-0.008$ (3/6) & 8.5 / 19.9 & 0.037 (35--39$\times$) \\
+Poisson & 1.129 [1.02, 1.61] & $+0.024$ (3/6) & 81.1 / 81.2 & 0.024 (21--30$\times$) \\
+Allen--Cahn & 0.052 [0.04, 0.10] & $-0.001$ (6/6) & 16.3 / 17.7 & 0.018 (18--19$\times$) \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\scriptsize
+Recovery checkpoint ranges: Burgers [-22, +55], Poisson [+70, +86], Allen--Cahn [+1, +42]. $\lambda_{\mathrm{eff}}=0.01/s_u$, relative to raw $10^{-3}$. Poisson boundary cost: median paired change in mean absolute counterfactual boundary violation $+0.0169$ (90\% CI $+0.0103$ to $+0.0424$; arm medians 0.1238 vs 0.1590; 0/6 better; $p=0.031$).
+\end{table}

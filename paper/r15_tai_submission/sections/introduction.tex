@@ -73,19 +73,21 @@ fidelity.
 \paragraph{Contributions.}
 We make four contributions. First, we define a four-dimensional fidelity
 evaluation for distributed causal interventions in PINNs and show that the
-dimensions are not interchangeable. Second, we provide a pre-registered,
-matched independent-checkpoint replication across three PDE families (``$N=6$''
-checkpoints per family), with checkpoint-level confidence intervals, a PDE-off
-causal ablation, and a post hoc amendment that makes direct-source agreement
-the primary field endpoint; the original reference-error analysis is retained
-unchanged. The amendment is not described as preregistered. Third, we show that
+dimensions are not interchangeable. Second, we provide a matched
+independent-checkpoint replication across three PDE families (``$N=6$''
+checkpoints per family) under a main protocol fixed before the campaign, with
+checkpoint-level confidence intervals, a PDE-off causal ablation, and a post
+hoc amendment that makes direct-source agreement the primary field endpoint;
+the original reference-error analysis is retained unchanged. The amendment and
+the derivative and sensitivity protocols, which were committed with their runs,
+are not described as preregistered. Third, we show that
 the treatment effect is family-dependent: a fidelity-preserving improvement for
 Burgers, a fragile agreement gain with worse reference accuracy for Poisson,
 and a practically neutral response for Allen--Cahn. Fourth, we report a
 derivative-aware counterexample: a large differential and physical improvement
-whose agreement gain is not robust and is partly built in, which rules out a
-combined objective on the current evidence. All protocols, per-run artifacts
-and claim-to-artifact mappings are released.
+whose agreement gain is not robust and is partly built in, which does not
+justify a combined objective on the current evidence. All protocols, per-run
+artifacts and claim-to-artifact mappings are released.
 
 \paragraph{Evidence tiers.}
 We distinguish verified software properties (autograd gates, exact baseline

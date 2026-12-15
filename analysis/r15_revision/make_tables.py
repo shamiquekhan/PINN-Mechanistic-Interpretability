@@ -53,8 +53,8 @@ def cross_pde_agreement() -> None:
         r"(N=6 per family; checkpoint-level paired effects; negative is "
         r"better). H2 uses the original absolute $0.003/0.006$ margins. "
         r"$^{*}$ Passes the absolute rule but fails the strict $0.0015$ and "
-        r"the $2.5\%$ and $5\%$ relative rules; it also fails at N=5 and "
-        r"under leave-one-out (Section~\ref{sec:replication}). The original "
+        r"the $2.5\%$ and $5\%$ relative rules; it also fails at N=5 and in "
+        r"five of six leave-one-out cohorts (Section~\ref{sec:replication}). The original "
         r"reference-error analysis is Table~\ref{tab:cross_pde}.}",
         r"\label{tab:agreement}",
         r"\begin{tabular}{lccccccc}",
@@ -216,6 +216,65 @@ def layers() -> None:
     _write("layer_results.tex", lines)
 
 
+def levels() -> None:
+    d = json.loads((AN / "levels.json").read_text())
+    diag = json.loads((AN / "diagnostics" / "summary.json").read_text())
+    bc = next(
+        r for r in diag["bc_ic_counterfactual_contrast"]
+        if r["family"] == "poisson" and r["metric"] == "cf_bc_mean_abs"
+    )
+    lines = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{2.2pt}",
+        r"\caption{Absolute levels, effective dose and recovery (Standard DAS, "
+        r"$N=6$). Entries are relative $L_2$ residuals; recovery is the "
+        r"fraction of the no-intervention-to-source gap closed (ratio of "
+        r"medians / median checkpoint ratio).}",
+        r"\label{tab:levels}",
+        r"\begin{tabular}{lcccc}",
+        r"\toprule",
+        r"PDE & Global & Per-ex.\ $\Delta$ & Recovery & $\lambda_{\mathrm{eff}}$ \\",
+        r"\midrule",
+    ]
+    for fam in ("burgers", "poisson", "allen_cahn"):
+        v = d[fam]
+        g = v["standard_global"]
+        rec = v["standard_recovery"]
+        lam = v["effective_raw_lambda"]
+        label = LABELS[fam]
+        pex = v["per_example_delta_median"]
+        pex_n = v["per_example_better"]
+        lines.append(
+            f"{label} & {g['median']:.3f} [{g['min']:.2f}, {g['max']:.2f}] & "
+            f"${pex:+.3f}$ ({pex_n}/6) & "
+            f"{rec['ratio_of_medians']*100:.1f} / "
+            f"{rec['median_of_ratios']*100:.1f} & "
+            f"{lam['median']:.3f} ({lam['ratio_to_std_min']:.0f}--"
+            f"{lam['ratio_to_std_max']:.0f}$\\times$) \\\\"
+        )
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\par\vspace{2pt}\scriptsize",
+        f"Recovery checkpoint ranges: Burgers "
+        f"[{d['burgers']['standard_recovery']['ratio_min']*100:+.0f}, "
+        f"{d['burgers']['standard_recovery']['ratio_max']*100:+.0f}], Poisson "
+        f"[{d['poisson']['standard_recovery']['ratio_min']*100:+.0f}, "
+        f"{d['poisson']['standard_recovery']['ratio_max']*100:+.0f}], "
+        f"Allen--Cahn "
+        f"[{d['allen_cahn']['standard_recovery']['ratio_min']*100:+.0f}, "
+        f"{d['allen_cahn']['standard_recovery']['ratio_max']*100:+.0f}]. "
+        f"$\\lambda_{{\\mathrm{{eff}}}}=0.01/s_u$, relative to raw $10^{{-3}}$. "
+        f"Poisson boundary cost: mean absolute ${bc['median_delta']:+.4f}$ "
+        f"({bc['sign_test']['better']}/6 better; $p={bc['sign_test']['p_two_sided']:.3f}$).",
+        r"\end{table}",
+        "",
+    ]
+    _write("levels.tex", lines)
+
+
 def metrics() -> None:
     lines = [
         r"\begin{table}[t]",
@@ -234,7 +293,7 @@ def metrics() -> None:
         r"Differential & $\frac{1}{n}\sum_i \|\partial\hat u_{cf,i}-\partial u_{src,i}\|_2 / \overline{\|\partial u_{src}\|_2}$ \\",
         r"Physical & $\|\mathcal{N}_{\mu_{src}}[\hat u_{cf}]\|_2/\|\hat u_{cf}\|_2$ (global) \\",
         r"Distribution & excess Mahalanobis; conditional target distance \\",
-        r"BC/IC & mean and maximum violation at source inputs (diagnostic) \\",
+        r"BC/IC & mean and maximum violation at base parameters with the source activation interchanged (diagnostic) \\",
         r"\bottomrule", r"\end{tabular}", r"\end{table}", "",
     ]
     _write("metrics.tex", lines)
@@ -245,5 +304,6 @@ if __name__ == "__main__":
     margin_sensitivity()
     architecture()
     layers()
+    levels()
     metrics()
     print("wrote R15.6 tables to both manuscript copies")

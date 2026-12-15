@@ -2,25 +2,20 @@
 \label{sec:conclusion}
 
 A network can reproduce a physical field without preserving the computation
-that produced it. We separated source agreement, reference accuracy,
-derivative fidelity and physical consistency, reported distributional fidelity
-as a secondary diagnostic, and evaluated them across three PDE families, six
-checkpoints per family, multiple objectives, an alternative architecture and
-three intervention layers.
+that produced it. We separated source agreement, reference accuracy, derivative
+fidelity and physical consistency across three families, six checkpoints per
+family, multiple objectives and layers.
 
-PDE reweighting is family-dependent. On Burgers it reduces the held-out PDE
-residual and second-derivative error and improves direct-source agreement,
-while reference error is essentially unchanged. On Poisson it reduces the
-residual but misses the practical threshold; the agreement gain is fragile and
-coincides with worse reference accuracy and worse counterfactual boundary
-error. On Allen--Cahn it is practically neutral. A derivative-aware objective
-produces the largest differential improvement, but its agreement gain is not
-robust and is partly by construction. Under the amended endpoint, the old
-claim that improving physical consistency damages counterfactual fidelity is
-not supported; the supported claim is that the quantities can move separately.
+PDE reweighting is family-dependent. Burgers improves source agreement and
+residual at unchanged reference error; Poisson is fragile and misses the
+practical threshold, although the intervention closes 81\% of its gap;
+Allen--Cahn is neutral. Standard DAS itself closes only 8.5\% (Burgers) and
+16\% (Allen--Cahn) of the base-to-source gap. The derivative-aware objective
+gives the largest differential gain, but its agreement gain is not robust and
+is partly by construction. The supported claim is that the quantities can move
+separately, not that physical consistency damages fidelity.
 
 The released protocols, checkpoint inventory, per-run artifacts and
-claim-to-artifact mappings make every reported number traceable. Next, we plan
-a coupled-source distributional comparison, a pre-registered combined-objective
-pilot only if a field-preserving derivative term can be formulated, and
-replication in higher-dimensional PDE families.
+claim-to-artifact mappings make every number traceable; an anonymized package
+accompanies the submission. Next, we plan a coupled-source distributional
+comparison and replication in higher-dimensional families.
